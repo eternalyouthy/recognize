@@ -2,6 +2,8 @@
 
 **Learn languages by finding connections, not just memorizing words.**
 
+![Recognize demo](https://github.com/user-attachments/assets/e3156f0b-196c-43fc-8bec-2da7a15b0ad5)
+
 ## Learning a language doesn't mean starting from scratch
 
 When I started learning German, I found it pretty difficult. I treated it as something completely new: memorizing words, learning grammar rules, and trying to put everything together.
