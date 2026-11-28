@@ -2,7 +2,7 @@
 
 **Learn languages by finding connections, not just memorizing words.**
 
-![Recognize demo](https://github.com/user-attachments/assets/e3156f0b-196c-43fc-8bec-2da7a15b0ad5)
+![Recognize demo](https://github.com/user-attachments/assets/879f2c48-9826-42e5-969f-c0d9f03c1438)
 
 ## Learning a language doesn't mean starting from scratch
 
