@@ -173,6 +173,7 @@ function createHarness(opts = {}) {
       pack.loaded = true;
       GT.setupExpressions(pack);
       GT.setupGrammarLevels(pack);
+      GT.setupRootsExclusivity(pack);
       GT.validatePack(pack);
       (pack.config.afterLoad || []).forEach(fn => fn(pack));
     }
@@ -324,7 +325,7 @@ function testFSRS() {
   }
 }
 
-function testStore() {
+async function testStore() {
   // 1. Tombstone clearing on re-learn / re-know / markLater
   {
     const { GT } = createHarness();
@@ -411,6 +412,29 @@ function testStore() {
     assert.deepEqual(unrealm(storage._map), beforeStorage);
     assert(!S.dataFor('de').cards['new#rec']);
   }
+
+  // 6. Legacy duplicate ID migration preserves progress and resolves collisions cleanly
+  {
+    const { GT } = createHarness();
+    const S = GT.store;
+    const legacyDe = fresh('de');
+    legacyDe.cards['b1-health-brechen#rec'] = { state: 'known', known: T + 100, last: T + 100, added: T };
+    const legacyRu = fresh('ru');
+    legacyRu.cards['ru-w-delo#rec'] = { state: 'review', s: 4, d: 5, due: T + 2 * DAY, last: T + 50, added: T, reps: 2, lapses: 0 };
+    const key = await GT.progressKey.encodeAll({ de: legacyDe, ru: legacyRu });
+    const existingDe = fresh('de');
+    existingDe.cards['r-brechen-brechen#rec'] = { state: 'review', s: 1, d: 5, due: T + DAY, last: T + 10, added: T, reps: 1, lapses: 0 };
+    S.importJSON(JSON.stringify({ app: 'etrnl', progress: { de: existingDe } }), { replace: true, keepSettings: true });
+    await S.addProgressKey(key);
+    assert.equal(S.dataFor('de').cards['b1-health-brechen#rec'], undefined);
+    assert.equal(S.dataFor('de').cards['r-brechen-brechen#rec'].state, 'known');
+    assert.equal(S.dataFor('ru').cards['ru-w-delo#rec'], undefined);
+    assert.equal(S.dataFor('ru').cards['ru-r-del-delo#rec'].reps, 2);
+    const reEncoded = await GT.progressKey.encodeAll(S.buildKeyProgress());
+    const decoded = await GT.progressKey.decode(reEncoded);
+    assert.equal(decoded.progress.de.cards['r-brechen-brechen#rec'].state, 'known');
+    assert.equal(decoded.progress.ru.cards['ru-r-del-delo#rec'].reps, 2);
+  }
 }
 
 function testPacksAndWhichForm() {
@@ -421,7 +445,30 @@ function testPacksAndWhichForm() {
     assert.deepEqual(unrealm(p.duplicates), [], lang + ' duplicates');
     assert.deepEqual(unrealm(p.missingOverlay || []), [], lang + ' missingOverlay');
     assert.deepEqual(unrealm(p.validation || []), [], lang + ' validation');
+
+    // Words and Roots must be mutually exclusive, with zero root vs non-root lemma+pos duplicates
+    const normHead = s => {
+      let x = String(s || '').replace(/\+/g, '').replace(/\u0301/g, '').replace(/\[\[|\]\]/g, '').trim().toLowerCase();
+      if (lang === 'de') x = x.replace(/^(der|die|das)\s+/i, '').replace(/^sich\s+/i, '');
+      if (lang === 'en') x = x.replace(/^to\s+/i, '');
+      return x.replace(/\s+/g, ' ');
+    };
+    const byLemmaPos = new Map();
+    for (const it of p.items) {
+      assert(!(it.tabs && it.tabs.words && it.tabs.roots), `${lang} dual Words+Roots membership on ${it.id}`);
+      const k = normHead(it.t) + '|' + (it.pos || '');
+      if (!byLemmaPos.has(k)) byLemmaPos.set(k, []);
+      byLemmaPos.get(k).push(it);
+    }
+    for (const [k, arr] of byLemmaPos.entries()) {
+      if (arr.length > 1) {
+        const hasRoot = arr.some(x => x.tabs && x.tabs.roots);
+        const hasNonRoot = arr.some(x => x.tabs && !x.tabs.roots);
+        assert(!(hasRoot && hasNonRoot), `${lang} root vs non-root duplicate on ${k}: ${arr.map(x => x.id).join(', ')}`);
+      }
+    }
   }
+  assert.equal(GT.packs.ru.byId['ru-r-govor-vygovarivat'].core, true, 'ru-r-govor-vygovarivat must be core');
   assert.deepEqual(unrealm(GT.whichForm.check()), []);
   if (ctx.ETEnglish) assert.deepEqual(unrealm(ctx.ETEnglish.errors), []);
 
@@ -636,6 +683,51 @@ async function testAppAndSW() {
   triggerHash('#/review/it.' + deIt.topic);
   assert(elements.main.innerHTML.includes('No cards in this filter yet'), 'Review next card leaked from another filter');
 
+  // Cross-language equivalent jump on language switch (#/roots/<id> & #/item/<id>)
+  elements.rdetail = { innerHTML: '' };
+  try {
+    await GT.setLanguages('know', 'ru');
+    await GT.setLanguages('learn', 'de');
+    triggerHash('#/roots/sprechen');
+    await GT.setLanguages('know', 'de'); // swaps RU->DE to DE->RU
+    assert.equal(decodeURIComponent(ctx.location.hash), '#/roots/говор', 'sprechen did not jump to говор');
+    assert(elements.rdetail.innerHTML.includes('ru-r-govor-govorit'), 'говор detail missing говорить');
+
+    await GT.setLanguages('know', 'ru'); // swaps back to RU->DE on говор -> sprechen
+    assert.equal(decodeURIComponent(ctx.location.hash), '#/roots/sprechen', 'говор did not jump back to sprechen');
+
+    const selBtn = { tagName: 'BUTTON', dataset: { act: 'root-select', root: 'sprechen', id: 'r-sprechen-aussprechen' } };
+    clickFns.forEach(fn => fn({ target: { closest: s => (s === '[data-act]' ? selBtn : null) }, preventDefault() {} }));
+    await GT.setLanguages('learn', 'ru');
+    assert.equal(decodeURIComponent(ctx.location.hash), '#/roots/говор');
+    assert(elements.rdetail.innerHTML.includes('ru-r-govor-vygovarivat'), 'aussprechen did not select выговаривать');
+
+    await GT.setLanguages('learn', 'de');
+    assert.equal(decodeURIComponent(ctx.location.hash), '#/roots/sprechen');
+    assert(elements.rdetail.innerHTML.includes('r-sprechen-aussprechen'), 'выговаривать did not jump back to aussprechen');
+
+    triggerHash('#/roots/nehmen');
+    await GT.setLanguages('learn', 'en');
+    assert.equal(decodeURIComponent(ctx.location.hash), '#/roots/vf-take');
+    await GT.setLanguages('learn', 'ru');
+    assert.equal(decodeURIComponent(ctx.location.hash), '#/roots/бр');
+
+    await GT.setLanguages('learn', 'de');
+    triggerHash('#/item/b1-health-rezept');
+    await GT.setLanguages('learn', 'ru');
+    assert.equal(ctx.location.hash, '#/item/ru-w-recept');
+    await GT.setLanguages('learn', 'en');
+    assert.equal(decodeURIComponent(ctx.location.hash), '#/item/en:prescription:n:main');
+
+    // Unlinked root falls back cleanly to #/roots without crashing
+    await GT.setLanguages('learn', 'de');
+    triggerHash('#/roots/Arbeit');
+    await GT.setLanguages('learn', 'en');
+    assert.equal(ctx.location.hash, '#/roots');
+  } finally {
+    delete elements.rdetail;
+  }
+
   // Service worker SHELL completeness
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
@@ -653,7 +745,7 @@ async function testAppAndSW() {
 (async () => {
   await testProgressKey();
   testFSRS();
-  testStore();
+  await testStore();
   testPacksAndWhichForm();
   await testAppAndSW();
   console.log('PASS — audit-regression suite (Progress Key, FSRS, Store, 3 Packs, WhichForm, App, SW)');
