@@ -2170,6 +2170,19 @@ body.pack-loading .main { opacity: 0.55; transition: opacity 0.15s; }
   }
 }
 @media (hover: none), (max-width: 720px) { .search-tip { display: none; } }
+/* Header actions: identical 40px flex boxes on one center axis, uniform gap */
+.top-right > .icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  box-sizing: border-box; height: 40px; padding: 0; margin: 0;
+  line-height: 0; vertical-align: top; text-decoration: none;
+}
+.top-right > .icon-btn:not(.lang-btn) { width: 40px; }
+.top-right > .lang-btn { padding: 0 10px; }
+.top-right > .icon-btn svg { display: block; flex: none; }
+.top-right > .lang-btn .lang-pair { line-height: 1; }
+/* Magnifier: lens sits at (11,11) with the handle trailing bottom-right, so it reads up-left; nudge to the optical center */
+.top-right > .search-btn svg { transform: translate(0.5px, 0.5px); }
+@media (max-width: 860px) { .top-right > .lang-btn { width: 40px; padding: 0; } }
 .cmd-scrim {
   position: fixed; inset: 0; z-index: 950;
   background: rgba(4, 6, 10, 0.76); backdrop-filter: blur(4px);
