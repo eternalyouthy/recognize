@@ -2560,5 +2560,5 @@ a.ff-side:hover .ff-word { color: var(--ice); }
 /* Page head without an eyebrow (e.g. Cross-Language Hub): title sits closer to the breadcrumb. */
 .crumbs:has(+ .page-head > h1:first-child) { margin-bottom: 6px; }
 /* optical nudge: the serif title's first letter has a wider left bearing than the mono caps */
-.crumbs:has(+ .page-head > h1:first-child) > .eyebrow { padding-left: 2px; }
+.crumbs:has(+ .page-head > h1:first-child) > .eyebrow { padding-left: 4px; }
 .page-head > h1:first-child { margin-top: 0; }
