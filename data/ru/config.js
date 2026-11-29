@@ -34,7 +34,7 @@
     afterLoad: [function (pack) {
       var seen = [];
       Object.keys(pack.byId).forEach(function (id) { stressDeep(pack.byId[id], 0, seen); });
-      ['roots', 'prefixes', 'suffixes', 'classical', 'grammar'].forEach(function (k) { stressDeep(pack[k], 0, seen); });
+      ['roots', 'prefixes', 'suffixes', 'classical', 'grammar', 'passages'].forEach(function (k) { stressDeep(pack[k], 0, seen); });
     }],
     TOPICS: {
       words: [

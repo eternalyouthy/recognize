@@ -113,6 +113,26 @@
     { id: 'fate', name: 'Time, Fate & Turning Points', group: 'Literary themes', desc: 'Memory, passing time, illusions, resolve and moments that change everything.',
       scenario: { ru: 'разговор о поворотном моменте, памяти и решениях, после которых назад дороги нет. Ты — близкий друг.', de: 'ein Gespräch über Wendepunkte, Erinnerung und Entscheidungen, die alles verändern. Du bist ein enger Freund.' } }
   ];
+  [
+    { id: 'b2_housing', name: 'B2 · Housing & Living', group: 'B2 themes', level: 'b2',
+      desc: 'Tenancy, mortgages, notice periods, refurbishing and sharing urban housing.',
+      scenario: { ru: 'обсуждаем договор аренды, ремонт, залог и проблемы с шумом в многоквартирном доме. Ты — арендодатель или сосед.', de: 'wir besprechen Mietvertrag, Renovierung, Kaution und Hausordnung in einer Stadtwohnung. Du bist Vermieter oder Nachbar.' } },
+    { id: 'b2_relationships', name: 'B2 · Relationships & Conflicts', group: 'B2 themes', level: 'b2',
+      desc: 'Empathy, resentment, reconciliation, boundaries and long-term bonds.',
+      scenario: { ru: 'откровенный разговор двух близких друзей о недопонимании, личных границах и примирении. Ты — близкий друг.', de: 'ein offenes Gespräch zweier enger Freunde über Missverständnisse, Grenzen und Versöhnung. Du bist der enge Freund.' } },
+    { id: 'b2_science', name: 'B2 · Science & Research', group: 'B2 themes', level: 'b2',
+      desc: 'Hypotheses, peer review, empirical evidence, bias and research methods.',
+      scenario: { ru: 'дискуссия в университете о дизайне исследования, выборке, корреляции и научной достоверности. Ты — научный руководитель.', de: 'eine Diskussion an der Uni über Studiendesign, Korrelation, Verzerrung und wissenschaftliche Belege. Du bist Betreuer/in.' } },
+    { id: 'b2_rights', name: 'B2 · Law, Rights & Documents', group: 'B2 themes', level: 'b2',
+      desc: 'Lawsuits, statutes, civil rights, tribunals, witnesses and legal remedies.',
+      scenario: { ru: 'консультация по гражданскому спору, правам потребителя, жалобе омбудсмену и досудебному урегулированию. Ты — юрист-консультант.', de: 'eine Beratung zu Zivilklagen, Bürgerrechten, Schlichtungsstellen und rechtlichen Schritten. Du bist Rechtsberater/in.' } },
+    { id: 'b2_health', name: 'B2 · Health & Recovery', group: 'B2 themes', level: 'b2',
+      desc: 'Diagnosis, chronic vs acute symptoms, immunity, prevention and sleep.',
+      scenario: { ru: 'разговор с терапевтом об обследовании, хронической усталости, профилактике и восстановлении. Ты — врач.', de: 'ein Gespräch mit der Ärztin über Diagnose, chronische Beschwerden, Prävention und Genesung. Du bist Ärztin/Arzt.' } },
+    { id: 'b2_culture', name: 'B2 · Culture & Arts', group: 'B2 themes', level: 'b2',
+      desc: 'Exhibitions, heritage, contemporary criticism, satire, genres and patronage.',
+      scenario: { ru: 'обсуждаем после премьеры или выставки стиль автора, сатиру, культурное наследие и отзывы критиков. Ты — арт-критик.', de: 'wir sprechen nach einer Premiere oder Ausstellung über Stil, Satire, Kulturerbe und Kritik. Du bist Kulturkritiker/in.' } }
+  ].forEach(function (bt) { TOPICS.words.push(bt); });
   TOPICS.words.push({ id: 'catalogue', name: 'Other catalogue entries', desc: 'Entries that belong only to a word family.', hidden: true, group: 'Catalogue' });
 
   /* ---- entries ---- */

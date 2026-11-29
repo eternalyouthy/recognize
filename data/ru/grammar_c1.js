@@ -1003,12 +1003,12 @@ GT.registerGrammar({
     explanation: {
       en: '<p>In B2/C1 texts, numerals appear with prepositions and verbs — requiring oblique endings inside EVERY part of compound words:</p>' +
         '<ul><li><b>40, 90, 100</b> have only TWO forms: Nom./Acc. <em>сорок, девяносто, сто</em>; ALL other cases end in <b>-а</b>: <em>сорок+а, девян+оста, ста</em>!</li>' +
-        '<li><b>50–80 (пятьдес+ят… в+осемьдесят)</b> decline BOTH halves inside one word: <em>пятидесят+и</em> (Gen./Dat./Prep.), <em>пятьюдесят+ью</em> (Instr.).</li>' +
+        '<li><b>50–80 (пятьдес+ят… в+осемьдесят)</b> decline BOTH halves inside one word: <em>пятидесят+и</em> (Gen./Dat./Prep.), <em>пять+юдесятью</em> (Instr.).</li>' +
         '<li><b>200, 300, 400, 500–900</b> decline BOTH parts too: <em>двухс+от / двумст+ам / двумяст+ами / о двухст+ах</em>; <em>пятис+от / пятист+ам / пятьюст+ами</em>.</li>' +
         '<li><b>Remember noun agreement</b>: after Gen./Dat./Instr./Prep. of a numeral, the noun matches THAT case in PLURAL (not Gen. sg.!): <em>нет <b>двух стол+ов</b></em>, <em>к <b>трём час+ам</b></em>, <em>с <b>пятью рубл+ями</b></em>.</li></ul>',
       de: '<p>In schriftsprachlichen Fällen werden bei zusammengesetzten Zahlen oft <b>beide Wortteile</b> gebeugt:</p>' +
         '<ul><li><b>40, 90, 100</b> kennen nur zwei Formen: <em>сорок, девяносто, сто</em> vs. <em>сорок+а, девян+оста, ста</em> (Gen./Dat./Instr./Präp.).</li>' +
-        '<li><b>50–80</b> beugen beide Hälften: <em>пятидесят+и, пятьюдесят+ью</em>.</li>' +
+        '<li><b>50–80</b> beugen beide Hälften: <em>пятидесят+и, пять+юдесятью</em>.</li>' +
         '<li><b>200–900</b> ebenso: <em>двухс+от, двумст+ам, двумяст+ами</em>; <em>пятис+от</em>.</li>' +
         '<li><b>Substantiv</b> folgt in den obliquen Kasus im jeweiligen Pluralkasus: <em>около двух час+ов, с трем+я друг+ими колл+егами</em>.</li></ul>'
     },

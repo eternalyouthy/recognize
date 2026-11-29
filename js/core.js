@@ -30,6 +30,7 @@
     return {
       lang: lang, loaded: false, loading: null,
       items: [], byId: Object.create(null), grammar: Object.create(null), roots: Object.create(null), prefixes: Object.create(null), suffixes: Object.create(null), classical: Object.create(null),
+      passages: Object.create(null),
       suffixOrder: [], classicalOrder: [], duplicates: [], loadErrors: [], members: Object.create(null),
       config: { TOPICS: {}, NAV: [], PRO_SUBS: [], ROOT_PLAN: [], PREFIX_PLAN: [], baseKnown: 'ru', features: {}, intro: {} }
     };
@@ -56,7 +57,7 @@
   }
 
   /* Active-pack getters: existing view code keeps using GT.items, GT.roots, GT.TOPICS ... */
-  ['items', 'byId', 'grammar', 'roots', 'prefixes', 'suffixes', 'classical', 'suffixOrder', 'classicalOrder', 'duplicates', 'members'].forEach(function (k) {
+  ['items', 'byId', 'grammar', 'roots', 'prefixes', 'suffixes', 'classical', 'passages', 'suffixOrder', 'classicalOrder', 'duplicates', 'members'].forEach(function (k) {
     Object.defineProperty(GT, k, { configurable: true, get: function () { return (GT.pack || target())[k]; } });
   });
   ['TOPICS', 'NAV', 'PRO_SUBS', 'ROOT_PLAN', 'PREFIX_PLAN', 'B1_TOTAL'].forEach(function (k) {
@@ -311,6 +312,15 @@
     normalize(p, c);
     if (!p.classical[c.id]) p.classicalOrder.push(c.id);
     p.classical[c.id] = c;
+  };
+  /** GT.registerPassages([{ tab, topic, level?, kind, title, sentences: [{ speaker?, t, ru, en, de }] }]) */
+  GT.registerPassages = function (list) {
+    var p = target();
+    (list || []).forEach(function (ps) {
+      if (!ps || !ps.tab || !ps.topic) return;
+      normalize(p, ps);
+      p.passages[ps.tab + '.' + ps.topic] = ps;
+    });
   };
 
   /** GT.registerGrammar({ id: 'passiv', title, ... drills: [...] }) */

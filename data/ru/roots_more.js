@@ -55,7 +55,7 @@
     if (opts.pairLabel) o.pairLabel = opts.pairLabel;
     if (opts.tr) o.transparency = opts.tr;
     if (opts.pd) o.prefixDrill = opts.pd;
-    if (opts.note) o.note = { en: opts.note[0], de: opts.note[1] };
+    if (opts.note) o.note = Array.isArray(opts.note) ? { en: opts.note[0], de: opts.note[1] } : opts.note;
     return o;
   }
   function n(id, t, gender, plural, en, de, e, opts) {
@@ -70,7 +70,7 @@
     };
     if (opts.base) o.base = true;
     if (opts.core) o.core = true;
-    if (opts.note) o.note = { en: opts.note[0], de: opts.note[1] };
+    if (opts.note) o.note = Array.isArray(opts.note) ? { en: opts.note[0], de: opts.note[1] } : opts.note;
     return o;
   }
   function adj(id, t, en, de, e, opts) {

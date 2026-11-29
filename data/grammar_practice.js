@@ -86,6 +86,28 @@
     id: "zeit-seit-vor", level: "A2", title: "С какого момента и как давно",
     summary: "Seit связывает начало с настоящим, vor отсчитывает время назад.",
     explanation: "<p><b>Seit</b> отвечает на <em>seit wann?</em> и <em>wie lange schon?</em> Если ситуация продолжается, в немецком обычно используют Präsens. <em>Seit März wohne ich hier.</em></p><p><b>Vor</b> с промежутком времени указывает, когда произошло событие. Оба предлога требуют Dativ. Сравните <em>seit einem Monat</em> и <em>vor einem Monat</em>.</p>",
+    tables: [
+      {
+        caption: "seit vs. vor (+ Dativ)",
+        head: ["Предлог", "Когда ставим", "Время глагола", "Пример"],
+        deCols: [0, 3],
+        rows: [
+          ["seit + Dativ", "действие длится до сих пор", "обычно Präsens", "[[Seit einem Jahr]] arbeite ich hier."],
+          ["vor + Dativ", "разовое событие в прошлом", "Perfekt / Präteritum", "[[Vor einem Jahr]] bin ich umgezogen."],
+          ["seit + дата/момент", "точка отсчёта в прошлом", "обычно Präsens", "[[Seit Montag]] regnet es."]
+        ]
+      }
+    ],
+    pitfalls: [
+      {
+        title: "Настоящее время с seit вместо прошедшего",
+        html: "В русском мы говорим «я <em>живу</em> здесь уже год» (настоящее), как и в немецком (<em>Ich wohne hier seit einem Jahr</em>), но англоязычные или те, кто переводит с прошедшего, часто ошибочно ставят Perfekt для продолжающегося действия."
+      },
+      {
+        title: "Окончание Dativ после предлогов",
+        html: "И <b>seit</b>, и <b>vor</b> требуют Dativ: <em>seit einem Monat</em> (м. р.), <em>vor einer Woche</em> (ж. р.), <em>seit drei Jahren</em> (мн. ч. <b>-n</b>)."
+      }
+    ],
     examples: [
       { t: "Seit einer Woche arbeite ich im Laden.", ru: "Я уже неделю работаю в магазине." },
       { t: "Vor einer Woche habe ich den Vertrag unterschrieben.", ru: "Неделю назад я подписал договор." }
@@ -125,6 +147,28 @@
     id: "ob-oder-wann", level: "B1", title: "Косвенный вопрос с ob или wann",
     summary: "Сначала определите, нужен ли ответ «да/нет» или конкретное время.",
     explanation: "<p>Если прямой вопрос допускает ответ «да» или «нет», косвенный вопрос начинается с <b>ob</b>. Если спрашивают о времени, сохраните <b>wann</b>. В обоих случаях спрягаемый глагол переходит в конец придаточного.</p><p><em>Kommt sie? → Weißt du, ob sie kommt?</em> В вопросе <em>Wann kommt sie?</em> уже есть вопросительное слово.</p>",
+    tables: [
+      {
+        caption: "Прямой вопрос → косвенный вопрос",
+        head: ["Тип", "Прямой вопрос", "Косвенный вопрос (глагол в конце)"],
+        deCols: [1, 2],
+        rows: [
+          ["Да / нет → ob", "Kommt sie heute?", "Weißt du, [[ob]] sie heute [[kommt]]?"],
+          ["Время → wann", "Wann beginnt der Kurs?", "Sag mir, [[wann]] der Kurs [[beginnt]]."],
+          ["Другие W-вопросы", "Wo arbeitet er?", "Ich weiß nicht, [[wo]] er [[arbeitet]]."]
+        ]
+      }
+    ],
+    pitfalls: [
+      {
+        title: "Русская частица «ли» и путаница ob / wenn",
+        html: "Русское «ли» (<em>не знаю, придёт ли она</em>) переводится как <b>ob</b>, а не <em>wenn</em>. <b>Wenn</b> значит «если» (условие) или «когда» (повтор/будущее)."
+      },
+      {
+        title: "Отделяемая приставка в косвенном вопросе",
+        html: "В конце придаточного глагол пишется слитно с приставкой: <em>Wann fährt der Zug ab? → Weißt du, wann der Zug [[abfährt]]?</em>"
+      }
+    ],
     examples: [
       { t: "Ich weiß noch nicht, ob der Laden heute öffnet.", ru: "Я пока не знаю, откроется ли магазин сегодня." },
       { t: "Weißt du, wann der Laden öffnet? – Um neun.", ru: "Ты знаешь, во сколько откроется магазин? — В девять." }
@@ -164,6 +208,28 @@
     id: "vorvergangenheit", level: "B1", title: "Что произошло раньше · Plusquamperfekt",
     summary: "Выстройте последовательность двух событий в прошлом.",
     explanation: "<p>Plusquamperfekt переносит точку отсчёта в прошлое. Из двух событий более раннее можно обозначить сочетанием <b>hatte/war + Partizip II</b>. Вспомогательный глагол тот же, что и в Perfekt.</p><p><em>Als wir ankamen, hatte der Film schon begonnen.</em> Сначала начался фильм, потом пришли мы. В придаточном вспомогательный глагол стоит после причастия.</p>",
+    tables: [
+      {
+        caption: "Схема Plusquamperfekt",
+        head: ["Тип глагола", "Вспомогательный", "Пример"],
+        deCols: [1, 2],
+        rows: [
+          ["Обычные / переходные", "hatte / hattest / hatten", "Er [[hatte]] die Mail schon [[geschickt]]."],
+          ["Движение / смена состояния", "war / warst / waren", "Der Zug [[war]] bereits [[abgefahren]]."],
+          ["С союзом nachdem", "hatte / war в самом конце", "Nachdem sie bezahlt [[hatte]], ging sie."]
+        ]
+      }
+    ],
+    pitfalls: [
+      {
+        title: "Выбор hatte или war",
+        html: "Plusquamperfekt повторяет выбор Perfekt: если в Perfekt глагол идёт с <em>sein</em> (<em>abfahren, aufstehen, passieren</em>), то в Plusquamperfekt нужен <b>war</b>, а не <em>hatte</em>."
+      },
+      {
+        title: "Порядок слов после nachdem",
+        html: "Если в придаточном с <b>nachdem</b> стоит Plusquamperfekt, главное предложение обычно идёт в Präteritum или Perfekt (предшествование событий), а <em>hatte/war</em> уходит в самый конец придаточного."
+      }
+    ],
     examples: [
       { t: "Als ich anrief, war der Techniker schon gegangen.", ru: "Когда я позвонил, техник уже ушёл." },
       { t: "Nachdem Lea die Datei gespeichert hatte, schloss sie das Programm.", ru: "Сохранив файл, Леа закрыла программу." }

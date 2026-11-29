@@ -30,7 +30,9 @@
     spark: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
     chev: '<polyline points="6 9 12 15 18 9"/>',
     globe: '<circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.6 2.7 3.9 5.9 3.9 9.5s-1.3 6.8-3.9 9.5c-2.6-2.7-3.9-5.9-3.9-9.5S9.4 5.2 12 2.5z"/>',
-    user: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>'
+    user: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+    search: '<circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
+    star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>'
   };
   function icon(n) {
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[n] + '</svg>';
@@ -366,10 +368,13 @@
   }
 
   /* ---------------- shell: nav + sidebar ---------------- */
-  var userBtn = $('#userBtn');
+  var userBtn = $('#userBtn'), searchBtn = $('#searchBtn');
   $('#menuBtn').innerHTML = icon('menu');
+  if (searchBtn) searchBtn.innerHTML = icon('search') + '<kbd class="kbd-hint">Ctrl K</kbd>';
   userBtn.innerHTML = icon('user');
   $('#settingsBtn').innerHTML = icon('sliders');
+  GT.speak = speak;
+  GT.pickVoiceFor = pickVoiceFor;
   function openSidebar() { sideEl.classList.add('open'); scrimEl.classList.add('open'); }
   function closeSidebar() { sideEl.classList.remove('open'); scrimEl.classList.remove('open'); }
   $('#menuBtn').addEventListener('click', function () { sideEl.classList.contains('open') ? closeSidebar() : openSidebar(); });
@@ -858,31 +863,58 @@
     if (it.gov) s += ' (' + it.gov + ')';
     return s + ' (' + meaningOf(it) + ')';
   }
-  function buildPrompt(o) {
-    var words = o.items.filter(function (i) { return i.type === 'word'; });
-    var chunks = o.items.filter(function (i) { return i.type === 'chunk'; });
+  function buildPrompt(o, mode) {
+    mode = mode || ui.promptMode || 'roleplay';
+    var words = (o.items || []).filter(function (i) { return i.type === 'word'; });
+    var chunks = (o.items || []).filter(function (i) { return i.type === 'chunk'; });
     var H = function (k) { return GT.hint('prompt.' + k, { LVL: o.b2 ? 'B1–B2' : (GT.cfg('levelName') || 'B1') }); };
     var L = [];
     L.push(H('intro'));
     L.push('');
     L.push(H('topic') + o.topic);
+    if (o.grammarTitle) L.push('Target grammar: ' + o.grammarTitle);
     L.push(H('scenario') + (o.scenario || H('scenarioDefault')));
     if (words.length) { L.push(''); L.push(H('words')); words.forEach(function (w) { L.push(wordLine(w)); }); }
     if (chunks.length) { L.push(''); L.push(H('chunks')); chunks.forEach(function (c) { L.push(wordLine(c)); }); }
     L.push('');
     L.push(H('rules'));
-    ['r1', 'r2', 'r3', 'r4', 'r5'].forEach(function (k) { L.push(H(k)); });
+    if (mode === 'writing') {
+      L.push('1. Give me one short, realistic writing task (80–120 words: email, message, review, or forum comment) on this topic in ' + langMeta().name + '.');
+      L.push('2. Ask me to use at least 6–8 items from the list' + (o.grammarTitle ? ' and practise "' + o.grammarTitle + '"' : '') + '. Wait for my text before correcting.');
+      L.push('3. After I reply, give me: (a) line-by-line corrections with short explanations in ' + GT.LANGS[GT.know].name + ', and (b) one natural native-sounding version.');
+    } else if (mode === 'exam') {
+      var lvl = o.b2 ? 'B2 (telc / Goethe B2)' : 'B1–B2 (Goethe / telc)';
+      L.push('1. Run a speaking exam simulation at ' + lvl + ' level in ' + langMeta().name + ' ONLY.');
+      L.push('2. Part 1: Ask me to give a short 4–5 sentence statement on the topic. Part 2: Ask 2–3 follow-up pro/contra questions. Part 3: Do a brief joint planning task together.');
+      L.push('3. Gently push me to use the vocabulary' + (o.grammarTitle ? ' and "' + o.grammarTitle + '"' : '') + '. Give a compact correction + exam feedback block in ' + GT.LANGS[GT.know].name + ' after each part.');
+    } else {
+      ['r1', 'r2', 'r3', 'r4', 'r5'].forEach(function (k) { L.push(H(k)); });
+      if (o.grammarTitle) L.push('6. Steer the dialogue so I naturally need to produce "' + o.grammarTitle + '" several times.');
+    }
     L.push('');
     L.push(H('start'));
     return L.join('\n');
   }
   function practicePanel(o, title) {
-    ui.lastPrompt = buildPrompt(o);
-    return '<section class="practice"><span class="label ice">Practice now</span>' +
+    ui.promptMode = ui.promptMode || 'roleplay';
+    ui.lastPromptOpts = o;
+    ui.lastPrompt = buildPrompt(o, ui.promptMode);
+    var modes = [['roleplay', 'Role-play'], ['writing', 'Writing'], ['exam', 'Exam']];
+    var descMap = {
+      roleplay: 'Sets up a spoken role-play on <b>' + esc(o.topic) + '</b> using ' + plural(o.items.length, 'item') + ', with corrections after each turn.',
+      writing: 'Gives you an 80–120 word writing task on <b>' + esc(o.topic) + '</b> and reviews your draft line by line.',
+      exam: 'Simulates a Goethe / telc speaking exam (presentation, pro/contra &amp; joint planning) on <b>' + esc(o.topic) + '</b>.'
+    };
+    return '<section class="practice" id="practicePanelBox"><span class="label ice">Practice now</span>' +
       '<h3>' + esc(title || 'You’ve learned these. Now go use them in conversation.') + '</h3>' +
-      '<p>Copy this prompt into your AI chat. It sets up a role-play on <b>' + esc(o.topic) + '</b> and makes you use ' + plural(o.items.length, 'item') + ', with short corrections at the end of each exchange.</p>' +
+      '<div class="prompt-modes" role="tablist" aria-label="Prompt format">' +
+        modes.map(function (m) {
+          return '<button type="button" class="cmd-pill' + (ui.promptMode === m[0] ? ' active' : '') + '" data-act="prompt-mode" data-v="' + m[0] + '">' + esc(m[1]) + '</button>';
+        }).join('') +
+      '</div>' +
+      '<p id="promptDesc">' + descMap[ui.promptMode] + '</p>' +
       '<button class="btn primary" data-act="copy-prompt">Copy practice prompt →</button>' +
-      '<details><summary>Show prompt</summary><pre>' + esc(ui.lastPrompt) + '</pre></details>' +
+      '<details><summary>Show prompt</summary><pre id="promptPre">' + esc(ui.lastPrompt) + '</pre></details>' +
       '</section>';
   }
   function relatedChunks(topicId) {
@@ -1098,29 +1130,130 @@
     if (/^-/.test(p)) return 'suf';
     return 'root';
   }
+  function normLookupWord(s) {
+    return String(s || '').replace(/\[\[|\]\]/g, '').replace(/\+/g, '').replace(/\u0301/g, '')
+      .replace(/[.,!?;:()«»„“"']/g, '').trim().toLowerCase();
+  }
+  function headwordIndex() {
+    var p = GT.pack;
+    if (!p) return {};
+    if (p._headIdx && p._headIdxLen === p.items.length) return p._headIdx;
+    var map = Object.create(null);
+    var score = function (it) { return it.tab === 'words' ? 3 : it.tab === 'roots' ? 2 : 1; };
+    p.items.forEach(function (it) {
+      if (!it || it.type === 'drill') return;
+      var full = normLookupWord(it.t);
+      var bare = full.replace(/^(der|die|das|sich|to)\s+/i, '').trim();
+      [full, bare].forEach(function (k) {
+        if (!k) return;
+        if (!map[k] || score(it) > score(map[k])) map[k] = it;
+      });
+    });
+    p._headIdx = map;
+    p._headIdxLen = p.items.length;
+    return map;
+  }
+  function findItemByHeadword(text) {
+    var k = normLookupWord(text);
+    if (!k) return null;
+    var idx = headwordIndex();
+    return idx[k] || idx[k.replace(/^(der|die|das|sich|to)\s+/i, '').trim()] || null;
+  }
+  function segHref(part, it) {
+    var cls = segClass(part), clean = part.replace(/^-|-$/g, '').replace(/\+/g, '').trim(), low = clean.toLowerCase();
+    if (!low || cls === 'link') return '';
+    if (cls === 'pre') {
+      if (GT.prefixes[low]) return '#/roots/p-' + encodeURIComponent(low);
+      if (GT.prefixes[clean]) return '#/roots/p-' + encodeURIComponent(clean);
+      if (GT.classical[low]) return '#/roots/c-' + encodeURIComponent(low);
+      return '';
+    }
+    if (cls === 'suf') {
+      if (GT.suffixes[low]) return '#/roots/s-' + encodeURIComponent(low);
+      if (GT.suffixes[clean]) return '#/roots/s-' + encodeURIComponent(clean);
+      return '';
+    }
+    if (GT.roots[clean]) return '#/roots/' + encodeURIComponent(clean);
+    if (GT.roots[low]) return '#/roots/' + encodeURIComponent(low);
+    if (GT.classical[low]) return '#/roots/c-' + encodeURIComponent(low);
+    if (it && it.rootId && GT.roots[it.rootId]) {
+      var r = GT.roots[it.rootId], rt = normLookupWord(r.t || r.verb || it.rootId);
+      if (rt && (low === rt || rt.indexOf(low) === 0 || low.indexOf(rt.slice(0, 4)) === 0)) {
+        return '#/roots/' + encodeURIComponent(it.rootId);
+      }
+    }
+    return '';
+  }
   function structureBox(it) {
     var segs, dl = '';
     if (it.parts && it.parts.length) {
-      segs = it.parts.map(function (x) { return '<span class="seg ' + segClass(x[0]) + '">' + esc(x[0].replace(/^-|-$/g, '')) + '</span>'; }).join('');
+      segs = it.parts.map(function (x) {
+        var cls = segClass(x[0]), lbl = esc(x[0].replace(/^-|-$/g, '')), href = segHref(x[0], it);
+        return href ? '<a class="seg ' + cls + ' seg-link" href="' + href + '" title="Open ' + esc(x[0]) + '">' + lbl + '</a>' :
+          '<span class="seg ' + cls + '">' + lbl + '</span>';
+      }).join('');
       if (it.parts.some(function (x) { return glossText(x[1]); })) dl = '<dl class="parts">' + it.parts.map(function (x) { return '<dt class="' + segClass(x[0]) + '">' + esc(x[0]) + '</dt><dd lang="' + GT.know + '">' + esc(glossText(x[1])) + '</dd>'; }).join('') + '</dl>';
     } else if (it.morph && it.morph.indexOf('-') >= 0) {
-      segs = it.morph.split('-').map(function (x) { return '<span class="seg root">' + esc(x) + '</span>'; }).join('');
+      segs = it.morph.split('-').map(function (x) {
+        var href = segHref(x, it);
+        return href ? '<a class="seg root seg-link" href="' + href + '">' + esc(x) + '</a>' : '<span class="seg root">' + esc(x) + '</span>';
+      }).join('');
     } else return '';
     var sn = lxText(it, 'structNote'), snLang = GT.lxLang(it, 'structNote');
     return '<div class="box"><span class="label">Structure</span><div class="segs" lang="' + GT.learn + '">' + segs + '</div>' + dl + (sn ? '<p class="note muted" lang="' + snLang + '" style="margin-top:14px">' + esc(sn) + fbTag(snLang) + '</p>' : '') + '</div>';
   }
   function familyBox(it) {
     if (!it.family || !it.family.length) return '';
-    return '<div class="box"><span class="label">Word family' + (it.root ? ' · ' + esc(it.root) : '') + '</span><div class="fam" lang="' + GT.learn + '">' +
-      it.family.map(function (f) { return '<span class="chip chip-speak"><span>' + articleChip(f) + '</span>' + speakBtn(f, 'xs') + '</span>'; }).join('') + '</div></div>';
+    var rid = it.rootId && GT.roots[it.rootId] ? it.rootId : (it.root && GT.roots[it.root] ? it.root : '');
+    var head = rid ? '<a class="box-head-link" href="#/roots/' + encodeURIComponent(rid) + '">Word family · ' + esc(it.root || rootName(GT.roots[rid])) + ' →</a>' :
+      'Word family' + (it.root ? ' · ' + esc(it.root) : '');
+    return '<div class="box"><span class="label">' + head + '</span><div class="fam" lang="' + GT.learn + '">' +
+      it.family.map(function (f) {
+        var hit = findItemByHeadword(f);
+        var txt = hit && hit.id !== it.id ? '<a class="chip-txt" href="#/item/' + encodeURIComponent(hit.id) + '">' + articleChip(f) + '</a>' : '<span>' + articleChip(f) + '</span>';
+        return '<span class="chip chip-speak">' + txt + speakBtn(f, 'xs') + '</span>';
+      }).join('') + '</div></div>';
+  }
+  function rootLinkBox(it) {
+    if (!it.rootId || !GT.roots[it.rootId] || (it.family && it.family.length)) return '';
+    var r = GT.roots[it.rootId];
+    return '<div class="box"><span class="label">Word family</span><a class="chip chip-link" href="#/roots/' + encodeURIComponent(it.rootId) + '">' + esc(rootName(r)) + ' <span class="mono-muted">→</span></a></div>';
+  }
+  function govGrammarId(it) {
+    if (!it || !it.gov) return '';
+    if (GT.learn === 'de') {
+      if (it.pos === 'conjunction' && GT.grammar.nebensaetze) return 'nebensaetze';
+      if ((it.pos === 'adj' || it.pos === 'noun') && GT.grammar.adj_nomen_praep) return 'adj_nomen_praep';
+      if (GT.grammar.verben_praep) return 'verben_praep';
+    }
+    if (GT.learn === 'ru') {
+      if ((it.pos === 'adj' || it.pos === 'noun') && GT.grammar.adj_noun_government_ru) return 'adj_noun_government_ru';
+      if (GT.grammar.government) return 'government';
+      if (/Дат|Dat/i.test(it.gov) && GT.grammar.dative) return 'dative';
+      if (/Тв|Instr/i.test(it.gov) && GT.grammar.instrumental) return 'instrumental';
+      if (/Род|Gen/i.test(it.gov) && GT.grammar.genitive) return 'genitive';
+      if (GT.grammar.cases) return 'cases';
+    }
+    if (GT.learn === 'en') {
+      if (/-ing\b|\b(in|on|at|of|for|from|with|about|into|towards|against)\b/i.test(it.gov) && GT.grammar['preposition-ing']) return 'preposition-ing';
+      if (GT.grammar.patterns) return 'patterns';
+    }
+    return '';
+  }
+  function govBox(it) {
+    if (!it.gov) return '';
+    var gid = govGrammarId(it);
+    var links = [];
+    if (gid) links.push('<a class="chip small chip-link" href="#/grammar/' + encodeURIComponent(gid) + '">Grammar rule →</a>');
+    links.push('<a class="chip small chip-link" href="#/practice?kind=gov">Practise gov →</a>');
+    return '<div class="box"><span class="label">Government</span><p class="gov-val" lang="' + GT.learn + '">' + esc(it.gov) + '</p><div class="fam" style="margin-top:10px">' + links.join('') + '</div></div>';
   }
   function ruLinkBox(it) {
     if (GT.know !== 'ru') return '';
     if (it.ru_link && it.ru_link.text) {
       return '<div class="box navy rulink"><div class="box-head"><span class="label">RU link</span><span class="tag ' + (it.ru_link.type === 'false_friend' ? 'gold' : 'outline') + '">' + (RU_LABEL[it.ru_link.type] || esc(it.ru_link.type)) + '</span></div><p lang="ru">' + esc(it.ru_link.text) + '</p></div>';
     }
-    if (!GT.feature('ruLink')) return '';
-    return '<div class="box dashed rulink empty"><span class="label">RU link</span><p>No well-established connection. Left empty on purpose.</p></div>';
+    return '';
   }
   function linkWordHTML(disp, lang) {
     if (lang === 'de' && /^(der|die|das)\s+/.test(disp)) return articleChip(disp);
@@ -1180,7 +1313,9 @@
   function literatureExplanation(it) {
     var lit = it.lit;
     var parts = (it.parts || []).map(function (part) {
-      return '<dt lang="' + GT.learn + '">' + rich(part[0]) + '</dt><dd lang="' + GT.know + '">' + esc(glossText(part[1])) + '</dd>';
+      var hit = findItemByHeadword(part[0]);
+      var term = hit && hit.id !== it.id ? '<a class="lit-part-link" href="#/item/' + encodeURIComponent(hit.id) + '">' + rich(part[0]) + '</a>' : rich(part[0]);
+      return '<dt lang="' + GT.learn + '">' + term + '</dt><dd lang="' + GT.know + '">' + esc(glossText(part[1])) + '</dd>';
     }).join('');
     var literal = lxText(lit, 'literal');
     return '<section class="lit-explanation"><h2 class="label">What it means</h2>' + meanings(it) +
@@ -1193,6 +1328,18 @@
       '<h3 class="label">Tone &amp; usage</h3><p class="note" lang="' + GT.lxLang(lit, 'tone') + '">' + esc(lxText(lit, 'tone')) + '</p></div></details>';
   }
 
+  function myNoteBox(it) {
+    if (!it || it.type === 'drill') return '';
+    var txt = S.note ? S.note(it.id) : '';
+    return '<div class="box"><div class="box-head" style="margin-bottom:8px"><span class="label" style="margin:0">My note</span><span class="mono-muted" id="itemNoteSaved" style="font-size:11px">' + (txt ? 'Saved locally · synced with Progress Key &amp; Drive' : 'Saved locally') + '</span></div>' +
+      '<textarea class="mynote-ta" id="itemNoteInput" data-id="' + esc(it.id) + '" maxlength="1000" placeholder="Write a personal mnemonic or example…">' + esc(txt) + '</textarea>' +
+      '<div class="actions-row" style="margin-top:8px"><button type="button" class="btn small" data-act="save-note" data-id="' + esc(it.id) + '">Save note</button></div></div>';
+  }
+  function bookmarkBtnHTML(it) {
+    if (!it || it.type === 'drill' || !S.isBookmarked) return '';
+    var on = S.isBookmarked(it.id);
+    return '<button type="button" class="icon-btn bm-btn' + (on ? ' active' : '') + '" data-act="bm-toggle" data-id="' + esc(it.id) + '" aria-pressed="' + on + '" title="' + (on ? 'Remove bookmark' : 'Bookmark card') + '">' + icon('star') + '</button>';
+  }
   /** Full word/chunk view. actions = HTML placed under the note */
   function renderItem(it, actions) {
     var main = '', side = '';
@@ -1200,7 +1347,7 @@
       var fn = GT.topic(it.tab, it.topic), lit = it.lit;
       main += '<div class="word-tags"><span class="tag outline' + (it.register === 'vulgar' ? ' warn' : '') + '">' + esc(it.register || 'neutral') + '</span><span class="mono-muted upper">' + esc(fn ? fn.name : it.topic) + '</span>' +
         (lit && it.level ? '<span class="tag dim">' + esc(it.level) + '</span>' : '') + meaningBadgeHTML(it) + '</div>';
-      main += '<div class="hw-row"><h1 class="hw chunk" lang="' + GT.learn + '">' + rich(it.t) + '</h1>' + speakBtn(it.t, true) + whyBtn(it) + '</div>';
+      main += '<div class="hw-row"><h1 class="hw chunk" lang="' + GT.learn + '">' + rich(it.t) + '</h1>' + speakBtn(it.t, true) + whyBtn(it) + (actions ? bookmarkBtnHTML(it) : '') + '</div>';
       main += lit ? litBylineHTML(it) + literatureExplanation(it) : meanings(it);
       if (it.examples && it.examples.length) main += '<hr class="rule"><span class="label">Examples</span><div style="margin-top:18px">' + examplesHTML(it.examples) + '</div>';
       if (it.variations && it.variations.length) {
@@ -1221,14 +1368,15 @@
         side += linksBox(it) + levelBox(it);
         if (tags.length) side += '<div class="box"><span class="label">Useful for</span><div class="fam">' + tags.map(function (t) { return '<span class="chip small">' + esc(t) + '</span>'; }).join('') + '</div></div>';
       }
+      if (actions) side += myNoteBox(it);
     } else {
       main += wordTags(it);
-      main += '<div class="hw-row"><h1 class="hw' + hwSize(it.t) + '" lang="' + GT.learn + '">' + esc(it.t) + '</h1>' + speakBtn(plainHead(it), true) + whyBtn(it) + '</div>';
+      main += '<div class="hw-row"><h1 class="hw' + hwSize(it.t) + '" lang="' + GT.learn + '">' + esc(it.t) + '</h1>' + speakBtn(plainHead(it), true) + whyBtn(it) + (actions ? bookmarkBtnHTML(it) : '') + '</div>';
       main += meanings(it) + parallelLine(it);
       if (it.usage && it.usage.says) main += '<div class="usage"><span class="tag ' + esc(it.usage.says) + '">' + (USAGE_LABEL[it.usage.says] || esc(it.usage.says)) + '</span><p lang="' + GT.lxLang(it.usage, 'note') + '">' + esc(lxText(it.usage, 'note')) + '</p></div>';
       if (it.examples && it.examples.length) main += '<hr class="rule"><span class="label">Examples</span><div style="margin-top:18px">' + examplesHTML(it.examples) + '</div>';
       if (it.note) main += '<hr class="rule"><span class="label">Note</span><p class="note" style="margin-top:14px" lang="' + GT.lxLang(it, 'note') + '">' + esc(lxText(it, 'note')) + fbTag(GT.lxLang(it, 'note')) + '</p>';
-      side += structureBox(it) + familyBox(it) + ruLinkBox(it) + linksBox(it) + levelBox(it);
+      side += structureBox(it) + familyBox(it) + rootLinkBox(it) + govBox(it) + ruLinkBox(it) + linksBox(it) + levelBox(it) + (actions ? myNoteBox(it) : '');
     }
     if (actions) main += actions;
     return '<div class="word-layout"><section class="word-main">' + main + '</section><aside class="word-side">' + side + '</aside></div>';
@@ -1412,13 +1560,37 @@
     h += '<div class="topic-bar"><div class="topic-actions">' +
       (c.fresh ? '<a class="btn primary" href="#/' + tab + '/' + id + '/learn">Start in order →</a>' : '') +
       (c.due ? '<a class="btn" href="#/review/' + reviewFilterFor(tab, id) + '/go">Review ' + c.due + ' due</a>' : '') +
-      '<button class="btn" data-act="practice-topic" data-tab="' + tab + '" data-id="' + id + '">Practice now</button></div>' +
+      '<button class="btn" data-act="practice-topic" data-tab="' + tab + '" data-id="' + id + '">Practice now</button>' +
+      '<a class="btn ghost" href="#/audio/topic:' + encodeURIComponent(tab + '.' + id) + '">Audio</a>' +
+      (GT.reading && GT.reading.passageFor && !GT.reading.passageFor(tab, id) ? '<a class="btn ghost" href="#/read/' + encodeURIComponent(tab) + '/' + encodeURIComponent(id) + '">Read examples</a>' : '') +
+      '</div>' +
       '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;margin-top:4px">' +
       '<p class="topic-stats mono-muted" style="margin:0">' + c.fresh + ' new · ' + c.learning + ' learning · ' + c.known + ' known' + (c.due ? ' · ' + c.due + ' due' : '') + '</p>' +
       basicsToggleHTML(basicN) + '</div></div>';
     if (!c.fresh) h += notice('info', 'Everything in this topic is already in your deck.', 'subtle');
     h += '<div id="practiceSlot"></div>';
-    h += searchBox() + tilesHTML(items);
+    if (GT.reading && GT.reading.topicBoxHTML) h += GT.reading.topicBoxHTML(tab, id);
+    if (GT.learn === 'de' && (tab === 'words' || tab === 'it')) {
+      var EXAM_DEFS = [['goethe-b1', 'Goethe B1'], ['telc-b2', 'telc B2'], ['beruf-b2', 'Beruf B2']];
+      var availExams = EXAM_DEFS.filter(function (ed) {
+        return items.some(function (it) { return it.exam && it.exam.indexOf(ed[0]) >= 0; });
+      });
+      if (availExams.length > 1 || (availExams.length === 1 && items.some(function (it) { return !it.exam || it.exam.indexOf(availExams[0][0]) < 0; }))) {
+        if (ui.examFilter && !availExams.some(function (ed) { return ed[0] === ui.examFilter; })) ui.examFilter = '';
+        h += '<div class="cat-chips" id="examFilterBar">' +
+          '<button type="button" class="chip small' + (!ui.examFilter ? ' on' : '') + '" data-act="exam-filter" data-v="">All exams <span class="mono">' + items.length + '</span></button>' +
+          availExams.map(function (ed) {
+            var cnt = items.filter(function (it) { return it.exam && it.exam.indexOf(ed[0]) >= 0; }).length;
+            return '<button type="button" class="chip small' + (ui.examFilter === ed[0] ? ' on' : '') + '" data-act="exam-filter" data-v="' + ed[0] + '">' + esc(ed[1]) + ' <span class="mono">' + cnt + '</span></button>';
+          }).join('') + '</div>';
+      } else {
+        ui.examFilter = '';
+      }
+    } else {
+      ui.examFilter = '';
+    }
+    var visibleItems = ui.examFilter ? items.filter(function (it) { return it.exam && it.exam.indexOf(ui.examFilter) >= 0; }) : items;
+    h += searchBox() + tilesHTML(visibleItems);
     page(h, 'mid');
   }
   /* Topic page word list: same tile grid as the topic overview (number · state, headword, gloss, progress line). */
@@ -1631,7 +1803,8 @@
     h += '<div class="box" style="padding:40px 32px"><span class="label">Due today · ' + ({ both: 'Recognition + Production', rec: 'Recognition (' + LS() + ' → ' + KS() + ')', prod: 'Production (' + KS() + ' → ' + LS() + ')' }[dir]) + '</span>' +
       '<p style="font-family:var(--font-display);font-size:88px;line-height:1;margin:14px 0 6px;color:var(--ice)">' + keys.length + '</p>';
     if (dir === 'both' && nBoth) h += '<p class="mono-muted" style="margin-top:8px">' + nRec + ' recognition · ' + nProd + ' production</p>';
-    if (keys.length) h += '<a class="btn primary big" style="margin-top:24px" href="#/review/' + encodeURIComponent(filter) + '/go">Start review →</a>';
+    if (keys.length) h += '<div class="actions-row" style="margin-top:24px"><a class="btn primary big" href="#/review/' + encodeURIComponent(filter) + '/go">Start review →</a>' +
+      '<a class="btn" href="#/audio/' + (filter === 'all' ? 'due' : 'topic:' + encodeURIComponent(filter)) + '">Hands-free audio →</a></div>';
     else {
       var next = Object.keys(S.data.cards).filter(function (k) {
         var parsed = GT.parseCardKey(k), it = GT.byId[parsed.id];
@@ -1863,6 +2036,7 @@
   /* ---------------- grammar ---------------- */
   function viewGrammarLanding() {
     var h = '<header class="page-head"><span class="eyebrow">04 · Overview</span><h1>Grammar</h1><p class="lead">' + intro('grammar') + '</p></header>';
+    h += '<div class="actions-row" style="margin-bottom:22px"><a class="btn" href="#/tenses">Compare tenses (DE/EN/RU) →</a><a class="btn" href="#/cases">Cases across languages →</a><a class="btn ghost" href="#/compare">All Compare hubs</a></div>';
     h += '<div class="grid">' + GT.TOPICS.grammar.filter(visibleTopic).map(function (t, i) {
       var pg = GT.grammar[t.id];
       return '<a class="tile' + (pg ? '' : ' empty') + '" href="#/grammar/' + encodeURIComponent(t.id) + '"><div class="tile-top"><span>' + pad2(i + 1) + '</span><span class="ct">' + (pg ? pg.drills.filter(function (d) { return S.card(d.id); }).length + '/' + pg.drills.length + ' drills' : 'soon') + '</span></div><h4>' + esc(t.name) + '</h4><p>' + (pg ? esc(lxText(pg, 'summary') || '') : 'Coming in a grammar batch.') + '</p></a>';
@@ -1903,17 +2077,61 @@
     h += '<h3 class="section-title">Drills</h3>';
     h += pg.drills.map(function (d) { return drillWidget(d, drillStateFor('page', d.id), 'page'); }).join('');
     h += '<div class="actions">' + (notIn ? '<button class="btn primary" data-act="add-drills" data-id="' + id + '">Add ' + plural(notIn, 'drill') + ' to Review</button>' : '<p class="mono-muted">All drills of this page are in your Review deck.</p>') +
+      '<a class="btn" href="#/practice?kind=grammar&grammar=' + encodeURIComponent(id) + '">Train in Practice Studio →</a>' +
+      '<button class="btn" type="button" data-act="practice-grammar" data-id="' + esc(id) + '">Practice now</button>' +
       '<button class="btn ghost" data-act="reset-drills">Reset answers</button></div>';
+    h += '<div id="gramPracticeSlot"></div>';
+    if (GT.compare && GT.compare.grammarLinksHTML) h += GT.compare.grammarLinksHTML(id);
     page(h, 'mid');
   }
 
   /* ---------------- stats ---------------- */
-  function streak() {
-    var log = S.data.log, n = 0, d = new Date();
+  function streakOf(log) {
+    log = log || {};
+    var n = 0, d = new Date();
     var has = function (k) { return log[k] && (log[k].reviews || log[k].learned); };
     if (!has(S.dayKey(d.getTime()))) d.setDate(d.getDate() - 1);
     while (has(S.dayKey(d.getTime()))) { n++; d.setDate(d.getDate() - 1); }
     return n;
+  }
+  function streak() { return streakOf(S.data.log); }
+  function leechItems() {
+    var out = [];
+    GT.items.forEach(function (it) {
+      var cr = S.card(GT.cardKey(it.id, 'rec')), cp = S.card(GT.cardKey(it.id, 'prod'));
+      var lapses = ((cr && cr.lapses) || 0) + ((cp && cp.lapses) || 0);
+      if (lapses >= 2) out.push({ it: it, lapses: lapses });
+    });
+    out.sort(function (a, b) { return b.lapses - a.lapses; });
+    return out;
+  }
+  function langSummaryHTML() {
+    var codes = ['de', 'en', 'ru'];
+    var nowMs = Date.now(), eod = new Date();
+    eod.setHours(23, 59, 59, 999);
+    var eodMs = eod.getTime();
+    return '<div class="lang3-grid">' + codes.map(function (code) {
+      var meta = GT.LANGS[code];
+      var d = S.dataFor ? S.dataFor(code) : S.data;
+      var cards = d.cards || {}, keys = Object.keys(cards);
+      var due = 0, known = 0, total = keys.length;
+      keys.forEach(function (k) {
+        var c = cards[k];
+        if (!c) return;
+        if (c.state !== 'known' && c.due && c.due <= eodMs) due++;
+        if (isKnownCard(c)) known++;
+      });
+      var st = streakOf(d.log), notesN = Object.keys(d.notes || {}).length, bmN = Object.keys(d.bookmarks || {}).length;
+      var active = code === GT.learn;
+      return '<div class="lang3-card' + (active ? ' cur' : '') + '">' +
+        '<div class="box-head" style="margin-bottom:8px"><span class="label' + (active ? ' ice' : '') + '">' + esc(code.toUpperCase()) + ' · ' + esc(meta.name) + '</span>' +
+          (active ? '<span class="tag accent">Active</span>' : '<button class="btn small" type="button" data-act="switch-learn" data-lang="' + code + '">Switch</button>') +
+        '</div>' +
+        '<p class="big" style="font-size:32px">' + known + ' <span class="mono-muted" style="font-size:12px">known cards</span></p>' +
+        '<p class="mono-muted" style="margin-top:6px">' + due + ' due · ' + total + ' in deck · ' + st + 'd streak</p>' +
+        (bmN || notesN ? '<p class="mono-muted" style="margin-top:4px">' + bmN + ' bookmarks · ' + notesN + ' notes</p>' : '') +
+      '</div>';
+    }).join('') + '</div>';
   }
   function viewStats() {
     var cards = S.data.cards, keys = Object.keys(cards);
@@ -1948,6 +2166,50 @@
       days.map(function (x) { return '<div class="' + (x.v ? '' : 'zero') + '" style="height:' + Math.max(3, x.v / max * 100) + '%" title="' + fmtDate(x.d) + ': ' + x.v + '"></div>'; }).join('') +
       '</div><div class="activity-labels"><span>' + fmtDate(days[0].d) + '</span><span>today</span></div></div>';
 
+    // 14-day review forecast
+    var fc = [], fcMax = 1, todayStart = new Date();
+    todayStart.setHours(0, 0, 0, 0);
+    for (var fi = 0; fi < 14; fi++) {
+      var fStart = todayStart.getTime() + fi * 86400000, fEnd = fStart + 86400000;
+      var fd = new Date(fStart), cnt = 0;
+      keys.forEach(function (k) {
+        var c = cards[k];
+        if (!c || c.state === 'known' || !c.due) return;
+        if (!GT.byId[GT.parseCardKey(k).id]) return;
+        if (fi === 0 ? c.due < fEnd : (c.due >= fStart && c.due < fEnd)) cnt++;
+      });
+      fcMax = Math.max(fcMax, cnt);
+      fc.push({ v: cnt, d: fd });
+    }
+    h += '<div class="box"><div class="box-head"><span class="label">Next 14 days · Forecast</span><span class="mono-muted">' + fc.reduce(function (s, x) { return s + x.v; }, 0) + ' scheduled reviews</span></div><div class="activity">' +
+      fc.map(function (x) { return '<div class="' + (x.v ? '' : 'zero') + '" style="height:' + Math.max(3, x.v / fcMax * 100) + '%" title="' + fmtDate(x.d) + ': ' + x.v + ' due"></div>'; }).join('') +
+      '</div><div class="activity-labels"><span>today</span><span>' + fmtDate(fc[fc.length - 1].d) + '</span></div></div>';
+
+    // Difficult words (leeches)
+    var leeches = leechItems();
+    h += '<h3 class="section-title">Difficult words (Leeches)</h3><div class="box">';
+    if (leeches.length) {
+      h += leeches.slice(0, 8).map(function (x) {
+        return '<div class="leech-row"><a href="#/item/' + encodeURIComponent(x.it.id) + '" lang="' + GT.learn + '"><b>' + esc(x.it.t) + '</b></a><span class="mono-muted" style="flex:1">' + esc(meaningOf(x.it)) + '</span><span class="tag accent">' + x.lapses + ' lapses</span></div>';
+      }).join('');
+      h += '<div class="actions-row"><a class="btn small primary" href="#/practice?scope=leeches">Train difficult words (' + leeches.length + ') →</a></div>';
+    } else {
+      h += '<p class="note muted">No difficult words yet — items with 2+ lapses in Review appear here.</p>';
+    }
+    h += '</div>';
+
+    // Bookmarked cards
+    var bms = S.bookmarkedIds().map(function (bid) { return GT.byId[bid]; }).filter(Boolean);
+    h += '<h3 class="section-title">Bookmarked cards</h3><div class="box">';
+    if (bms.length) {
+      h += '<div class="fam">' + bms.slice(0, 12).map(function (it) {
+        return '<a class="chip" href="#/item/' + encodeURIComponent(it.id) + '" lang="' + GT.learn + '">' + esc(it.t) + '</a>';
+      }).join('') + '</div><div class="actions-row"><a class="btn small" href="#/practice?scope=bookmarks">Train bookmarks (' + bms.length + ') →</a></div>';
+    } else {
+      h += '<p class="note muted">Star any card to collect tricky words for focused Practice sessions.</p>';
+    }
+    h += '</div>';
+
     ['words', 'it', 'chunks', 'expressions', 'literature', 'roots'].forEach(function (tab) {
       var tdef = GT.TABS.find(function (x) { return x.id === tab; });
       var rows = '', empty = 0;
@@ -1960,7 +2222,26 @@
       h += '<h3 class="section-title">' + esc(tdef.label) + '</h3><div class="box">' + (rows || '<p class="note muted">No data yet.</p>') + (empty ? '<p class="mono-muted" style="margin-top:16px;font-size:12px">' + plural(empty, 'topic') + ' without data yet</p>' : '') + '</div>';
     });
     var drillsIn = keys.filter(function (k) { var it = GT.byId[k]; return it && it.type === 'drill'; }).length;
-    h += '<h3 class="section-title">Grammar</h3><div class="box"><p class="note muted">' + plural(drillsIn, 'drill') + ' in your Review deck · ' + Object.keys(GT.grammar).length + ' of ' + GT.TOPICS.grammar.filter(visibleTopic).length + ' pages available.</p></div>';
+    var grTopics = GT.TOPICS.grammar.filter(visibleTopic);
+    var grRows = '', byLvl = {};
+    grTopics.forEach(function (t) {
+      var pg = GT.grammar[t.id], totD = pg && pg.drills ? pg.drills.length : 0;
+      if (!totD) return;
+      var inD = pg.drills.filter(function (d) { return !!S.card(d.id); }).length;
+      var lv = String(t.level || 'other').toUpperCase();
+      if (!byLvl[lv]) byLvl[lv] = { lessons: 0, inDeck: 0, total: 0 };
+      byLvl[lv].lessons++; byLvl[lv].inDeck += inD; byLvl[lv].total += totD;
+      grRows += '<div class="topic-stat"><div class="line"><a href="#/grammar/' + esc(t.id) + '">' + esc(t.name) + '</a><span class="mono">' + inD + ' / ' + totD + '</span></div><div class="track"><i style="width:' + (inD / totD * 100).toFixed(1) + '%"></i></div></div>';
+    });
+    h += '<h3 class="section-title">Grammar</h3><div class="box"><p class="note muted">' + plural(drillsIn, 'drill') + ' in your Review deck · ' + Object.keys(GT.grammar).length + ' of ' + grTopics.length + ' pages available.</p>';
+    ['A1', 'A2', 'B1', 'B2', 'C1'].forEach(function (lv) {
+      var st = byLvl[lv];
+      if (!st) return;
+      h += '<div class="topic-stat"><div class="line"><span>' + lv + ' (' + plural(st.lessons, 'lesson') + ')</span><span class="mono">' + st.inDeck + ' / ' + st.total + ' drills</span></div><div class="track"><i style="width:' + (st.inDeck / st.total * 100).toFixed(1) + '%"></i></div></div>';
+    });
+    if (grRows) h += '<details style="margin-top:12px"><summary class="mono-muted" style="cursor:pointer">All grammar lessons</summary><div style="margin-top:10px">' + grRows + '</div></details>';
+    h += '</div>';
+    h += '<h3 class="section-title">All languages</h3>' + langSummaryHTML();
     page(h, 'mid');
   }
 
@@ -2144,6 +2425,7 @@
     h += '<h3 class="section-title">03 · Stats (' + esc(langMeta().name) + ')</h3>';
     h += '<div class="stat-row" style="margin-bottom:18px"><div class="stat accent"><b>' + due + '</b><span>due today</span></div><div class="stat"><b>' + (todayLog.reviews || 0) + '</b><span>reviews today</span></div><div class="stat"><b>' + knownItems + '</b><span>known items</span></div><div class="stat"><b>' + streak() + '</b><span>day streak</span></div></div>' +
       '<div class="actions-row"><a class="btn" href="#/stats">Open full Stats →</a></div>';
+    h += '<h3 class="section-title">All languages</h3>' + langSummaryHTML();
     page(h, 'mid');
   }
 
@@ -2374,6 +2656,7 @@
         break;
       }
       case 'why': openWhy(id); break;
+      case 'open-search': if (GT.search) GT.search.open(); break;
       case 'open-settings': openSettings(); break;
       case 'toggle-settings':
         if (sheetEl.classList.contains('open') && sheetEl.dataset.mode === 'settings') closeSheet();
@@ -2500,6 +2783,101 @@
           setLanguages('learn', el.dataset.lang, '#/item/' + encodeURIComponent(el.dataset.id));
         }
         break;
+      case 'bm-toggle': {
+        if (!id || !S.toggleBookmark) break;
+        var on = S.toggleBookmark(id);
+        el.classList.toggle('active', on);
+        el.setAttribute('aria-pressed', on ? 'true' : 'false');
+        el.title = on ? 'Remove bookmark' : 'Bookmark card';
+        var lblEl = el.querySelector('span');
+        if (lblEl) lblEl.textContent = on ? 'Bookmarked' : 'Bookmark';
+        GT.toast(on ? 'Added to bookmarks' : 'Removed from bookmarks');
+        break;
+      }
+      case 'save-note': {
+        if (!id || !S.setNote) break;
+        var inp = $('#itemNoteInput');
+        if (!inp) break;
+        S.setNote(id, inp.value);
+        var savedEl = $('#itemNoteSaved');
+        if (savedEl) savedEl.textContent = S.note(id) ? 'Saved locally · synced with Progress Key & Drive' : '';
+        GT.toast(S.note(id) ? 'Note saved' : 'Note cleared');
+        break;
+      }
+      case 'prompt-mode': {
+        if (!el.dataset.v || !ui.lastPromptOpts) break;
+        ui.promptMode = el.dataset.v;
+        ui.lastPrompt = buildPrompt(ui.lastPromptOpts, ui.promptMode);
+        var preEl = $('#promptPre'), descEl = $('#promptDesc');
+        if (preEl) preEl.textContent = ui.lastPrompt;
+        if (descEl) {
+          var o = ui.lastPromptOpts;
+          var descMap = {
+            roleplay: 'Sets up a spoken role-play on <b>' + esc(o.topic) + '</b> using ' + plural(o.items.length, 'item') + ', with corrections after each turn.',
+            writing: 'Gives you an 80–120 word writing task on <b>' + esc(o.topic) + '</b> and reviews your draft line by line.',
+            exam: 'Simulates a Goethe / telc speaking exam (presentation, pro/contra &amp; joint planning) on <b>' + esc(o.topic) + '</b>.'
+          };
+          descEl.innerHTML = descMap[ui.promptMode] || '';
+        }
+        document.querySelectorAll('#practicePanelBox .prompt-modes .cmd-pill').forEach(function (b) {
+          b.classList.toggle('active', b.dataset.v === ui.promptMode);
+        });
+        break;
+      }
+      case 'practice-root': {
+        var rr = id && GT.roots[id];
+        if (!rr) break;
+        var rSlot = $('#rootPracticeSlot');
+        if (!rSlot) break;
+        var rWords = rootWords(id).slice(0, 15);
+        rSlot.innerHTML = practicePanel({
+          topic: rootName(rr) + ' (' + GT.gl(rr) + ')',
+          scenario: 'Use derived words from this word family naturally in dialogue or short sentences.',
+          items: rWords
+        }, 'Practice · ' + rootName(rr));
+        rSlot.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        break;
+      }
+      case 'practice-grammar': {
+        var gpg = id && GT.grammar[id];
+        if (!gpg) break;
+        var gSlot = $('#gramPracticeSlot');
+        if (!gSlot) break;
+        var gItems = [];
+        (gpg.drills || []).forEach(function (d) {
+          if (gItems.length >= 12) return;
+          var ans = d.kind === 'choice' && d.options ? (lxText(d, 'options') || [])[d.answer] : d.answer;
+          var hit = ans && findItemByHeadword(ans);
+          if (hit && gItems.indexOf(hit) < 0) gItems.push(hit);
+          else if (ans) gItems.push({ t: String(ans), en: lxText(d, 'explain') || lxText(d, 'q') || '', ru: '' });
+        });
+        gSlot.innerHTML = practicePanel({
+          topic: lxText(gpg, 'title'),
+          grammarTitle: lxText(gpg, 'title'),
+          scenario: lxText(gpg, 'summary') || ('Practise "' + lxText(gpg, 'title') + '" actively in sentences.'),
+          b2: /B2|C1/i.test((GT.topic('grammar', id) || {}).level || ''),
+          items: gItems.slice(0, 12)
+        }, 'Practice · ' + lxText(gpg, 'title'));
+        gSlot.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        break;
+      }
+      case 'switch-learn':
+        if (el.dataset.lang && GT.LANGS[el.dataset.lang]) setLanguages('learn', el.dataset.lang, location.hash || '#/stats');
+        break;
+      case 'exam-filter':
+        ui.examFilter = el.dataset.v || '';
+        route({ keep: true });
+        break;
+      case 'st-stress': {
+        var sq = studio && studio.questions[studio.i];
+        if (!sq || studio.checked || sq.kind !== 'stress') break;
+        var vIdx = Number(el.dataset.v);
+        studio.verdict = vIdx === sq.answerIdx ? 'ok' : 'bad';
+        studio.isCorrect = studio.verdict === 'ok';
+        studio.input = sq.unmarked.slice(0, vIdx + 1) + '\u0301' + sq.unmarked.slice(vIdx + 1);
+        settleQuestion(sq);
+        break;
+      }
     }
   }
 
@@ -2549,6 +2927,13 @@
   document.addEventListener('toggle', function (e) {
     if (e.target.classList && e.target.classList.contains('progress-key-help') && e.target.isConnected) keyUI().instructions = e.target.open;
   }, true);
+  document.addEventListener('focusout', function (e) {
+    if (e.target && e.target.id === 'itemNoteInput' && e.target.dataset.id && S.setNote) {
+      S.setNote(e.target.dataset.id, e.target.value);
+      var savedEl = $('#itemNoteSaved');
+      if (savedEl) savedEl.textContent = S.note(e.target.dataset.id) ? 'Saved locally · synced with Progress Key & Drive' : '';
+    }
+  });
   document.addEventListener('change', function (e) {
     var el = e.target;
     if (el.id === 'stKind') { syncStudioHelp(); return; }
@@ -2858,7 +3243,18 @@
     if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', fitRootMaps);
   }
   document.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && String(e.key || '').toLowerCase() === 'k') {
+      e.preventDefault();
+      if (GT.search) { if (GT.search.isOpen()) GT.search.close(); else GT.search.open(); }
+      return;
+    }
     if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (GT.search && GT.search.isOpen()) { if (e.key === 'Escape') GT.search.close(); return; }
+    if (e.key === '/' && !(e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName))) {
+      e.preventDefault();
+      if (GT.search) GT.search.open();
+      return;
+    }
     if (e.key === 'Escape' && document.querySelector('.mtag-wrap.open, .mtag-wrap:focus-within')) {
       document.querySelectorAll('.mtag-wrap.open, .mtag-wrap:focus-within').forEach(function (w) { w.classList.add('dismissed'); });
       closeAllTooltips();
@@ -3059,7 +3455,7 @@
           return '<a class="tile" href="#/roots/' + encodeURIComponent(id) + '"><div class="tile-top"><span>' + pad2(i + 1) + '</span><span class="ct">' + c.known + '/' + c.total + '</span></div><h4>' + esc(rootName(r)) + '</h4><p lang="' + GT.glLang(r) + '">' + esc(GT.gl(r)) + sub + '</p><div class="track"><i style="width:' + (c.total ? c.known / c.total * 100 : 0) + '%"></i></div></a>';
         }).join('') + '</div>';
       });
-      h += '<div class="actions">' + (GT.feature('prefixDrill') ? '<a class="btn primary" href="#/roots/drill">' + PW() + ' drill →</a>' : '') + '<a class="btn' + (GT.feature('prefixDrill') ? '' : ' primary') + '" href="#/practice?scope=roots">Practice in Studio →</a></div>';
+      h += '<div class="actions">' + (GT.feature('prefixDrill') ? '<a class="btn primary" href="#/roots/drill">' + PW() + ' drill →</a>' : '') + '<a class="btn' + (GT.feature('prefixDrill') ? '' : ' primary') + '" href="#/practice?scope=roots">Practice in Studio →</a><a class="btn ghost" href="#/roots/compare">Parallel roots (DE/EN/RU) →</a></div>';
     } else if (section === 'prefixes') {
       prefixGroups().forEach(function (g, gi) {
         h += '<h3 class="section-title"' + (gi ? '' : ' style="margin-top:0"') + '>' + esc(g.name) + '</h3><div class="grid">' + g.ids.map(function (id, i) {
@@ -3067,7 +3463,7 @@
           return '<a class="tile' + (pf ? '' : ' empty') + '" href="#/roots/p-' + encodeURIComponent(id) + '"><div class="tile-top"><span>' + pad2(i + 1) + '</span><span class="ct">' + (pf ? esc(affixTagText(pf)) : 'soon') + '</span></div><h4>' + esc(pf ? pf.label : id + '-') + '</h4>' + (pf ? '<p lang="' + GT.glLang(pf) + '">' + esc(GT.gl(pf)) + '</p>' : '') + '</a>';
         }).join('') + '</div>';
       });
-      h += '<div class="actions">' + (GT.feature('prefixDrill') ? '<a class="btn primary" href="#/roots/drill">' + PW() + ' drill →</a>' : '') + '<a class="btn" href="#/practice?kind=affix">Practice affixes →</a></div>';
+      h += '<div class="actions">' + (GT.feature('prefixDrill') ? '<a class="btn primary" href="#/roots/drill">' + PW() + ' drill →</a>' : '') + '<a class="btn" href="#/practice?kind=affix">Practice affixes →</a><a class="btn ghost" href="#/compare/prefixes">Prefix matrix (DE/EN/RU) →</a></div>';
     } else if (section === 'suffixes') {
       h += '<h3 class="section-title" style="margin-top:0">Suffixes · Word Formation</h3><div class="grid">' + GT.suffixOrder.map(function (id, i) {
         var sf = GT.suffixes[id];
@@ -3199,7 +3595,7 @@
     if (rnote) h += '<p class="note muted" style="margin:18px 0" lang="' + GT.lxLang(r, 'note') + '">' + esc(rnote) + '</p>';
     h += '<div id="rdetail"></div>';
     if (r.pairs && r.pairs.length) {
-      h += '<h3 class="section-title">' + esc(r.pairsTitle || 'Stress pairs · trennbar vs untrennbar') + '</h3><div class="pairs">' + r.pairs.map(function (pr) {
+      h += '<h3 class="section-title">' + esc(r.pairsTitle || (GT.learn === 'de' ? 'Stress pairs · trennbar vs untrennbar' : 'Confusable pairs & stress')) + '</h3><div class="pairs">' + r.pairs.map(function (pr) {
         return '<div class="pair">' + [pr.a, pr.b].map(function (x) {
           return '<div class="pair-side"><div class="word-tags"><span class="tag dim">' + esc(x.sep) + '</span></div>' +
             '<div class="pair-head"><p class="pair-de" lang="' + GT.learn + '">' + esc(x.stress) + '</p>' + speakBtn(x.stress, 'sm') + '</div>' +
@@ -3211,7 +3607,9 @@
     var notIn = words.filter(function (w) { return !S.hasAnyCard(w.id); }).length;
     h += '<div class="actions">' + (GT.feature('prefixDrill') ? '<a class="btn primary" href="#/roots/drill/' + esc(id) + '">Drill ' + esc(rootName(r)) + ' →</a>' : '') +
       '<a class="btn' + (GT.feature('prefixDrill') ? '' : ' primary') + '" href="#/practice?scope=root:' + encodeURIComponent(id) + '">Practice in Studio</a>' +
+      '<button class="btn" type="button" data-act="practice-root" data-id="' + esc(id) + '">Practice now</button>' +
       (notIn ? '<button class="btn" data-act="root-add-all" data-id="' + esc(id) + '">Add all to Review (' + notIn + ')</button>' : '') + '</div>';
+    h += '<div id="rootPracticeSlot"></div>';
     page(h);
     drawRootDetail(id);
   }
@@ -3456,14 +3854,15 @@
   var studio = null, stTimer = null;
   var STUDIO_GROUPS = [
     { label: 'Classic', modes: ['mixed', 'cloze', 'translation', 'recognition', 'derivative'] },
-    { label: 'Games', modes: ['builder', 'duel', 'family', 'match', 'odd', 'dictation', 'blitz', 'gender'] },
-    { label: 'Rules', modes: ['affix', 'grammar', 'articles'] }
+    { label: 'Games', modes: ['builder', 'duel', 'family', 'match', 'odd', 'dictation', 'blitz', 'gender', 'stress'] },
+    { label: 'Rules', modes: ['affix', 'grammar', 'gov', 'falsefriends', 'articles'] }
   ];
   var STUDIO_MODES = {
     mixed: 'Mixed practice', cloze: 'Cloze in context', translation: 'Meaning → word', recognition: 'Meaning in context',
     derivative: 'Root base → derivative', builder: 'Sentence builder', duel: 'Family duel', family: 'Family builder · 90 s',
     match: 'Match pairs', odd: 'Odd one out', dictation: 'Dictation', blitz: 'Blitz · 60 s', gender: 'Gender of nouns',
-    affix: 'Prefixes & Suffixes', grammar: 'Grammar in context', articles: 'Articles · Which form? ↗'
+    stress: 'Word stress', affix: 'Prefixes & Suffixes', grammar: 'Grammar in context',
+    gov: 'Verb government & prepositions', falsefriends: 'False friends', articles: 'Articles · Which form? ↗'
   };
   var STUDIO_CLASSIC = ['recognition', 'translation', 'derivative', 'cloze', 'dictation'];
   var LEVEL_BANDS = { all: null, a: ['A1', 'A2'], b1: ['B1'], b2: ['B2'], c: ['C1', 'C2'] };
@@ -3478,6 +3877,9 @@
   }
   function studioModeAvailable(k) {
     if (k === 'gender') return GT.items.some(function (it) { return it.article || it.gender; });
+    if (k === 'stress') return GT.items.some(function (it) { return it.type === 'word' && String(it.t || '').indexOf('\u0301') >= 0; });
+    if (k === 'gov') return GT.items.some(function (it) { return !!it.gov; });
+    if (k === 'falsefriends') return Array.isArray(GT.FALSE_FRIENDS) && GT.FALSE_FRIENDS.length >= 4;
     if (k === 'dictation') return tts.ok;
     if (k === 'duel' || k === 'family' || k === 'odd' || k === 'derivative') return Object.keys(GT.roots).length > 0;
     if (k === 'grammar') return Object.keys(GT.grammar).length > 0;
@@ -3495,6 +3897,13 @@
   function studioScopeItems(scope) {
     var all = GT.items.filter(function (it) { return it.learnable !== false; });
     if (!scope || scope === 'all') return all;
+    if (scope === 'leeches') {
+      return all.filter(function (it) {
+        var cr = S.card(GT.cardKey(it.id, 'rec')), cp = S.card(GT.cardKey(it.id, 'prod'));
+        return (((cr && cr.lapses) || 0) + ((cp && cp.lapses) || 0)) >= 2;
+      });
+    }
+    if (scope === 'bookmarks') return S.bookmarkedIds ? S.bookmarkedIds().map(function (id) { return GT.byId[id]; }).filter(function (it) { return it && it.type !== 'drill'; }) : [];
     if (scope === 'words') return all.filter(function (it) { return GT.inTab(it, 'words') && !(GT.PRO_SUBS || []).some(function (s) { return s.tab === 'words' && GT.inTopic(it, 'words', s.topic); }); });
     if (scope === 'professional') return all.filter(proScopeItem);
     if (scope === 'expressions') return all.filter(function (it) { return GT.inTab(it, 'chunks') || GT.inTab(it, 'expressions') || GT.inTab(it, 'literature'); });
@@ -3856,9 +4265,10 @@
     });
     return out;
   }
-  function buildGrammarQuestions() {
+  function buildGrammarQuestions(grammarId) {
     var out = [];
     Object.keys(GT.grammar).forEach(function (gid) {
+      if (grammarId && gid !== grammarId) return;
       var pg = GT.grammar[gid], badge = 'Grammar · ' + lxText(pg, 'title'), link = '#/grammar/' + gid, linkLabel = 'Open ' + lxText(pg, 'title');
       (pg.drills || []).forEach(function (d) {
         if (d.kind === 'choice') {
@@ -3889,14 +4299,105 @@
     });
     return out;
   }
+  function makeGovQuestion(it) {
+    if (!it || !it.gov) return null;
+    var ans = String(it.gov).trim();
+    if (!ans) return null;
+    var pool = [];
+    GT.items.forEach(function (w) {
+      if (w.gov && w.gov !== ans && pool.indexOf(w.gov) < 0) pool.push(w.gov);
+    });
+    if (pool.length < 3) return null;
+    var dist = shuffle(pool).slice(0, 3);
+    var ex = (it.examples && it.examples[0]) || null;
+    return {
+      id: 'gv:' + it.id, entry: it, kind: 'gov', hints: 0,
+      task: 'Pick the correct government / preposition pattern.',
+      word: plainHead(it), prompt: meaningOf(it),
+      answer: ans, options: shuffle([ans].concat(dist)), optLang: GT.learn,
+      explain: lxText(it, 'note') || '', ex: ex
+    };
+  }
+  var STRESS_VOWEL_RE = /[аеёиоуыэюяАЕЁИОУЫЭЮЯaeiouyAEIOUY]/;
+  function makeStressQuestion(it) {
+    if (!it || it.type !== 'word') return null;
+    var raw = plainHead(it);
+    if (raw.indexOf('\u0301') < 0) return null;
+    var unmarked = '', answerIdx = -1, vowels = 0;
+    for (var i = 0; i < raw.length; i++) {
+      var ch = raw[i];
+      if (ch === '\u0301') {
+        if (unmarked.length > 0 && answerIdx < 0) answerIdx = unmarked.length - 1;
+        continue;
+      }
+      if (STRESS_VOWEL_RE.test(ch)) vowels++;
+      unmarked += ch;
+    }
+    if (answerIdx < 0 || vowels < 2) return null;
+    return {
+      id: 'st:' + it.id, entry: it, kind: 'stress', hints: 0,
+      task: 'Tap the stressed vowel.',
+      word: unmarked, unmarked: unmarked, answerIdx: answerIdx,
+      answer: raw, prompt: meaningOf(it),
+      explain: lxText(it, 'note') || ''
+    };
+  }
+  function ffStress(s) {
+    return String(s == null ? '' : s).replace(/\+([аеиоуыэюяАЕИОУЫЭЮЯ])/g, '$1\u0301');
+  }
+  function ffCleanMeaning(s) {
+    return ffStress(s).replace(/\s*\((?:=\s*|nicht\s)[^)]*\)/g, '').trim();
+  }
+  function ffMeaning2(ff) {
+    return ffCleanMeaning(ff.meaning2 ? lxText(ff, 'meaning2') : lxText(ff, 'trap'));
+  }
+  function buildFalseFriendQuestions() {
+    var list = Array.isArray(GT.FALSE_FRIENDS) ? GT.FALSE_FRIENDS : [];
+    if (!list.length) return [];
+    var both = list.filter(function (ff) { return ff.pair.indexOf(GT.learn) >= 0 && ff.pair.indexOf(GT.know) >= 0; });
+    var one = list.filter(function (ff) { return ff.pair.indexOf(GT.learn) >= 0; });
+    var chosen = both.length >= 4 ? both : (one.length >= 4 ? one : list);
+    return chosen.map(function (ff) {
+      var side = ff.pair[1] === GT.learn ? 1 : 0;
+      var word = ffStress(side === 0 ? ff.w1 : ff.w2);
+      var otherWord = ffStress(side === 0 ? ff.w2 : ff.w1);
+      var otherLang = ff.pair[side === 0 ? 1 : 0];
+      var m1 = ffCleanMeaning(lxText(ff, 'meaning1'));
+      var m2 = ffMeaning2(ff);
+      var realMeaning = side === 0 ? m1 : m2;
+      var trapMeaning = side === 0 ? m2 : m1;
+      var otherMeanings = [];
+      shuffle(list.filter(function (x) { return x.id !== ff.id; })).forEach(function (x) {
+        [ffCleanMeaning(lxText(x, 'meaning1')), ffMeaning2(x)].forEach(function (m) {
+          if (m && m !== realMeaning && m !== trapMeaning && otherMeanings.indexOf(m) < 0) otherMeanings.push(m);
+        });
+      });
+      var opts = [realMeaning];
+      if (trapMeaning && trapMeaning !== realMeaning) opts.push(trapMeaning);
+      otherMeanings.forEach(function (m) { if (opts.length < 4 && opts.indexOf(m) < 0) opts.push(m); });
+      return {
+        id: 'ff:' + ff.id, entry: null, kind: 'falsefriends', hints: 0,
+        ffRef: { id: ff.id, side: side },
+        badge: 'False friend · ' + ff.pair[0].toUpperCase() + ' vs ' + ff.pair[1].toUpperCase(),
+        task: 'False friend alert! What does this word ACTUALLY mean?',
+        word: word, otherWord: otherWord, otherLang: otherLang,
+        answer: realMeaning, options: shuffle(opts), optLang: GT.know,
+        explain: ffStress(lxText(ff, 'trap')) + (ff.note ? ' — ' + ffStress(lxText(ff, 'note')) : ''),
+        linkHref: '#/false-friends', linkLabel: 'Open False Friends'
+      };
+    }).filter(function (q) { return q.answer && q.options.length >= 2; });
+  }
   function studioLimit(opts) { return Math.max(4, Math.min(25, Number(opts.limit) || 12)); }
   function buildStudioPool(opts) {
     var kind = opts.kind || 'mixed', limit = studioLimit(opts), out = [];
     if (kind === 'affix') return shuffle(buildAffixQuestions()).slice(0, limit);
-    if (kind === 'grammar') return shuffle(buildGrammarQuestions()).slice(0, limit);
+    if (kind === 'grammar') return shuffle(buildGrammarQuestions(opts.grammar || '')).slice(0, limit);
+    if (kind === 'falsefriends') return shuffle(buildFalseFriendQuestions()).slice(0, limit);
     var items = shuffle(studioItems(opts));
     function fill(make) { items.forEach(function (it) { if (out.length < limit) { var q = make(it); if (q) out.push(q); } }); return out; }
     switch (kind) {
+      case 'gov': return fill(makeGovQuestion);
+      case 'stress': return fill(makeStressQuestion);
       case 'builder':
         return fill(function (it) {
           var exs = (it.examples || []).filter(function (e) { return e.t && trOf(e); });
@@ -3950,7 +4451,7 @@
   }
 
   /* ---- setup screen ---- */
-  var STUDIO_SECTIONS = [['all', 'Whole catalogue'], ['words', 'Words'], ['professional', 'Professional'], ['expressions', 'Expressions'], ['literature', 'Literary phrases'], ['roots', 'Roots · word families']];
+  var STUDIO_SECTIONS = [['all', 'Whole catalogue'], ['words', 'Words'], ['professional', 'Professional'], ['expressions', 'Expressions'], ['literature', 'Literary phrases'], ['roots', 'Roots · word families'], ['leeches', 'Difficult words (leeches)'], ['bookmarks', 'Bookmarks']];
   function studioTopicOptions(section) {
     if (section === 'roots') return Object.keys(GT.roots).map(function (rid) { return ['root:' + rid, rootName(GT.roots[rid]) + ' (' + GT.roots[rid].ids.length + ')']; });
     var out = [], seen = {};
@@ -4005,11 +4506,17 @@
   function syncStudioHelp() {
     var kindEl = $('#stKind'), helpEl = $('#stHelp');
     if (!kindEl) return;
-    var k = kindEl.value, noScope = k === 'affix' || k === 'grammar' || k === 'articles';
+    var k = kindEl.value, noScope = k === 'affix' || k === 'grammar' || k === 'articles' || k === 'falsefriends';
+    var secVal = $('#stSection') ? $('#stSection').value : 'all';
     ['#stLevel', '#stSection', '#stTopic', '#stStudied'].forEach(function (s) {
       var el = $(s);
-      if (el) el.disabled = noScope || (s === '#stTopic' && $('#stSection') && $('#stSection').value === 'all');
+      if (el) el.disabled = noScope || (s === '#stTopic' && (secVal === 'all' || secVal === 'leeches' || secVal === 'bookmarks'));
     });
+    var grWrap = $('#stGrammarWrap'), grEl = $('#stGrammar');
+    if (grWrap && grEl) {
+      grWrap.hidden = k !== 'grammar';
+      grEl.disabled = k !== 'grammar';
+    }
     var lim = $('#stLimit');
     if (lim) lim.disabled = k === 'blitz';
     if (helpEl) {
@@ -4018,11 +4525,17 @@
       if (k === 'dictation' && !tts.ok) helpEl.textContent += ' — No speech voice in this browser.';
     }
   }
+  function grammarSelectOptions(cur) {
+    return '<option value="">All grammar lessons</option>' +
+      (GT.TOPICS.grammar || []).filter(function (t) { return !t.hidden && GT.grammar[t.id]; }).map(function (t) {
+        return '<option value="' + esc(t.id) + '"' + (cur === t.id ? ' selected' : '') + '>' + esc(t.name) + '</option>';
+      }).join('');
+  }
   function syncStudioTopics() {
     var sec = $('#stSection'), top = $('#stTopic');
     if (!sec || !top) return;
     top.innerHTML = topicSelectHTML(sec.value, '');
-    top.disabled = sec.value === 'all';
+    top.disabled = sec.value === 'all' || sec.value === 'leeches' || sec.value === 'bookmarks';
   }
   function viewPractice(params) {
     params = params || {};
@@ -4033,6 +4546,8 @@
     var defScope = params.scope || (params.root ? 'root:' + params.root : 'all');
     var defSection = sectionOfScope(defScope), defTopic = defScope !== defSection ? defScope : '';
     var defLevel = Object.prototype.hasOwnProperty.call(LEVEL_BANDS, params.level) ? params.level : 'all';
+    var defGrammar = params.grammar || '';
+    var defStudied = params.studied === true || params.studied === '1' || params.studied === 'true';
     var lc = levelCounts();
     var h = '<header class="page-head"><span class="eyebrow">04 · Learning Studio · ' + esc(langMeta().name) + '</span><h1>Practice</h1>' +
       '<p class="lead">Short games with words, word families, grammar and expressions. A sandbox: nothing is saved here and nothing changes your Review schedule.</p></header>';
@@ -4059,6 +4574,8 @@
             }).join('') + '</optgroup>';
           }).join('') +
         '</select></label>' +
+        '<label class="st-check"><input type="checkbox" id="stStudied" name="studied"' + (defStudied ? ' checked' : '') + '><span>Only from my deck</span></label>' +
+        '<label class="st-field" id="stGrammarWrap"' + (defKind === 'grammar' ? '' : ' hidden') + '><span class="label">Grammar lesson</span><select id="stGrammar" name="grammar"' + (defKind === 'grammar' ? '' : ' disabled') + '>' + grammarSelectOptions(defGrammar) + '</select></label>' +
       '</div>' +
       '<p class="note muted" style="margin-top:14px">Words without a level tag (roots, chunks, idioms) are included at every level.</p>' +
       '<p class="note muted" id="stHelp" lang="' + GT.know + '" style="margin-top:10px"></p>' +
@@ -4092,6 +4609,12 @@
         lang: GT.know
       });
     }
+    games.push({
+      href: '#/audio',
+      tag: 'Audio',
+      title: 'Hands-free Shadowing',
+      desc: 'Listen to target words, repeat during a pause, then hear the meaning and example.'
+    });
     if (games.length) {
       h += '<h3 class="section-title">Games</h3><div class="grid">' + games.map(function (g, i) {
         return '<a class="tile" href="' + g.href + '"><div class="tile-top"><span>' + pad2(i + 1) + '</span><span class="ct">' + esc(g.tag) + '</span></div>' +
@@ -4108,6 +4631,7 @@
       kind: f.kind.value,
       level: f.level.value,
       scope: (f.topic && !f.topic.disabled && f.topic.value) || f.section.value,
+      grammar: f.grammar && !f.grammar.disabled ? f.grammar.value : '',
       limit: f.limit.value,
       studied: !!(f.studied && f.studied.checked)
     };
@@ -4119,7 +4643,7 @@
           'Nothing in this selection fits the game. Try All levels, a broader section, or pick another game (word-family games need Roots).') + '</p></div>';
       return;
     }
-    ui.lastStudioParams = { kind: opts.kind, level: opts.level, scope: opts.scope, studied: opts.studied };
+    ui.lastStudioParams = { kind: opts.kind, level: opts.level, scope: opts.scope, grammar: opts.grammar, studied: opts.studied };
     studio = { opts: opts, questions: qs, total: qs.length, i: 0, correct: 0, checked: false, isCorrect: false, verdict: null, input: '', seen: [] };
     drawPractice();
     window.scrollTo(0, 0);
@@ -4359,6 +4883,23 @@
         h += '<div class="hw-row"><p class="hw' + (hwSize(q.word) || '') + '" lang="' + GT.learn + '">' + esc(q.word) + '</p>' + speakBtn(q.word, true) + '</div>';
         h += '<p class="mean-en" lang="' + GT.glLang(q.entry) + '">' + esc(meaningOf(q.entry)) + '</p>';
         return h + hintsHTML(q);
+      case 'gov':
+        h += '<div class="hw-row"><p class="hw' + (hwSize(q.word) || '') + '" lang="' + GT.learn + '">' + esc(q.word) + '</p>' + speakBtn(q.word, true) + '</div>';
+        h += '<p class="mean-en" lang="' + GT.glLang(q.entry) + '">' + esc(q.prompt) + '</p>';
+        return h + hintsHTML(q);
+      case 'falsefriends':
+        h += '<div class="hw-row"><p class="hw' + (hwSize(q.word) || '') + '" lang="' + GT.learn + '">' + esc(q.word) + '</p>' + speakBtn(q.word, true) + '</div>';
+        if (q.otherWord) h += '<p class="mono-muted" style="margin-top:6px">Not to confuse with ' + esc(String(q.otherLang || '').toUpperCase()) + ': <b>' + esc(q.otherWord) + '</b></p>';
+        return h + hintsHTML(q);
+      case 'stress':
+        h += '<div class="stress-word" lang="' + GT.learn + '">' + q.unmarked.split('').map(function (ch, idx) {
+          if (STRESS_VOWEL_RE.test(ch)) {
+            return '<button class="stress-v" type="button" data-act="st-stress" data-v="' + idx + '"' + (S2.checked ? ' disabled' : '') + '>' + esc(ch) + '</button>';
+          }
+          return '<span class="stress-c">' + esc(ch) + '</span>';
+        }).join('') + '</div>';
+        if (q.prompt) h += '<p class="mean-en" style="text-align:center" lang="' + GT.glLang(q.entry) + '">' + esc(q.prompt) + '</p>';
+        return h + hintsHTML(q);
       case 'odd':
         return hintsHTML(q);
       case 'match':
@@ -4410,6 +4951,7 @@
   function inputHTML(S2, q) {
     var h = '';
     if (q.kind === 'match') return '';
+    if (q.kind === 'stress') return '<div class="actions-row"><button class="btn ghost small" type="button" data-act="st-reveal">Show answer</button></div>';
     if (q.kind === 'builder') {
       var full = q.built.length === q.tokens.length;
       return '<div class="actions-row"><button class="btn primary" type="button" data-act="st-bcheck"' + (full ? '' : ' disabled') + '>Check</button>' +
@@ -4458,6 +5000,7 @@
       h += '<p class="note muted" lang="' + GT.know + '" style="margin-top:14px">' + esc(q.explain) + '</p>';
     } else if (q.entry && q.entry.type !== 'drill') {
       h += entryCardHTML(q.entry);
+      if (q.kind === 'gov' && q.entry.gov) h += '<p class="note" style="margin-top:8px"><span class="label">Government</span> <span class="gov-val" lang="' + GT.learn + '">' + esc(q.entry.gov) + '</span></p>';
       if (q.kind === 'gender' && q.entry.plural) h += '<p class="note muted" lang="' + GT.learn + '" style="margin-top:8px">Plural: ' + esc(q.entry.plural) + '</p>';
       if (q.kind === 'duel') {
         h += '<div class="st-pairs" style="margin-top:16px">' + q.explainList.map(function (p) {
@@ -4481,7 +5024,7 @@
       var word = q.entry ? plainHead(q.entry) : (q.word || '');
       return '<div class="st-pair"><span lang="' + GT.learn + '">' + esc(plain(word)) + '</span><span class="muted" lang="' + GT.know + '">' + esc(plain(q.answer || '')) + (q.yours ? ' · yours: <s>' + esc(q.yours) + '</s>' : '') + '</span></div>';
     }
-    var ask = q.kind === 'gender' || q.kind === 'match' || q.kind === 'family' || q.kind === 'blitz' ? (q.word || '') :
+    var ask = q.kind === 'gender' || q.kind === 'gov' || q.kind === 'falsefriends' || q.kind === 'match' || q.kind === 'family' || q.kind === 'blitz' ? (q.word || '') :
       q.entry && q.entry.type !== 'drill' ? meaningOf(q.entry) : (q.prompt || q.context || q.translation || '');
     return '<div class="st-pair"><span lang="' + GT.learn + '">' + esc(plain(q.answer || '')) + '</span><span class="muted">' + esc(plain(ask)) + (q.yours ? ' · yours: <s>' + esc(q.yours) + '</s>' : '') + '</span></div>';
   }
@@ -4555,6 +5098,7 @@
     if (!p.length) { location.replace('#/start'); return; }
     var legacy = legacyRoute(p);
     if (legacy) { location.replace(legacy); return; }
+    if (GT.reading && GT.reading.stop && p[0] !== 'audio' && p[0] !== 'read') GT.reading.stop();
     var tab = p[0];
     if (p[0] === 'item') { var it = GT.byId[p[1]]; tab = it ? it.tab : 'words'; }
     renderNav(tab, p);
@@ -4586,6 +5130,7 @@
       case 'grammar': if (p[1]) viewGrammar(p[1]); else viewGrammarLanding(); break;
       case 'roots':
         if (!p[1]) viewRootsLanding('families');
+        else if (p[1] === 'compare' && GT.compare) GT.compare.renderRootsCompare({ page: page, esc: esc, crumbs: crumbsHTML });
         else if (p[1] === 'prefixes') viewRootsLanding('prefixes');
         else if (p[1] === 'suffixes') viewRootsLanding('suffixes');
         else if (p[1] === 'classical') viewRootsLanding('classical');
@@ -4599,7 +5144,30 @@
         else if (p[1].indexOf('c-') === 0 && GT.classical[p[1].slice(2)]) viewClassical(p[1].slice(2));
         else viewRoot(p[1]);
         break;
+      case 'compare':
+        if (!GT.compare) location.replace('#/cases');
+        else if (p[1] === 'prefixes') GT.compare.renderPrefixesMatrix({ page: page, esc: esc, crumbs: crumbsHTML });
+        else if (p[1] === 'roots') GT.compare.renderRootsCompare({ page: page, esc: esc, crumbs: crumbsHTML });
+        else if (p[1] === 'tenses') GT.compare.renderTenses({ page: page, esc: esc, crumbs: crumbsHTML });
+        else GT.compare.renderHub({ page: page, esc: esc, crumbs: crumbsHTML });
+        break;
+      case 'false-friends':
+        if (GT.compare) GT.compare.renderFalseFriends({ page: page, esc: esc, crumbs: crumbsHTML }, params);
+        else location.replace('#/cases');
+        break;
+      case 'tenses':
+        if (GT.compare) GT.compare.renderTenses({ page: page, esc: esc, crumbs: crumbsHTML });
+        else location.replace('#/grammar');
+        break;
       case 'practice': viewPractice(params); break;
+      case 'read':
+        if (GT.reading && p[1] && p[2]) GT.reading.renderRead(p[1], p[2], { page: page, esc: esc, crumbs: crumbsHTML });
+        else location.replace('#/words');
+        break;
+      case 'audio':
+        if (GT.reading) GT.reading.renderAudio(p[1] || params.scope || 'due', { page: page, esc: esc, crumbs: crumbsHTML });
+        else location.replace('#/practice');
+        break;
       case 'start': viewStart(params.lang); break;
       case 'about': location.replace('#/start' + (params.lang ? '?lang=' + encodeURIComponent(params.lang) : '')); return;
       case 'item': viewItem(p[1]); break;
@@ -4785,6 +5353,35 @@
             } else if (gd.kind === 'gap') {
               q.task = gd.hint ? lxText(gd, 'hint') : GT.hint('fillGrammar');
               q.context = String(lxText(gd, 'q')).replace(/___/g, '________');
+            }
+          }
+        }
+        break;
+      case 'gov':
+      case 'stress':
+        if (q.entry) {
+          q.prompt = meaningOf(q.entry);
+          q.explain = lxText(q.entry, 'note') || '';
+        }
+        break;
+      case 'falsefriends':
+        if (q.ffRef && Array.isArray(GT.FALSE_FRIENDS)) {
+          var ff = GT.FALSE_FRIENDS.filter(function (x) { return x.id === q.ffRef.id; })[0];
+          if (ff) {
+            q.explain = ffStress(lxText(ff, 'trap')) + (ff.note ? ' — ' + ffStress(lxText(ff, 'note')) : '');
+            q.optLang = GT.know;
+            if (!isChecked) {
+              var fm1 = ffCleanMeaning(lxText(ff, 'meaning1')), fm2 = ffMeaning2(ff);
+              var fReal = q.ffRef.side === 0 ? fm1 : fm2, fTrap = q.ffRef.side === 0 ? fm2 : fm1;
+              var fOpts = [fReal];
+              if (fTrap && fTrap !== fReal) fOpts.push(fTrap);
+              shuffle(GT.FALSE_FRIENDS.filter(function (x) { return x.id !== ff.id; })).forEach(function (x) {
+                [ffCleanMeaning(lxText(x, 'meaning1')), ffMeaning2(x)].forEach(function (m) {
+                  if (fOpts.length < 4 && m && fOpts.indexOf(m) < 0) fOpts.push(m);
+                });
+              });
+              q.answer = fReal;
+              q.options = shuffle(fOpts);
             }
           }
         }

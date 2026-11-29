@@ -135,6 +135,10 @@ self.GT_DATA_FILES = [
   'i18n/de.en.grammar_practice.js',
   // Late topic memberships (must stay last)
   'basics.js',
+  'passages_de.js',
+  'de_ru_links_more.js',
+  'pro_balance_de.js',
+  'levels_exams_de.js',
   'memberships.js',
   'roots_more.js'
 ];
@@ -178,7 +182,7 @@ self.GT_PACKS = {
       'data/en/words_more.js', 'data/en/words_more_2.js', 'data/en/words_more_3.js', 'data/en/words_more_4.js',
       'data/en/it_more.js', 'data/en/it_more_2.js', 'data/en/it_topics_new.js', 'data/en/it_more_3.js', 'data/en/pro_bureau_legal.js', 'data/en/pro_service_ops.js', 'data/en/basics.js',
       'data/en/expressions_more.js', 'data/en/expressions_more_2.js', 'data/en/expressions_more_3.js',
-      'data/en/literature.js', 'data/en/slang.js', 'data/en/expressions_cats.js',
+      'data/en/literature.js', 'data/en/slang.js', 'data/en/expressions_cats.js', 'data/en/chunks_topics.js',
       'data/en/grammar_articles.js',
       'data/en/grammar_practice.js',
       'data/en/grammar_levels_1.js',
@@ -189,7 +193,12 @@ self.GT_PACKS = {
       'data/en/grammar_expand_3.js',
       'data/en/grammar_expand_4.js',
       'data/en/grammar_c1.js',
-      'data/en/verbs_families_3.js'
+      'data/en/grammar_expand_5.js',
+      'data/en/verbs_families_3.js',
+      'data/en/words_b2_everyday.js',
+      'data/en/enrich_fields.js',
+      'data/en/pro_balance_en.js',
+      'data/en/passages_en.js'
     ]
   },
   // Russian: written natively for the shared engine (target `t`, glosses en/de, explanations { en, de }).
@@ -252,7 +261,11 @@ self.GT_PACKS = {
       'grammar_c1.js',
       'grammar_endings.js',
       'grammar_practice.js',
-      '../i18n/ru.de.grammar_practice.js'
+      '../i18n/ru.de.grammar_practice.js',
+      'grammar_enrich.js',
+      'enrich_fields.js',
+      'pro_balance_ru.js',
+      'passages_ru.js'
     ]
   }
 };
@@ -261,5 +274,7 @@ self.GT_PACKS = {
 self.GT_LINK_FILES = [
   'data/links/cross.js',
   'data/links/families.js',
-  'data/links/forms_cross.js'
+  'data/links/forms_cross.js',
+  'data/links/compare.js',
+  'data/links/literature.js'
 ];

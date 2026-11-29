@@ -67,6 +67,9 @@
         gender: 'Род существительных на скорость: der / die / das или мужской / женский / средний.',
         affix: 'Приставки и суффиксы: значения в контексте, род и часть речи по суффиксу.',
         grammar: 'Грамматика из всех тем: выбор формы, пропуски и порядок слов, с объяснением.',
+        gov: 'Управление: выберите правильный предлог и/или падеж для глагола или прилагательного.',
+        stress: 'Русское ударение: нажмите на ударную гласную в слове (без подсказок!).',
+        falsefriends: 'Ложные друзья переводчика: отличите реальное значение слова от привычной ловушки.',
         h: {
           asIs: 'Вставьте слово в словарной форме — менять ничего не нужно.',
           verb: 'Нужен глагол в правильной форме: проспрягайте его (лицо, число, время).',
@@ -146,6 +149,9 @@
         gender: 'Noun gender at speed: der / die / das, or masculine / feminine / neuter.',
         affix: 'Prefixes and suffixes: meanings in context, gender and part of speech from the suffix.',
         grammar: 'Grammar from every topic: choose the form, fill the gap, put words in order — with an explanation.',
+        gov: 'Government: pick the right preposition and/or case required by the verb or adjective.',
+        stress: 'Russian stress: click the stressed vowel in each word.',
+        falsefriends: 'False friends: pick the real meaning and avoid the look-alike trap.',
         h: {
           asIs: 'Use the word in its dictionary form — no change needed.',
           verb: 'A verb in the right form is needed: conjugate it (person, number, tense).',
@@ -225,6 +231,9 @@
         gender: 'Genus im Tempo: der / die / das oder maskulin / feminin / neutrum.',
         affix: 'Präfixe und Suffixe: Bedeutungen im Kontext, Genus und Wortart nach dem Suffix.',
         grammar: 'Grammatik aus allen Themen: Form wählen, Lücke füllen, Wörter ordnen — mit Erklärung.',
+        gov: 'Rektion: Wähle die richtige Präposition und den passenden Kasus zum Verb oder Adjektiv.',
+        stress: 'Russische Betonung: Klicke auf den betonten Vokal im Wort.',
+        falsefriends: 'Falsche Freunde: Wähle die echte Bedeutung und vermeide die Verwechslungsfalle.',
         h: {
           asIs: 'Setze das Wort in der Grundform ein — nichts ändern.',
           verb: 'Gesucht ist ein Verb in der richtigen Form: konjugiere es (Person, Zahl, Zeit).',

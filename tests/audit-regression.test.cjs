@@ -98,7 +98,7 @@ function makeEl(tag, id, elements) {
 
 function createHarness(opts = {}) {
   const elements = Object.create(null);
-  ['app', 'menuBtn', 'tabs', 'langBtn', 'langPair', 'langPop', 'userBtn', 'settingsBtn',
+  ['app', 'menuBtn', 'tabs', 'searchBtn', 'langBtn', 'langPair', 'langPop', 'userBtn', 'settingsBtn',
     'sidebar', 'sideToggle', 'scrim', 'main', 'bottomnav', 'toast'].forEach(id => makeEl('div', id, elements));
   const brand = makeEl('a');
   const logoLang = makeEl('span');
@@ -156,9 +156,10 @@ function createHarness(opts = {}) {
   const run = f => vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), ctx, { filename: f });
   const boot = [
     'js/core.js', 'js/i18n.js', 'js/topics.js', 'data/about.js', 'data/manifest.js',
-    'data/links/cross.js', 'data/links/families.js', 'data/links/forms_cross.js',
+    'data/links/cross.js', 'data/links/families.js', 'data/links/forms_cross.js', 'data/links/compare.js', 'data/links/literature.js',
     'js/loader.js', 'js/validate.js', 'js/fsrs.js', 'js/store.js',
-    'js/progress-key.js', 'js/whichform.js', 'js/roulette.js', 'js/forms/de.js', 'js/forms/en.js', 'js/forms/ru.js'
+    'js/progress-key.js', 'js/whichform.js', 'js/roulette.js', 'js/search.js', 'js/reading.js', 'js/compare.js',
+    'js/forms/de.js', 'js/forms/en.js', 'js/forms/ru.js'
   ];
   boot.forEach(run);
 
@@ -518,6 +519,7 @@ async function testAppAndSW() {
   const { ctx, GT, elements, winListeners } = createHarness({ loadPacks: true, loadApp: true });
   await new Promise(r => setImmediate(r));
   const triggerHash = h => {
+    ctx.history.state = null;
     ctx.location.hash = h;
     (winListeners.hashchange || []).forEach(fn => fn());
   };
@@ -534,23 +536,59 @@ async function testAppAndSW() {
     assert(!elements.main.innerHTML.includes('<img src=x onerror'), 'XSS payload leaked in ' + h);
   }
 
-  // Verify Practice Studio modes across all 3 languages
-  const modes = ['mixed', 'cloze', 'translation', 'recognition', 'derivative', 'builder', 'duel', 'family', 'match', 'odd', 'blitz', 'gender', 'affix', 'grammar'];
+  // Verify Practice Studio modes across all 3 languages (including gov, falsefriends, stress)
+  const modes = ['mixed', 'cloze', 'translation', 'recognition', 'derivative', 'builder', 'duel', 'family', 'match', 'odd', 'blitz', 'gender', 'affix', 'grammar', 'gov', 'falsefriends', 'stress'];
   const submitFns = winListeners['doc:submit'] || [];
   for (const lang of ['de', 'en', 'ru']) {
     await GT.setLanguages('learn', lang);
     for (const kind of modes) {
+      if (lang === 'en' && kind === 'gender') continue;
+      if (lang !== 'ru' && kind === 'stress') continue;
       const fakeForm = {
         dataset: { act: 'studio-start' },
         elements: {
           kind: { value: kind }, level: { value: 'all' }, section: { value: 'all' },
-          topic: { value: '', disabled: true }, limit: { value: '12' }, studied: { checked: false }
+          topic: { value: '', disabled: true }, limit: { value: '12' }, studied: { checked: false },
+          grammar: { value: '' }
         }
       };
       submitFns.forEach(fn => fn({ target: fakeForm, preventDefault() {} }));
       const st = GT.studioState();
-      if (lang === 'en' && kind === 'gender') continue;
       assert(st && st.questions.length > 0, `empty studio ${lang} ${kind}`);
+      for (const q of st.questions) {
+        if (q.options) {
+          assert(q.answer && typeof q.answer === 'string' && q.answer.trim().length > 0, `blank studio answer in ${lang} ${kind}`);
+          assert(q.options.every(o => typeof o === 'string' && o.trim().length > 0), `blank studio option in ${lang} ${kind}`);
+          assert(q.options.includes(q.answer), `answer missing from studio options in ${lang} ${kind}`);
+        }
+      }
+    }
+  }
+
+  // Verify False Friends trainer across all 6 (know, learn) pairs symmetrically (both side=0 and side=1, zero raw +)
+  for (const learn of ['de', 'en', 'ru']) {
+    for (const know of ['ru', 'en', 'de']) {
+      if (learn === know) continue;
+      await GT.setLanguages('learn', learn);
+      await GT.setLanguages('know', know);
+      const fakeForm = {
+        dataset: { act: 'studio-start' },
+        elements: {
+          kind: { value: 'falsefriends' }, level: { value: 'all' }, section: { value: 'all' },
+          topic: { value: '', disabled: true }, limit: { value: '25' }, studied: { checked: false },
+          grammar: { value: '' }
+        }
+      };
+      submitFns.forEach(fn => fn({ target: fakeForm, preventDefault() {} }));
+      const st = GT.studioState();
+      assert(st && st.questions.length >= 6, `too few falsefriends questions for ${know}->${learn}`);
+      for (const q of st.questions) {
+        assert(q.answer && q.answer.trim().length > 0, `empty FF answer ${know}->${learn} ${q.id}`);
+        assert.equal(q.options.length, 4, `FF options != 4 for ${know}->${learn} ${q.id}`);
+        assert.equal(new Set(q.options).size, 4, `duplicate FF options for ${know}->${learn} ${q.id}`);
+        assert(q.options.includes(q.answer), `FF answer missing from options for ${know}->${learn} ${q.id}`);
+        assert(!/\+[аеиоуыэюяАЕИОУЫЭЮЯ]/.test(q.word + ' ' + q.otherWord + ' ' + q.answer + ' ' + q.explain), `raw + stress leaked in FF ${q.id}`);
+      }
     }
   }
 
@@ -726,6 +764,165 @@ async function testAppAndSW() {
     assert.equal(ctx.location.hash, '#/roots');
   } finally {
     delete elements.rdetail;
+  }
+
+  // Phases 1-6 feature & content parity checks
+  // 1) Global search (GT.search.query)
+  assert(GT.search && typeof GT.search.query === 'function', 'GT.search.query missing');
+  const qRes = GT.search.query('Vertrag', { lang: 'all' });
+  assert(qRes.length > 0, 'Global search returned no hits for Vertrag');
+  const qTool = GT.search.query('false friends', { lang: 'tools' });
+  assert(qTool.some(r => r.href === '#/false-friends'), 'Global search missing False Friends tool');
+
+  // 2) Reading & Audio passages (#/read, #/audio)
+  assert(GT.reading && Object.keys(GT.packs.de.passages).length === 21, 'DE passages expected 21');
+  assert.equal(Object.keys(GT.packs.en.passages).length, 16, 'EN passages expected 16');
+  assert.equal(Object.keys(GT.packs.ru.passages).length, 16, 'RU passages expected 16');
+  await GT.setLanguages('learn', 'de');
+  triggerHash('#/read/words/everyday');
+  assert(elements.main.innerHTML.includes('Reading &amp; Listening'), 'Read view missing Reading & Listening header');
+  triggerHash('#/audio');
+  assert(elements.main.innerHTML.includes('Hands-free Audio'), 'Audio landing broken');
+
+  // 3) Cross-language Compare hubs
+  for (const hRoute of ['#/compare', '#/roots/compare', '#/compare/prefixes', '#/false-friends', '#/tenses']) {
+    triggerHash(hRoute);
+    assert(elements.main.innerHTML.includes('<h1>'), 'Compare route failed: ' + hRoute);
+  }
+  assert(Array.isArray(GT.FALSE_FRIENDS) && GT.FALSE_FRIENDS.length >= 40, 'Expected >= 40 false friends');
+
+  // 4) Bookmarks, Personal Notes & Merge + Stats/User + Studio new modes
+  GT.store.setNote('b1-health-rezept', 'remember das Rezept');
+  GT.store.toggleBookmark('b1-health-rezept');
+  assert.equal(GT.store.note('b1-health-rezept'), 'remember das Rezept');
+  assert.equal(GT.store.isBookmarked('b1-health-rezept'), true);
+  const tsFuture = Date.now() + 5000;
+  GT.store.importJSON(JSON.stringify({ cards: {}, log: {}, notes: { 'b1-work-vertrag': { text: 'der Vertrag', ts: tsFuture } }, bookmarks: { 'b1-work-vertrag': { on: true, ts: tsFuture } } }));
+  assert.equal(GT.store.note('b1-health-rezept'), 'remember das Rezept');
+  assert.equal(GT.store.note('b1-work-vertrag'), 'der Vertrag');
+  assert.equal(GT.store.isBookmarked('b1-work-vertrag'), true);
+  triggerHash('#/item/b1-health-rezept');
+  assert(elements.main.innerHTML.includes('bm-toggle'), 'Item missing bookmark toggle');
+  assert(elements.main.innerHTML.includes('id="itemNoteInput" data-id="b1-health-rezept"'), 'Item note textarea missing data-id for blur auto-save');
+  assert(elements.main.innerHTML.includes('id="itemNoteSaved"'), 'Item missing #itemNoteSaved status');
+  {
+    const bmBtn = makeEl('button');
+    bmBtn.dataset = { act: 'bm-toggle', id: 'b1-health-rezept' };
+    bmBtn.classList.add('bm-btn', 'active');
+    clickFns.forEach(fn => fn({ target: { closest: s => (s === '[data-act]' ? bmBtn : null) }, preventDefault() {} }));
+    assert.equal(bmBtn.classList.contains('active'), false, 'bm-toggle did not remove .active');
+    clickFns.forEach(fn => fn({ target: { closest: s => (s === '[data-act]' ? bmBtn : null) }, preventDefault() {} }));
+    assert.equal(bmBtn.classList.contains('active'), true, 'bm-toggle did not restore .active');
+  }
+  GT.store.setItemKnown('b1-health-rezept', Date.now());
+  triggerHash('#/stats');
+  assert(elements.main.innerHTML.includes('Next 14 days'), 'Stats missing Forecast');
+  assert(elements.main.innerHTML.includes('All languages'), 'Stats missing 3-language summary');
+  assert(elements.main.innerHTML.includes('lang3-card cur'), 'Stats 3-language summary missing .cur active class');
+  assert(/class="lang3-card cur"[\s\S]*?<p class="big" style="font-size:32px">[1-9]\d* <span class="mono-muted" style="font-size:12px">known cards<\/span>/.test(elements.main.innerHTML), 'langSummaryHTML failed to count known/review cards');
+  triggerHash('#/user');
+  assert(elements.main.innerHTML.includes('All languages'), 'User missing 3-language summary');
+  triggerHash('#/words/work');
+  assert(elements.main.innerHTML.includes('examFilterBar'), 'DE words.work missing exam filter bar');
+  triggerHash('#/practice');
+  assert(elements.main.innerHTML.includes('id="stStudied"'), 'Studio missing #stStudied checkbox');
+  assert(elements.main.innerHTML.includes('id="stGrammar"'), 'Studio missing #stGrammar select');
+  assert(elements.main.innerHTML.includes('>Verb government'), 'Studio missing gov mode');
+  assert(elements.main.innerHTML.includes('>False friends'), 'Studio missing falsefriends mode');
+  assert(elements.main.innerHTML.includes('>Bookmarks'), 'Studio missing bookmarks scope');
+
+  // Verify govBox grammar rule links resolve in all 3 packs
+  for (const lang of ['de', 'en', 'ru']) {
+    await GT.setLanguages('learn', lang);
+    const govItem = GT.items.find(i => i.gov && i.type !== 'chunk');
+    assert(govItem, `missing gov item in ${lang}`);
+    triggerHash('#/item/' + encodeURIComponent(govItem.id));
+    const m = elements.main.innerHTML.match(/href="#\/grammar\/([^"]+)">Grammar rule/);
+    assert(m && GT.grammar[decodeURIComponent(m[1])], `broken or missing govBox Grammar rule link in ${lang}: ${m && m[1]}`);
+  }
+  await GT.setLanguages('learn', 'ru');
+  triggerHash('#/practice');
+  assert(elements.main.innerHTML.includes('>Word stress'), 'RU Studio missing stress mode');
+
+  // 5) Content parity floors, Compare cross-ref integrity, and zero RU morpheme/stress regressions across DE / EN / RU
+  const pDe = GT.packs.de, pEn = GT.packs.en, pRu = GT.packs.ru;
+  for (const [k, pk] of [['de', pDe], ['en', pEn], ['ru', pRu]]) {
+    assert.deepEqual(unrealm(GT.validatePack(pk)), [], k + ' validatePack errors');
+    assert.equal(pk.duplicates.length, 0, k + ' duplicates');
+    assert.deepEqual(unrealm(pk.loadErrors), [], k + ' loadErrors');
+    (pk.config.TOPICS.it || []).forEach(t => {
+      const cnt = (pk.members['it.' + t.id] || []).length;
+      if (cnt > 0) assert(cnt >= 20, `${k}.it.${t.id} below 20: ${cnt}`);
+    });
+    for (const [pkey, psg] of Object.entries(pk.passages || {})) {
+      assert(psg.sentences && psg.sentences.length >= 3, `${k} passage ${pkey} < 3 sentences`);
+      for (const s of psg.sentences) {
+        for (const m of String(s.t || '').matchAll(/\{\{([^}|]+)\|([^}]+)\}\}/g)) {
+          assert(pk.byId[m[2]], `${k} passage ${pkey} broken item ref ${m[2]}`);
+        }
+        assert(!/\+[аеиоуыэюяАЕИОУЫЭЮЯ]/.test(JSON.stringify(s)), `${k} passage ${pkey} unconverted +stress`);
+      }
+    }
+  }
+  (GT.ROOT_COMPARE || []).forEach(fam => {
+    for (const [l, rid] of Object.entries(fam.roots || {})) assert(GT.packs[l].roots[rid], `ROOT_COMPARE ${fam.id} missing ${l} root ${rid}`);
+    (fam.rows || []).forEach(r => {
+      for (const l of ['de', 'en', 'ru']) if (r[l]) assert(GT.packs[l].byId[r[l][0]], `ROOT_COMPARE ${fam.id} missing ${l} item ${r[l][0]}`);
+    });
+  });
+  (GT.PREFIX_MATRIX || []).forEach(pm => {
+    for (const l of ['de', 'en', 'ru']) if (pm.ex && pm.ex[l]) assert(GT.packs[l].byId[pm.ex[l][0]], `PREFIX_MATRIX ${pm.id} missing ${l} item ${pm.ex[l][0]}`);
+  });
+  (GT.FALSE_FRIENDS || []).forEach(ff => {
+    assert.notEqual(ff.id, 'ff-rezept-de-ru', 'non-false-friend Rezept=рецепт should not appear in FALSE_FRIENDS');
+    if (ff.id1) assert(GT.packs[ff.pair[0]].byId[ff.id1], `FALSE_FRIENDS ${ff.id} missing id1`);
+    if (ff.id2) assert(GT.packs[ff.pair[1]].byId[ff.id2], `FALSE_FRIENDS ${ff.id} missing id2`);
+    assert(ff.meaning2 && ff.meaning2.en && ff.meaning2.ru && ff.meaning2.de, `FALSE_FRIENDS ${ff.id} missing meaning2`);
+  });
+  (GT.GRAMMAR_LINKS || []).forEach(gl => {
+    for (const l of ['de', 'en', 'ru']) if (gl[l]) assert(GT.packs[l].grammar[gl[l]], `GRAMMAR_LINKS missing ${l}.${gl[l]}`);
+  });
+  assert.deepEqual(unrealm(pRu.byId['ru-r29-stro-stroyka'].parts.map(p => p[0])), ['строй', '-ка']);
+  assert.deepEqual(unrealm(pRu.byId['ru-r29-sled-sledovat'].parts.map(p => p[0])), ['след', '-овать']);
+  assert.deepEqual(unrealm(pRu.byId['ru-r-nos-nesti'].parts.map(p => p[0])), ['нес', '-ти']);
+  assert.deepEqual(unrealm(pRu.byId['ru-pro4-obuchat'].parts.map(p => p[0])), ['об-', 'уч', '-ать']);
+  assert.deepEqual(unrealm(pRu.byId['ru-r29-zvon-sozvonitsya'].parts.map(p => p[0])), ['со-', 'звон', '-ить', '-ся']);
+  assert.deepEqual(unrealm(await GT.validateLinks()), [], 'cross-language links errors');
+  assert.equal(pDe.items.filter(i => !i.level).length, 0, 'DE items still missing CEFR level');
+  assert(pDe.items.filter(i => i.ru_link).length >= 100, 'DE ru_link below 100');
+  const enChunks = pEn.items.filter(i => i.tab === 'chunks');
+  assert.equal(enChunks.length, 203, 'EN chunks count mismatch');
+  assert(enChunks.every(c => c.topics && c.topics.length > 0), 'EN chunks missing topics tags');
+  for (const tid of ['b2_housing', 'b2_relationships', 'b2_science', 'b2_rights', 'b2_health', 'b2_culture']) {
+    assert((pEn.members['words.' + tid] || []).length >= 12, 'EN missing B2 everyday topic ' + tid);
+  }
+  Object.keys(pEn.grammar).forEach(gid => {
+    const pg = pEn.grammar[gid];
+    assert(pg.tables && pg.tables.length > 0, 'EN grammar missing table: ' + gid);
+    assert((pg.drills || []).length >= 8, 'EN grammar <8 drills: ' + gid);
+  });
+  assert(pEn.items.filter(i => i.gov).length >= 60, 'EN gov below 60');
+  assert(pEn.items.filter(i => i.why).length >= 40, 'EN why below 40');
+  assert(pEn.items.filter(i => i.meaningType).length >= 30, 'EN meaningType below 30');
+  assert(pEn.items.filter(i => i.variations && i.variations.length).length >= 90, 'EN variations below 90');
+  assert(Object.values(pEn.roots).filter(r => r.pairs && r.pairs.length).length >= 10, 'EN root pairs below 10');
+
+  let ruReorder = 0;
+  Object.keys(pRu.grammar).forEach(gid => {
+    const pg = pRu.grammar[gid];
+    assert(pg.tables && pg.tables.length > 0, 'RU grammar missing table: ' + gid);
+    assert(pg.pitfalls && pg.pitfalls.length > 0, 'RU grammar missing pitfalls: ' + gid);
+    assert((pg.drills || []).length >= 8, 'RU grammar <8 drills: ' + gid);
+    ruReorder += (pg.drills || []).filter(d => d.kind === 'reorder').length;
+  });
+  assert(ruReorder >= 16, 'RU reorder drills below 16');
+  assert(pRu.items.filter(i => i.gov).length >= 60, 'RU gov below 60');
+  assert(pRu.items.filter(i => i.why).length >= 40, 'RU why below 40');
+  assert(pRu.items.filter(i => i.parts && i.parts.length).length >= 180, 'RU parts below 180');
+  assert(pRu.items.filter(i => i.variations && i.variations.length).length >= 50, 'RU variations below 50');
+  assert(Object.values(pRu.roots).filter(r => r.pairs && r.pairs.length).length >= 10, 'RU root pairs below 10');
+  for (const sc of ['slang-crew', 'slang-react', 'slang-people', 'slang-life']) {
+    assert((pRu.members['expressions.' + sc] || []).length >= 12, 'RU slang thin: ' + sc);
   }
 
   // Service worker SHELL completeness

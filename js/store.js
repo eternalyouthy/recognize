@@ -58,6 +58,8 @@
       deleted: {},        // card key -> timestamp of removal (tombstone, so other devices don't resurrect it)
       resetAt: 0,         // legacy reset timestamp from file/sync imports; local resets do not create one
       log: {},            // 'YYYY-MM-DD' -> { reviews, learned }
+      notes: {},          // item id -> { text, ts }
+      bookmarks: {},      // item id -> { on, ts }
       lastPractice: null,
       lastExport: null
     };
@@ -101,6 +103,26 @@
     Object.keys(src).forEach(function (k) { if (safeKey(k) && isPlainObj(src[k])) out[k] = cleanObj(src[k]); });
     return out;
   }
+  function safeNotesMap(src) {
+    var out = {};
+    if (!isPlainObj(src)) return out;
+    Object.keys(src).forEach(function (k) {
+      if (safeKey(k) && isPlainObj(src[k])) {
+        out[k] = { text: typeof src[k].text === 'string' ? src[k].text.slice(0, 1000) : '', ts: safeTs(src[k].ts, 0) };
+      }
+    });
+    return out;
+  }
+  function safeBookmarksMap(src) {
+    var out = {};
+    if (!isPlainObj(src)) return out;
+    Object.keys(src).forEach(function (k) {
+      if (safeKey(k) && isPlainObj(src[k])) {
+        out[k] = { on: !!src[k].on, ts: safeTs(src[k].ts, 0) };
+      }
+    });
+    return out;
+  }
   function safeTs(v, fallback) { return Number.isSafeInteger(v) && v >= 0 ? v : fallback; }
   function knownLangs() {
     var set = Object.assign({}, KEYS, datas);
@@ -113,7 +135,7 @@
     return Object.keys(set).sort();
   }
 
-  var PROGRESS_FIELDS = ['version', 'language', 'created', 'cards', 'later', 'deleted', 'resetAt', 'log', 'lastPractice', 'lastExport', 'settings'];
+  var PROGRESS_FIELDS = ['version', 'language', 'created', 'cards', 'later', 'deleted', 'resetAt', 'log', 'notes', 'bookmarks', 'lastPractice', 'lastExport', 'settings'];
   function extraFields(src, fields) {
     var out = {};
     Object.keys(src || {}).forEach(function (k) { if (safeKey(k) && fields.indexOf(k) < 0) out[k] = src[k]; });
@@ -234,6 +256,8 @@
         deleted: deleted,
         resetAt: safeTs(d.resetAt, 0),
         log: safeLogMap(d.log),
+        notes: safeNotesMap(d.notes),
+        bookmarks: safeBookmarksMap(d.bookmarks),
         lastPractice: safeTs(d.lastPractice, null),
         lastExport: safeTs(d.lastExport, null)
       })
@@ -434,6 +458,28 @@
         });
       });
     });
+    var notes = Object.create(null);
+    [a.notes, b.notes].forEach(function (src) {
+      Object.keys(src || {}).forEach(function (id) {
+        if (!safeKey(id) || !isPlainObj(src[id])) return;
+        var ts = safeTs(src[id].ts, 0);
+        if (resetAt && ts < resetAt) return;
+        if (!notes[id] || ts > notes[id].ts || (ts === notes[id].ts && String(src[id].text || '') > notes[id].text)) {
+          notes[id] = { text: typeof src[id].text === 'string' ? src[id].text.slice(0, 1000) : '', ts: ts };
+        }
+      });
+    });
+    var bookmarks = Object.create(null);
+    [a.bookmarks, b.bookmarks].forEach(function (src) {
+      Object.keys(src || {}).forEach(function (id) {
+        if (!safeKey(id) || !isPlainObj(src[id])) return;
+        var ts = safeTs(src[id].ts, 0);
+        if (resetAt && ts < resetAt) return;
+        if (!bookmarks[id] || ts > bookmarks[id].ts || (ts === bookmarks[id].ts && !!src[id].on && !bookmarks[id].on)) {
+          bookmarks[id] = { on: !!src[id].on, ts: ts };
+        }
+      });
+    });
     var lp = Math.max(a.lastPractice || 0, b.lastPractice || 0);
     return Object.assign(mergeExtras(a, b, PROGRESS_FIELDS), {
       version: SCHEMA_VERSION,
@@ -444,6 +490,8 @@
       deleted: deleted,
       resetAt: resetAt,
       log: log,
+      notes: notes,
+      bookmarks: bookmarks,
       lastPractice: lp && lp >= resetAt ? lp : null,
       lastExport: Math.max(a.lastExport || 0, b.lastExport || 0) || null
     });
@@ -460,8 +508,8 @@
     Object.keys(progress || {}).sort().forEach(function (lang) {
       var d = normalize(progress[lang], lang).data;
       if (!Object.keys(d.cards).length && !Object.keys(d.later).length && !Object.keys(d.log).length &&
-          !Object.keys(d.deleted).length && !d.resetAt) return;
-      out[lang] = { cards: d.cards, later: d.later, deleted: d.deleted, resetAt: d.resetAt, log: d.log };
+          !Object.keys(d.deleted).length && !Object.keys(d.notes || {}).length && !Object.keys(d.bookmarks || {}).length && !d.resetAt) return;
+      out[lang] = { cards: d.cards, later: d.later, deleted: d.deleted, resetAt: d.resetAt, log: d.log, notes: d.notes, bookmarks: d.bookmarks };
     });
     return stableStr(out);
   }
@@ -589,6 +637,34 @@
       store.save();
     },
     markPracticed: function () { D().lastPractice = now(); store.save(); },
+    note: function (id) {
+      var n = D().notes && D().notes[id];
+      return n && typeof n.text === 'string' ? n.text : '';
+    },
+    setNote: function (id, text) {
+      if (!safeKey(id)) return;
+      var d = D();
+      d.notes = d.notes || {};
+      d.notes[id] = { text: String(text || '').slice(0, 1000).trim(), ts: now() };
+      store.save();
+    },
+    isBookmarked: function (id) {
+      var b = D().bookmarks && D().bookmarks[id];
+      return !!(b && b.on);
+    },
+    toggleBookmark: function (id) {
+      if (!safeKey(id)) return false;
+      var d = D();
+      d.bookmarks = d.bookmarks || {};
+      var next = !store.isBookmarked(id);
+      d.bookmarks[id] = { on: next, ts: now() };
+      store.save();
+      return next;
+    },
+    bookmarkedIds: function () {
+      var b = D().bookmarks || {};
+      return Object.keys(b).filter(function (id) { return b[id] && b[id].on; });
+    },
 
     buildPayload: function (markExport) {
       var now = Date.now(), progress = {};
@@ -596,7 +672,7 @@
         var d = loadLang(lang);
         if (markExport && lang === active) d.lastExport = now;
         if (Object.keys(d.cards).length || Object.keys(d.later).length || Object.keys(d.log).length ||
-            Object.keys(d.deleted || {}).length || d.resetAt || lang === active) {
+            Object.keys(d.deleted || {}).length || Object.keys(d.notes || {}).length || Object.keys(d.bookmarks || {}).length || d.resetAt || lang === active) {
           progress[lang] = d;
         }
       });

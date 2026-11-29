@@ -56,6 +56,18 @@
       });
     });
     (cfg.ROOT_PLAN || []).forEach(function (r) { if (!p.roots[r]) errs.push('root plan: ' + r + ' not loaded (shown as "soon")'); });
+    Object.keys(p.passages || {}).forEach(function (pk) {
+      var ps = p.passages[pk];
+      if (!ps || !Array.isArray(ps.sentences) || !ps.sentences.length) { errs.push('passage ' + pk + ': empty sentences'); return; }
+      ps.sentences.forEach(function (s, idx) {
+        if (!has(s.t)) errs.push('passage ' + pk + '[' + idx + ']: missing t');
+        if (!has(s[base])) errs.push('passage ' + pk + '[' + idx + ']: missing ' + base + ' translation');
+        var m, re = /\{\{([^|{}]+)\|([^{}]+)\}\}/g;
+        while ((m = re.exec(s.t || ''))) {
+          if (!p.byId[m[2]]) errs.push('passage ' + pk + '[' + idx + ']: unknown item id "' + m[2] + '"');
+        }
+      });
+    });
     (GT.links || []).forEach(function (g, idx) {
       if (!g.langs || g.langs.length < 2) errs.push('link #' + idx + ': needs at least 2 languages');
       var cur = g.entries && g.entries[lang];

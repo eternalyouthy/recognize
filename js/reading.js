@@ -1,0 +1,567 @@
+/* Reading & Listening Passages + Hands-Free Audio / Shadowing Mode (js/reading.js).
+ * Routes:
+ *   #/read/<tab>/<topic>   dedicated topic passage reader (or example sentences fallback)
+ *   #/audio                hands-free shadowing player (default: due cards or deck)
+ *   #/audio/<scope>        hands-free player for a specific scope (due | deck | topic:<tab>.<id> | root:<id>)
+ * Also provides inline passage box for viewTopic(tab, id) via GT.reading.topicBoxHTML(tab, id). */
+(function () {
+  'use strict';
+  var GT = (self.GT = self.GT || {});
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function plain(s) { return String(s || '').replace(/\[\[|\]\]/g, '').replace(/\[([^\[\]]+?)\]/g, '…'); }
+  function stripTokens(s) { return String(s || '').replace(/\{\{([^|{}]+)\|[^{}]+\}\}/g, '$1'); }
+  function gl(o) { return GT.gl ? GT.gl(o) : (o && (o[GT.know] || o.ru || o.en || o.de || '')) || ''; }
+
+  /* ---------------- shared TTS helper ---------------- */
+  function speakText(text, lang, rate, onEnd) {
+    if (typeof speechSynthesis === 'undefined' || typeof SpeechSynthesisUtterance === 'undefined') {
+      if (onEnd) setTimeout(onEnd, 350);
+      return;
+    }
+    try { speechSynthesis.cancel(); } catch (e) {}
+    var u = new SpeechSynthesisUtterance(plain(stripTokens(text)).replace(/\u0301/g, ''));
+    var L = (GT.LANGS && GT.LANGS[lang]) || { speech: 'de-DE' };
+    u.lang = L.speech;
+    if (GT.pickVoiceFor) {
+      var v = GT.pickVoiceFor(lang);
+      if (v) u.voice = v;
+    }
+    u.rate = rate || 0.9;
+    var done = false;
+    var finish = function () { if (!done) { done = true; if (onEnd) onEnd(); } };
+    u.onend = finish;
+    u.onerror = finish;
+    speechSynthesis.speak(u);
+  }
+
+  /* ---------------- Passage Reader state ---------------- */
+  var rd = {
+    open: true,
+    showTr: true,
+    rate: 0.9,
+    playing: false,
+    paused: false,
+    sentIdx: -1,
+    activePassage: null,
+    selectedItemId: null,
+    seqToken: 0
+  };
+
+  function passageFor(tab, topic) {
+    var key = tab + '.' + topic;
+    if (GT.passages && GT.passages[key]) return GT.passages[key];
+    return null;
+  }
+
+  function fallbackPassage(tab, topic) {
+    var list = (GT.members && GT.members[tab + '.' + topic]) || [];
+    var sents = [];
+    list.forEach(function (it) {
+      if (sents.length >= 10) return;
+      var ex = it.examples && it.examples[0];
+      if (!ex || !ex.t) return;
+      var marked = String(ex.t).replace(/\[\[(.+?)\]\]/, '{{$1|' + it.id + '}}').replace(/\[\[|\]\]/g, '');
+      sents.push({ t: marked, ru: ex.ru, en: ex.en, de: ex.de });
+    });
+    if (!sents.length) return null;
+    var tp = GT.topic && GT.topic(tab, topic);
+    return { tab: tab, topic: topic, kind: 'examples', title: tp ? tp.name : topic, sentences: sents, isFallback: true };
+  }
+
+  function passageTitle(ps) {
+    if (!ps) return '';
+    if (typeof ps.title === 'string') return ps.title;
+    return (ps.title && (ps.title[GT.learn] || ps.title[GT.know] || ps.title.en || ps.title.ru || ps.title.de)) || '';
+  }
+  function passageSubTitle(ps) {
+    if (!ps || typeof ps.title === 'string' || !ps.title) return '';
+    return ps.title[GT.know] || '';
+  }
+
+  function renderTokensHTML(str) {
+    var out = '', last = 0, re = /\{\{([^|{}]+)\|([^{}]+)\}\}/g, m;
+    while ((m = re.exec(str))) {
+      if (m.index > last) out += esc(str.slice(last, m.index));
+      var surf = m[1], id = m[2], exists = GT.byId && GT.byId[id];
+      if (exists) {
+        var inDeck = GT.store && GT.store.hasAnyCard && GT.store.hasAnyCard(id);
+        out += '<button type="button" class="rd-tok' + (inDeck ? ' in-deck' : '') + (rd.selectedItemId === id ? ' active' : '') +
+          '" data-rd="tok" data-id="' + esc(id) + '">' + esc(surf) + '</button>';
+      } else {
+        out += '<mark class="hl">' + esc(surf) + '</mark>';
+      }
+      last = m.index + m[0].length;
+    }
+    if (last < str.length) out += esc(str.slice(last));
+    return out;
+  }
+
+  function popoverHTML() {
+    if (!rd.selectedItemId || !GT.byId || !GT.byId[rd.selectedItemId]) return '';
+    var it = GT.byId[rd.selectedItemId];
+    var S = GT.store;
+    var pair = S && S.cardsForItem ? S.cardsForItem(it.id) : {};
+    var isKnown = pair.rec && pair.prod && pair.rec.state === 'known' && pair.prod.state === 'known';
+    var inDeck = !!(pair.rec || pair.prod);
+    var head = (it.article ? '<span class="a-' + esc(it.article) + '">' + esc(it.article) + '</span> ' : '') + esc(plain(it.t));
+    var stateBadge = isKnown ? '<span class="tag ok">Known</span>' : inDeck ? '<span class="tag outline">In deck</span>' : '<span class="tag dim">New</span>';
+    return '<div class="rd-pop" id="rdPopover" role="dialog" aria-label="Word card">' +
+      '<div class="rd-pop-head">' +
+        '<div><strong class="rd-pop-hw" lang="' + esc(GT.learn) + '">' + head + '</strong> ' + stateBadge +
+        (it.gov ? ' <span class="gov">' + esc(it.gov) + '</span>' : '') + '</div>' +
+        '<div class="rd-pop-ctl">' +
+          '<button type="button" class="speak xs" data-rd="speak-pop" data-id="' + esc(it.id) + '" aria-label="Pronounce">🔊</button>' +
+          '<button type="button" class="icon-btn rd-pop-x" data-rd="close-pop" aria-label="Close">✕</button>' +
+        '</div>' +
+      '</div>' +
+      '<p class="rd-pop-mean" lang="' + esc(GT.know) + '">' + esc(gl(it)) + '</p>' +
+      '<div class="rd-pop-acts">' +
+        (!inDeck ? '<button type="button" class="btn primary small" data-rd="add-item" data-id="' + esc(it.id) + '">+ Review</button>' : '') +
+        (!isKnown ? '<button type="button" class="btn small" data-rd="know-item" data-id="' + esc(it.id) + '">Know it</button>' : '') +
+        '<a class="btn ghost small" href="#/item/' + encodeURIComponent(it.id) + '">Open card →</a>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function passageBodyHTML(ps) {
+    if (!ps) return '';
+    var sents = ps.sentences.map(function (s, i) {
+      var tr = gl(s);
+      var playCls = rd.playing && rd.sentIdx === i ? ' playing' : '';
+      return '<div class="rd-sent' + playCls + '" data-rd-idx="' + i + '">' +
+        '<button type="button" class="speak xs rd-sbtn" data-rd="play-from" data-idx="' + i + '" aria-label="Play sentence" title="Play from here">▶</button>' +
+        '<div class="rd-sbody">' +
+          '<p class="rd-st" lang="' + esc(GT.learn) + '">' +
+            (s.speaker ? '<span class="rd-spk">' + esc(s.speaker) + ':</span> ' : '') +
+            renderTokensHTML(s.t) +
+          '</p>' +
+          (rd.showTr && tr ? '<p class="rd-str" lang="' + esc(GT.know) + '">' + esc(tr) + '</p>' : '') +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    var rates = [0.75, 0.9, 1.0, 1.15].map(function (r) {
+      return '<option value="' + r + '"' + (Math.abs(rd.rate - r) < 0.01 ? ' selected' : '') + '>' + r + '×</option>';
+    }).join('');
+
+    var playLabel = rd.playing ? (rd.paused ? 'Resume' : 'Pause') : 'Listen all';
+    return '<div class="rd-controls">' +
+      '<button type="button" class="btn primary small" data-rd="toggle-play">' + esc(playLabel) + '</button>' +
+      (rd.playing ? '<button type="button" class="btn ghost small" data-rd="stop-play">Stop</button>' : '') +
+      '<button type="button" class="btn small" data-rd="toggle-tr">' + (rd.showTr ? 'Hide translation' : 'Show translation') + '</button>' +
+      '<label class="rd-rate">Speed <select data-rd-rate aria-label="Reading speed">' + rates + '</select></label>' +
+      '<a class="btn ghost small" href="#/audio/topic:' + encodeURIComponent(ps.tab + '.' + ps.topic) + '">Shadowing audio →</a>' +
+    '</div>' +
+    popoverHTML() +
+    '<div class="rd-sents">' + sents + '</div>';
+  }
+
+  function topicBoxHTML(tab, topic) {
+    var ps = passageFor(tab, topic);
+    if (!ps) return '';
+    rd.activePassage = ps;
+    var sub = passageSubTitle(ps);
+    return '<section class="box navy rd-box" id="rdBox">' +
+      '<div class="box-head rd-head">' +
+        '<div><span class="label ice" style="margin:0">Read &amp; Listen · ' + esc(ps.kind === 'dialogue' ? 'Dialogue' : 'Text') + '</span>' +
+        '<h3 class="rd-title" lang="' + esc(GT.learn) + '">' + esc(passageTitle(ps)) + (sub ? ' <span class="mono-muted">· ' + esc(sub) + '</span>' : '') + '</h3></div>' +
+        '<div class="rd-head-acts">' +
+          '<a class="btn ghost small" href="#/read/' + encodeURIComponent(tab) + '/' + encodeURIComponent(topic) + '">Full view</a>' +
+          '<button type="button" class="btn small" data-rd="toggle-box" aria-expanded="' + rd.open + '">' + (rd.open ? 'Collapse' : 'Read passage') + '</button>' +
+        '</div>' +
+      '</div>' +
+      (rd.open ? '<div class="rd-inner">' + passageBodyHTML(ps) + '</div>' : '') +
+    '</section>';
+  }
+
+  function refreshReader() {
+    var box = document.getElementById('rdBox');
+    if (box && rd.activePassage) {
+      var inner = box.querySelector('.rd-inner');
+      if (rd.open) {
+        if (!inner) {
+          inner = document.createElement('div');
+          inner.className = 'rd-inner';
+          box.appendChild(inner);
+        }
+        inner.innerHTML = passageBodyHTML(rd.activePassage);
+      } else if (inner) {
+        inner.remove();
+      }
+      var tBtn = box.querySelector('[data-rd="toggle-box"]');
+      if (tBtn) { tBtn.textContent = rd.open ? 'Collapse' : 'Read passage'; tBtn.setAttribute('aria-expanded', String(rd.open)); }
+      return;
+    }
+    var pageEl = document.getElementById('rdPageBody');
+    if (pageEl && rd.activePassage) pageEl.innerHTML = passageBodyHTML(rd.activePassage);
+  }
+
+  function playSentenceAt(idx) {
+    var ps = rd.activePassage;
+    if (!ps || idx < 0 || idx >= ps.sentences.length) {
+      rd.playing = false; rd.paused = false; rd.sentIdx = -1;
+      refreshReader();
+      return;
+    }
+    rd.playing = true; rd.paused = false; rd.sentIdx = idx;
+    var tok = ++rd.seqToken;
+    refreshReader();
+    var row = document.querySelector('.rd-sent[data-rd-idx="' + idx + '"]');
+    if (row && row.scrollIntoView) row.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    speakText(ps.sentences[idx].t, GT.learn, rd.rate, function () {
+      if (tok !== rd.seqToken || !rd.playing || rd.paused) return;
+      playSentenceAt(idx + 1);
+    });
+  }
+
+  function stopPassagePlay() {
+    rd.seqToken++;
+    rd.playing = false;
+    rd.paused = false;
+    rd.sentIdx = -1;
+    if (typeof speechSynthesis !== 'undefined') { try { speechSynthesis.cancel(); } catch (e) {} }
+  }
+
+  function renderRead(tab, topic, api) {
+    stopAudioPlayer();
+    var ps = passageFor(tab, topic) || fallbackPassage(tab, topic);
+    rd.activePassage = ps;
+    rd.open = true;
+    var tp = GT.topic && GT.topic(tab, topic);
+    var crumb = api.crumbs('<a href="#/' + encodeURIComponent(tab) + '/' + encodeURIComponent(topic) + '">' + esc(tp ? tp.name : topic) + '</a> · Read &amp; Listen');
+    if (!ps) {
+      api.page(crumb + '<div class="empty-state"><h3>No reading text here yet</h3><p>Add examples or words to this topic first.</p></div>', 'mid');
+      return;
+    }
+    var h = crumb + '<header class="page-head"><span class="eyebrow">Reading &amp; Listening · ' + esc(ps.level || '') + '</span>' +
+      '<h1 lang="' + esc(GT.learn) + '">' + esc(passageTitle(ps)) + '</h1>' +
+      (ps.isFallback ? '<p class="lead">Example sentences from this topic. Tap any highlighted word to see its card or save it to Review.</p>' :
+        '<p class="lead">Tap any highlighted word for a quick card &amp; +Review button, or press <b>Listen all</b> to hear the full ' + (ps.kind === 'dialogue' ? 'dialogue' : 'passage') + '.</p>') +
+      '</header>' +
+      '<div class="box rd-page" id="rdPageBody">' + passageBodyHTML(ps) + '</div>';
+    api.page(h, 'mid');
+  }
+
+  /* ---------------- Hands-Free Audio / Shadowing Mode (#/audio) ---------------- */
+  var au = {
+    scope: 'due',
+    items: [],
+    idx: 0,
+    playing: false,
+    step: 'idle', // 'word' | 'pause' | 'meaning' | 'example'
+    rate: 0.9,
+    pauseSec: 3,
+    sayMeaning: true,
+    sayExample: true,
+    shuffle: false,
+    loop: true,
+    timer: null,
+    wakeLock: null,
+    token: 0
+  };
+
+  function requestWakeLock() {
+    try {
+      if (typeof navigator !== 'undefined' && navigator.wakeLock && navigator.wakeLock.request && !au.wakeLock) {
+        navigator.wakeLock.request('screen').then(function (wl) { au.wakeLock = wl; }).catch(function () {});
+      }
+    } catch (e) {}
+  }
+  function releaseWakeLock() {
+    try { if (au.wakeLock && au.wakeLock.release) au.wakeLock.release().catch(function () {}); } catch (e) {}
+    au.wakeLock = null;
+  }
+
+  function resolveAudioItems(scope) {
+    var S = GT.store, now = Date.now(), out = [], seen = Object.create(null);
+    function pushItem(it) {
+      if (!it || it.type === 'drill' || seen[it.id]) return;
+      seen[it.id] = true;
+      out.push(it);
+    }
+    if (!scope || scope === 'due') {
+      if (S && S.data && S.data.cards) {
+        Object.keys(S.data.cards).forEach(function (k) {
+          var c = S.data.cards[k];
+          if (!c || c.state === 'known' || (c.due || 0) > now) return;
+          var parsed = GT.parseCardKey ? GT.parseCardKey(k) : { id: k };
+          pushItem(GT.byId && GT.byId[parsed.id]);
+        });
+      }
+      if (!out.length) scope = 'deck';
+    }
+    if (scope === 'deck') {
+      if (S && S.data && S.data.cards) {
+        Object.keys(S.data.cards).forEach(function (k) {
+          var parsed = GT.parseCardKey ? GT.parseCardKey(k) : { id: k };
+          pushItem(GT.byId && GT.byId[parsed.id]);
+        });
+      }
+    } else if (scope.indexOf('topic:') === 0) {
+      var tp = scope.slice(6).split('.');
+      ((GT.members && GT.members[tp[0] + '.' + tp[1]]) || []).forEach(pushItem);
+    } else if (scope.indexOf('root:') === 0) {
+      var rid = scope.slice(5);
+      ((GT.members && GT.members['roots.' + rid]) || []).forEach(pushItem);
+    } else if (scope === 'all') {
+      (GT.items || []).forEach(pushItem);
+    }
+    if (!out.length && GT.TOPICS && GT.TOPICS.words && GT.TOPICS.words[0]) {
+      ((GT.members && GT.members['words.' + GT.TOPICS.words[0].id]) || []).forEach(pushItem);
+    }
+    if (au.shuffle) {
+      out = out.slice();
+      for (var i = out.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = out[i]; out[i] = out[j]; out[j] = t;
+      }
+    }
+    return out;
+  }
+
+  function stopAudioPlayer() {
+    au.token++;
+    au.playing = false;
+    au.step = 'idle';
+    if (au.timer) { clearTimeout(au.timer); au.timer = null; }
+    if (typeof speechSynthesis !== 'undefined') { try { speechSynthesis.cancel(); } catch (e) {} }
+    releaseWakeLock();
+  }
+
+  function runAudioCard() {
+    if (!au.playing || !au.items.length) return;
+    if (au.idx >= au.items.length) {
+      if (au.loop) au.idx = 0;
+      else { stopAudioPlayer(); refreshAudioUI(); return; }
+    }
+    var it = au.items[au.idx], tok = ++au.token;
+    var wordText = (it.article ? it.article + ' ' : '') + plain(it.t);
+    au.step = 'word';
+    refreshAudioUI();
+    requestWakeLock();
+
+    speakText(wordText, GT.learn, au.rate, function () {
+      if (tok !== au.token || !au.playing) return;
+      au.step = 'pause';
+      refreshAudioUI();
+      var delay = Math.max(0, Number(au.pauseSec) || 0) * 1000;
+      au.timer = setTimeout(function () {
+        if (tok !== au.token || !au.playing) return;
+        var afterMeaning = function () {
+          if (tok !== au.token || !au.playing) return;
+          var ex = it.examples && it.examples[0] && it.examples[0].t;
+          if (au.sayExample && ex) {
+            au.step = 'example';
+            refreshAudioUI();
+            speakText(ex, GT.learn, au.rate, function () {
+              if (tok !== au.token || !au.playing) return;
+              au.timer = setTimeout(function () { au.idx++; runAudioCard(); }, 650);
+            });
+          } else {
+            au.timer = setTimeout(function () { au.idx++; runAudioCard(); }, 500);
+          }
+        };
+        var mean = gl(it);
+        if (au.sayMeaning && mean) {
+          au.step = 'meaning';
+          refreshAudioUI();
+          speakText(mean, GT.know, Math.min(1.05, au.rate + 0.05), afterMeaning);
+        } else {
+          afterMeaning();
+        }
+      }, delay);
+    });
+  }
+
+  function audioSourceOptions(curScope) {
+    var opts = [
+      ['due', 'Due for review'],
+      ['deck', 'My deck (all added words)']
+    ];
+    if (GT.TOPICS) {
+      (GT.TOPICS.words || []).forEach(function (t) {
+        if (!t.hidden && (GT.members['words.' + t.id] || []).length) opts.push(['topic:words.' + t.id, 'Words · ' + t.name]);
+      });
+      (GT.TOPICS.it || []).forEach(function (t) {
+        if (!t.hidden && (GT.members['it.' + t.id] || []).length) opts.push(['topic:it.' + t.id, 'Pro · ' + t.name]);
+      });
+    }
+    if (curScope && !opts.some(function (o) { return o[0] === curScope; })) {
+      opts.unshift([curScope, 'Current selection']);
+    }
+    return opts.map(function (o) {
+      return '<option value="' + esc(o[0]) + '"' + (curScope === o[0] ? ' selected' : '') + '>' + esc(o[1]) + '</option>';
+    }).join('');
+  }
+
+  function audioBodyHTML() {
+    var cur = au.items[au.idx] || au.items[0];
+    if (!cur) {
+      return '<div class="empty-state"><h3>No cards in this audio source</h3><p>Pick a topic or learn a few words first.</p></div>';
+    }
+    var ex = cur.examples && cur.examples[0];
+    var stepLabel = au.step === 'word' ? 'Listening · Target word'
+      : au.step === 'pause' ? 'Your turn · Repeat aloud…'
+      : au.step === 'meaning' ? 'Meaning'
+      : au.step === 'example' ? 'Example in context'
+      : 'Ready to play';
+    return '<div class="au-stage">' +
+      '<div class="au-meta"><span class="label ice">' + esc(stepLabel) + '</span>' +
+      '<span class="mono-muted">' + (au.idx + 1) + ' / ' + au.items.length + '</span></div>' +
+      '<div class="au-word" lang="' + esc(GT.learn) + '">' + (cur.article ? '<span class="a-' + esc(cur.article) + '">' + esc(cur.article) + '</span> ' : '') + esc(plain(cur.t)) + '</div>' +
+      '<div class="au-mean" lang="' + esc(GT.know) + '">' + esc(gl(cur)) + '</div>' +
+      (ex ? '<div class="au-ex"><p class="ex-de" lang="' + esc(GT.learn) + '">' + esc(plain(ex.t)) + '</p>' +
+        (gl(ex) ? '<p class="ex-tr" lang="' + esc(GT.know) + '">' + esc(gl(ex)) + '</p>' : '') + '</div>' : '') +
+      (au.step === 'pause' ? '<div class="au-pulse" style="animation-duration:' + au.pauseSec + 's"><i></i></div>' : '<div class="au-pulse idle"><i></i></div>') +
+      '<div class="au-transport">' +
+        '<button type="button" class="btn" data-au="prev">← Prev</button>' +
+        '<button type="button" class="btn primary" data-au="toggle">' + (au.playing ? 'Pause' : 'Play →') + '</button>' +
+        '<button type="button" class="btn" data-au="next">Next →</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function refreshAudioUI() {
+    var el = document.getElementById('auStageWrap');
+    if (el) el.innerHTML = audioBodyHTML();
+  }
+
+  function renderAudio(scope, api) {
+    stopPassagePlay();
+    var targetScope = scope || au.scope || 'due';
+    if (au.scope !== targetScope || !au.items.length) {
+      stopAudioPlayer();
+      au.scope = targetScope;
+      au.idx = 0;
+      au.items = resolveAudioItems(au.scope);
+    }
+    var crumb = api.crumbs('<a href="#/practice">Practice</a> · Hands-free Audio');
+    var h = crumb + '<header class="page-head"><span class="eyebrow">Shadowing Player · ' + esc((GT.LANGS[GT.learn] || {}).name || GT.learn) + '</span>' +
+      '<h1>Hands-free Audio</h1><p class="lead">Hear the word, repeat it aloud during the shadowing pause, then check the meaning and an example — eyes off the screen.</p></header>' +
+      '<div class="box au-settings">' +
+        '<div class="studio-grid">' +
+          '<label class="st-field"><span class="label">Source</span><select id="auSource">' + audioSourceOptions(au.scope) + '</select></label>' +
+          '<label class="st-field"><span class="label">Shadowing pause</span><select id="auPause">' +
+            [0, 1.5, 3, 5].map(function (s) { return '<option value="' + s + '"' + (au.pauseSec === s ? ' selected' : '') + '>' + (s === 0 ? 'No pause' : s + ' s repeat pause') + '</option>'; }).join('') +
+          '</select></label>' +
+          '<label class="st-field"><span class="label">Speed</span><select id="auRate">' +
+            [0.75, 0.9, 1.0, 1.15].map(function (r) { return '<option value="' + r + '"' + (Math.abs(au.rate - r) < 0.01 ? ' selected' : '') + '>' + r + '×</option>'; }).join('') +
+          '</select></label>' +
+          '<div class="au-checks">' +
+            '<label class="st-check"><input type="checkbox" id="auMean"' + (au.sayMeaning ? ' checked' : '') + '><span>Speak meaning</span></label>' +
+            '<label class="st-check"><input type="checkbox" id="auEx"' + (au.sayExample ? ' checked' : '') + '><span>Speak example</span></label>' +
+            '<label class="st-check"><input type="checkbox" id="auShuf"' + (au.shuffle ? ' checked' : '') + '><span>Shuffle</span></label>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="box" id="auStageWrap">' + audioBodyHTML() + '</div>';
+    api.page(h, 'mid');
+  }
+
+  /* ---------------- Global event delegation ---------------- */
+  if (typeof document !== 'undefined') {
+    document.addEventListener('click', function (e) {
+      var rBtn = e.target.closest && e.target.closest('[data-rd]');
+      if (rBtn) {
+        var act = rBtn.dataset.rd;
+        if (act === 'toggle-box') { rd.open = !rd.open; if (!rd.open) stopPassagePlay(); refreshReader(); }
+        else if (act === 'toggle-tr') { rd.showTr = !rd.showTr; refreshReader(); }
+        else if (act === 'toggle-play') {
+          if (!rd.playing) playSentenceAt(rd.sentIdx >= 0 ? rd.sentIdx : 0);
+          else if (rd.paused) { rd.paused = false; playSentenceAt(rd.sentIdx >= 0 ? rd.sentIdx : 0); }
+          else { rd.paused = true; rd.seqToken++; if (typeof speechSynthesis !== 'undefined') try { speechSynthesis.cancel(); } catch (err) {} refreshReader(); }
+        }
+        else if (act === 'stop-play') { stopPassagePlay(); refreshReader(); }
+        else if (act === 'play-from') { playSentenceAt(Number(rBtn.dataset.idx) || 0); }
+        else if (act === 'tok') {
+          var id = rBtn.dataset.id;
+          rd.selectedItemId = rd.selectedItemId === id ? null : id;
+          refreshReader();
+        }
+        else if (act === 'close-pop') { rd.selectedItemId = null; refreshReader(); }
+        else if (act === 'speak-pop') {
+          var it = GT.byId && GT.byId[rBtn.dataset.id];
+          if (it) speakText((it.article ? it.article + ' ' : '') + plain(it.t), GT.learn, rd.rate);
+        }
+        else if (act === 'add-item' && GT.store && GT.fsrs) {
+          var now = GT.now ? GT.now() : Date.now(), wid = rBtn.dataset.id;
+          var hadBefore = GT.store.hasAnyCard ? GT.store.hasAnyCard(wid) : false;
+          if (GT.store.addItemToReview) GT.store.addItemToReview(wid, now);
+          else {
+            var c = GT.fsrs.newCard(now); c.added = now;
+            GT.store.setCard(GT.cardKey(wid, 'rec'), c);
+            var c2 = GT.fsrs.newCard(now); c2.added = now;
+            GT.store.setCard(GT.cardKey(wid, 'prod'), c2);
+          }
+          if (!hadBefore && GT.store.logActivity) GT.store.logActivity('learned');
+          if (GT.toast) GT.toast('Added to Review');
+          refreshReader();
+        }
+        else if (act === 'know-item' && GT.store) {
+          var now2 = GT.now ? GT.now() : Date.now(), kid = rBtn.dataset.id;
+          var hadBefore2 = GT.store.hasAnyCard ? GT.store.hasAnyCard(kid) : false;
+          if (GT.store.setItemKnown) GT.store.setItemKnown(kid, now2);
+          else {
+            GT.store.setCard(GT.cardKey(kid, 'rec'), { state: 'known', known: now2, last: now2, added: now2 });
+            GT.store.setCard(GT.cardKey(kid, 'prod'), { state: 'known', known: now2, last: now2, added: now2 });
+          }
+          if (!hadBefore2 && GT.store.logActivity) GT.store.logActivity('learned');
+          if (GT.toast) GT.toast('Marked as known');
+          refreshReader();
+        }
+        return;
+      }
+
+      var aBtn = e.target.closest && e.target.closest('[data-au]');
+      if (aBtn) {
+        var aAct = aBtn.dataset.au;
+        if (aAct === 'toggle') {
+          if (au.playing) { stopAudioPlayer(); refreshAudioUI(); }
+          else { au.playing = true; runAudioCard(); }
+        } else if (aAct === 'prev') {
+          var was = au.playing; stopAudioPlayer();
+          au.idx = au.items.length ? (au.idx - 1 + au.items.length) % au.items.length : 0;
+          if (was) { au.playing = true; runAudioCard(); } else refreshAudioUI();
+        } else if (aAct === 'next') {
+          var was2 = au.playing; stopAudioPlayer();
+          au.idx = au.items.length ? (au.idx + 1) % au.items.length : 0;
+          if (was2) { au.playing = true; runAudioCard(); } else refreshAudioUI();
+        }
+      }
+    });
+
+    document.addEventListener('change', function (e) {
+      var t = e.target;
+      if (!t) return;
+      if (t.hasAttribute && t.hasAttribute('data-rd-rate')) {
+        rd.rate = Number(t.value) || 0.9;
+      } else if (t.id === 'auSource') {
+        stopAudioPlayer(); au.scope = t.value; au.idx = 0; au.items = resolveAudioItems(au.scope); refreshAudioUI();
+      } else if (t.id === 'auPause') {
+        au.pauseSec = Number(t.value) || 0;
+      } else if (t.id === 'auRate') {
+        au.rate = Number(t.value) || 0.9;
+      } else if (t.id === 'auMean') {
+        au.sayMeaning = !!t.checked;
+      } else if (t.id === 'auEx') {
+        au.sayExample = !!t.checked;
+      } else if (t.id === 'auShuf') {
+        var was = au.playing; stopAudioPlayer(); au.shuffle = !!t.checked; au.idx = 0; au.items = resolveAudioItems(au.scope);
+        if (was) { au.playing = true; runAudioCard(); } else refreshAudioUI();
+      }
+    });
+  }
+
+  GT.reading = {
+    topicBoxHTML: topicBoxHTML,
+    renderRead: renderRead,
+    renderAudio: renderAudio,
+    passageFor: passageFor,
+    stop: function () { stopPassagePlay(); stopAudioPlayer(); rd.selectedItemId = null; }
+  };
+})();
