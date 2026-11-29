@@ -222,6 +222,7 @@
   }
 
   GT.compare = {
+    TABS: COMPARE_TABS,
     hubTabsHTML: hubTabsHTML,
     grammarLinksHTML: grammarLinksHTML,
     renderHub: function (api) { this._lastApi = api; renderHub(api); },

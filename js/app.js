@@ -479,10 +479,24 @@
     // The pack's "Which form?" section (German Articles …) is added from the shared engine, so the three NAV copies stay as they are.
     var wf = g.id === 'language' && wfDef();
     if (wf && !items.some(function (x) { return x.href === '#/' + wf.route; })) items = items.concat([{ label: wf.label, href: '#/' + wf.route, match: [wf.route] }]);
+    // Last item: the Cross-language hub (js/compare.js), shared by every pack like the "Which form?" item above.
+    if (g.id === 'language' && GT.compare) items = items.concat([{ label: 'Cross-language hub', href: '#/compare', cmpHub: true }]);
     return items;
+  }
+  /** Which Cross-language hub section a route belongs to (an id from GT.compare.TABS), or null outside the hub. */
+  function cmpRoute(tab, p) {
+    if (!GT.compare) return null;
+    if (tab === 'compare') return { prefixes: 'prefixes', roots: 'roots-cmp', tenses: 'tenses' }[p[1]] || 'compare';
+    if (tab === 'roots' && p[1] === 'compare') return 'roots-cmp';
+    if (tab === 'false-friends' || tab === 'tenses') return tab;
+    if (tab === 'cases' && GT.whichForm) return 'cases';
+    return null;
   }
   function isNavItemActive(item, tab, p) {
     var cur = p[0] === 'item' && GT.byId[p[1]] ? GT.byId[p[1]].topic : p[1];
+    var hub = cmpRoute(tab, p);
+    if (item.cmpHub) return !!hub;
+    if (hub) return false;
     if (item.proGroup || item.proMore) {
       var keys = item.proMore || [item.proGroup];
       if (tab === 'professional' && keys.indexOf(p[1]) >= 0) return true;
@@ -672,14 +686,33 @@
       sideLink('#/words', '01', 'Words', '', { active: tab === 'words' && !p[1] && !item }) +
       sideLink('#/roots', '02', 'Roots', '', { active: tab === 'roots' && !p[1] }) +
       sideLink('#/grammar', '03', 'Grammar', '', { active: tab === 'grammar' && !p[1] }) +
-      (wf ? sideLink('#/' + wf.route, '04', wf.label, '', { active: tab === wf.route }) : '');
+      (wf ? sideLink('#/' + wf.route, '04', wf.label, '', { active: tab === wf.route }) : '') +
+      (GT.compare ? sideLink('#/compare', wf ? '05' : '04', 'Cross-language hub', '', { active: !!cmpRoute(tab, p) }) : '');
+  }
+  /** Cross-language hub sidebar: every hub section, the same list on each of them; Cases folds open to its sections. */
+  function compareSidebar(tab, p, hub) {
+    var tabs = GT.compare.TABS || [];
+    return '<div class="side-label">Cross-language hub</div>' + tabs.map(function (t, i) {
+      var n = pad2(i + 1);
+      if (t.id === 'cases' && GT.whichForm) {
+        var inner = GT.whichForm.casesSections().map(function (sc, j) {
+          return sideLink('#/cases?s=' + sc[0], pad2(j + 1), sc[1], '', {}).replace('<a ', '<a data-ag-jump="' + sc[0] + '" ');
+        }).join('');
+        return sideGroup('cmp-cases', n, t.label, '', hub === 'cases', inner, i === tabs.length - 1);
+      }
+      return sideLink(t.href, n, t.label, '', { active: hub === t.id });
+    }).join('');
   }
   function renderSidebar(tab, p) {
     var html = '', cur = p[1];
     if (p[0] === 'item') { var it = GT.byId[p[1]]; cur = it ? it.topic : null; }
     var inPro = tab === 'professional' || tab === 'it' || (tab === 'words' && proSubFor('words', cur));
     var inExp = tab === 'expressions' || tab === 'chunks' || tab === 'literature';
-    if (inPro) {
+    var hub = cmpRoute(tab, p);
+    if (hub) {
+      html += languageSideLinks(tab, p) + compareSidebar(tab, p, hub);
+      html += sidePractice();
+    } else if (inPro) {
       html += '<div class="side-label">Professional</div>' +
         sideLink('#/professional', '—', 'All professions · Start here', '', { active: tab === 'professional' && !p[1] }) +
         sideGroupsFor(proGroups(), tab, cur, p);
@@ -712,12 +745,6 @@
       html += sidePractice();
     } else if (tab === 'roots') {
       html += languageSideLinks(tab, p) + rootsSidebar(p);
-    } else if (tab === 'cases' && GT.whichForm) {
-      html += languageSideLinks(tab, p) + '<div class="side-label">Cases across languages</div>' +
-        GT.whichForm.casesSections().map(function (sc, i) {
-          return sideLink('#/cases?s=' + sc[0], pad2(i + 1), sc[1], '', {}).replace('<a ', '<a data-ag-jump="' + sc[0] + '" ');
-        }).join('');
-      html += sidePractice();
     } else if (wfDef() && tab === wfDef().route) {
       var wf = wfDef();
       html += languageSideLinks(tab, p) + '<div class="side-label">' + esc(wf.label) + '</div>' +

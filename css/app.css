@@ -812,6 +812,10 @@ input[type="number"] { width: 90px; }
     color: var(--muted); text-align: center;
   }
   .lang-subnav-item.active { border-color: var(--ice); color: var(--ice); background: var(--ice-soft); }
+  /* Cross-language hub gets its own full-width row under the language sections */
+  .lang-subnav:has(> [href="#/compare"]) { display: flex; flex-wrap: wrap; }
+  .lang-subnav:has(> [href="#/compare"]) > .lang-subnav-item { flex: 1 1 0; min-width: 0; }
+  .lang-subnav > .lang-subnav-item[href="#/compare"] { flex-basis: 100%; min-height: 40px; }
   .pro-jump { grid-template-columns: 1fr; }
   .menu-btn, .mobile-only { display: inline-grid; }
   .menu-btn { align-self: center; }
