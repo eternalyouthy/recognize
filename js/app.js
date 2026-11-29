@@ -904,20 +904,38 @@
     if (open) { slidePanel(open, false); return; }
     slot.innerHTML = build();
     slidePanel(slot.querySelector('#practicePanelBox'), true);
-    slot.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  /** While the panel grows, scroll the page along with it so its bottom stays in view (never pushing its top under the top bar). */
+  function followOpening(box, anim) {
+    var bar = document.querySelector('.topbar'), nav = document.querySelector('.bottomnav');
+    var step = function () {
+      if (!box.isConnected) return;
+      var barH = bar ? bar.getBoundingClientRect().bottom : 0;
+      var navH = nav && getComputedStyle(nav).display !== 'none' ? nav.getBoundingClientRect().height : 0;
+      var r = box.getBoundingClientRect();
+      var need = Math.min(r.bottom + 24 - (window.innerHeight - navH), r.top - barH - 16);
+      if (need > 0.5) window.scrollBy(0, need);
+      if (anim.playState === 'running') requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
   }
   /** Slides the practice panel open (height/opacity from 0) or closed (back to 0, then removed). */
   function slidePanel(box, opening) {
     if (!box) return;
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!opening && box.dataset.closing) return;
-    if (reduce || !box.animate) { if (!opening && box.parentNode) box.parentNode.removeChild(box); return; }
+    if (reduce || !box.animate) {
+      if (!opening && box.parentNode) box.parentNode.removeChild(box);
+      else if (opening) box.scrollIntoView({ block: 'nearest' });
+      return;
+    }
     var cs = getComputedStyle(box);
     var full = { height: box.offsetHeight + 'px', marginTop: cs.marginTop, paddingTop: cs.paddingTop, paddingBottom: cs.paddingBottom, opacity: 1, transform: 'none' };
     var zero = { height: '0px', marginTop: '0px', paddingTop: '0px', paddingBottom: '0px', opacity: 0, transform: 'translateY(-8px)' };
     box.style.overflow = 'hidden';
     if (!opening) box.dataset.closing = '1';
     var anim = box.animate(opening ? [zero, full] : [full, zero], { duration: opening ? 380 : 360, easing: opening ? 'cubic-bezier(.2,.7,.2,1)' : 'cubic-bezier(.4,0,.6,1)', fill: opening ? 'none' : 'forwards' });
+    if (opening) followOpening(box, anim);
     anim.onfinish = function () {
       if (opening) box.style.overflow = '';
       else if (box.parentNode) box.parentNode.removeChild(box);
@@ -2910,7 +2928,6 @@
           items: gItems.slice(0, 12)
         }, 'Practice · ' + lxText(gpg, 'title'), true);
         slidePanel(gSlot.querySelector('#practicePanelBox'), true);
-        gSlot.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         break;
       }
       case 'switch-learn':
