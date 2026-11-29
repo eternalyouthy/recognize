@@ -1,17 +1,22 @@
-# ETRNL — multilingual vocabulary trainer
+# RECGZ — multilingual vocabulary trainer
+
+Visible brand: **RECGZ** (formerly ETRNL). Internal names stay `etrnl.*` / `gt.*` (storage keys, cache prefix,
+export names) — never rename them, progress depends on them. Live site: `https://etrnl.world/recognize/`.
 
 One website for learning **German, English and Russian**, from **Russian, English or German**.
 Words (A2–B2 topics), Professional/IT, Chunks, Idioms, Everyday Phrases, Grammar, Roots (word families,
-prefixes, suffixes, classical roots), Practice Studio, FSRS-5 Review and Stats.
-No server, no build step: works by double-clicking `index.html` and as a static site (Netlify Drop).
+prefixes, suffixes, classical roots, Root Roulette), "Which form?" trainers, Compare hubs, Reading & Audio mode,
+global Search, Practice Studio, FSRS-5 Review and Stats.
+No server, no build step: works by double-clicking `index.html` and as a static site.
 
 The interface is always English. Learning content (meanings, translations, explanations, hints, role-play
 prompts) follows the **I know** language.
 
-**BYS** (the question mark beside the ETRNL logo) opens **Before You Start**, the project philosophy page. The article is always in the **I know** language. The **Русский**, **English** and **Deutsch** buttons set **I know** (and changing **I know** switches the article). A shared link such as `#/start?lang=en` shows that article language without changing the reader's settings.
+The **RECGZ logo** opens the start page (`#/start`): the **Before You Start** article (project philosophy) on the left, language pair + notes/updates on the right. The article is always in the **I know** language. The **Русский**, **English** and **Deutsch** buttons set **I know** (and changing **I know** switches the article). A shared link such as `#/start?lang=en` shows that article language without changing the reader's settings.
 
 ## Language pair
-Top-right globe button (`RU → DE`) opens a small popup with two dropdowns:
+Header (one row, right side): **Search** (`Ctrl+K` / `/`), language pair, **User**, **Settings**.
+The language-pair button (`RU → DE`) opens a small popup with two dropdowns:
 - **I know** — Russian (default), English, German
 - **I learn** — German (default), English, Russian
 
@@ -25,21 +30,27 @@ dashed `RU` marker; the popup shows how much of the current pack is covered.
 
 Every vocabulary entry and its main examples have glosses and translations in both supported known languages. The German and English overlays also cover grammar, topic scenarios and many reference fields. Some optional notes still use their original language and some screens render those notes without a fallback marker.
 
-The German B1 expansion adds 117 cards and brings 18 existing cards into the new or expanded topics with their original progress. People, Home, Food, Authorities, Travel, Leisure, Society and Everyday have 16 entries each. Work has 18. Code comments give the printed page for each headword. The examples and translations were written for ETRNL. [Goethe-Zertifikat B1 Wortliste](https://www.goethe.de/de/spr/prf/ueb/pb1.html)
+Content history (counts from the first expansions; Settings → Data shows current numbers): the German B1 expansion added 117 cards and brings 18 existing cards into the new or expanded topics with their original progress. People, Home, Food, Authorities, Travel, Leisure, Society and Everyday have 16 entries each. Work has 18. Code comments give the printed page for each headword. The examples and translations were written for ETRNL. [Goethe-Zertifikat B1 Wortliste](https://www.goethe.de/de/spr/prf/ueb/pb1.html)
 
 German B2 has 112 cards across eight curated topics. Changing World of Work and Media & Digital Life have 16 cards each. Wellbeing, Environment, Economy, Society and Education have 12 each, and Career Paths has 20. The new cards cover common combinations and give Russian and English translations. The seven updated role-plays practise comparing options, weighing evidence and explaining decisions. [CEFR B2 descriptors](https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4) · [Goethe B2 speaking model](https://bfu.goethe.de/b2_mod_2MX6/sprechen.php)
 
 German B1 grammar was first written as five lessons; the Wortstellung and Perfekt lessons cover verb placement, the sentence bracket, auxiliary choice and past-tense usage in conversation and written accounts. They include Russian and English explanations and link to the existing Nebensätze lesson. [Sentence bracket](https://grammis.ids-mannheim.de/systematische-grammatik/1241) · [Auxiliary choice](https://grammis.ids-mannheim.de/progr%40mm/5316) · [Past tenses in context](https://lernplattform.goethe.de/pluginfile.php/1534641/mod_folder/content/0/DTonlineA2_K10_GR-RM_Rueckschau_EN.pdf)
 
-The Russian pack has 278 entries, nine word families, and eight grammar pages with 64 exercises. People, Home, Food and Travel contain 16 entries each. Russian content includes English and German translations in the pack files.
-
 Grammar is grouped by CEFR level in every pack (A2 / B1 / B2 / C1 grammar). `GT.setupGrammarLevels` (js/core.js, run by the loader) sets each grammar topic's group from `topic.level`, the page's `level`, or a ` · B2` suffix in the topic name; `config.grammarFold` folds A1/A2 into B1 for German and English. New lessons: German `data/grammar_*.js` with `level` and a topic entry in js/topics.js (explanations `{ ru, en }`); English `data/en/grammar_levels_*.js` (`{ ru, de }`); Russian `data/ru/grammar_levels_*.js` with topics in data/ru/config.js (`{ en, de }`, `+` before the stressed vowel). German grammar: B1 lessons in data/grammar_*.js (the nine core B1 lessons have 16–17 drills each; `infinitiv` = zu-infinitive + lassen + Futur I, with reflexive verbs in grammar_reflexiv.js and n-declension in grammar_ndeklination.js — drills that moved between pages kept their `g-inf-*` ids), B2 lessons in data/grammar_b2_*.js (incl. participles as adjectives, adjective/noun + preposition, past infinitive, wer/was relative clauses, Futur II, word formation that links to Roots suffixes). A drill that moves to another page keeps its id and is removed from the old page. C1: German 5 lessons (data/grammar_c1_*.js), English 5 (data/en/grammar_c1.js + inversion), Russian 6 (data/ru/grammar_c1.js + word_order). The 33 original English catalogue lessons (english/data + data/en/grammar_practice.js) are enriched by data/en/grammar_expand_1–4.js via `GT.enrichGrammar(id, {...})`, which keeps existing drill ids and the source link and must load after the German overlays.
 
 ## Open it
-- **Locally:** double-click `index.html`.
-- **Hosted:** drag the whole folder onto https://app.netlify.com/drop. On the phone: Add to Home Screen.
+- **Locally:** double-click `index.html`, or serve the folder (see **Checks**). Google sign-in needs http(s), not `file://`.
+- **Hosted:** `https://etrnl.world/recognize/` (deployed with `deploy.cmd`, see below). On the phone: Add to Home Screen (PWA).
 
-Progress lives in the browser and per address. Open the **User** icon next to Settings (`#/user`) to export or merge progress, sync through **Google Drive (Cloud OAuth · `appDataFolder`)**, or auto-sync a local JSON file inside a **Google Drive Desktop / OneDrive** folder via File System Access API on desktop Chrome/Edge.
+Progress lives in the browser and per address. The **User** icon (`#/user`) offers:
+- **Progress Key** — a compact text key (`RECGZ2-all-…`, js/progress-key.js) with progress, notes and bookmarks of all languages; paste it on another device to merge.
+- **Google Drive** sync (browser OAuth, hidden `appDataFolder`, file `etrnl-progress.json`).
+- **Folder sync** — auto-sync a JSON file inside a Google Drive Desktop / OneDrive folder (File System Access API, desktop Chrome/Edge).
+- Export / import a JSON file.
+
+Per-card **notes** ("My note") and **bookmarks** are stored with progress and travel with the Progress Key and Drive sync.
+
+**Themes** (Settings): dark — Orbit (default), Holo Glass, Nordlicht; light — Autobahn, Swiss, Orbit light. Defined in `THEMES` in js/app.js + CSS variables in css/app.css.
 
 ## Architecture
 ```
@@ -52,7 +63,13 @@ js/loader.js          GT.loadPack(lang): loads a pack's files on demand via <scr
 js/validate.js        GT.validatePack: data checks, shown in Settings → Data
 js/fsrs.js            FSRS-5 scheduler (shared)
 js/store.js           progress per learned language + global settings, export/import
-js/app.js             all views (language-neutral), router, language switching
+js/app.js             all views (language-neutral), router, language switching, themes, Practice Studio, User page
+js/search.js          global Search / command palette (Ctrl+K, Cmd+K, /) across all sections, optionally all 3 packs
+js/reading.js         reading passages (#/read/<tab>/<topic>) + hands-free audio / shadowing player (#/audio[/<scope>])
+js/compare.js         Compare hubs: #/compare, #/roots/compare, #/compare/prefixes, #/false-friends, #/tenses
+                      (data in data/links/compare.js, data/links/families.js)
+js/roulette.js        Root Roulette (#/roots/roulette): pick the right prefix/particle for a root; sandbox, no FSRS
+js/progress-key.js    Progress Key codec (V1/V2 wire formats are permanent: keep old decoders when adding versions)
 js/whichform.js       shared "Which form?" engine: route #/<route> (reference page, sidebar = jump links via ?s=<id>) and
                       #/<route>/play (game: mode tabs + separate "solo" modes, hints step by step, Show answer, All forms,
                       explanations, desktop keys 1–9/H/F/Enter); Language menu item 4 + Practice → Rules redirect come from it.
@@ -71,7 +88,7 @@ data/links/forms_cross.js  cross-language layer for the "Which form?" sections (
                       and the #/cases page "Cases across your languages" (linked from every pack's reference page).
 js/packs/en.js        adapter: the English catalogue (english/) → shared engine
 data/manifest.js      GT_DATA_FILES (German, as before) + GT_PACKS (every language, in load order)
-data/*.js             German pack (unchanged files)
+data/*.js             German pack (files at the data/ root, listed in GT_DATA_FILES)
 data/i18n/*.js        overlays: de.en*.js — full English for the German pack (meanings, examples, notes, WHY?,
                       affixes, classical roots, grammar, scenarios); en.de*.js — full German for the English pack
                       (meanings, examples, notes, variations, families, affixes, classical roots, grammar, scenarios)
@@ -81,12 +98,17 @@ data/ru/*.js          Russian pack (written natively for the engine)
 english/              the English catalogue (data/*.js + js/catalog.js, reused as-is; SOURCES.md = provenance);
                       english/index.html only forwards old links to the unified site with "I learn: English"
 sw.js                 offline cache of the shell and all packs (bump the number in VERSION after changes)
+de/ en/ ru/ words/ roots/ grammar/ chunks/ expressions/ literature/ practice/ vocabulary/ professional/*/
+                      one index.html each: crawlable landing pages with their own og:* tags that forward to ../#/<route>.
+                      Generated by tools/og-cards.cjs together with icons/og/*.png — regenerate, don't hand-edit.
+tools/og-cards.cjs    builds those landing pages + preview images (node, needs Chrome). Not deployed.
+tests/                node tests (see Checks). Not deployed.
 ```
 - **Shared once:** interface, views, scheduler, storage, speech, practice logic. A language is only data + a
   small config. `GT.items`, `GT.TOPICS`, `GT.roots` … are getters on the **active pack**, so views never branch
   on language; pack differences are config flags (`features.prefixDrill`, `features.rootMapVerbs`,
   `features.goetheB1`, `nounHint`, `intro`, `NAV`, `PRO_SUBS`, `ROOT_PLAN`, `PREFIX_PLAN`).
-- **Packs load lazily** (German 70 files, English 26, Russian 25) — only the learned language is loaded.
+- **Packs load lazily** (German ~141 files, English ~63, Russian ~61, incl. overlays) — only the learned language is loaded; data/links/*.js always load.
 
 ## Data model (any pack)
 | Field | Meaning |
@@ -139,11 +161,12 @@ Each language is owned by its files; agents working on different languages never
 - **Translations for another known language:** `data/i18n/<learn>.<know>.js` with `GT.localize(lang, {...})`.
 - **Cross-language links:** `data/links/*.js` with `GT.link([{ de: [id, text], en: [id, text], ru: [id, text], note? }, ...])`.
 - **Engine/UI:** `js/*.js`, `css/app.css` — one agent at a time.
-Always bump `VERSION` in `sw.js` after changing files (`CACHE_PREFIX + '125'` → `'126'`), and check Settings → Data (validation warnings).
+Always bump `VERSION` in `sw.js` after changing files (e.g. `CACHE_PREFIX + '197'` → `'198'`; commit messages end with `(SW vNNN)`), and check Settings → Data (validation warnings).
 
 **Website deploy:** this folder is the same as the website copy (`public/recognize` of the site repo); `sw.js` and
-`manifest.webmanifest` already work in that sub-folder, so do not adapt them per host. The owner copies with a
-local, git-ignored `deploy.ps1` (target path in a git-ignored `.env`). Never commit those two files.
+`manifest.webmanifest` already work in that sub-folder, so do not adapt them per host. "Push the site" means: commit
+and push this repo, then run `deploy.cmd` (wrapper for the git-ignored `deploy.ps1`; target path in the git-ignored
+`.env`; `deploy -DryRun` to preview). Never commit `.env`, `deploy.ps1`, `deploy.cmd`.
 
 ## Add a language (e.g. French)
 1. `js/i18n.js`: add `GT.LANGS.fr` (names, speech locale, voice regexes) and, if it should be a known
@@ -154,9 +177,13 @@ local, git-ignored `deploy.ps1` (target path in a git-ignored `.env`). Never com
 4. List them in `GT_PACKS.fr` in `data/manifest.js`; bump `sw.js`.
 
 ## Checks
+- `node tests/audit-regression.test.cjs` — no dependencies; Progress Key, FSRS, store, all 3 packs, WhichForm in all 6 pairs, routes, SW manifest completeness. Run it after every change.
+- `node tests/progress-key.test.cjs` — browser test, needs Playwright + Chrome.
+
 Serve the workspace root with a local static server such as `py -m http.server 8765` if Python is installed. Open `http://localhost:8765/`. Check **Settings → Data** or inspect `GT.pack.validation`, `GT.loadErrors`, and `GT.pack.duplicates` in the console. `GT.setLanguages('learn', 'ru')` switches to Russian.
 
 ## Keyboard (desktop)
+Anywhere: `Ctrl+K` / `/` search
 Learn: `1` Know it · `2` Learn it · `3` Later · `P` pronounce · `Esc` end
 Review: `Space` show answer · `1–4` Again / Hard / Good / Easy
 
@@ -175,7 +202,8 @@ Review: `Space` show answer · `1–4` Again / Hard / Good / Easy
 - Speech: keep `pickVoice()` and its `/natural|online|google|premium|enhanced/i` heuristic so cloud voices win.
 
 ## Working environment (Windows)
-- Python: `C:/Users/rando/AppData/Local/Programs/Python/Python314/python.exe` (`python` hits the Store stub). Node.js is not installed.
+- Python: `C:/Users/rando/AppData/Local/Programs/Python/Python314/python.exe` (`python` hits the Store stub). Node.js is installed (`node`), used for tests and tools/og-cards.cjs.
 - Preview server: `wortschatz` in `.claude/launch.json` (port 8765).
 - Read the current `VERSION` in `sw.js` before bumping (a parallel session may have bumped it); tell the user to press Ctrl+F5.
+- Git-ignored local files: `!WORTS/` (source word-list PDFs: Goethe B1 etc.), `HANDOFF_REACT_MIGRATION (postponed).md` (planned React + Vite migration — postponed, don't start it unless asked).
 - Browser checks: unregister the SW and clear caches, `fetch(file, {cache: 'reload'})` changed data files, reload, then run `GT.validatePack(GT.packs[l])` for every pack and `await GT.validateLinks()` — both should be empty.
