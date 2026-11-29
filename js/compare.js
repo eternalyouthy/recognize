@@ -63,8 +63,8 @@
       { href: '#/tenses', tag: 'Grammar', title: 'Tenses & aspect across 3 languages', desc: 'How German Perfekt/Präteritum, English Past/Present Perfect and Russian НСВ/СВ divide past & duration.' },
       { href: '#/cases', tag: 'Cases', title: 'Cases across your languages', desc: 'Nominative, Accusative, Dative, Genitive, Instrumental & Prepositional compared.' }
     ];
-    var h = api.crumbs('Language · Compare across DE / EN / RU') +
-      '<header class="page-head"><span class="eyebrow">Compare · DE ↔ EN ↔ RU</span><h1>Cross-Language Hub</h1>' +
+    var h = api.crumbs('Language · Compare') +
+      '<header class="page-head"><h1>Cross-Language Hub</h1>' +
       '<p class="lead">Compare word families, prefixes, false friends, cases and tense systems across German, English and Russian.</p></header>' +
       hubTabsHTML('compare') +
       '<div class="grid">' +
