@@ -297,6 +297,17 @@ body.side-collapsed .side-toggle svg { transform: scaleX(-1); }
 .item-actions > .btn, .item-pager .btn { width: 100%; text-align: center; justify-content: center; }
 .item-pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
 .actions-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+/* Root page: Next (top) / Previous (bottom) on the left, AI prompt / Add all on the right, all the same size */
+.root-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.root-nav > .btn { width: 100%; padding: 12px 22px; text-align: center; }
+.root-nav .rn-next { grid-column: 1; grid-row: 1; }
+.root-nav .rn-prev { grid-column: 1; grid-row: 2; }
+.root-nav .rn-ai { grid-column: 2; grid-row: 1; }
+.root-nav .rn-add { grid-column: 2; grid-row: 2; }
+@media (max-width: 560px) {
+  .root-nav { grid-template-columns: minmax(0, 1fr); }
+  .root-nav > .btn { grid-column: 1 !important; grid-row: auto !important; }
+}
 
 /* ---------- boxes, grids ---------- */
 .box { border: 1px solid var(--line-2); padding: 26px; background: color-mix(in srgb, var(--bg) 80%, transparent); }

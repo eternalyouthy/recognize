@@ -3613,10 +3613,17 @@
       }).join('') + '</div>';
     }
     var notIn = words.filter(function (w) { return !S.hasAnyCard(w.id); }).length;
-    h += '<div class="actions">' + (GT.feature('prefixDrill') ? '<a class="btn primary" href="#/roots/drill/' + esc(id) + '">Drill ' + esc(rootName(r)) + ' →</a>' : '') +
-      '<a class="btn' + (GT.feature('prefixDrill') ? '' : ' primary') + '" href="#/practice?scope=root:' + encodeURIComponent(id) + '">Practice in Studio</a>' +
-      '<button class="btn" type="button" data-act="practice-root" data-id="' + esc(id) + '">Practice now</button>' +
-      (notIn ? '<button class="btn" data-act="root-add-all" data-id="' + esc(id) + '">Add all to Review (' + notIn + ')</button>' : '') + '</div>';
+    // Previous / Next through the families in sidebar order (only loaded ones).
+    var order = [];
+    rootGroups().forEach(function (g) { g.ids.forEach(function (x) { if (GT.roots[x]) order.push(x); }); });
+    var oi = order.indexOf(id), prevId = oi > 0 ? order[oi - 1] : null, nextId = oi >= 0 && oi < order.length - 1 ? order[oi + 1] : null;
+    var rHref = function (x) { return '#/roots/' + encodeURIComponent(x); };
+    // 2×2 grid: left column Next (top) / Previous (bottom), right column AI prompt / Add all.
+    h += '<div class="actions root-nav">' +
+      (nextId ? '<a class="btn primary rn-next" href="' + rHref(nextId) + '" rel="next">Next · ' + esc(rootName(GT.roots[nextId])) + ' →</a>' : '') +
+      (prevId ? '<a class="btn rn-prev" href="' + rHref(prevId) + '" rel="prev">← Previous · ' + esc(rootName(GT.roots[prevId])) + '</a>' : '') +
+      '<button class="btn rn-ai" type="button" data-act="practice-root" data-id="' + esc(id) + '">Get AI Prompt to train</button>' +
+      (notIn ? '<button class="btn rn-add" data-act="root-add-all" data-id="' + esc(id) + '">Add all to Review (' + notIn + ')</button>' : '') + '</div>';
     h += '<div id="rootPracticeSlot"></div>';
     page(h);
     drawRootDetail(id);
