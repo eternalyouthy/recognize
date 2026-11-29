@@ -370,7 +370,10 @@
   /* ---------------- shell: nav + sidebar ---------------- */
   var userBtn = $('#userBtn'), searchBtn = $('#searchBtn');
   $('#menuBtn').innerHTML = icon('menu');
-  if (searchBtn) searchBtn.innerHTML = icon('search') + '<kbd class="kbd-hint">Ctrl K</kbd>';
+  if (searchBtn) {
+    var searchKey = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || '') ? '⌘K' : 'Ctrl K';
+    searchBtn.innerHTML = icon('search') + '<span class="search-tip" aria-hidden="true">Search <kbd>' + searchKey + '</kbd></span>';
+  }
   userBtn.innerHTML = icon('user');
   $('#settingsBtn').innerHTML = icon('sliders');
   GT.speak = speak;

@@ -338,6 +338,8 @@
     ui.open = true;
     if (typeof initialQuery === 'string') ui.q = initialQuery;
     scrim.hidden = false;
+    var sbtn = document.getElementById('searchBtn');
+    if (sbtn) sbtn.classList.add('active');
     var inp = document.getElementById('cmdInput');
     if (inp) { inp.value = ui.q; inp.focus(); inp.select(); }
     var chk = document.getElementById('cmdAllLangs');
@@ -349,6 +351,8 @@
     var scrim = document.getElementById('cmdScrim');
     if (scrim) scrim.hidden = true;
     ui.open = false;
+    var sbtn = document.getElementById('searchBtn');
+    if (sbtn) sbtn.classList.remove('active');
     if (ui.opener && ui.opener.isConnected && typeof ui.opener.focus === 'function') ui.opener.focus();
   }
 
