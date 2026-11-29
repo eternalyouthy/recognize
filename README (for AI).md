@@ -206,4 +206,5 @@ Review: `Space` show answer · `1–4` Again / Hard / Good / Easy
 - Preview server: `wortschatz` in `.claude/launch.json` (port 8765).
 - Read the current `VERSION` in `sw.js` before bumping (a parallel session may have bumped it); tell the user to press Ctrl+F5.
 - Git-ignored local files: `!WORTS/` (source word-list PDFs: Goethe B1 etc.), `HANDOFF_REACT_MIGRATION (postponed).md` (planned React + Vite migration — postponed, don't start it unless asked).
+- Future plan (committed): `HANDOFF_SPANISH (future).md` — Spanish as a learned language only, English → Spanish, from A1, es-ES base. Don't start it unless asked.
 - Browser checks: unregister the SW and clear caches, `fetch(file, {cache: 'reload'})` changed data files, reload, then run `GT.validatePack(GT.packs[l])` for every pack and `await GT.validateLinks()` — both should be empty.
