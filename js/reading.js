@@ -304,7 +304,8 @@
       }
     } else if (scope.indexOf('topic:') === 0) {
       var tp = scope.slice(6).split('.');
-      ((GT.members && GT.members[tp[0] + '.' + tp[1]]) || []).forEach(pushItem);
+      if (tp[1] && tp[1] !== 'all') ((GT.members && GT.members[tp[0] + '.' + tp[1]]) || []).forEach(pushItem);
+      else (GT.items || []).forEach(function (it) { if (GT.inTab ? GT.inTab(it, tp[0]) : it.tab === tp[0]) pushItem(it); });   // whole section, e.g. Review filter "words"
     } else if (scope.indexOf('root:') === 0) {
       var rid = scope.slice(5);
       ((GT.members && GT.members['roots.' + rid]) || []).forEach(pushItem);
@@ -434,8 +435,10 @@
   function renderAudio(scope, api) {
     stopPassagePlay();
     var targetScope = scope || au.scope || 'due';
-    if (au.scope !== targetScope || !au.items.length) {
+    // Rebuild the list when the source or the learned language changed (cached items belong to one pack).
+    if (au.scope !== targetScope || !au.items.length || au.lang !== GT.learn) {
       stopAudioPlayer();
+      au.lang = GT.learn;
       au.scope = targetScope;
       au.idx = 0;
       au.items = resolveAudioItems(au.scope);
@@ -541,7 +544,7 @@
       if (t.hasAttribute && t.hasAttribute('data-rd-rate')) {
         rd.rate = Number(t.value) || 0.9;
       } else if (t.id === 'auSource') {
-        stopAudioPlayer(); au.scope = t.value; au.idx = 0; au.items = resolveAudioItems(au.scope); refreshAudioUI();
+        stopAudioPlayer(); au.scope = t.value; au.lang = GT.learn; au.idx = 0; au.items = resolveAudioItems(au.scope); refreshAudioUI();
       } else if (t.id === 'auPause') {
         au.pauseSec = Number(t.value) || 0;
       } else if (t.id === 'auRate') {

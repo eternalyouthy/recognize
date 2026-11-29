@@ -2323,6 +2323,9 @@ body.pack-loading .main { opacity: 0.55; transition: opacity 0.15s; }
 .mynote-ta:focus { outline: none; border-color: var(--ice); }
 .stress-word { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; margin: 16px 0 10px; font-family: var(--font-display); font-size: clamp(28px, 5vw, 44px); }
 .stress-c { padding: 4px 1px; color: var(--text); }
+.stress-gap { width: 0.6em; padding: 0; }
+.stress-v:disabled { cursor: default; }
+.stress-v:disabled:not(.ok):not(.bad):hover { background: var(--navy); color: var(--ice); }
 .stress-v {
   background: var(--navy); color: var(--ice); border: 1px solid var(--line-ice);
   font: inherit; padding: 4px 8px; margin: 0 2px; cursor: pointer;

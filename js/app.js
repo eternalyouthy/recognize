@@ -4307,13 +4307,46 @@
     });
     return out;
   }
+  /* Government pattern without example words: "для + Род. (для всех)" → "для + Род.". Short case labels in
+   * brackets stay ("jdm. (Dat.)"); if nothing is left the original text is used. Example words would give the
+   * answer away (they often repeat the headword). */
+  function govCore(s, it) {
+    var raw = String(s || '').trim();
+    var core = raw.replace(/\s*\(([^()]*)\)/g, function (m, inner) {
+      return /[A-Za-zÄÖÜäöüßА-Яа-яЁё]{3,}/.test(inner.replace(/(^|[^A-Za-zА-Яа-яЁё])(Akk|Dat|Gen|Nom|Вин|Дат|Род|Тв|Предл|Им|Acc|Instr|Prep|sb|sth|jdm|jdn|etw)\.?(?![A-Za-zА-Яа-яЁё])/g, '$1')) ? '' : m;
+    }).replace(/\s+/g, ' ').replace(/\s*([/;·])\s*(?=[/;·]|$)/g, '').trim();
+    core = core || raw;
+    // Russian data mixes "с + Instr." and "с + Тв.": show one labelling so options don't differ by notation only.
+    if (GT.learn === 'ru') core = core.replace(/(^|[^A-Za-z])(Acc|Dat|Gen|Instr|Prep|Nom)\.?(?![A-Za-z])/g, function (m, pre, c) {
+      return pre + { Acc: 'Вин.', Dat: 'Дат.', Gen: 'Род.', Instr: 'Тв.', Prep: 'Предл.', Nom: 'Им.' }[c];
+    });
+    // Mask the headword ("creative in + approach" → "~ in + approach"), otherwise the right option names the word.
+    var head = it ? normLookupWord(plainHead(it)).replace(/^(der|die|das|sich|to)\s+/, '') : '';
+    if (head.length >= 3) {
+      var hre = new RegExp('(^|[^A-Za-zÄÖÜäöüßА-Яа-яЁё])' + head.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![A-Za-zÄÖÜäöüßА-Яа-яЁё])', 'gi');
+      core = core.replace(hre, '$1~');
+    }
+    return core;
+  }
+  /** Comparable keys of a pattern's alternatives: "jdn. (Akk.) / mit + Dat." → ["acc", "mit dat"]; RU/EN/DE case labels unified. */
+  var GOV_CASES = { akk: 'acc', acc: 'acc', 'вин': 'acc', dat: 'dat', 'дат': 'dat', gen: 'gen', 'род': 'gen', instr: 'ins', 'тв': 'ins', prep: 'prp', 'предл': 'prp', nom: 'nom', 'им': 'nom' };
+  function govParts(s, it) {
+    return govCore(s, it).toLowerCase().split(/\s*[/;·]\s*/).map(function (x) {
+      return x.replace(/[A-Za-zА-Яа-яЁё]+/g, function (w) { return GOV_CASES[w] || w; })
+        .replace(/(^|\s)(jdn|jdm|etw|sb|sth|~)\.?(?=\s|$|\()/g, ' ').replace(/[+().]/g, ' ').replace(/\s+/g, ' ').trim();
+    }).filter(Boolean);
+  }
   function makeGovQuestion(it) {
     if (!it || !it.gov) return null;
-    var ans = String(it.gov).trim();
+    var ans = govCore(it.gov, it);
     if (!ans) return null;
-    var pool = [];
+    var ansParts = govParts(it.gov, it), pool = [];
     GT.items.forEach(function (w) {
-      if (w.gov && w.gov !== ans && pool.indexOf(w.gov) < 0) pool.push(w.gov);
+      if (!w.gov || w.id === it.id) return;
+      var g = govCore(w.gov, w);
+      // A distractor must not share any alternative with the answer, or two options would both be correct.
+      if (g === ans || pool.indexOf(g) >= 0 || govParts(w.gov, w).some(function (x) { return ansParts.indexOf(x) >= 0; })) return;
+      pool.push(g);
     });
     if (pool.length < 3) return null;
     var dist = shuffle(pool).slice(0, 3);
@@ -4330,7 +4363,8 @@
   function makeStressQuestion(it) {
     if (!it || it.type !== 'word') return null;
     var raw = plainHead(it);
-    if (raw.indexOf('\u0301') < 0) return null;
+    // Exactly one stress mark: a phrase with several stressed words would have more than one right answer.
+    if ((raw.match(/\u0301/g) || []).length !== 1) return null;
     var unmarked = '', answerIdx = -1, vowels = 0;
     for (var i = 0; i < raw.length; i++) {
       var ch = raw[i];
@@ -4900,10 +4934,14 @@
         if (q.otherWord) h += '<p class="mono-muted" style="margin-top:6px">Not to confuse with ' + esc(String(q.otherLang || '').toUpperCase()) + ': <b>' + esc(q.otherWord) + '</b></p>';
         return h + hintsHTML(q);
       case 'stress':
+        // After checking: mark the stressed vowel green and a wrong pick red (input holds the picked vowel + U+0301).
+        var stPick = S2.checked ? String(S2.input || '').indexOf('́') - 1 : -1;
         h += '<div class="stress-word" lang="' + GT.learn + '">' + q.unmarked.split('').map(function (ch, idx) {
           if (STRESS_VOWEL_RE.test(ch)) {
-            return '<button class="stress-v" type="button" data-act="st-stress" data-v="' + idx + '"' + (S2.checked ? ' disabled' : '') + '>' + esc(ch) + '</button>';
+            var stCls = S2.checked && idx === q.answerIdx ? ' ok' : S2.checked && idx === stPick ? ' bad' : '';
+            return '<button class="stress-v' + stCls + '" type="button" data-act="st-stress" data-v="' + idx + '"' + (S2.checked ? ' disabled' : '') + '>' + esc(ch) + '</button>';
           }
+          if (/\s/.test(ch)) return '<span class="stress-c stress-gap" aria-hidden="true"></span>';
           return '<span class="stress-c">' + esc(ch) + '</span>';
         }).join('') + '</div>';
         if (q.prompt) h += '<p class="mean-en" style="text-align:center" lang="' + GT.glLang(q.entry) + '">' + esc(q.prompt) + '</p>';
