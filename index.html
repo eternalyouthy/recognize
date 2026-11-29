@@ -33,16 +33,17 @@
 <!-- Fonts: loaded online, cached by the service worker when hosted. Offline on file:// falls back to system fonts. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@600&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@700&family=Inter+Tight:wght@800&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@600&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@700&family=Inter+Tight:wght@800&family=Manrope:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Archivo:wght@800;900&display=swap">
 <link rel="stylesheet" href="css/app.css">
 <script>
   // Apply saved theme before first paint (avoids a flash of the wrong theme).
   try {
-    var t = localStorage.getItem('gt.theme'), ok = /^(orbit|holo|nord|autobahn|swiss|light)$/;
+    var t = localStorage.getItem('gt.theme'), ok = /^(orbit|holo|nord|glut|tonnacht|nachtzug|oled|autobahn|swiss|light|honig|beton|lavendel)$/;
     if (t === 'system') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'orbit';
     if (!ok.test(t)) t = 'orbit';   // nothing saved (or legacy 'dark') -> Orbit
     document.documentElement.setAttribute('data-theme', t);
-    var bars = { orbit: '#04060a', holo: '#07061a', nord: '#1b2029', autobahn: '#1b4f9c', swiss: '#ffffff', light: '#f4f6fa' };
+    var bars = { orbit: '#04060a', holo: '#07061a', nord: '#1b2029', autobahn: '#1b4f9c', swiss: '#ffffff', light: '#f4f6fa',
+      glut: '#121010', tonnacht: '#1f1e1c', nachtzug: '#0c0f2a', oled: '#000000', honig: '#f6c344', beton: '#141414', lavendel: '#f4f2fb' };
     document.querySelector('meta[name="theme-color"]').setAttribute('content', bars[t]);
   } catch (e) {}
 </script>

@@ -178,9 +178,16 @@
     { id: 'orbit', name: 'Orbit (dark)', mode: 'dark', dot: '#8ccbff', bar: '#04060a' },
     { id: 'holo', name: 'Holo Glass (dark)', mode: 'dark', dot: '#a99bff', bar: '#07061a' },
     { id: 'nord', name: 'Nordlicht (dark)', mode: 'dark', dot: '#7fe0c3', bar: '#1b2029' },
+    { id: 'glut', name: 'Glut (dark)', mode: 'dark', dot: '#ffb15e', bar: '#121010' },
+    { id: 'tonnacht', name: 'Ton Nacht (dark)', mode: 'dark', dot: '#e08a65', bar: '#1f1e1c' },
+    { id: 'nachtzug', name: 'Nachtzug (dark)', mode: 'dark', dot: '#ffcf4a', bar: '#0c0f2a' },
+    { id: 'oled', name: 'OLED (dark)', mode: 'dark', dot: '#ffffff', bar: '#000000' },
     { id: 'autobahn', name: 'Autobahn (light)', mode: 'light', dot: '#1b4f9c', bar: '#1b4f9c' },
     { id: 'swiss', name: 'Swiss (light)', mode: 'light', dot: '#e3170a', bar: '#ffffff' },
-    { id: 'light', name: 'Orbit (light)', mode: 'light', dot: '#1f5fe0', bar: '#f4f6fa' }
+    { id: 'light', name: 'Orbit (light)', mode: 'light', dot: '#1f5fe0', bar: '#f4f6fa' },
+    { id: 'honig', name: 'Honig (light)', mode: 'light', dot: '#f2b705', bar: '#f6c344' },
+    { id: 'beton', name: 'Beton (light)', mode: 'light', dot: '#ff5a1f', bar: '#141414' },
+    { id: 'lavendel', name: 'Lavendel (light)', mode: 'light', dot: '#5b3fd1', bar: '#f4f2fb' }
   ];
   var mql = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
   function themeOf(id) {
