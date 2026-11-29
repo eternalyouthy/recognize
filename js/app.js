@@ -3652,7 +3652,9 @@
     var oi = order.indexOf(id), prevId = oi > 0 ? order[oi - 1] : null, nextId = oi >= 0 && oi < order.length - 1 ? order[oi + 1] : null;
     var rHref = function (x) { return '#/roots/' + encodeURIComponent(x); };
     // 2×2 grid: left column Next (top) / Previous (bottom), right column AI prompt / Add all.
-    h += '<div class="actions root-nav">' +
+    // Without "Add all": Previous stretches across both columns below.
+    var navCls = 'actions root-nav' + (notIn ? '' : ' no-add');
+    h += '<div class="' + navCls + '">' +
       (nextId ? '<a class="btn primary rn-next" href="' + rHref(nextId) + '" rel="next">Next · ' + esc(rootName(GT.roots[nextId])) + ' →</a>' : '') +
       (prevId ? '<a class="btn rn-prev" href="' + rHref(prevId) + '" rel="prev">← Previous · ' + esc(rootName(GT.roots[prevId])) + '</a>' : '') +
       '<button class="btn rn-ai" type="button" data-act="practice-root" data-id="' + esc(id) + '">Get AI Prompt to train</button>' +

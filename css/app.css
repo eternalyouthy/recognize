@@ -304,6 +304,8 @@ body.side-collapsed .side-toggle svg { transform: scaleX(-1); }
 .root-nav .rn-prev { grid-column: 1; grid-row: 2; }
 .root-nav .rn-ai { grid-column: 2; grid-row: 1; }
 .root-nav .rn-add { grid-column: 2; grid-row: 2; }
+/* Without "Add all": Next | AI prompt on top, Previous across both columns below */
+.root-nav.no-add .rn-prev { grid-column: 1 / -1; grid-row: 2; }
 @media (max-width: 560px) {
   .root-nav { grid-template-columns: minmax(0, 1fr); }
   .root-nav > .btn { grid-column: 1 !important; grid-row: auto !important; }
