@@ -132,6 +132,22 @@ GT.START_NOTES = {
     ],
     newsTitle: 'Последние обновления',
     news: [
+      { date: '29.11.2026', items: [
+        { h: 'Поиск', p: 'Глобальный поиск по Ctrl+K (или кнопке в шапке): слова, корни, грамматика, выражения и Professional сразу во всех трёх языках.' },
+        { h: 'Сравнение языков', p: 'В меню Language появился пятый пункт — кросс-языковой хаб: времена и вид, падежи, приставки, параллельные семьи корней и ложные друзья переводчика для немецкого, английского и русского.' },
+        { h: 'Чтение и аудио', p: 'Тексты для чтения по темам и режим «аудио без рук» для shadowing: карточки проигрываются подряд, можно слушать целый раздел. В Practice появились тренировки сложных слов, закладок и отдельных правил грамматики.' },
+        { h: 'Семь новых тем', p: 'Glut, Ton Nacht, Nachtzug и OLED (тёмные), Honig, Beton и Lavendel (светлые). Всего тем теперь тринадцать.' },
+        { h: 'Интерфейс и исправления', p: 'Компактные плитки и сворачиваемые списки в Expressions, кнопки «Назад/Вперёд» между семьями корней, плавная панель AI-промпта. Починили игры на ударения и управление, а ключ прогресса теперь переносит и заметки с закладками.' }
+      ] },
+      { date: '28.11.2026', items: [
+        { h: 'Новые корни', p: 'В Roots добавили melden и ещё 14 немецких, 10 английских и 8 русских семей корней.' },
+        { h: 'Переключение языка', p: 'При смене языка открывается соответствующий корень или слово в другом языке. Дубли между Words и Roots убрали, прогресс при этом сохраняется.' }
+      ] },
+      { date: '27.11.2026', items: [
+        { h: 'Рулетка корней', p: 'Шесть вариантов ответа, три ступени подсказок (пример, смысл, 50/50), полное значение и контекст употребления после ответа.' },
+        { h: 'Порядок и контент', p: 'Семьи корней отсортированы по частотности в повседневной речи. Пополнили слова, корни, чанки, выражения, грамматику и связи между языками.' },
+        { h: 'Исправления', p: 'Повторения, формы слов, итоги в Practice, ударения в русском и мобильная вёрстка.' }
+      ] },
       { date: '26.11.2026', items: [
         { h: 'Новые карточки', p: 'Много новых карточек, особенно для русского и английского: слова уровня B2 под telc, профессиональная лексика и IT, выражения и чанки. В Roots появилась рулетка: по переводу и корню подбираешь нужную приставку, чтобы собрать слово.' },
         { h: 'Исправления в русском и английском', p: 'Поправили ударения в русском, заметки, формы множественного числа, кальки и неестественные формулировки. Связи между словами разных языков стали точнее.' },
@@ -168,6 +184,22 @@ GT.START_NOTES = {
     ],
     newsTitle: 'Latest updates',
     news: [
+      { date: '29 Nov 2026', items: [
+        { h: 'Search', p: 'Global search with Ctrl+K (or the button in the header): words, roots, grammar, expressions and Professional, across all three languages at once.' },
+        { h: 'Compare languages', p: 'The Language menu has a fifth item, a cross-language hub: tenses and aspect, cases, prefixes, parallel root families and false friends for German, English and Russian.' },
+        { h: 'Reading and audio', p: 'Reading passages per topic and a hands-free audio mode for shadowing: cards play one after another, and you can listen to a whole section. Practice can now drill difficult words, bookmarks and single grammar rules.' },
+        { h: 'Seven new themes', p: 'Glut, Ton Nacht, Nachtzug and OLED (dark), Honig, Beton and Lavendel (light). Thirteen themes in total now.' },
+        { h: 'Interface and fixes', p: 'Compact tiles and folding lists in Expressions, Previous/Next between root families, a sliding AI prompt panel. Fixed the stress and government games, and the progress key now carries notes and bookmarks too.' }
+      ] },
+      { date: '28 Nov 2026', items: [
+        { h: 'New roots', p: 'Roots gained melden plus 14 German, 10 English and 8 Russian root families.' },
+        { h: 'Language switch', p: 'Switching languages now opens the matching root or word in the other language. Duplicates between Words and Roots are gone, and your progress is kept.' }
+      ] },
+      { date: '27 Nov 2026', items: [
+        { h: 'Root roulette', p: 'Six answer options, three steps of hints (example, meaning, 50/50), and the full meaning with usage context after you answer.' },
+        { h: 'Order and content', p: 'Root families are sorted by everyday frequency. More words, roots, chunks, expressions, grammar and cross-language links.' },
+        { h: 'Fixes', p: 'Reviews, word forms, the Practice summary, Russian stress marks and the mobile layout.' }
+      ] },
       { date: '26 Nov 2026', items: [
         { h: 'New cards', p: 'Lots of new cards, especially for Russian and English: telc B2 words, professional and IT vocabulary, expressions and chunks. Roots now has a roulette: given a meaning and a root, pick the right prefix to build the word.' },
         { h: 'Russian and English fixes', p: 'Fixed Russian stress marks, notes, plural forms, calques and unnatural phrasing. Links between words across languages are more accurate.' },
@@ -204,6 +236,22 @@ GT.START_NOTES = {
     ],
     newsTitle: 'Letzte Updates',
     news: [
+      { date: '29.11.2026', items: [
+        { h: 'Suche', p: 'Globale Suche mit Strg+K (oder über den Button oben): Wörter, Wortfamilien, Grammatik, Redewendungen und Professional, in allen drei Sprachen gleichzeitig.' },
+        { h: 'Sprachen vergleichen', p: 'Im Language-Menü gibt es einen fünften Punkt, einen sprachübergreifenden Hub: Zeiten und Aspekt, Fälle, Präfixe, parallele Wortfamilien und falsche Freunde für Deutsch, Englisch und Russisch.' },
+        { h: 'Lesen und Audio', p: 'Lesetexte zu den Themen und ein Audio-Modus zum Nachsprechen (Shadowing): Die Karten laufen nacheinander ab, auch ein ganzer Bereich lässt sich anhören. In Practice können Sie jetzt schwierige Wörter, Lesezeichen und einzelne Grammatikregeln üben.' },
+        { h: 'Sieben neue Designs', p: 'Glut, Ton Nacht, Nachtzug und OLED (dunkel), Honig, Beton und Lavendel (hell). Insgesamt gibt es jetzt dreizehn Designs.' },
+        { h: 'Oberfläche und Korrekturen', p: 'Kompakte Kacheln und aufklappbare Listen in Expressions, Zurück/Weiter zwischen Wortfamilien, ein gleitendes KI-Prompt-Panel. Die Spiele zu Betonung und Rektion wurden repariert, und der Fortschrittsschlüssel überträgt jetzt auch Notizen und Lesezeichen.' }
+      ] },
+      { date: '28.11.2026', items: [
+        { h: 'Neue Wortfamilien', p: 'Unter Roots gibt es jetzt melden sowie 14 deutsche, 10 englische und 8 russische Wortfamilien mehr.' },
+        { h: 'Sprachwechsel', p: 'Beim Wechsel der Sprache öffnet sich die passende Wortfamilie bzw. das passende Wort in der anderen Sprache. Doppelte Einträge zwischen Words und Roots sind entfernt, der Fortschritt bleibt erhalten.' }
+      ] },
+      { date: '27.11.2026', items: [
+        { h: 'Wurzel-Roulette', p: 'Sechs Antwortoptionen, drei Stufen von Hinweisen (Beispiel, Bedeutung, 50/50) und nach der Antwort die volle Bedeutung mit Verwendungskontext.' },
+        { h: 'Reihenfolge und Inhalte', p: 'Die Wortfamilien sind nach Häufigkeit im Alltag sortiert. Mehr Wörter, Wortfamilien, Chunks, Redewendungen, Grammatik und Verknüpfungen zwischen den Sprachen.' },
+        { h: 'Fehlerbehebungen', p: 'Wiederholungen, Wortformen, die Practice-Zusammenfassung, russische Betonungen und die mobile Ansicht.' }
+      ] },
       { date: '26.11.2026', items: [
         { h: 'Neue Karten', p: 'Viele neue Karten, vor allem für Russisch und Englisch: B2-Wortschatz für telc, Berufs- und IT-Wortschatz, Redewendungen und Chunks. Unter Roots gibt es jetzt ein Roulette: Sie sehen Bedeutung und Wortstamm und wählen das passende Präfix.' },
         { h: 'Korrekturen in Russisch und Englisch', p: 'Russische Betonungen, Notizen, Pluralformen, Lehnübersetzungen und unnatürliche Formulierungen wurden korrigiert. Die Verknüpfungen zwischen Wörtern verschiedener Sprachen sind jetzt genauer.' },
