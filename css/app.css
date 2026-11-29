@@ -605,6 +605,8 @@ details.full summary { cursor: pointer; }
 
 /* ---------- practice panel ---------- */
 .practice { margin-top: 40px; padding: 28px; background: var(--navy); border: 1px solid var(--line-2); }
+.practice-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.practice-head .side-practice-close { margin: -6px -10px -6px 0; }
 .practice h3 { font-family: var(--font-display); font-size: 24px; margin: 12px 0 8px; }
 .practice p { color: var(--text); font-size: 15.5px; max-width: 620px; }
 .practice .btn { margin-top: 20px; }

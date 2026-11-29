@@ -898,7 +898,13 @@
     L.push(H('start'));
     return L.join('\n');
   }
-  function practicePanel(o, title) {
+  /** Opens the AI-prompt panel in a slot, or closes it when it is already open there (button acts as a toggle). */
+  function togglePracticeSlot(slot, build) {
+    if (slot.querySelector('#practicePanelBox')) { slot.innerHTML = ''; return; }
+    slot.innerHTML = build();
+    slot.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  function practicePanel(o, title, closable) {
     ui.promptMode = ui.promptMode || 'roleplay';
     ui.lastPromptOpts = o;
     ui.lastPrompt = buildPrompt(o, ui.promptMode);
@@ -908,7 +914,8 @@
       writing: 'Gives you an 80–120 word writing task on <b>' + esc(o.topic) + '</b> and reviews your draft line by line.',
       exam: 'Simulates a Goethe / telc speaking exam (presentation, pro/contra &amp; joint planning) on <b>' + esc(o.topic) + '</b>.'
     };
-    return '<section class="practice" id="practicePanelBox"><span class="label ice">Practice now</span>' +
+    return '<section class="practice" id="practicePanelBox"><div class="practice-head"><span class="label ice">Get AI Prompt to train</span>' +
+      (closable ? '<button class="side-practice-close" type="button" data-act="practice-close" aria-label="Close" title="Close">' + icon('x') + '</button>' : '') + '</div>' +
       '<h3>' + esc(title || 'You’ve learned these. Now go use them in conversation.') + '</h3>' +
       '<div class="prompt-modes" role="tablist" aria-label="Prompt format">' +
         modes.map(function (m) {
@@ -2837,13 +2844,18 @@
         if (!rr) break;
         var rSlot = $('#rootPracticeSlot');
         if (!rSlot) break;
-        var rWords = rootWords(id).slice(0, 15);
-        rSlot.innerHTML = practicePanel({
-          topic: rootName(rr) + ' (' + GT.gl(rr) + ')',
-          scenario: 'Use derived words from this word family naturally in dialogue or short sentences.',
-          items: rWords
-        }, 'Practice · ' + rootName(rr));
-        rSlot.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        togglePracticeSlot(rSlot, function () {
+          return practicePanel({
+            topic: rootName(rr) + ' (' + GT.gl(rr) + ')',
+            scenario: 'Use derived words from this word family naturally in dialogue or short sentences.',
+            items: rootWords(id).slice(0, 15)
+          }, 'Practice · ' + rootName(rr), true);
+        });
+        break;
+      }
+      case 'practice-close': {
+        var pBox = $('#practicePanelBox');
+        if (pBox && pBox.parentNode) pBox.parentNode.removeChild(pBox);
         break;
       }
       case 'practice-grammar': {
@@ -2851,6 +2863,7 @@
         if (!gpg) break;
         var gSlot = $('#gramPracticeSlot');
         if (!gSlot) break;
+        if (gSlot.querySelector('#practicePanelBox')) { gSlot.innerHTML = ''; break; }
         var gItems = [];
         (gpg.drills || []).forEach(function (d) {
           if (gItems.length >= 12) return;
@@ -2865,7 +2878,7 @@
           scenario: lxText(gpg, 'summary') || ('Practise "' + lxText(gpg, 'title') + '" actively in sentences.'),
           b2: /B2|C1/i.test((GT.topic('grammar', id) || {}).level || ''),
           items: gItems.slice(0, 12)
-        }, 'Practice · ' + lxText(gpg, 'title'));
+        }, 'Practice · ' + lxText(gpg, 'title'), true);
         gSlot.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         break;
       }
