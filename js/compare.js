@@ -137,26 +137,33 @@
       '<header class="page-head"><span class="eyebrow">Compare · Interference traps</span><h1>False Friends</h1>' +
       '<p class="lead">Words that look or sound identical across German, English and Russian — but mean something completely different.</p></header>' +
       hubTabsHTML('false-friends') +
-      '<div class="actions-row" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px">' +
-        '<div class="cat-chips" style="margin:0">' +
+      '<div class="ff-bar">' +
+        '<div class="seg-tabs ff-filter" role="group" aria-label="Language pair">' +
         pairs.map(function (p) {
-          return '<button type="button" class="chip' + (ffFilter === p[0] ? ' on' : '') + '" data-ff-pair="' + p[0] + '">' + esc(p[1]) + '</button>';
+          return '<button type="button" class="seg-tab' + (ffFilter === p[0] ? ' active' : '') + '" data-ff-pair="' + p[0] + '" aria-pressed="' + (ffFilter === p[0]) + '">' + esc(p[1]) + '</button>';
         }).join('') +
         '</div>' +
-        '<a class="btn primary" href="#/practice?kind=falsefriends">Train False Friends →</a>' +
+        '<a class="btn primary ff-train" href="#/practice?kind=falsefriends">Train False Friends →</a>' +
       '</div>' +
       '<div class="ff-grid">' +
       list.map(function (f) {
         var l1 = f.pair[0], l2 = f.pair[1];
-        var w1Html = f.id1 ? jumpChipHTML(l1, '#/item/' + encodeURIComponent(f.id1), f.w1) : '<span class="cmp-chip static"><span class="tag outline">' + esc(l1.toUpperCase()) + '</span> <span lang="' + esc(l1) + '">' + esc(stress(f.w1)) + '</span></span>';
-        var w2Html = f.id2 ? jumpChipHTML(l2, '#/item/' + encodeURIComponent(f.id2), f.w2) : '<span class="cmp-chip static"><span class="tag outline">' + esc(l2.toUpperCase()) + '</span> <span lang="' + esc(l2) + '">' + esc(stress(f.w2)) + '</span></span>';
+        var side = function (lang, id, word) {
+          var L = (GT.LANGS && GT.LANGS[lang]) || {};
+          var inner = '<span class="ff-lang">' + esc(L.short || lang.toUpperCase()) + '</span><span class="ff-word" lang="' + esc(lang) + '">' + esc(stress(word)) + '</span>';
+          if (!id) return '<span class="ff-side">' + inner + '</span>';
+          var href = '#/item/' + encodeURIComponent(id);
+          return '<a class="ff-side" href="' + esc(href) + '" data-cmp-lang="' + esc(lang) + '" data-cmp-href="' + esc(href) + '" title="Open in ' + esc(L.name || lang) + '">' + inner + '</a>';
+        };
         return '<article class="box ff-card">' +
-          '<div class="ff-pair">' + w1Html + '<span class="ff-neq" aria-label="not equal to">≠</span>' + w2Html + '</div>' +
-          '<p class="ff-mean"><strong>' + esc(stress(f.w1)) + '</strong> = <span lang="' + esc(GT.know) + '">' + esc(lx(f.meaning1)) + '</span></p>' +
-          '<p class="ff-trap"><span class="tag warn">Trap</span> <span lang="' + esc(GT.know) + '">' + esc(lx(f.trap)) + '</span></p>' +
+          '<div class="ff-vs">' + side(l1, f.id1, f.w1) + side(l2, f.id2, f.w2) + '<span class="ff-neq" aria-label="not equal to">≠</span></div>' +
+          '<dl class="ff-rows">' +
+            '<dt class="ff-k ok">Means</dt><dd lang="' + esc(GT.know) + '">' + esc(lx(f.meaning1)) + '</dd>' +
+            '<dt class="ff-k bad">Trap</dt><dd lang="' + esc(GT.know) + '">' + esc(lx(f.trap)) + '</dd>' +
+          '</dl>' +
           (f.ex1 ? '<div class="ff-ex"><p class="ex-de" lang="' + esc(l1) + '">' + esc(stress(f.ex1.t)) + '</p>' +
             (lx(f.ex1) ? '<p class="ex-tr" lang="' + esc(GT.know) + '">' + esc(lx(f.ex1)) + '</p>' : '') + '</div>' : '') +
-          (f.note ? '<p class="note muted" lang="' + esc(GT.know) + '">' + esc(lx(f.note)) + '</p>' : '') +
+          (f.note ? '<p class="ff-note" lang="' + esc(GT.know) + '">' + esc(lx(f.note)) + '</p>' : '') +
         '</article>';
       }).join('') +
       '</div>';
