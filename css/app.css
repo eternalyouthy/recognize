@@ -945,7 +945,7 @@ input[type="number"] { width: 90px; }
   }
 }
 .about-languages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(100%, 480px); margin: 14px 0 0; }
-/* "Before You Start" head: one label above each language button, plus a red sticker in the empty space on wide screens */
+/* "Before You Start" head: one label above each language button */
 .bys-head { position: relative; }
 .bys-labels {
   container-type: inline-size;
@@ -969,17 +969,6 @@ input[type="number"] { width: 90px; }
 }
 .bys-labels .bys-label.active { color: var(--ice); }
 .bys-head .about-languages { margin-top: 10px; }
-.bys-sticker {
-  /* anchored to the end of the language buttons, rotating around its left edge,
-     so it sits in the same spot whatever the text length (RU / EN / DE) */
-  position: absolute; left: calc(min(100%, 480px) + 44px); top: 24px; z-index: 1; display: none;
-  padding: 9px 16px; border: 2px solid #ff3b3b; border-radius: 6px; background: #e0201e; color: #fff;
-  font: 800 15px/1.1 var(--font-body); letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap;
-  transform: rotate(15deg); transform-origin: left center;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 0 0 2px rgba(255, 255, 255, 0.25);
-  pointer-events: none; user-select: none;
-}
-@media (min-width: 1340px) { .bys-sticker { display: block; } }
 .about-languages .seg-tab {
   display: grid; place-items: center; min-height: 50px; padding: 10px 8px;
   font-size: 13px; letter-spacing: 0.06em; text-transform: none; text-decoration: none;

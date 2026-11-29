@@ -856,7 +856,6 @@
       en: ['Before', 'you\u00A0start'],
       de: ['Unbedingt', 'lesen']
     };
-    var stickerText = { ru: 'Не пролистывай!', en: 'Don’t skip this!', de: 'Nicht überspringen!' };
     var labels = languages.map(function (code) {
       var parts = mustRead[code] || mustRead.en;
       return '<span class="eyebrow bys-label' + (code === lang ? ' active' : '') + '" lang="' + code + '">' +
@@ -864,8 +863,7 @@
     }).join('');
     var article = '<article class="prose about-article' + (expanded ? '' : ' bys-collapsed') + '" id="bys" lang="' + lang + '"><header class="page-head bys-head">' +
       '<div class="bys-labels" aria-hidden="true">' + labels + '</div>' +
-      '<nav class="seg-tabs about-languages" lang="en" aria-label="Article language">' + picker + '</nav>' +
-      '<span class="bys-sticker" aria-hidden="true">' + esc(stickerText[lang] || stickerText.en) + '</span></header>' +
+      '<nav class="seg-tabs about-languages" lang="en" aria-label="Article language">' + picker + '</nav></header>' +
       '<h1 class="about-title">' + esc(about.title) + '</h1><div class="about-body" id="bysBody">' + about.body + '</div>' +
       '<div class="bys-controls" lang="en"><button class="bys-btn bys-toggle" type="button" data-act="bys-toggle" aria-controls="bysBody" aria-expanded="' + expanded + '">' +
       (expanded ? 'Show Less ↑' : 'Read More ↓') + '</button></div>' +
