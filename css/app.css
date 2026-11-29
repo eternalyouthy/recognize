@@ -2556,3 +2556,7 @@ a.ff-side:hover .ff-word { color: var(--ice); }
 }
 [data-theme="lavendel"] .constellation { opacity: 0.45; }
 [data-theme="lavendel"] .btn.primary:hover { background: #4a2fc0; border-color: #4a2fc0; }
+
+/* Page head without an eyebrow (e.g. Cross-Language Hub): title sits closer to the breadcrumb. */
+.crumbs:has(+ .page-head > h1:first-child) { margin-bottom: 16px; }
+.page-head > h1:first-child { margin-top: 0; }
