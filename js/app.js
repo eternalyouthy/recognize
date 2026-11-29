@@ -2121,7 +2121,9 @@
         if (c.state !== 'known' && c.due && c.due <= eodMs) due++;
         if (isKnownCard(c)) known++;
       });
-      var st = streakOf(d.log), notesN = Object.keys(d.notes || {}).length, bmN = Object.keys(d.bookmarks || {}).length;
+      var st = streakOf(d.log);
+      var notesN = Object.keys(d.notes || {}).filter(function (nid) { return d.notes[nid] && d.notes[nid].text; }).length;
+      var bmN = Object.keys(d.bookmarks || {}).filter(function (bid) { return d.bookmarks[bid] && d.bookmarks[bid].on; }).length;
       var active = code === GT.learn;
       return '<div class="lang3-card' + (active ? ' cur' : '') + '">' +
         '<div class="box-head" style="margin-bottom:8px"><span class="label' + (active ? ' ice' : '') + '">' + esc(code.toUpperCase()) + ' · ' + esc(meta.name) + '</span>' +
@@ -2361,7 +2363,10 @@
     refreshProgressKey();
     (adding ? S.addProgressKey(k.input) : S.generateProgressKey()).then(function (result) {
       if (adding) {
-        k.message = '+' + result.added + ' cards added, ' + result.updated + ' updated (' + (result.languages.length ? result.languages.join(', ').toUpperCase() : 'all languages') + ')';
+        var msgParts = ['+' + result.added + ' cards added, ' + result.updated + ' updated'];
+        if (result.bookmarks) msgParts.push(result.bookmarks + (result.bookmarks === 1 ? ' bookmark' : ' bookmarks'));
+        if (result.notes) msgParts.push(result.notes + (result.notes === 1 ? ' note' : ' notes'));
+        k.message = msgParts.join(', ') + ' (' + (result.languages.length ? result.languages.join(', ').toUpperCase() : 'all languages') + ')';
         // The old generated snapshot no longer represents this device's merged progress.
         k.key = '';
       } else { k.key = result; k.message = 'Key ready. Copy it to your other device.'; }

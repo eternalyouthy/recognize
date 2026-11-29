@@ -293,6 +293,14 @@ async function testProgressKey() {
           case 2: p.deleted[id + '#rec'] = time; break;
           case 3: p.cards[id + '#rec'] = { state: 'known', known: time, last: time, added: time }; break;
         }
+        if (rand(3) === 0) {
+          p.notes = p.notes || {};
+          p.notes[id] = { text: rand(3) === 0 ? '' : 'note-' + rand(5), ts: T + rand(5) };
+        }
+        if (rand(3) === 0) {
+          p.bookmarks = p.bookmarks || {};
+          p.bookmarks[id] = { on: rand(2) === 0, ts: T + rand(5) };
+        }
       }
       p.log['2026-11-25'] = { reviews: rand(20), learned: rand(10) };
       return p;
@@ -435,6 +443,73 @@ async function testStore() {
     const decoded = await GT.progressKey.decode(reEncoded);
     assert.equal(decoded.progress.de.cards['r-brechen-brechen#rec'].state, 'known');
     assert.equal(decoded.progress.ru.cards['ru-r-del-delo#rec'].reps, 2);
+    assert.equal(decoded.progress.de.notes, undefined, 'empty notes should not bloat Progress Key extra JSON');
+    assert.equal(decoded.progress.de.bookmarks, undefined, 'empty bookmarks should not bloat Progress Key extra JSON');
+  }
+
+  // 7. Progress Key round-trip & cross-device merge with all new items, drills (en-gx-*, en-g5-*, ru-ge-*), notes & bookmarks
+  {
+    const { GT: GT1 } = createHarness();
+    const S1 = GT1.store;
+    // Empty blur on untouched card must NOT create empty note tombstone
+    S1.use('de');
+    S1.setNote('b1-work-vertrag', '   ');
+    assert.deepEqual(unrealm(S1.dataFor('de').notes), {});
+
+    // DE: new pro item + note with Cyrillic/umlauts + active bookmark + unbookmarked tombstone
+    S1.addItemToReview('de-probal-med-1', T);
+    S1.setNote('b1-health-rezept', 'Ärztliches Rezept ≠ кулинарный, но в DE оба!');
+    S1.toggleBookmark('b1-work-vertrag');
+    S1.toggleBookmark('b1-home-balkon');
+    S1.toggleBookmark('b1-home-balkon'); // toggled OFF -> { on: false, ts }
+    assert.equal(S1.isBookmarked('b1-home-balkon'), false);
+
+    // EN: ZERO cards — ONLY bookmark on new B2 item + note on colon-ID item!
+    S1.use('en');
+    S1.toggleBookmark('en-b2h-tenancy');
+    S1.setNote('en:available:adj:main', 'available for sth / to sb');
+
+    // RU: new pro item + new slang + new grammar drills (ru-ge-* and en-gx-*/en-g5-* tested without packs loaded!)
+    S1.use('ru');
+    S1.setItemKnown('ru-pbal-lco1', T);
+    S1.addItemToReview('ru-sl-crew-1', T, ['rec']);
+    const drillCard = GT1.fsrs.newCard(T); drillCard.added = T;
+    S1.setCard('ru-ge-wo-re1', drillCard);
+
+    const key = await S1.generateProgressKey();
+    assert(key.startsWith('RECGZ2-all-'), 'Expected V2 multi-language key');
+
+    // Reset all on Device 1 and restore solely from Progress Key
+    S1.resetAll();
+    assert.equal(S1.dataFor('en').bookmarks['en-b2h-tenancy'], undefined);
+    const res1 = await S1.addProgressKey(key);
+    assert.deepEqual(unrealm(res1.languages), ['de', 'en', 'ru']);
+    assert(res1.notes >= 2 && res1.bookmarks >= 2, 'Expected notes & bookmarks counted in addProgressKey summary');
+
+    S1.use('en');
+    assert.equal(S1.isBookmarked('en-b2h-tenancy'), true, '0-card language bookmark lost in Progress Key!');
+    assert.equal(S1.note('en:available:adj:main'), 'available for sth / to sb', '0-card language note lost in Progress Key!');
+    S1.use('ru');
+    assert(S1.card('ru-ge-wo-re1') && !S1.card('ru-ge-wo-re1#prod'), 'ru-ge-* drill key misclassified');
+    assert.equal(S1.card('ru-pbal-lco1#rec').state, 'known');
+
+    // Cross-device merge on Device 2 (older note & older active bookmark get superseded by Device 1's key)
+    const { GT: GT2 } = createHarness();
+    const S2 = GT2.store;
+    const oldDe = fresh('de');
+    oldDe.notes = { 'b1-health-rezept': { text: 'old note', ts: 1000 } };
+    oldDe.bookmarks = { 'b1-home-balkon': { on: true, ts: 1000 }, 'de-only-dev2': { on: true, ts: 2000 } };
+    const oldEn = { version: 1, language: 'en', created: T, cards: { 'en-gx-perfect-1': drillCard, 'en-g5-perf-1': drillCard } };
+    S2.importJSON(JSON.stringify({ app: 'etrnl', progress: { de: oldDe, en: oldEn } }), { replace: true, keepSettings: true });
+    assert(S2.dataFor('en').cards['en-gx-perfect-1'] && !S2.dataFor('en').cards['en-gx-perfect-1#prod'], 'en-gx-* drill key misclassified on v1 migration');
+    assert(S2.dataFor('en').cards['en-g5-perf-1'] && !S2.dataFor('en').cards['en-g5-perf-1#prod'], 'en-g5-* drill key misclassified on v1 migration');
+
+    await S2.addProgressKey(key);
+    S2.use('de');
+    assert.equal(S2.note('b1-health-rezept'), 'Ärztliches Rezept ≠ кулинарный, но в DE оба!');
+    assert.equal(S2.isBookmarked('b1-home-balkon'), false, 'unbookmark tombstone did not propagate via Progress Key');
+    assert.equal(S2.isBookmarked('b1-work-vertrag'), true);
+    assert.equal(S2.isBookmarked('de-only-dev2'), true, 'Device 2 local bookmark should be preserved');
   }
 }
 

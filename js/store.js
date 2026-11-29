@@ -73,7 +73,7 @@
       }
     }
     if (it) return it.type === 'drill';
-    return /^(g-|de-g-|en-g-|grammar:|affix:|ru-g-|ru-sf-)/.test(k);
+    return /^(g-|de-g-|en-g[a-z0-9]*-|grammar:|affix:|ru-g[a-z0-9]*-|ru-sf-)/.test(k);
   }
 
   function isPlainObj(v) { return !!v && typeof v === 'object' && !Array.isArray(v); }
@@ -199,7 +199,7 @@
     if (!m || !map[m[1]]) return null;
     return map[m[1]] + (m[2] || '');
   }
-  function migrateLegacyIds(cards, later, deleted, lang) {
+  function migrateLegacyIds(cards, later, deleted, notes, bookmarks, lang) {
     var map = LEGACY_ID_MAP[lang];
     if (!map) return false;
     var changed = false, touchedKeys = Object.create(null);
@@ -224,6 +224,22 @@
       later[nid] = Math.max(later[nid] || 0, later[id]);
       delete later[id];
     });
+    Object.keys(notes || {}).forEach(function (id) {
+      var nid = map[id];
+      if (!nid || !safeKey(nid)) return;
+      changed = true;
+      var cur = notes[nid], old = notes[id];
+      if (!cur || old.ts > cur.ts || (old.ts === cur.ts && old.text > cur.text)) notes[nid] = old;
+      delete notes[id];
+    });
+    Object.keys(bookmarks || {}).forEach(function (id) {
+      var nid = map[id];
+      if (!nid || !safeKey(nid)) return;
+      changed = true;
+      var curB = bookmarks[nid], oldB = bookmarks[id];
+      if (!curB || oldB.ts > curB.ts || (oldB.ts === curB.ts && oldB.on && !curB.on)) bookmarks[nid] = oldB;
+      delete bookmarks[id];
+    });
     Object.keys(touchedKeys).forEach(function (nk) {
       if (cards[nk] && deleted[nk]) {
         if (cardTs(cards[nk]) > deleted[nk]) delete deleted[nk];
@@ -243,7 +259,8 @@
     var needsMig = (d.version || 1) < SCHEMA_VERSION;
     var mig = needsMig ? migrateCards(rawCards) : { cards: rawCards, changed: false };
     var later = safeTimeMap(d.later), deleted = safeTimeMap(d.deleted);
-    var legChanged = migrateLegacyIds(mig.cards, later, deleted, lang);
+    var notes = safeNotesMap(d.notes), bookmarks = safeBookmarksMap(d.bookmarks);
+    var legChanged = migrateLegacyIds(mig.cards, later, deleted, notes, bookmarks, lang);
     return {
       migrated: (d.version || 1) < SCHEMA_VERSION || mig.changed || legChanged,
       settings: isPlainObj(d.settings) ? d.settings : null,
@@ -256,8 +273,8 @@
         deleted: deleted,
         resetAt: safeTs(d.resetAt, 0),
         log: safeLogMap(d.log),
-        notes: safeNotesMap(d.notes),
-        bookmarks: safeBookmarksMap(d.bookmarks),
+        notes: notes,
+        bookmarks: bookmarks,
         lastPractice: safeTs(d.lastPractice, null),
         lastExport: safeTs(d.lastExport, null)
       })
@@ -645,7 +662,11 @@
       if (!safeKey(id)) return;
       var d = D();
       d.notes = d.notes || {};
-      d.notes[id] = { text: String(text || '').slice(0, 1000).trim(), ts: now() };
+      var clean = String(text || '').slice(0, 1000).trim();
+      var prev = d.notes[id];
+      if (!clean && !prev) return;
+      if (prev && prev.text === clean) return;
+      d.notes[id] = { text: clean, ts: Math.max(now(), ((prev && prev.ts) || 0) + 1) };
       store.save();
     },
     isBookmarked: function (id) {
@@ -656,8 +677,9 @@
       if (!safeKey(id)) return false;
       var d = D();
       d.bookmarks = d.bookmarks || {};
+      var prev = d.bookmarks[id];
       var next = !store.isBookmarked(id);
-      d.bookmarks[id] = { on: next, ts: now() };
+      d.bookmarks[id] = { on: next, ts: Math.max(now(), ((prev && prev.ts) || 0) + 1) };
       store.save();
       return next;
     },
@@ -696,9 +718,13 @@
       knownLangs().forEach(function (lang) {
         // Progress keys do not carry a local reset (including markers left by older app versions).
         var d = Object.assign({}, loadLang(lang), { resetAt: 0 });
-        // Keep deletions and future metadata, even without cards. A reset alone is not progress.
+        var hasNotes = !!(d.notes && Object.keys(d.notes).length);
+        var hasBookmarks = !!(d.bookmarks && Object.keys(d.bookmarks).length);
+        if (!hasNotes) delete d.notes;
+        if (!hasBookmarks) delete d.bookmarks;
+        // Keep deletions, notes, bookmarks and future metadata, even without cards. A reset alone is not progress.
         if (Object.keys(d.cards).length || Object.keys(d.later).length || Object.keys(d.log).length ||
-            Object.keys(d.deleted).length || d.lastPractice || d.lastExport ||
+            Object.keys(d.deleted).length || hasNotes || hasBookmarks || d.lastPractice || d.lastExport ||
             Object.keys(extraFields(d, PROGRESS_FIELDS)).length) progress[lang] = d;
       });
       return progress;
@@ -709,7 +735,7 @@
       var decoded = await GT.progressKey.decode(text), incoming = {};
       if (decoded.language) incoming[decoded.language] = decoded;   // permanent V1 support
       else incoming = decoded.progress;
-      var langs = Object.keys(incoming).sort(), merged = {}, added = 0, updated = 0;
+      var langs = Object.keys(incoming).sort(), merged = {}, added = 0, updated = 0, notesN = 0, bookmarksN = 0;
       langs.forEach(function (lang) {
         var before = loadLang(lang);
         // Reuse the file merge while ignoring reset barriers on BOTH sides: an old key
@@ -723,6 +749,12 @@
         });
         // Explicit per-card removals also count as updates in the summary.
         Object.keys(before.cards).forEach(function (k) { if (!Object.prototype.hasOwnProperty.call(next.cards, k)) updated++; });
+        Object.keys(next.notes || {}).forEach(function (id) {
+          if (!before.notes || !before.notes[id] || stableStr(before.notes[id]) !== stableStr(next.notes[id])) notesN++;
+        });
+        Object.keys(next.bookmarks || {}).forEach(function (id) {
+          if (!before.bookmarks || !before.bookmarks[id] || stableStr(before.bookmarks[id]) !== stableStr(next.bookmarks[id])) bookmarksN++;
+        });
       });
       // localStorage has no transaction across keys: restore earlier writes if a later one fails.
       var saved = [], rollbackFailed = false;
@@ -746,7 +778,7 @@
       }
       langs.forEach(function (lang) { datas[lang] = merged[lang]; });
       if (langs.length) scheduleAutoSync();
-      return { languages: langs, added: added, updated: updated };
+      return { languages: langs, added: added, updated: updated, notes: notesN, bookmarks: bookmarksN };
     },
 
     /**
