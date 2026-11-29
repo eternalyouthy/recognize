@@ -1463,7 +1463,7 @@
     var chRow = { kind: 'tab', tab: 'chunks', label: 'Chunks' };
     if (idAt >= 0) sectionRows.splice(idAt + 1, 0, chRow); else sectionRows.unshift(chRow);
     sectionRows.push({ kind: 'tab', tab: 'literature', label: 'Literary Phrases' });
-    h += '<h3 class="section-title">Sections</h3><div class="grid">' + sectionRows.map(function (r, i) {
+    h += '<h3 class="section-title">Sections</h3><div class="grid exp-sections">' + sectionRows.map(function (r, i) {
       return r.kind === 'exp' ? tile('expressions', r.topic, i + 1) : expressionSectionTile(r.tab, r.label, i + 1);
     }).join('') + '</div>';
     h += '<div class="actions actions-split"><a class="btn primary" href="#/practice?scope=expressions">Practice Expressions →</a>' +
@@ -1471,9 +1471,20 @@
     // Your phrases (already in the deck) first, then the ones you haven't met yet.
     var all = expressionPool();
     var mine = all.filter(function (it) { return S.hasAnyCard(it.id); }), fresh = all.filter(function (it) { return !S.hasAnyCard(it.id); });
-    if (mine.length) h += '<h3 class="section-title">Your phrases · ' + mine.length + '</h3>' + tilesHTML(mine, 'mineGrid');
-    if (fresh.length) h += '<h3 class="section-title">New phrases · ' + fresh.length + '</h3>' + tilesHTML(fresh, 'newGrid');
+    // Long phrase lists fold shut by default; the sticky header opens and closes them from anywhere in the list.
+    ui.expFold = ui.expFold || {};
+    var fold = function (key, title, n, body) {
+      return '<details class="fold" data-fold="' + key + '"' + (ui.expFold[key] ? ' open' : '') + '><summary class="section-title"><span>' + title + ' · ' + n + '</span><i class="fold-ico" aria-hidden="true"></i></summary>' + body + '</details>';
+    };
+    if (mine.length) h += fold('mine', 'Your phrases', mine.length, tilesHTML(mine, 'mineGrid'));
+    if (fresh.length) h += fold('new', 'New phrases', fresh.length, tilesHTML(fresh, 'newGrid'));
     page(h);
+    document.querySelectorAll('details.fold').forEach(function (d) {
+      d.addEventListener('toggle', function () {
+        ui.expFold[d.dataset.fold] = d.open;
+        if (!d.open && d.getBoundingClientRect().top < 0) d.scrollIntoView({ block: 'start' });
+      });
+    });
   }
   function expressionSectionTile(tab, label, n) {
     var c = counts(itemsFor(tab, 'all')), pct = c.total ? Math.round(c.known / c.total * 100) : 0;
