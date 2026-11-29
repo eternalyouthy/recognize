@@ -900,9 +900,28 @@
   }
   /** Opens the AI-prompt panel in a slot, or closes it when it is already open there (button acts as a toggle). */
   function togglePracticeSlot(slot, build) {
-    if (slot.querySelector('#practicePanelBox')) { slot.innerHTML = ''; return; }
+    var open = slot.querySelector('#practicePanelBox');
+    if (open) { slidePanel(open, false); return; }
     slot.innerHTML = build();
+    slidePanel(slot.querySelector('#practicePanelBox'), true);
     slot.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  /** Slides the practice panel open (height/opacity from 0) or closed (back to 0, then removed). */
+  function slidePanel(box, opening) {
+    if (!box) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!opening && box.dataset.closing) return;
+    if (reduce || !box.animate) { if (!opening && box.parentNode) box.parentNode.removeChild(box); return; }
+    var cs = getComputedStyle(box);
+    var full = { height: box.offsetHeight + 'px', marginTop: cs.marginTop, paddingTop: cs.paddingTop, paddingBottom: cs.paddingBottom, opacity: 1, transform: 'none' };
+    var zero = { height: '0px', marginTop: '0px', paddingTop: '0px', paddingBottom: '0px', opacity: 0, transform: 'translateY(-8px)' };
+    box.style.overflow = 'hidden';
+    if (!opening) box.dataset.closing = '1';
+    var anim = box.animate(opening ? [zero, full] : [full, zero], { duration: opening ? 380 : 360, easing: opening ? 'cubic-bezier(.2,.7,.2,1)' : 'cubic-bezier(.4,0,.6,1)', fill: opening ? 'none' : 'forwards' });
+    anim.onfinish = function () {
+      if (opening) box.style.overflow = '';
+      else if (box.parentNode) box.parentNode.removeChild(box);
+    };
   }
   function practicePanel(o, title, closable) {
     ui.promptMode = ui.promptMode || 'roleplay';
@@ -2854,8 +2873,7 @@
         break;
       }
       case 'practice-close': {
-        var pBox = $('#practicePanelBox');
-        if (pBox && pBox.parentNode) pBox.parentNode.removeChild(pBox);
+        slidePanel($('#practicePanelBox'), false);
         break;
       }
       case 'practice-grammar': {
@@ -2863,7 +2881,8 @@
         if (!gpg) break;
         var gSlot = $('#gramPracticeSlot');
         if (!gSlot) break;
-        if (gSlot.querySelector('#practicePanelBox')) { gSlot.innerHTML = ''; break; }
+        var gOpen = gSlot.querySelector('#practicePanelBox');
+        if (gOpen) { slidePanel(gOpen, false); break; }
         var gItems = [];
         (gpg.drills || []).forEach(function (d) {
           if (gItems.length >= 12) return;
@@ -2879,6 +2898,7 @@
           b2: /B2|C1/i.test((GT.topic('grammar', id) || {}).level || ''),
           items: gItems.slice(0, 12)
         }, 'Practice · ' + lxText(gpg, 'title'), true);
+        slidePanel(gSlot.querySelector('#practicePanelBox'), true);
         gSlot.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         break;
       }
