@@ -1070,6 +1070,7 @@
     'words.b2_recht': { scenario: 'an appointment at a free legal advice centre (Rechtsberatung). You are the adviser. I have received a fine and a letter from an authority with a short deadline. Ask me to describe the situation, find out what I am entitled to and decide whether to lodge an objection.' },
     'words.c1_argumentation': { scenario: 'a discussion on an analytical podcast: we examine a controversial study, weigh arguments, caveats and counterarguments. You are the host.' },
     'words.c1_society': { scenario: 'a discussion at a city forum about how our neighbourhood is changing: expensive flats, new residents, who wins and who loses. You are the moderator.' },
+    'words.c1_emotions': { scenario: 'a conversation with an old friend about the strongest feelings of recent years: what made you happy, what hurt and what you learned. You are the friend.' },
 
     // Topic scenarios · Professional / IT
     'it.workcomm': { scenario: 'a daily stand-up followed by a quick alignment on tasks and deadlines with a colleague from another department. You are the colleague and scrum master.' },
