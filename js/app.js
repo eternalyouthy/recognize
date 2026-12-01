@@ -1268,7 +1268,7 @@
     if (it.tab === 'literature') return 'Literary Phrases';
     if (it.level && typeof it.level === 'string' && /^[ABC][12]/i.test(it.level)) return it.level.toUpperCase();
     var t = topicOf(it);
-    if (t && t.level === 'b2' && (it.tab === 'words' || it.tab === 'it')) return 'B2';
+    if (t && (t.level === 'b2' || t.level === 'c1') && (it.tab === 'words' || it.tab === 'it')) return t.level.toUpperCase();
     if (it.tab === 'words') return GT.cfg('levelName') || 'B1';
     return it.tab === 'it' ? 'Professional' : it.tab === 'chunks' ? 'Chunks' : it.tab === 'expressions' ? 'Expressions' : it.tab === 'roots' ? 'Roots' : 'Grammar';
   }
@@ -1750,7 +1750,7 @@
   function reviewFilterFor(tab, id) { return id === 'all' && (tab === 'chunks' || tab === 'literature') ? tab : tab + '.' + id; }
   function topicCrumb(tab, t, extra) {
     var tdef = GT.TABS.find(function (x) { return x.id === tab; }) || { label: 'Catalogue' };
-    var lvl = tab === 'words' ? (t.level === 'b2' ? 'B2' : (GT.cfg('levelName') || 'B1')) : tdef.label;
+    var lvl = tab === 'words' ? (t.level === 'b2' ? 'B2' : t.level === 'c1' ? 'C1' : (GT.cfg('levelName') || 'B1')) : tdef.label;
     var par = tab === 'expressions' && t.parent ? GT.topic('expressions', t.parent) : null;
     if (par) return '<a href="#/expressions">Expressions</a> · <a href="#/expressions/' + par.id + '">' + esc(par.name) + '</a> · ' + (extra ? '<a href="#/' + tab + '/' + t.id + '">' + esc(t.name) + '</a> · ' + extra : esc(t.name));
     if (tab === 'it') {

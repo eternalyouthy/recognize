@@ -40,6 +40,7 @@ self.GT_DATA_FILES = [
   'words_b2_everyday_2.js',
   'words_b2_more_2.js',
   'words_b2_more_3.js',
+  'words_c1_society.js',
   // Professional / IT & Security
   'it_security.js',
   'it_security_2.js',
@@ -196,6 +197,7 @@ self.GT_PACKS = {
       'data/en/grammar_expand_5.js',
       'data/en/verbs_families_3.js',
       'data/en/words_b2_everyday.js',
+      'data/en/words_c1_society.js',
       'data/en/enrich_fields.js',
       'data/en/pro_balance_en.js',
       'data/en/passages_en.js'
@@ -215,6 +217,7 @@ self.GT_PACKS = {
       'words_more_2.js',
       'words_more_3.js',
       'words_more_4.js',
+      'words_dec26.js',
       'pro.js',
       'pro_more.js',
       'pro_more_2.js',
@@ -265,7 +268,8 @@ self.GT_PACKS = {
       'grammar_enrich.js',
       'enrich_fields.js',
       'pro_balance_ru.js',
-      'passages_ru.js'
+      'passages_ru.js',
+      'memberships_dec26.js'
     ]
   }
 };
