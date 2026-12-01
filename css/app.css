@@ -2582,3 +2582,10 @@ a.ff-side:hover .ff-word { color: var(--ice); }
 .cmp-tabs-wrap > .cmp-tabs > .seg-tab { min-height: 44px; padding: 8px 10px; border-right: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); }
 @container (min-width: 520px) { .cmp-tabs-wrap > .seg-tabs.cmp-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @container (min-width: 860px) { .cmp-tabs-wrap > .seg-tabs.cmp-tabs { grid-template-columns: repeat(6, auto); } }
+
+/* Header eye = light/dark switch (js toggleThemeMode): pupil left = light, right = dark. */
+.brand .brand-mark { cursor: pointer; }
+.brand-pupil { transition: transform .32s cubic-bezier(.4, 0, .2, 1); }
+.theme-switching .brand-pupil { transition: transform .32s cubic-bezier(.4, 0, .2, 1) !important; }
+[data-mode="light"] .brand-pupil { transform: translateX(-10px); }
+@media (prefers-reduced-motion: reduce) { .brand-pupil, .theme-switching .brand-pupil { transition: none !important; } }

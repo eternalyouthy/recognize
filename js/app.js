@@ -198,7 +198,11 @@
   function applyTheme() {
     var t = themeOf(S.settings.theme);
     if (S.settings.theme !== t.id) { S.settings.theme = t.id; S.saveSettings(); }   // migrate legacy 'dark' / 'system'
+    // remember the last theme picked in each group (the header eye switches between them)
+    var memKey = t.mode === 'light' ? 'themeLight' : 'themeDark';
+    if (S.settings[memKey] !== t.id) { S.settings[memKey] = t.id; S.saveSettings(); }
     var root = document.documentElement;
+    root.setAttribute('data-mode', t.mode);   // header eye: pupil left = light, right = dark
     if (root.getAttribute('data-theme') !== t.id) {
       // Switch instantly: no half-faded colors from per-element transitions.
       root.classList.add('theme-switching');
@@ -223,7 +227,7 @@
       var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="' + t.bar + '"/>' +
         '<g transform="translate(8 8) scale(2)" fill="none" stroke="' + ink + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
         '<defs><clipPath id="c"><path d="' + eye + '"/></clipPath></defs><path d="' + eye + '"/>' +
-        '<circle cx="17" cy="12" r="2.8" fill="' + ink + '" stroke="none" clip-path="url(#c)"/></g></svg>';
+        '<circle cx="' + (t.mode === 'light' ? 7 : 17) + '" cy="12" r="2.8" fill="' + ink + '" stroke="none" clip-path="url(#c)"/></g></svg>';
       var url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
       var svgLink = document.querySelector('link[rel="icon"][type="image/svg+xml"]');
       if (svgLink) svgLink.href = url;
@@ -261,6 +265,23 @@
     if (sel) sel.focus();
   }
   if (mql && mql.addEventListener) mql.addEventListener('change', applyTheme);
+  /* Header eye = light/dark switch: jumps to the last theme used in the other group
+     (never used -> a random one from that group). The RECGZ text still links to the start page. */
+  function toggleThemeMode() {
+    var cur = themeOf(S.settings.theme), mode = cur.mode === 'light' ? 'dark' : 'light';
+    var group = THEMES.filter(function (t) { return t.mode === mode; });
+    var last = S.settings[mode === 'light' ? 'themeLight' : 'themeDark'];
+    var next = group.filter(function (t) { return t.id === last; })[0] || group[Math.floor(Math.random() * group.length)];
+    S.setSetting('theme', next.id);
+    applyTheme();
+    refreshThemeRows();
+  }
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest('.brand .brand-mark')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    toggleThemeMode();
+  }, true);
 
   /* ---------------- data access & split rec/prod progress ---------------- */
   function topicOf(it) { return GT.topic(it.tab, it.topic); }

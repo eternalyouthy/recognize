@@ -42,6 +42,7 @@
     if (t === 'system') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'orbit';
     if (!ok.test(t)) t = 'orbit';   // nothing saved (or legacy 'dark') -> Orbit
     document.documentElement.setAttribute('data-theme', t);
+    document.documentElement.setAttribute('data-mode', /^(autobahn|swiss|light|honig|beton|lavendel)$/.test(t) ? 'light' : 'dark');
     var bars = { orbit: '#04060a', holo: '#07061a', nord: '#1b2029', autobahn: '#1b4f9c', swiss: '#ffffff', light: '#f4f6fa',
       glut: '#121010', tonnacht: '#1f1e1c', nachtzug: '#0c0f2a', oled: '#000000', honig: '#f6c344', beton: '#141414', lavendel: '#f4f2fb' };
     document.querySelector('meta[name="theme-color"]').setAttribute('content', bars[t]);
@@ -69,7 +70,7 @@
     <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open topics" type="button"></button>
     <div class="brand-group">
       <a class="brand" href="#/start" aria-label="RECGZ start page">
-        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><clipPath id="recgz-eye-clip"><path d="M1 12C4.5 8 8 6.5 12 6.5s7.5 1.5 11 5.5c-3.5 4-7 5.5-11 5.5S4.5 16 1 12Z"/></clipPath></defs><path d="M1 12C4.5 8 8 6.5 12 6.5s7.5 1.5 11 5.5c-3.5 4-7 5.5-11 5.5S4.5 16 1 12Z"/><circle cx="17" cy="12" r="2.8" fill="currentColor" stroke="none" clip-path="url(#recgz-eye-clip)"/></svg>
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><clipPath id="recgz-eye-clip"><path d="M1 12C4.5 8 8 6.5 12 6.5s7.5 1.5 11 5.5c-3.5 4-7 5.5-11 5.5S4.5 16 1 12Z"/></clipPath></defs><path d="M1 12C4.5 8 8 6.5 12 6.5s7.5 1.5 11 5.5c-3.5 4-7 5.5-11 5.5S4.5 16 1 12Z"/><g clip-path="url(#recgz-eye-clip)"><circle class="brand-pupil" cx="17" cy="12" r="2.8" fill="currentColor" stroke="none"/></g></svg>
         <span class="logo">RECGZ <b>/</b> <span class="logo-lang">DEUTSCH</span><span class="logo-code">DE</span></span>
       </a>
     </div>

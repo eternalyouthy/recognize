@@ -331,7 +331,9 @@
       var ret = Number(src.retention);
       if (Number.isFinite(ret)) out.retention = Math.max(0.7, Math.min(0.99, ret));
     }
-    if (typeof src.theme === 'string' && /^[a-z0-9_-]{1,32}$/i.test(src.theme)) out.theme = src.theme;
+    ['theme', 'themeDark', 'themeLight'].forEach(function (k) {
+      if (typeof src[k] === 'string' && /^[a-z0-9_-]{1,32}$/i.test(src[k])) out[k] = src[k];
+    });
     if (src.speechRate != null) {
       var sr = Number(src.speechRate);
       if (Number.isFinite(sr)) out.speechRate = Math.max(0.5, Math.min(2, sr));
