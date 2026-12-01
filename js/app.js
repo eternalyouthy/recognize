@@ -2202,7 +2202,7 @@
     h += '</div>';
     page(h);
     var inp = $('#typeInput');
-    if (inp && window.matchMedia('(min-width: 861px)').matches) inp.focus();
+    if (inp && window.matchMedia('(min-width: 1101px)').matches) inp.focus();
     ui.keyHandler = function (e) {
       if (!rev.revealed && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); act('reveal'); }
       else if (rev.revealed && /^[1-4]$/.test(e.key)) act('rate', { dataset: { g: e.key } });
@@ -3990,7 +3990,7 @@
     h += '</div>';
     page(h);
     var inp = $('#rdInput');
-    if (inp && window.matchMedia('(min-width: 861px)').matches) inp.focus();
+    if (inp && window.matchMedia('(min-width: 1101px)').matches) inp.focus();
     ui.keyHandler = function (e) {
       if (rd.answered === null && /^[1-4]$/.test(e.key) && opts[Number(e.key) - 1] != null) rootDrillAnswer(opts[Number(e.key) - 1]);
       else if (rd.answered !== null && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); act('rd-next'); }
@@ -5041,7 +5041,7 @@
     stopStudioTimer();
     if (timed && !S2.checked) stTimer = setInterval(studioTick, 250);
     var inp = $('#stInput');
-    if (inp && (q.kind === 'family' || window.matchMedia('(min-width: 861px)').matches)) inp.focus();
+    if (inp && (q.kind === 'family' || window.matchMedia('(min-width: 1101px)').matches)) inp.focus();
     if (q.kind === 'dictation' && !S2.checked && !q.played) { q.played = true; speak(q.say); }
     ui.keyHandler = function (e) {
       var st = studio, cq = st && st.questions[st.i];

@@ -781,13 +781,6 @@ input[type="number"] { width: 90px; }
   .brand-group { gap: 4px; }
   .top-right { gap: 4px; }
 }
-@media (min-width: 861px) and (max-width: 1000px) {
-  .topbar { padding-inline: 10px; gap: 6px; }
-  .tabs { gap: 3px; }
-  .tab { padding-inline: 6px; }
-  .logo-lang { display: none; }
-  .logo-code { display: inline; }
-}
 /* Language section switcher (Words · Roots · Grammar · Articles): phones only, where the top dropdowns are hidden */
 .lang-subnav { display: none; }
 /* Professional "Start here" box: jump buttons to each track */
@@ -805,7 +798,7 @@ input[type="number"] { width: 90px; }
 .pro-jump-item:hover .arr { color: var(--ice); transform: translateX(3px); }
 .pro-jump-item.first { border-color: var(--line-ice); }
 .pro-jump-item.first .num, .pro-jump-item.first .arr { color: var(--ice); }
-@media (max-width: 860px) {
+@media (max-width: 1100px) {
   :root { --topbar-h: 60px; }
   .topbar { padding: 0 8px 0 4px; gap: 4px; }
   .tabs { display: none; }
@@ -1112,7 +1105,7 @@ a.chip:hover { border-color: var(--ice); }
 .sheet-title { font-family: var(--font-display); font-size: 28px; margin: 18px 0 14px; }
 .sheet-p { font-size: 16.5px; line-height: 1.7; }
 .sheet-p + .sheet-p { margin-top: 12px; }
-@media (max-width: 860px) {
+@media (max-width: 1100px) {
   .rmap { height: 380px; }
   .rnode { font-size: 13px; padding: 5px 7px; }
   .rnode.center { padding: 8px 12px; }
@@ -1154,7 +1147,7 @@ body.pack-loading .main { opacity: 0.55; transition: opacity 0.15s; }
   font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; line-height: 1.4;
   color: var(--muted); border: 1px dashed var(--line-2); cursor: help;
 }
-@media (max-width: 860px) {
+@media (max-width: 1100px) {
   .lang-pair { display: none; }
   .lang-btn { width: 40px; padding: 0; justify-content: center; }
   .lang-pop { position: fixed; top: 64px; right: 12px; }
@@ -1608,7 +1601,7 @@ body.pack-loading .main { opacity: 0.55; transition: opacity 0.15s; }
 [data-theme="holo"] input[type="checkbox"]:focus-visible { outline: 2px solid var(--ice); outline-offset: 2px; }
 @media (max-width: 767px) { [data-theme="holo"] { --glass-blur: blur(10px) saturate(140%); } }
 /* Phones: the sidebar slides over the page, so glass would let page text bleed through it */
-@media (max-width: 860px) { [data-theme="holo"] .sidebar { background: var(--overlay); } }
+@media (max-width: 1100px) { [data-theme="holo"] .sidebar { background: var(--overlay); } }
 
 /* ---------- 2. Autobahn (light) ---------- */
 [data-theme="autobahn"] {
@@ -1983,7 +1976,7 @@ body.pack-loading .main { opacity: 0.55; transition: opacity 0.15s; }
 /* ---------- Roots map: legibility (all themes, stronger on light ones) ---------- */
 .rnode .rn-gl, .rnode .rn-pair, .rnode.center .rn-ru { color: color-mix(in srgb, var(--text) 74%, var(--bg)); }
 .rnode .rn-gl, .rnode:not(.center) .rn-pair { font-size: 12.5px; }
-@media (max-width: 860px) { .rnode .rn-gl, .rnode:not(.center) .rn-pair { font-size: 11.5px; } }
+@media (max-width: 1100px) { .rnode .rn-gl, .rnode:not(.center) .rn-pair { font-size: 11.5px; } }
 :is([data-theme="light"], [data-theme="autobahn"], [data-theme="swiss"]) .rmap { background: var(--navy); border-color: color-mix(in srgb, var(--text) 18%, var(--bg)); }
 :is([data-theme="light"], [data-theme="autobahn"], [data-theme="swiss"]) .rmap-lines line { stroke: color-mix(in srgb, var(--text) 30%, var(--bg)); }
 :is([data-theme="light"], [data-theme="autobahn"], [data-theme="swiss"]) .rmap-lines line.figurative { stroke: color-mix(in srgb, var(--ice) 60%, var(--bg)); }
@@ -2059,7 +2052,7 @@ body.pack-loading .main { opacity: 0.55; transition: opacity 0.15s; }
 .rnode:not(.center) { max-width: 34%; white-space: normal; text-align: center; }
 .rnode:not(.center) .rn-de { white-space: nowrap; }
 .rnode .rn-gl { white-space: normal; line-height: 1.25; text-wrap: balance; }
-@media (max-width: 860px) {
+@media (max-width: 1100px) {
   .rnode.center { max-width: 42%; }
   .rnode:not(.center) { max-width: 36%; }
 }
@@ -2084,7 +2077,7 @@ body.pack-loading .main { opacity: 0.55; transition: opacity 0.15s; }
 [data-theme="autobahn"] .rnode .rn-gl, [data-theme="autobahn"] .rnode:not(.center) .rn-pair { font-size: 15px; }
 [data-theme="autobahn"] .rnode.center .rn-de { font-size: 38px; }
 [data-theme="autobahn"] .rnode.center .rn-ru { font-size: 16px; }
-@media (max-width: 860px) {
+@media (max-width: 1100px) {
   .rmap { height: 420px; }
   .rnode { font-size: 16px; padding: 6px 9px; }
   .rnode .rn-gl, .rnode:not(.center) .rn-pair { font-size: 13px; max-width: 10.5em; }
@@ -2117,7 +2110,7 @@ body.pack-loading .main { opacity: 0.55; transition: opacity 0.15s; }
 [data-theme="holo"] .rnode { padding: 11px 14px; }
 [data-theme="holo"] .rnode .rn-gl, [data-theme="holo"] .rnode:not(.center) .rn-pair { margin-top: 5px; }
 [data-theme="holo"] .rnode.center { padding: 18px 26px; }
-@media (max-width: 860px) {
+@media (max-width: 1100px) {
   [data-theme="holo"] .rnode { padding: 8px 10px; }
   [data-theme="holo"] .rnode .rn-gl, [data-theme="holo"] .rnode:not(.center) .rn-pair { margin-top: 4px; }
   [data-theme="holo"] .rnode.center { padding: 12px 15px; }
@@ -2138,7 +2131,7 @@ body.pack-loading .main { opacity: 0.55; transition: opacity 0.15s; }
 }
 /* Brand mark (eye): never shrinks in a tight header; thicker line at small sizes (18px on phones) */
 .brand svg { flex: none; }
-@media (max-width: 860px) { .brand .brand-mark { stroke-width: 1.8; } }
+@media (max-width: 1100px) { .brand .brand-mark { stroke-width: 1.8; } }
 /* Brand mark: a soft glow in its own colour (subtle; weaker on light themes) */
 .brand svg { filter: drop-shadow(0 0 8px color-mix(in srgb, currentColor 34%, transparent)); }
 :is([data-theme="light"], [data-theme="autobahn"], [data-theme="swiss"]) .brand svg { filter: drop-shadow(0 0 7px color-mix(in srgb, currentColor 22%, transparent)); }
@@ -2162,7 +2155,7 @@ body.pack-loading .main { opacity: 0.55; transition: opacity 0.15s; }
 .topbar { height: calc(var(--topbar-h) + var(--safe-t)); padding-top: var(--safe-t); }
 .sidebar { top: calc(var(--topbar-h) + var(--safe-t)); height: calc(100vh - var(--topbar-h) - var(--safe-t)); }
 .side-toggle { top: calc(var(--topbar-h) + var(--safe-t) + 4px); }
-@media (max-width: 860px) {
+@media (max-width: 1100px) {
   .topbar { padding-left: max(4px, var(--safe-l)); padding-right: max(8px, var(--safe-r)); }
   .main { padding-left: max(16px, var(--safe-l)); padding-right: max(16px, var(--safe-r)); }
   .bottomnav { padding-left: var(--safe-l); padding-right: var(--safe-r); }
@@ -2193,16 +2186,19 @@ body.pack-loading .main { opacity: 0.55; transition: opacity 0.15s; }
   .basics-toggle { min-height: 40px; }
   .basics-toggle input { width: 18px !important; height: 18px !important; }
 }
-/* "Hide basics": a quiet 1px square instead of the browser's grey box; filled with ice when on. */
-.basics-toggle input {
+/* "Hide basics": a quiet 1px circle (in every theme) instead of the browser's grey box; filled with ice when on. */
+/* input[type] keeps these above theme-wide checkbox styles (Holo restyles every checkbox as a rounded square). */
+.basics-toggle input[type="checkbox"] {
   appearance: none; -webkit-appearance: none;
-  width: 14px; height: 14px; margin: 0; flex: none; cursor: pointer;
-  background: transparent; border: 1px solid var(--line-2); border-radius: var(--radius);
-  transition: border-color .15s, background-color .15s, box-shadow .15s;
+  display: inline-block; width: 14px; height: 14px; margin: 0; flex: none; cursor: pointer;
+  background: transparent; border: 1px solid var(--line-2); border-radius: 50%; box-shadow: none;
+  transition: border-color .15s, background .15s;
 }
-.basics-toggle:hover input { border-color: var(--line-ice); }
-.basics-toggle input:checked { border-color: var(--ice); background: var(--ice); box-shadow: inset 0 0 0 3px var(--bg); }
-.basics-toggle input:focus-visible { outline: 1px solid var(--ice); outline-offset: 2px; }
+.basics-toggle:hover input[type="checkbox"], .basics-toggle input[type="checkbox"]:hover { border-color: var(--line-ice); background: transparent; }
+.basics-toggle input[type="checkbox"]:checked,
+.basics-toggle:hover input[type="checkbox"]:checked { border-color: var(--ice); background: radial-gradient(circle, var(--ice) 0 3px, transparent 3.5px); box-shadow: none; }
+.basics-toggle input[type="checkbox"]:checked::after { content: none; }
+.basics-toggle input[type="checkbox"]:focus-visible { outline: 1px solid var(--ice); outline-offset: 2px; }
 .basics-toggle:hover { color: var(--text) !important; }
 @media (hover: none) and (pointer: coarse) and (max-width: 640px) {
   .notice .notice-close { top: 2px; right: 2px; margin: 0; }
@@ -2224,17 +2220,12 @@ body.pack-loading .main { opacity: 0.55; transition: opacity 0.15s; }
     radial-gradient(40% 40% at 60% 60%, rgba(255, 92, 170, 0.16), transparent 70%);
 }
 
-/* Tablets in portrait (641–860 px: phone layout on a big screen): headwords at tablet size, not phone size */
-@media (min-width: 641px) and (max-width: 860px) {
+/* Tablets and zoomed-in desktops (641–1100 px: phone layout on a big screen): headwords at tablet size, not phone size */
+@media (min-width: 641px) and (max-width: 1100px) {
   .hw { font-size: 64px; }
   .hw.long { font-size: 50px; }
   .hw.xlong { font-size: 36px; }
   .hw.chunk { font-size: 34px; }
-}
-/* Small tablets in landscape / large tablets in portrait (861–1100 px): a narrower sidebar leaves the page room */
-@media (min-width: 861px) and (max-width: 1100px) {
-  :root { --sidebar-w: 264px; }
-  .main { padding: 36px 28px 96px; }
 }
 /* Touch screens have no hover: arrows that slide on hover must not stay shifted after a tap */
 @media (hover: none) {
@@ -2278,7 +2269,7 @@ body.pack-loading .main { opacity: 0.55; transition: opacity 0.15s; }
 .top-right > .lang-btn .lang-pair { line-height: 1; }
 /* Magnifier: lens sits at (11,11) with the handle trailing bottom-right, so it reads up-left; nudge to the optical center */
 .top-right > .search-btn svg { transform: translate(0.5px, 0.5px); }
-@media (max-width: 860px) { .top-right > .lang-btn { width: 40px; padding: 0; } }
+@media (max-width: 1100px) { .top-right > .lang-btn { width: 40px; padding: 0; } }
 .cmd-scrim {
   position: fixed; inset: 0; z-index: 950;
   background: rgba(4, 6, 10, 0.76); backdrop-filter: blur(4px);
