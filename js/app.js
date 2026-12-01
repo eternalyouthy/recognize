@@ -830,7 +830,7 @@
   }
 
   /* Start page (logo): "Before You Start" article on the left, language pair + notes/updates panel on the right.
-   * On phones the panel comes first (it is what you need when you tap the logo), the article follows. */
+   * On phones (CSS order): article + buttons, Good to know, Languages, then Latest updates at the very bottom. */
   function startNotes(lang) {
     var n = (GT.START_NOTES || {})[lang];
     if (!n) return '';
@@ -917,8 +917,9 @@
       '<h1 class="about-title">' + esc(about.title) + '</h1><div class="about-body" id="bysBody">' + about.body + '</div>' +
       '<div class="bys-controls" lang="en"><button class="bys-wide bys-toggle" type="button" data-act="bys-toggle" aria-controls="bysBody" aria-expanded="' + expanded + '">' +
       (expanded ? 'Show Less ↑' : 'Read More ↓') + '</button></div>' +
-      startCTA() + authorLinks('article-author') + startNews(lang) + '</article>';
-    page('<div class="start-grid">' + panel + article + '</div>', 'start');
+      startCTA() + authorLinks('article-author') + '</article>';
+    /* Latest updates sit under the article on wide screens; on phones (CSS) they drop to the very bottom, after Good to know. */
+    page('<div class="start-grid">' + panel + '<div class="start-main">' + article + startNews(lang) + '</div></div>', 'start');
     if (restoreFocus) $('.about-languages [aria-current="page"]', mainEl).focus({ preventScroll: true });
   }
 

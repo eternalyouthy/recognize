@@ -124,6 +124,7 @@
   }, {
     'words.everyday': { scenario: 'a chat with a neighbour on the stairs about the past week and plans. You are the neighbour.' },
     'words.health': { scenario: 'an appointment with a GP (Hausarzt). You are the doctor; I am the patient with symptoms and need a sick note for work.' },
+    'words.body': { scenario: 'a chat with a friend who has felt unwell all week. You are the friend: ask me about my symptoms, sleep, diet and stress, and give advice.' },
     'words.work': { scenario: 'a job interview at a German IT security company. You are the team lead.' },
     'it.b2_beruf': { scenario: 'a career consultation. You are the coach; I talk about my path, growing in cybersecurity and a possible salary negotiation.' },
     'it.workcomm': { scenario: 'a daily stand-up and then agreeing tasks and deadlines with a colleague from another department. You are the colleague and scrum master.' },

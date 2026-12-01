@@ -92,6 +92,16 @@
     var p = target(), it = p.byId[id];
     if (it) addMember(p, it, tab, topic);
   };
+  /* Moves a card from one topic to another of the same tab (topic splits). Id and progress stay the same. */
+  GT.moveMember = function (id, tab, from, to) {
+    var p = target(), it = p.byId[id], key = tab + '.' + from;
+    if (!it || !it.memberOf || !it.memberOf[key]) return;
+    delete it.memberOf[key];
+    var list = p.members[key] || [], i = list.indexOf(it);
+    if (i >= 0) list.splice(i, 1);
+    if (it.tab === tab && it.topic === from) it.topic = to;
+    addMember(p, it, tab, to);
+  };
   GT.inTopic = function (it, tab, topic) { return !!(it && it.memberOf && it.memberOf[tab + '.' + topic]); };
   GT.inTab = function (it, tab) { return !!(it && it.tabs && it.tabs[tab]); };
 

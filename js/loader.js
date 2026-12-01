@@ -31,14 +31,27 @@
         }
         function done() { if (--left === 0) finish(); }
         if (!left) return finish();
-        files.forEach(function (src) {
+        /* Deployed site: one bundle per pack (tools/build-bundles.cjs adds GT_BUNDLES to the deployed manifest).
+         * The source folder has no bundles, so it always loads the individual files below. A bundle that fails
+         * to load (offline, missing) executes nothing, so the individual files are a safe fallback. */
+        var hash = (self.GT_BUNDLES || {})[lang];
+        if (hash) {
+          var b = document.createElement('script');
+          b.src = 'bundles/' + lang + '.js?v=' + hash;
+          b.onload = finish;
+          b.onerror = function () { b.remove(); loadFiles(); };
+          document.body.appendChild(b);
+          return;
+        }
+        loadFiles();
+        function loadFiles() { files.forEach(function (src) {
           var s = document.createElement('script');
           s.src = src;
           s.async = false;   // keep execution order
           s.onload = done;
           s.onerror = function () { pack.loadErrors.push(src); GT.loadErrors.push(src); done(); };
           document.body.appendChild(s);
-        });
+        }); }
       });
     });
     return pack.loading;

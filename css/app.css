@@ -1157,10 +1157,10 @@ body.pack-loading .main { opacity: 0.55; transition: opacity 0.15s; }
   font-size: 0.9em; line-height: 1; pointer-events: none; font-family: var(--font-body);
 }
 
-/* ---------- start page (logo): article left, language pair + sections right; panel first on phones ---------- */
+/* ---------- start page (logo): article left, language pair + sections right; on phones: article, Good to know, Languages, Latest updates ---------- */
 .page.start { max-width: 1240px; }
 .start-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); grid-template-areas: 'article panel'; gap: 56px; align-items: start; }
-.start-grid > .about-article { grid-area: article; }
+.start-grid > .start-main { grid-area: article; min-width: 0; }
 .start-panel { grid-area: panel; display: grid; gap: 16px; }
 .start-box { border: 1px solid var(--line-2); padding: 20px 22px; background: color-mix(in srgb, var(--bg) 80%, transparent); }
 .start-box > .label { display: block; margin-bottom: 4px; }
@@ -1240,8 +1240,13 @@ body.pack-loading .main { opacity: 0.55; transition: opacity 0.15s; }
 .bys-author { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 16px; }
 .bys-author .btn { flex: 1 1 0; min-width: 0; padding-inline: 12px; justify-content: center; text-align: center; }
 @media (max-width: 1000px) {
-  .start-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'article' 'panel'; gap: 28px; }
-  .start-panel { position: static; }
+  /* phones/tablets: article + buttons, then Good to know, then Languages, Latest updates at the very bottom */
+  .start-grid { display: flex; flex-direction: column; gap: 28px; }
+  .start-main, .start-panel { display: contents; }
+  .start-grid .about-article { order: 1; }
+  .start-grid .start-box { order: 3; }
+  .start-grid .start-notes { order: 2; }   /* also a .start-box: must come after the rule above */
+  .start-grid .news-board { order: 4; margin-top: 0; }
   .about-article { scroll-margin-top: calc(var(--topbar-h, 60px) + 12px); }
   .about-article .page-head { margin-bottom: 20px; }
   .bys-author { justify-content: center; flex-wrap: nowrap; gap: 8px; }
