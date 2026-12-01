@@ -639,9 +639,7 @@
     p = p || location.hash.replace(/^#\/?/, '').split('?')[0].split('/').filter(Boolean).map(safeDecode);
     var group = navGroupFor(active, p);
     userBtn.classList.toggle('active', group === 'user');
-    // Review tab: a quiet due-count badge (the top-bar DUE TODAY chip stays removed).
-    var dueN = ready && GT.items ? dueCountAll('all', S.settings.reviewDirection || 'both') : 0;
-    function badge(g) { return g.id === 'review' && dueN ? '<span class="nav-badge" aria-label="' + dueN + ' due">' + (dueN > 99 ? '99+' : dueN) + '</span>' : ''; }
+    // No due-count badge on the Review tab (top bar or phone bottom bar): it only distracts.
     if (active === 'user') userBtn.setAttribute('aria-current', 'page'); else userBtn.removeAttribute('aria-current');
     var brand = $('.brand');
     if (group === 'start') brand.setAttribute('aria-current', 'page'); else brand.removeAttribute('aria-current');
@@ -658,10 +656,10 @@
             return '<a class="tab-menu-item' + (isNavItemActive(sub, active, p) ? ' active' : '') + '" href="' + sub.href + '" role="menuitem"' + st + '>' + esc(sub.label) + '</a>';
           }).join('') + '</div></div>';
       }
-      return '<a class="tab' + actCls + '" href="' + g.href + '"><span class="num">' + pad2(i + 1) + '</span>' + esc(g.label) + badge(g) + '</a>';
+      return '<a class="tab' + actCls + '" href="' + g.href + '"><span class="num">' + pad2(i + 1) + '</span>' + esc(g.label) + '</a>';
     }).join('');
     $('#bottomnav').innerHTML = NAV.map(function (g) {
-      return '<a class="bnav' + (g.id === group ? ' active' : '') + '" href="' + g.href + '">' + icon(g.icon) + '<span>' + esc(g.short) + '</span></a>';   // phone bottom bar: no due badge (Review tab on top keeps it)
+      return '<a class="bnav' + (g.id === group ? ' active' : '') + '" href="' + g.href + '">' + icon(g.icon) + '<span>' + esc(g.short) + '</span></a>';
     }).join('');
     renderBrand();
   }

@@ -2618,7 +2618,6 @@ a.ff-side:hover .ff-word { color: var(--ice); }
 .page-head > h1:first-child { margin-top: 0; }
 
 /* Review tab: due-count badge (top tab + bottom nav) */
-.nav-badge { display: inline-block; min-width: 18px; margin-left: 6px; padding: 1px 5px; border: 1px solid var(--line-ice); color: var(--ice); font-family: var(--font-mono); font-size: 10px; line-height: 14px; letter-spacing: 0; text-align: center; vertical-align: 1px; }
 /* Cross-language hub tabs: an even grid sized by the space it gets (zoom, tablets, phones) —
    one row of 6 when the labels fit, else 3 × 2, else 2 × 3; never a ragged 5 + 1 */
 .cmp-tabs-wrap { container-type: inline-size; margin-bottom: 24px; }
