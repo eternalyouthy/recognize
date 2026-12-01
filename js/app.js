@@ -3393,6 +3393,14 @@
     }).observe(mainEl);
   }
   window.addEventListener('resize', fitEyebrows);
+  // Zooming / resizing crosses the phone breakpoint: without this the off-screen sidebar and sheet
+  // replay their slide transitions as ghost panels. Kill transitions until resizing settles.
+  var resizeQuietT = 0;
+  window.addEventListener('resize', function () {
+    document.documentElement.classList.add('resizing');
+    clearTimeout(resizeQuietT);
+    resizeQuietT = setTimeout(function () { document.documentElement.classList.remove('resizing'); }, 250);
+  });
   window.addEventListener('resize', function () {
     document.querySelectorAll('.mtag-wrap.open').forEach(positionTooltip);
     fitRootMaps();

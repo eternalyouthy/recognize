@@ -1505,7 +1505,8 @@ body.pack-loading .main { opacity: 0.55; transition: opacity 0.15s; }
    text on accent = --ink, primary text = --text, popovers/sheets = --overlay.
    ===================================================================== */
 
-.theme-switching *, .theme-switching *::before, .theme-switching *::after { transition: none !important; }
+.theme-switching *, .theme-switching *::before, .theme-switching *::after,
+.resizing *, .resizing *::before, .resizing *::after { transition: none !important; }
 
 /* settings: theme pickers */
 .theme-pick { display: flex; align-items: center; gap: 10px; flex: 0 1 210px; min-width: 0; }
