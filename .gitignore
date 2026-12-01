@@ -5,3 +5,4 @@ deploy.cmd
 /\!WORTS/
 /HANDOFF*.md
 !/HANDOFF_SPANISH (future).md
+bundles/

@@ -2620,3 +2620,14 @@ a.ff-side:hover .ff-word { color: var(--ice); }
 .theme-switching .brand-pupil { transition: transform .32s cubic-bezier(.4, 0, .2, 1) !important; }
 [data-mode="light"] .brand-pupil { transform: translateX(-10px); }
 @media (prefers-reduced-motion: reduce) { .brand-pupil, .theme-switching .brand-pupil { transition: none !important; } }
+
+/* Start page: daily goal under the Start button */
+.day-goal { margin-top: 12px; padding: 12px 16px 14px; border: 1px solid var(--line-2); }
+.day-goal-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 14px; }
+.day-goal-row .label { margin: 0; }
+.day-goal-stats { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; color: var(--muted); }
+.day-goal-new.met { color: var(--ice); }
+.day-goal-sep { color: var(--dim); }
+.about-article .day-goal-due { color: var(--ice); text-decoration: none; }
+.about-article .day-goal-due:hover { text-decoration: underline; }
+.day-goal .track-lg { margin-top: 10px; }

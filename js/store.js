@@ -15,6 +15,7 @@
   var DAY = 86400000;
   var DEFAULT_SETTINGS = {
     newPerSession: 10,
+    dailyGoal: 10,             // new cards per day shown on the start page; 0 = off
     typing: false,
     showRu: true,
     reviewModes: 'mix',        // 'mix' | 'meaning' | 'cloze' (for #prod cards)
@@ -321,6 +322,10 @@
     if (src.newPerSession != null) {
       var nps = Math.round(Number(src.newPerSession));
       if (Number.isFinite(nps)) out.newPerSession = Math.max(1, Math.min(50, nps));
+    }
+    if (src.dailyGoal != null) {
+      var dg = Math.round(Number(src.dailyGoal));
+      if (Number.isFinite(dg)) out.dailyGoal = Math.max(0, Math.min(100, dg));
     }
     ['typing', 'showRu', 'showMediumWhy', 'hideSidePractice', 'hidePracticeReminder', 'hideBasics'].forEach(function (k) {
       if (typeof src[k] === 'boolean') out[k] = src[k];
