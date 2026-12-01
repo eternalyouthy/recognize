@@ -661,7 +661,7 @@
       return '<a class="tab' + actCls + '" href="' + g.href + '"><span class="num">' + pad2(i + 1) + '</span>' + esc(g.label) + badge(g) + '</a>';
     }).join('');
     $('#bottomnav').innerHTML = NAV.map(function (g) {
-      return '<a class="bnav' + (g.id === group ? ' active' : '') + '" href="' + g.href + '">' + icon(g.icon) + '<span>' + esc(g.short) + '</span>' + badge(g) + '</a>';
+      return '<a class="bnav' + (g.id === group ? ' active' : '') + '" href="' + g.href + '">' + icon(g.icon) + '<span>' + esc(g.short) + '</span></a>';   // phone bottom bar: no due badge (Review tab on top keeps it)
     }).join('');
     renderBrand();
   }

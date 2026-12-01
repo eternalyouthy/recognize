@@ -32,6 +32,17 @@
       ],
       "port": 8785,
       "autoPort": false
+    },
+    {
+      "name": "wortschatz-4",
+      "runtimeExecutable": "C:\\Users\\rando\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8795"
+      ],
+      "port": 8795,
+      "autoPort": false
     }
   ]
 }

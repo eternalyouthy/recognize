@@ -962,7 +962,7 @@ input[type="number"] { width: 90px; }
 .bys-labels {
   container-type: inline-size;
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  width: min(100%, 480px); align-items: end;
+  width: min(100%, 480px); align-items: end; margin-inline: auto;
 }
 .bys-labels .bys-label {
   display: block; padding: 0 4px; text-align: center; text-wrap: balance;
@@ -980,7 +980,9 @@ input[type="number"] { width: 90px; }
   .bys-labels .bys-label { font-size: 10px; letter-spacing: 0.06em; }
 }
 .bys-labels .bys-label.active { color: var(--ice); }
-.bys-head .about-languages { margin-top: 10px; }
+.bys-head .about-languages { margin-top: 10px; margin-inline: auto; }
+/* Head of the article is centred (labels, language tabs, title); the paragraphs stay left-aligned. */
+.about-article .about-title { text-align: center; text-wrap: balance; margin-bottom: 22px; }
 .about-languages .seg-tab {
   display: grid; place-items: center; min-height: 50px; padding: 10px 8px;
   font-size: 13px; letter-spacing: 0.06em; text-transform: none; text-decoration: none;
@@ -2612,7 +2614,6 @@ a.ff-side:hover .ff-word { color: var(--ice); }
 
 /* Review tab: due-count badge (top tab + bottom nav) */
 .nav-badge { display: inline-block; min-width: 18px; margin-left: 6px; padding: 1px 5px; border: 1px solid var(--line-ice); color: var(--ice); font-family: var(--font-mono); font-size: 10px; line-height: 14px; letter-spacing: 0; text-align: center; vertical-align: 1px; }
-.bnav .nav-badge { position: absolute; top: 6px; left: calc(50% + 8px); margin: 0; background: var(--bg); }
 /* Cross-language hub tabs: an even grid sized by the space it gets (zoom, tablets, phones) —
    one row of 6 when the labels fit, else 3 × 2, else 2 × 3; never a ragged 5 + 1 */
 .cmp-tabs-wrap { container-type: inline-size; margin-bottom: 24px; }
