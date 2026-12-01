@@ -319,7 +319,7 @@
         de: 'Deutsch und Russisch zeigen die Rolle eines Wortes mit der Endung (dem Fall), Englisch mit Wortstellung und Präpositionen. Die Tabelle ordnet das einander zu. Die Entsprechung ist grob — am nützlichsten ist, wo sie sich unterscheiden.' }) + '</p></header>';
     var wf = GT.whichForm.active();
     h += (GT.compare && GT.compare.hubTabsHTML ? GT.compare.hubTabsHTML('cases') : '');
-    h += '<div class="actions-row actions-fill">' + (wf ? '<a class="btn" href="#/' + wf.route + '">Guide · ' + esc(wf.label) + '</a><a class="btn primary" href="#/' + wf.route + '/play">Play · ' + esc(wf.game.title) + '</a>' : '') + '</div>';
+    h += '<div class="actions-row actions-fill actions-low">' + (wf ? '<a class="btn primary" href="#/' + wf.route + '/play">Play · ' + esc(wf.game.title) + '</a><a class="btn" href="#/' + wf.route + '">Guide · ' + esc(wf.label) + '</a>' : '') + '</div>';
     h += GT.whichForm.sectionTitle(T({ ru: 'Карта падежей', en: 'Case map', de: 'Fälle im Überblick' }), 'map') +
       '<div class="table-wrap"><table><thead><tr>' + o.map(function (l) { return '<th>' + LN[l] + '</th>'; }).join('') + '</tr></thead><tbody>' +
       MAP.map(function (r) {
