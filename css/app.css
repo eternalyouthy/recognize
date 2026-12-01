@@ -1168,7 +1168,9 @@ body.pack-loading .main { opacity: 0.55; transition: opacity 0.15s; }
 
 /* ---------- start page (logo): article left, language pair + sections right; on phones: article, Good to know, Languages, Latest updates ---------- */
 .page.start { max-width: 1240px; }
-.start-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); grid-template-areas: 'article panel'; gap: 56px; align-items: start; }
+/* --start-col: one width for the article, its buttons and the Latest updates board (and, on phones, every block) */
+.start-grid { --start-col: 760px; display: grid; grid-template-columns: minmax(0, var(--start-col)) minmax(300px, 380px); grid-template-areas: 'article panel'; justify-content: center; gap: 56px; align-items: start; }
+.start-grid .about-article { max-width: none; }
 .start-grid > .start-main { grid-area: article; min-width: 0; }
 .start-panel { grid-area: panel; display: grid; gap: 16px; }
 .start-box { border: 1px solid var(--line-2); padding: 20px 22px; background: color-mix(in srgb, var(--bg) 80%, transparent); }
@@ -1256,6 +1258,7 @@ body.pack-loading .main { opacity: 0.55; transition: opacity 0.15s; }
   .start-grid .start-box { order: 3; }
   .start-grid .start-notes { order: 2; }   /* also a .start-box: must come after the rule above */
   .start-grid .news-board { order: 4; margin-top: 0; }
+  .start-grid :is(.about-article, .start-box, .news-board) { box-sizing: border-box; width: 100%; max-width: var(--start-col); margin-inline: auto; }
   .about-article { scroll-margin-top: calc(var(--topbar-h, 60px) + 12px); }
   .about-article .page-head { margin-bottom: 20px; }
   .bys-author { justify-content: center; flex-wrap: nowrap; gap: 8px; }
