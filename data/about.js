@@ -132,12 +132,19 @@ GT.START_NOTES = {
     ],
     newsTitle: 'Последние обновления',
     news: [
+      { date: '01.12.2026', items: [
+        { h: 'Новая главная', p: 'Статья сворачивается до трёх абзацев, под ней большие кнопки Read More и Start: Start сразу открывает первую тему, где ещё есть новые слова. Последние обновления переехали под кнопки, в отдельное окно со стикерами.' },
+        { h: 'Review', p: 'В меню появилась вкладка Review со счётчиком карточек, которые пора повторить. Кнопки во время заучивания теперь закреплены внизу экрана.' },
+        { h: 'Светлая и тёмная тема одним кликом', p: 'Нажми на глаз в логотипе: он переключает светлую и тёмную тему и запоминает, какую тему ты выбирал в каждой группе.' },
+        { h: 'Мелочи', p: 'В Which form? и Cases кнопки на всю ширину, Play идёт первой. Вкладки хаба сравнения выстраиваются ровной сеткой на любом экране. Синхронизацию через облако и папку убрали: прогресс переносится ключом.' }
+      ] },
       { date: '29.11.2026', items: [
         { h: 'Поиск', p: 'Глобальный поиск по Ctrl+K (или кнопке в шапке): слова, корни, грамматика, выражения и Professional сразу во всех трёх языках.' },
         { h: 'Сравнение языков', p: 'В меню Language появился пятый пункт — кросс-языковой хаб: времена и вид, падежи, приставки, параллельные семьи корней и ложные друзья переводчика для немецкого, английского и русского.' },
         { h: 'Чтение и аудио', p: 'Тексты для чтения по темам и режим «аудио без рук» для shadowing: карточки проигрываются подряд, можно слушать целый раздел. В Practice появились тренировки сложных слов, закладок и отдельных правил грамматики.' },
         { h: 'Семь новых тем', p: 'Glut, Ton Nacht, Nachtzug и OLED (тёмные), Honig, Beton и Lavendel (светлые). Всего тем теперь тринадцать.' },
-        { h: 'Интерфейс и исправления', p: 'Компактные плитки и сворачиваемые списки в Expressions, кнопки «Назад/Вперёд» между семьями корней, плавная панель AI-промпта. Починили игры на ударения и управление, а ключ прогресса теперь переносит и заметки с закладками.' }
+        { h: 'Интерфейс и исправления', p: 'Компактные плитки и сворачиваемые списки в Expressions, кнопки «Назад/Вперёд» между семьями корней, плавная панель AI-промпта. Починили игры на ударения и управление, а ключ прогресса теперь переносит и заметки с закладками.' },
+        { h: 'Хаб сравнения языков', p: 'Вместо двух подписей над заголовком теперь одна короткая строка навигации, заголовки страниц выровнены.' }
       ] },
       { date: '28.11.2026', items: [
         { h: 'Новые корни', p: 'В Roots добавили melden и ещё 14 немецких, 10 английских и 8 русских семей корней.' },
@@ -184,12 +191,19 @@ GT.START_NOTES = {
     ],
     newsTitle: 'Latest updates',
     news: [
+      { date: '1 Dec 2026', items: [
+        { h: 'New start page', p: 'The article folds to three paragraphs, with big Read More and Start buttons under it: Start opens the first topic that still has new words. Latest updates moved under the buttons, into their own window of sticky notes.' },
+        { h: 'Review', p: 'The menu has a Review tab with a badge counting the cards due. While learning, the action buttons now stay pinned to the bottom of the screen.' },
+        { h: 'Light or dark in one click', p: 'Click the eye in the logo: it switches between light and dark themes and remembers the last theme you picked in each group.' },
+        { h: 'Small things', p: 'Which form? and Cases have full-width buttons, with Play first. The compare-hub tabs line up in an even grid on any screen. Cloud and folder sync are gone: progress moves with the key.' }
+      ] },
       { date: '29 Nov 2026', items: [
         { h: 'Search', p: 'Global search with Ctrl+K (or the button in the header): words, roots, grammar, expressions and Professional, across all three languages at once.' },
         { h: 'Compare languages', p: 'The Language menu has a fifth item, a cross-language hub: tenses and aspect, cases, prefixes, parallel root families and false friends for German, English and Russian.' },
         { h: 'Reading and audio', p: 'Reading passages per topic and a hands-free audio mode for shadowing: cards play one after another, and you can listen to a whole section. Practice can now drill difficult words, bookmarks and single grammar rules.' },
         { h: 'Seven new themes', p: 'Glut, Ton Nacht, Nachtzug and OLED (dark), Honig, Beton and Lavendel (light). Thirteen themes in total now.' },
-        { h: 'Interface and fixes', p: 'Compact tiles and folding lists in Expressions, Previous/Next between root families, a sliding AI prompt panel. Fixed the stress and government games, and the progress key now carries notes and bookmarks too.' }
+        { h: 'Interface and fixes', p: 'Compact tiles and folding lists in Expressions, Previous/Next between root families, a sliding AI prompt panel. Fixed the stress and government games, and the progress key now carries notes and bookmarks too.' },
+        { h: 'Compare hub', p: 'One short navigation line instead of two labels above the title; page titles line up neatly.' }
       ] },
       { date: '28 Nov 2026', items: [
         { h: 'New roots', p: 'Roots gained melden plus 14 German, 10 English and 8 Russian root families.' },
@@ -236,12 +250,19 @@ GT.START_NOTES = {
     ],
     newsTitle: 'Letzte Updates',
     news: [
+      { date: '01.12.2026', items: [
+        { h: 'Neue Startseite', p: 'Der Artikel ist auf drei Absätze eingeklappt, darunter große Read-More- und Start-Buttons: Start öffnet das erste Thema, in dem es noch neue Wörter gibt. Die letzten Updates stehen jetzt unter den Buttons, in einem eigenen Fenster mit Notizzetteln.' },
+        { h: 'Review', p: 'Im Menü gibt es einen Review-Tab mit einem Zähler für fällige Karten. Beim Lernen bleiben die Buttons jetzt unten am Bildschirm fixiert.' },
+        { h: 'Hell oder dunkel mit einem Klick', p: 'Klicken Sie auf das Auge im Logo: Es wechselt zwischen hellen und dunklen Themes und merkt sich das zuletzt gewählte Theme jeder Gruppe.' },
+        { h: 'Kleinigkeiten', p: 'In Which form? und Cases gehen die Buttons über die volle Breite, Play steht vorn. Die Tabs im Vergleichs-Hub bilden auf jedem Bildschirm ein gleichmäßiges Raster. Die Synchronisierung über Cloud und Ordner ist entfallen: Der Fortschritt wandert mit dem Schlüssel.' }
+      ] },
       { date: '29.11.2026', items: [
         { h: 'Suche', p: 'Globale Suche mit Strg+K (oder über den Button oben): Wörter, Wortfamilien, Grammatik, Redewendungen und Professional, in allen drei Sprachen gleichzeitig.' },
         { h: 'Sprachen vergleichen', p: 'Im Language-Menü gibt es einen fünften Punkt, einen sprachübergreifenden Hub: Zeiten und Aspekt, Fälle, Präfixe, parallele Wortfamilien und falsche Freunde für Deutsch, Englisch und Russisch.' },
         { h: 'Lesen und Audio', p: 'Lesetexte zu den Themen und ein Audio-Modus zum Nachsprechen (Shadowing): Die Karten laufen nacheinander ab, auch ein ganzer Bereich lässt sich anhören. In Practice können Sie jetzt schwierige Wörter, Lesezeichen und einzelne Grammatikregeln üben.' },
         { h: 'Sieben neue Designs', p: 'Glut, Ton Nacht, Nachtzug und OLED (dunkel), Honig, Beton und Lavendel (hell). Insgesamt gibt es jetzt dreizehn Designs.' },
-        { h: 'Oberfläche und Korrekturen', p: 'Kompakte Kacheln und aufklappbare Listen in Expressions, Zurück/Weiter zwischen Wortfamilien, ein gleitendes KI-Prompt-Panel. Die Spiele zu Betonung und Rektion wurden repariert, und der Fortschrittsschlüssel überträgt jetzt auch Notizen und Lesezeichen.' }
+        { h: 'Oberfläche und Korrekturen', p: 'Kompakte Kacheln und aufklappbare Listen in Expressions, Zurück/Weiter zwischen Wortfamilien, ein gleitendes KI-Prompt-Panel. Die Spiele zu Betonung und Rektion wurden repariert, und der Fortschrittsschlüssel überträgt jetzt auch Notizen und Lesezeichen.' },
+        { h: 'Vergleichs-Hub', p: 'Eine kurze Navigationszeile statt zwei Beschriftungen über dem Titel; die Seitentitel sind sauber ausgerichtet.' }
       ] },
       { date: '28.11.2026', items: [
         { h: 'Neue Wortfamilien', p: 'Unter Roots gibt es jetzt melden sowie 14 deutsche, 10 englische und 8 russische Wortfamilien mehr.' },

@@ -834,23 +834,38 @@
   function startNotes(lang) {
     var n = (GT.START_NOTES || {})[lang];
     if (!n) return '';
-    function box(title, list) {
-      return '<div class="start-box start-notes" lang="' + lang + '"><span class="label ice">' + esc(title) + '</span><ul class="note-list">' +
-        list.map(function (x) { return '<li><b>' + esc(x.h) + '</b><span>' + esc(x.p) + '</span></li>'; }).join('') + '</ul></div>';
-    }
-    function items(list) {
-      return '<ul class="note-list">' + list.map(function (x) { return '<li><b>' + esc(x.h) + '</b><span>' + esc(x.p) + '</span></li>'; }).join('') + '</ul>';
-    }
-    // Updates grouped by date: newest group open, older ones fold (plain { h, p } entries still work).
-    var groups = (n.news || []).some(function (g) { return g.items; }) ? n.news : [{ date: '', items: n.news || [] }];
-    var news = '<div class="start-box start-notes start-news" lang="' + lang + '"><span class="label ice">' + esc(n.newsTitle) + '</span>' +
-      groups.map(function (g, i) {
-        return '<details class="news-group"' + (i === 0 ? ' open' : '') + '><summary><span class="news-date">' + esc(g.date) + '</span>' +
-          '<span class="news-chev" aria-hidden="true">' + icon('chev') + '</span></summary>' + items(g.items) + '</details>';
-      }).join('') + '</div>';
-    return box(n.goodTitle, n.good) + news;
+    return '<div class="start-box start-notes" lang="' + lang + '"><span class="label ice">' + esc(n.goodTitle) + '</span><ul class="note-list">' +
+      n.good.map(function (x) { return '<li><b>' + esc(x.h) + '</b><span>' + esc(x.p) + '</span></li>'; }).join('') + '</ul></div>';
   }
-  /* Author links: under the article on desktop, after Latest updates on phones (CSS shows one copy). */
+  /* Latest updates under the author links: a fixed-height window that scrolls inside itself, sticky notes two per row.
+   * A day with more than 3 items is split evenly into several notes ("· 1/2"), so no note gets bulky.
+   * Plain { h, p } entries still work. The heading is interface text, so it is always English. */
+  function startNews(lang) {
+    var n = (GT.START_NOTES || {})[lang];
+    if (!n || !n.news || !n.news.length) return '';
+    var groups = n.news.some(function (g) { return g.items; }) ? n.news : [{ date: '', items: n.news }];
+    var notes = [], days = [];
+    groups.forEach(function (g) {   // two batches on the same date become one day
+      var last = days[days.length - 1];
+      if (last && g.date && last.date === g.date) last.items = last.items.concat(g.items);
+      else days.push({ date: g.date, items: g.items.slice() });
+    });
+    days.forEach(function (g) {
+      var parts = Math.ceil(g.items.length / 3) || 1, size = Math.ceil(g.items.length / parts);
+      for (var i = 0; i < parts; i++) notes.push({ date: g.date, part: parts > 1 ? (i + 1) + '/' + parts : '', items: g.items.slice(i * size, (i + 1) * size) });
+    });
+    // The heading is a fold button (open by default): arrows in both corners point up while open, down when folded.
+    var chev = '<span class="news-chev" aria-hidden="true">↓</span>';   // same arrow as Read More, turned up while open
+    return '<details class="news-board" open>' +
+      '<summary class="news-board-head" lang="en">' + chev + '<span class="label ice">Latest updates</span>' + chev + '</summary>' +
+      '<div class="news-scroll" tabindex="0" lang="' + lang + '">' + notes.map(function (g) {
+        return '<article class="news-note">' + (g.date ? '<time class="news-date">' + esc(g.date) +
+          (g.part ? ' <span class="news-part">· ' + g.part + '</span>' : '') + '</time>' : '') +
+          '<ul class="note-list">' + g.items.map(function (x) { return '<li><b>' + esc(x.h) + '</b><span>' + esc(x.p) + '</span></li>'; }).join('') +
+          '</ul></article>';
+      }).join('') + '</div></details>';
+  }
+  /* Author links: under the Start button, followed by the Latest updates board. */
   function authorLinks(cls) {
     return '<div class="bys-author ' + cls + '" lang="en"><a class="btn" href="https://etrnl.world/" target="_blank" rel="noopener">About the author ↗</a>' +
       '<a class="btn" href="https://github.com/eternalyouthy/recognize" target="_blank" rel="noopener">Project on GitHub ↗</a></div>';
@@ -902,7 +917,7 @@
       '<h1 class="about-title">' + esc(about.title) + '</h1><div class="about-body" id="bysBody">' + about.body + '</div>' +
       '<div class="bys-controls" lang="en"><button class="bys-wide bys-toggle" type="button" data-act="bys-toggle" aria-controls="bysBody" aria-expanded="' + expanded + '">' +
       (expanded ? 'Show Less ↑' : 'Read More ↓') + '</button></div>' +
-      startCTA() + authorLinks('article-author') + '</article>';
+      startCTA() + authorLinks('article-author') + startNews(lang) + '</article>';
     page('<div class="start-grid">' + panel + article + '</div>', 'start');
     if (restoreFocus) $('.about-languages [aria-current="page"]', mainEl).focus({ preventScroll: true });
   }
