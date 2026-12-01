@@ -332,6 +332,8 @@
     });
     if (src.reviewModes === 'mix' || src.reviewModes === 'meaning' || src.reviewModes === 'cloze') out.reviewModes = src.reviewModes;
     if (src.reviewDirection === 'both' || src.reviewDirection === 'rec' || src.reviewDirection === 'prod') out.reviewDirection = src.reviewDirection;
+    // Languages mixed into one Review session (the learned languages with cards); empty / missing = all of them.
+    if (Array.isArray(src.reviewLangs)) out.reviewLangs = src.reviewLangs.filter(function (l, i, a) { return SAFE_LANGS[l] && a.indexOf(l) === i; });
     if (src.retention != null) {
       var ret = Number(src.retention);
       if (Number.isFinite(ret)) out.retention = Math.max(0.7, Math.min(0.99, ret));

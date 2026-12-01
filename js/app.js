@@ -361,6 +361,85 @@
     });
     return out;
   }
+
+  /* ---------- one Review across several learned languages ----------
+   * Progress stays per language; a mixed session switches the active pack card by card and switches back
+   * to the home pair (the learned / known language of the header) when the session ends or you leave it. */
+  function learnedLangs() {
+    return (GT.LEARN_ORDER || ['de', 'en', 'ru']).filter(function (l) {
+      return l === GT.learn || (revHome && l === revHome.learn) || Object.keys(S.dataFor(l).cards || {}).length > 0;
+    });
+  }
+  /** Languages mixed into Review. Topic filters belong to one pack, so they always review the current language. */
+  function reviewLangs(filter) {
+    var home = revHome ? revHome.learn : GT.learn;
+    if (filter && filter !== 'all') return [home];
+    var avail = learnedLangs(), sel = S.settings.reviewLangs;
+    var out = Array.isArray(sel) && sel.length ? avail.filter(function (l) { return sel.indexOf(l) >= 0; }) : avail;
+    return out.length ? out : [home];
+  }
+  /** Due keys of one language (works for packs that are not active; unloaded packs are counted from progress alone). */
+  function dueKeysFor(lang, filter, dirFilter) {
+    var pk = GT.packs[lang], byId = pk && pk.loaded ? pk.byId : null;
+    var eod = endOfToday(), cards = S.dataFor(lang).cards || {}, out = [];
+    Object.keys(cards).forEach(function (key) {
+      var parsed = GT.parseCardKey(key), c = cards[key];
+      if (!c || c.state === 'known' || !(c.due <= eod) || !matchesDir(parsed.dir, dirFilter)) return;
+      if (byId) { var it = byId[parsed.id]; if (!it || !matchFilter(it, filter)) return; }
+      else if (filter && filter !== 'all') return;
+      out.push(key);
+    });
+    return out;
+  }
+  function dueCountAll(filter, dirFilter) {
+    return reviewLangs(filter).reduce(function (n, l) { return n + dueKeysFor(l, filter, dirFilter).length; }, 0);
+  }
+  var revHome = null;   // { learn, know } while a mixed session has another pack active
+  function knowFor(lang, know) { return know !== lang ? know : (lang === 'ru' ? 'en' : 'ru'); }
+  /** Make `lang` the active pack for a review card (quiet: no navigation, the saved language pair is untouched). */
+  function enterReviewPack(lang) {
+    if (!revHome) revHome = { learn: GT.learn, know: GT.know };
+    GT.know = knowFor(lang, revHome.know);
+    if (GT.learn !== lang) activatePack(lang); else renderBrand();
+  }
+  function leaveReviewPack() {
+    if (!revHome) return;
+    var h = revHome;
+    revHome = null;
+    GT.know = h.know;
+    if (GT.learn !== h.learn) activatePack(h.learn); else renderBrand();
+  }
+  /** Run fn with `lang` active without touching the screen (building questions for another pack). */
+  function withPack(lang, fn) {
+    if (lang === GT.learn) return fn();
+    var pl = GT.learn, pk = GT.know;
+    GT.setActive(lang); S.use(lang); GT.know = knowFor(lang, (revHome || { know: pk }).know);
+    try { return fn(); } finally { GT.setActive(pl); S.use(pl); GT.know = pk; }
+  }
+  function ensurePacks(langs) {
+    return Promise.all(langs.map(function (l) { return GT.loadPack(l).catch(function () {}); }));
+  }
+  function setReviewLangs(list, avail) {
+    // all of them = [] so a language you start later joins automatically
+    S.setSetting('reviewLangs', avail.every(function (l) { return list.indexOf(l) >= 0; }) ? [] : avail.filter(function (l) { return list.indexOf(l) >= 0; }));
+    renderNav('review');
+    renderSidebar('review', ['review', 'all']);
+    viewReviewLanding('all');
+  }
+  function langChipsHTML(filter) {
+    if (filter && filter !== 'all') return '';
+    var avail = learnedLangs();
+    if (avail.length < 2) return '';
+    var on = reviewLangs(filter), dir = S.settings.reviewDirection || 'both';
+    return '<div class="rev-langs" role="group" aria-label="Languages in this review"><span class="label">Languages</span>' +
+      avail.map(function (l) {
+        var checked = on.indexOf(l) >= 0, n = dueKeysFor(l, 'all', dir).length;
+        return '<label class="rev-lang' + (checked ? ' on' : '') + '"><input type="checkbox" data-act="rev-lang" data-v="' + l + '"' + (checked ? ' checked' : '') +
+          (checked && on.length === 1 ? ' disabled title="At least one language"' : '') + '><span>' + esc(GT.LANGS[l].name) + '</span><span class="mono-muted">' + n + '</span></label>';
+      }).join('') +
+      (on.length < avail.length ? '<button class="link-btn" type="button" data-act="rev-lang-all">All languages</button>' : '<button class="link-btn" type="button" data-act="rev-lang-only">Only ' + esc(GT.LANGS[revHome ? revHome.learn : GT.learn].name) + '</button>') +
+      '</div>';
+  }
   function counts(items) {
     var r = { total: items.length, fresh: 0, learning: 0, known: 0, due: 0, recKnown: 0, prodKnown: 0 }, eod = endOfToday();
     items.forEach(function (it) {
@@ -561,7 +640,7 @@
     var group = navGroupFor(active, p);
     userBtn.classList.toggle('active', group === 'user');
     // Review tab: a quiet due-count badge (the top-bar DUE TODAY chip stays removed).
-    var dueN = ready && GT.items ? dueKeys('all', S.settings.reviewDirection || 'both').length : 0;
+    var dueN = ready && GT.items ? dueCountAll('all', S.settings.reviewDirection || 'both') : 0;
     function badge(g) { return g.id === 'review' && dueN ? '<span class="nav-badge" aria-label="' + dueN + ' due">' + (dueN > 99 ? '99+' : dueN) + '</span>' : ''; }
     if (active === 'user') userBtn.setAttribute('aria-current', 'page'); else userBtn.removeAttribute('aria-current');
     var brand = $('.brand');
@@ -786,7 +865,7 @@
       html += sidePractice();
     } else if (tab === 'user' || tab === 'review' || tab === 'stats') {
       var dir = S.settings.reviewDirection || 'both';
-      var dueTotal = dueKeys('all', dir).length;
+      var dueTotal = dueCountAll('all', dir);
       html += '<div class="side-label">User</div>' +
         sideLink('#/user', '01', 'Sync & Backup', '', { active: tab === 'user' }) +
         sideLink('#/review', '02', 'Review', dueTotal || '', { active: tab === 'review', due: !!dueTotal }) +
@@ -877,7 +956,7 @@
     var goal = Number(S.settings.dailyGoal);
     if (!(goal > 0)) return '';
     var log = S.data.log[S.dayKey()] || {}, learned = log.learned || 0;
-    var due = dueKeys('all', S.settings.reviewDirection || 'both').length;
+    var due = dueCountAll('all', S.settings.reviewDirection || 'both');
     var met = learned >= goal, pct = Math.min(100, learned / goal * 100);
     var parts = ['<span class="day-goal-new' + (met ? ' met' : '') + '">' + learned + ' / ' + goal + ' new</span>'];
     parts.push(due ? '<a class="day-goal-due" href="#/review/all/go">' + due + ' to review →</a>' : '<span>reviews done</span>');
@@ -1946,41 +2025,71 @@
   }
   function viewReviewLanding(filter) {
     var dir = S.settings.reviewDirection || 'both';
-    var nBoth = dueKeys(filter, 'both').length;
-    var nRec = dueKeys(filter, 'rec').length;
-    var nProd = dueKeys(filter, 'prod').length;
-    var keys = dueKeys(filter, dir);
-    var h = '<header class="page-head"><span class="eyebrow">05 · User · ' + esc(filterLabel(filter)) + '</span><h1>Review</h1><p class="lead">Active recall with FSRS-5. Recognition (' + LS() + ' → ' + KS() + ') and Production (' + KS() + ' / cloze → ' + LS() + ') are tracked separately.</p></header>' + reminders();
+    var langs = reviewLangs(filter), multi = langs.length > 1;
+    var unloaded = langs.filter(function (l) { return !(GT.packs[l] && GT.packs[l].loaded); });
+    if (unloaded.length) {
+      // counts of unloaded packs come from progress alone; load them quietly and redraw for exact numbers
+      var here = location.hash;
+      ensurePacks(unloaded).then(function () { if (location.hash === here && curPath()[0] === 'review' && curPath()[2] !== 'go') { renderNav('review'); renderSidebar('review', ['review', filter]); viewReviewLanding(filter); } });
+    }
+    function cnt(d) { return dueCountAll(filter, d); }
+    var nBoth = cnt('both'), nRec = cnt('rec'), nProd = cnt('prod'), nDir = cnt(dir);
+    var T = multi ? 'target' : LS(), K = multi ? 'known' : KS();
+    var lead = 'Active recall with FSRS-5. Recognition (' + T + ' → ' + K + ') and Production (' + K + ' / cloze → ' + T + ') are tracked separately.' +
+      (multi ? ' Cards from ' + langs.map(function (l) { return GT.LANGS[l].name; }).join(' and ') + ' are mixed in one session.' : '');
+    var h = '<header class="page-head"><span class="eyebrow">05 · User · ' + esc(filterLabel(filter)) + '</span><h1>Review</h1><p class="lead">' + esc(lead) + '</p></header>' + reminders();
+    h += langChipsHTML(filter);
     h += '<div class="seg-tabs" role="tablist" aria-label="Review direction">' +
       [['both', 'Both (' + nBoth + ')'], ['rec', 'Recognition (' + nRec + ')'], ['prod', 'Production (' + nProd + ')']].map(function (o) {
         return '<button class="seg-tab' + (dir === o[0] ? ' active' : '') + '" type="button" role="tab" aria-selected="' + (dir === o[0]) + '" data-act="rev-dir" data-v="' + o[0] + '" data-filter="' + esc(filter) + '">' + o[1] + '</button>';
       }).join('') + '</div>';
-    h += '<div class="box" style="padding:40px 32px"><span class="label">Due today · ' + ({ both: 'Recognition + Production', rec: 'Recognition (' + LS() + ' → ' + KS() + ')', prod: 'Production (' + KS() + ' → ' + LS() + ')' }[dir]) + '</span>' +
-      '<p style="font-family:var(--font-display);font-size:88px;line-height:1;margin:14px 0 6px;color:var(--ice)">' + keys.length + '</p>';
+    h += '<div class="box" style="padding:40px 32px"><span class="label">Due today · ' + ({ both: 'Recognition + Production', rec: 'Recognition (' + T + ' → ' + K + ')', prod: 'Production (' + K + ' → ' + T + ')' }[dir]) + '</span>' +
+      '<p style="font-family:var(--font-display);font-size:88px;line-height:1;margin:14px 0 6px;color:var(--ice)">' + nDir + '</p>';
     if (dir === 'both' && nBoth) h += '<p class="mono-muted" style="margin-top:8px">' + nRec + ' recognition · ' + nProd + ' production</p>';
-    if (keys.length) h += '<div class="actions-row" style="margin-top:24px"><a class="btn primary big" href="#/review/' + encodeURIComponent(filter) + '/go">Start review →</a>' +
-      '<a class="btn" href="#/audio/' + (filter === 'all' ? 'due' : 'topic:' + encodeURIComponent(filter)) + '">Hands-free audio →</a></div>';
+    if (multi && nDir) h += '<p class="mono-muted" style="margin-top:4px">' + langs.map(function (l) { return GT.LANGS[l].short + ' ' + dueKeysFor(l, filter, dir).length; }).join(' · ') + '</p>';
+    var nHome = dueKeys(filter, dir).length;
+    if (nDir) h += '<div class="actions-row" style="margin-top:24px"><a class="btn primary big" href="#/review/' + encodeURIComponent(filter) + '/go">Start review →</a>' +
+      (nHome ? '<a class="btn" href="#/audio/' + (filter === 'all' ? 'due' : 'topic:' + encodeURIComponent(filter)) + '">Hands-free audio' + (multi ? ' (' + LS() + ')' : '') + ' →</a>' : '') + '</div>';
     else {
-      var next = Object.keys(S.data.cards).filter(function (k) {
-        var parsed = GT.parseCardKey(k), it = GT.byId[parsed.id];
-        return !!it && matchesDir(parsed.dir, dir) && matchFilter(it, filter);
-      }).map(function (k) { return S.data.cards[k]; }).filter(function (c) { return c.state !== 'known' && c.due; })
-        .reduce(function (m, c) { return Math.min(m, c.due); }, Infinity);
+      var next = langs.reduce(function (m, l) {
+        var pk = GT.packs[l], byId = pk && pk.loaded ? pk.byId : null, cards = S.dataFor(l).cards || {};
+        Object.keys(cards).forEach(function (k) {
+          var parsed = GT.parseCardKey(k), c = cards[k], it = byId && byId[parsed.id];
+          if (!it || !matchesDir(parsed.dir, dir) || !matchFilter(it, filter) || c.state === 'known' || !c.due) return;
+          m = Math.min(m, c.due);
+        });
+        return m;
+      }, Infinity);
       h += '<p class="note muted" style="margin-top:12px">' + (next < Infinity ? 'Nothing due in this filter. Next card ' + (next <= endOfToday() ? 'later today' : 'on ' + fmtDate(next)) + '.' : 'No cards in this filter yet. Learn some new words first.') + '</p>';
     }
     h += '</div>';
     var s = S.settings;
-    h += '<p class="mono-muted" style="margin-top:18px">Production mode: ' + ({ mix: 'meaning + cloze', meaning: 'meaning → ' + langMeta().name, cloze: 'cloze only' }[s.reviewModes]) + ' · Typing: ' + (s.typing ? 'on' : 'off') + ' · <button class="link-btn" type="button" data-act="open-settings">Change</button></p>';
+    h += '<p class="mono-muted" style="margin-top:18px">Production mode: ' + ({ mix: 'meaning + cloze', meaning: 'meaning → ' + (multi ? 'target' : langMeta().name), cloze: 'cloze only' }[s.reviewModes]) + ' · Typing: ' + (s.typing ? 'on' : 'off') + ' · <button class="link-btn" type="button" data-act="open-settings">Change</button></p>';
     page(h, 'narrow');
   }
   function viewReviewSession(filter) {
     var dir = S.settings.reviewDirection || 'both';
-    var keys = dueKeys(filter, dir);
-    if (!keys.length && dir !== 'both') keys = dueKeys(filter, 'both');
-    if (!keys.length) { rev = null; return viewReviewLanding(filter); }
-    keys = shuffle(keys);
-    keys.sort(function (a, b) { var ca = S.card(a), cb = S.card(b); return (ca.state === 'review' ? 1 : 0) - (cb.state === 'review' ? 1 : 0); });
-    rev = { filter: filter, queue: keys.map(makeQ), i: 0, revealed: false, typed: null, verdict: null, ds: {}, done: 0, counts: { 1: 0, 2: 0, 3: 0, 4: 0 }, seen: [] };
+    var langs = reviewLangs(filter);
+    var unloaded = langs.filter(function (l) { return !(GT.packs[l] && GT.packs[l].loaded); });
+    if (unloaded.length) {
+      var here = location.hash;
+      page('<div class="empty-state"><h3>Loading languages…</h3></div>', 'mid');
+      ensurePacks(unloaded).then(function () { if (location.hash === here) viewReviewSession(filter); });
+      return;
+    }
+    function collect(d) {
+      var out = [];
+      langs.forEach(function (l) { dueKeysFor(l, filter, d).forEach(function (k) { out.push({ lang: l, key: k, st: (S.dataFor(l).cards[k] || {}).state }); }); });
+      return out;
+    }
+    var entries = collect(dir);
+    if (!entries.length && dir !== 'both') entries = collect('both');
+    if (!entries.length) { rev = null; return viewReviewLanding(filter); }
+    entries = shuffle(entries);
+    entries.sort(function (a, b) { return (a.st === 'review' ? 1 : 0) - (b.st === 'review' ? 1 : 0); });
+    var home = GT.learn;
+    rev = { filter: filter, home: home, multi: langs.length > 1, i: 0, revealed: false, typed: null, verdict: null, ds: {}, done: 0, counts: { 1: 0, 2: 0, 3: 0, 4: 0 }, seen: [],
+      queue: entries.map(function (e) { return withPack(e.lang, function () { var q = makeQ(e.key); q.lang = e.lang; return q; }); }) };
     drawReview();
   }
   function expected(it, q) {
@@ -2070,9 +2179,11 @@
   function drawReview() {
     var R = rev;
     if (R.i >= R.queue.length) return drawReviewDone();
-    var q = R.queue[R.i], it = GT.byId[q.id];
+    var q = R.queue[R.i];
+    if (R.multi && q.lang) enterReviewPack(q.lang);
+    var it = GT.byId[q.id];
     if (!it) { R.i++; return drawReview(); }
-    var dirLabel = q.mode === 'drill' ? 'Review · Drill' : q.dir === 'rec' ? 'Review · Recognition' : 'Review · Production';
+    var dirLabel = (q.mode === 'drill' ? 'Review · Drill' : q.dir === 'rec' ? 'Review · Recognition' : 'Review · Production') + (R.multi ? ' · ' + LS() : '');
     var h = '<div class="review-col"><div class="sess-top"><span class="label ice">' + dirLabel + '</span><span class="mono-muted">' + pad2(R.i + 1) + ' / ' + pad2(R.queue.length) + ' · <button class="link-btn" data-act="r-end" style="font-family:inherit;letter-spacing:inherit">End</button></span></div>' +
       '<div class="sess-line"><i style="width:' + Math.round(R.i / R.queue.length * 100) + '%"></i></div>';
     h += recallHTML(it, q);
@@ -2117,8 +2228,8 @@
     S.setCard(q.key, nc);
     S.logActivity('reviews');
     R.counts[g]++; R.done++;
-    if (R.seen.indexOf(q.id) < 0) R.seen.push(q.id);
-    if (nc.due - now < 20 * 60 * 1000) R.queue.splice(Math.min(R.queue.length, R.i + 4), 0, makeQ(q.key));
+    if (R.seen.indexOf(q.id) < 0 && (!q.lang || q.lang === R.home)) R.seen.push(q.id);
+    if (nc.due - now < 20 * 60 * 1000) { var nq = makeQ(q.key); nq.lang = q.lang; R.queue.splice(Math.min(R.queue.length, R.i + 4), 0, nq); }
     R.i++; R.revealed = false; R.typed = null; R.verdict = null; R.ds = {};
     renderNav('review');
     drawReview();
@@ -2127,11 +2238,12 @@
   function drawReviewDone() {
     var R = rev;
     ui.keyHandler = null;
+    leaveReviewPack();
     renderNav('review');
     renderSidebar('review', ['review', R.filter]);
     var h = '<header class="page-head"><span class="eyebrow">Review · ' + esc(filterLabel(R.filter)) + '</span><h1>' + (R.done ? 'Review done' : 'Session ended') + '</h1><p class="lead">' +
       plural(R.done, 'review') + ' · Again ' + R.counts[1] + ' · Hard ' + R.counts[2] + ' · Good ' + R.counts[3] + ' · Easy ' + R.counts[4] + '</p></header>';
-    var left = dueKeys(R.filter, S.settings.reviewDirection || 'both').length;
+    var left = dueCountAll(R.filter, S.settings.reviewDirection || 'both');
     h += '<div class="actions-row actions-pair">' + (left ? '<a class="btn primary" href="#/review/' + encodeURIComponent(R.filter) + '">' + left + ' still due</a>' : '') + '<a class="btn" href="#/stats">Stats</a></div>';
     var items = R.seen.map(function (id) { return GT.byId[id]; }).filter(function (it) { return it && it.type !== 'drill'; });
     if (items.length >= 3) h += practicePanel(practiceFromItems(items), 'You’ve reviewed these. Now use them in conversation.');
@@ -2479,8 +2591,8 @@
   }
   function viewUser() {
     var dir = S.settings.reviewDirection || 'both';
-    var due = dueKeys('all', dir).length;
-    var nRec = dueKeys('all', 'rec').length, nProd = dueKeys('all', 'prod').length;
+    var due = dueCountAll('all', dir);
+    var nRec = dueCountAll('all', 'rec'), nProd = dueCountAll('all', 'prod');
     var knownItems = GT.items.filter(function (it) { return isItemKnown(it.id); }).length;
     var todayLog = S.data.log[S.dayKey()] || {};
     var h = '<header class="page-head"><span class="eyebrow">05 · User · ' + esc(langMeta().name) + '</span><h1>User</h1><p class="lead">Progress key, import & export, spaced-repetition Review and Stats.</p></header>';
@@ -2608,6 +2720,8 @@
       case 'item-learn': if (!id || !GT.byId[id]) break; S.addItemToReview(id, now); S.logActivity('learned'); refreshChrome(GT.byId[id].tab); viewItem(id); GT.toast('Added to reviews (recognition + production)'); break;
       case 'item-add-dir': if (!id || !GT.byId[id] || (el.dataset.dir !== 'rec' && el.dataset.dir !== 'prod')) break; S.addItemToReview(id, now, [el.dataset.dir]); refreshChrome(GT.byId[id].tab); viewItem(id); GT.toast('Card added'); break;
       case 'item-reset': if (id && GT.byId[id] && confirm('Remove this item from your deck? Its review history is lost.')) { S.removeItem(id); refreshChrome(GT.byId[id].tab); viewItem(id); } break;
+      case 'rev-lang-all': setReviewLangs(learnedLangs(), learnedLangs()); break;
+      case 'rev-lang-only': setReviewLangs([GT.learn], learnedLangs()); break;
       case 'rev-dir':
         S.setSetting('reviewDirection', el.dataset.v);
         renderSidebar('review', ['review', el.dataset.filter || 'all']);
@@ -3002,6 +3116,10 @@
     } else if (el.dataset.act === 'chunktag') {
       ui.chunkTag = el.value;
       route();
+    } else if (el.dataset.act === 'rev-lang') {
+      var avail = learnedLangs(), cur = reviewLangs('all'), l = el.dataset.v;
+      cur = el.checked ? cur.concat([l]) : cur.filter(function (x) { return x !== l; });
+      setReviewLangs(cur.length ? cur : [l], avail);
     } else if (el.dataset.act === 'toggle-basics') {
       S.setSetting('hideBasics', !!el.checked);
       route({ keep: true });
@@ -5179,6 +5297,7 @@
     opts = opts || {};
     if (!ready) return;
     if (!opts.keep) { closeSidebar(); closeSheet(); closeLangPop(); }
+    leaveReviewPack();   // a mixed Review may have another language active: back to the header pair first
     closeNavMenus();
     ui.keyHandler = null;
     var raw = location.hash.replace(/^#\/?/, '');
@@ -5760,6 +5879,7 @@
   }
   /** Apply a new language pair. Either side may change; equal languages are swapped automatically. */
   function setLanguages(which, value, targetHash) {
+    if (revHome) { leaveReviewPack(); if (rev && rev.multi) rev = null; }
     var know = GT.know, learnL = GT.learn;
     if (which === 'know') { if (value === learnL) learnL = know; know = value; }
     else { if (value === know) know = learnL; learnL = value; }

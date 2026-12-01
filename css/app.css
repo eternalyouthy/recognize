@@ -926,6 +926,13 @@ input[type="number"] { width: 90px; }
 .rnode.lost, .rnode.opaque { border-style: dashed; color: var(--muted); }
 .rnode.figurative { border-color: color-mix(in srgb, var(--ice) 45%, var(--line-2)); }
 .rmap-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: -18px 0 24px; }
+.rev-langs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-bottom: 16px; }
+.rev-langs > .label { margin-right: 4px; }
+.rev-lang { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line-2); padding: 7px 12px; cursor: pointer; user-select: none; color: var(--muted); font-size: 14.5px; }
+.rev-lang input { width: 15px; height: 15px; margin: 0; accent-color: var(--ice); cursor: pointer; }
+.rev-lang input:disabled { cursor: default; }
+.rev-lang.on { border-color: var(--ice); color: var(--text); }
+.rev-lang:hover { border-color: var(--ice); }
 .seg-tabs { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line-2); margin-bottom: 24px; }
 .seg-tab {
   display: inline-flex; align-items: center; justify-content: center; text-align: center;
