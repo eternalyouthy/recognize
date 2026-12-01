@@ -2575,3 +2575,10 @@ a.ff-side:hover .ff-word { color: var(--ice); }
 /* Review tab: due-count badge (top tab + bottom nav) */
 .nav-badge { display: inline-block; min-width: 18px; margin-left: 6px; padding: 1px 5px; border: 1px solid var(--line-ice); color: var(--ice); font-family: var(--font-mono); font-size: 10px; line-height: 14px; letter-spacing: 0; text-align: center; vertical-align: 1px; }
 .bnav .nav-badge { position: absolute; top: 6px; left: calc(50% + 8px); margin: 0; background: var(--bg); }
+/* Cross-language hub tabs: an even grid sized by the space it gets (zoom, tablets, phones) —
+   one row of 6 when the labels fit, else 3 × 2, else 2 × 3; never a ragged 5 + 1 */
+.cmp-tabs-wrap { container-type: inline-size; margin-bottom: 24px; }
+.cmp-tabs-wrap > .seg-tabs.cmp-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; margin: 0; border-width: 1px 0 0 1px; }
+.cmp-tabs-wrap > .cmp-tabs > .seg-tab { min-height: 44px; padding: 8px 10px; border-right: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); }
+@container (min-width: 520px) { .cmp-tabs-wrap > .seg-tabs.cmp-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container (min-width: 860px) { .cmp-tabs-wrap > .seg-tabs.cmp-tabs { grid-template-columns: repeat(6, auto); } }

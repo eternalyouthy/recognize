@@ -33,11 +33,11 @@
   ];
 
   function hubTabsHTML(activeId) {
-    return '<nav class="seg-tabs cmp-tabs" aria-label="Cross-language comparisons">' +
+    return '<div class="cmp-tabs-wrap"><nav class="seg-tabs cmp-tabs" aria-label="Cross-language comparisons">' +
       COMPARE_TABS.map(function (t) {
         return '<a class="seg-tab' + (t.id === activeId ? ' active' : '') + '" href="' + t.href + '">' + esc(t.label) + '</a>';
       }).join('') +
-    '</nav>';
+    '</nav></div>';
   }
 
   function jumpChipHTML(lang, href, text) {
