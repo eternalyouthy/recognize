@@ -1237,6 +1237,8 @@ body.pack-loading .main { opacity: 0.55; transition: opacity 0.15s; }
 /* "Before You Start": collapsed to three paragraphs, then Read More, the wide Start button and the author links */
 .bys-collapsed .about-body > :nth-child(n+4) { display: none; }
 .bys-collapsed .about-body > :nth-child(3) { -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent); mask-image: linear-gradient(to bottom, #000 40%, transparent); }
+/* Counterweight: the text is inset to the right behind a thin rule, the buttons below keep the full column width (flush left) */
+.start-grid .about-body { padding-inline-start: clamp(20px, 7%, 64px); border-inline-start: 1px solid var(--line-2); }
 .bys-controls { margin-top: 16px; }
 /* Read More and Start: same full-width size, Read More outlined, Start filled */
 .bys-wide { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 52px; padding: 12px 20px;
