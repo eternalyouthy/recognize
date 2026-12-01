@@ -56,7 +56,8 @@
         { label: 'Literary Phrases', href: '#/literature', match: ['literature'] }
       ]
     },
-    { id: 'practice', label: 'Practice', short: 'Practice', icon: 'spark', href: '#/practice' }
+    { id: 'practice', label: 'Practice', short: 'Practice', icon: 'spark', href: '#/practice' },
+    { id: 'review', label: 'Review', short: 'Review', icon: 'repeat', href: '#/review' }
   ];
 
   GT.PRO_SUBS = [
@@ -100,7 +101,7 @@
   // scenario = what the AI should role-play in "Practice now" (Russian, goes into the prompt)
   GT.TOPICS = {
     words: [
-      { id: 'everyday', name: 'Everyday Core', desc: 'High-frequency verbs, adjectives and connectors: obwohl, trotzdem, erledigen.',
+      { id: 'everyday', name: 'Everyday Core', desc: 'Connectors and adverbs for telling what happened, plus everyday objects and mishaps: obwohl, trotzdem, der Wecker, das Versehen.',
         scenario: 'разговор с соседом на лестнице о прошедшей неделе, планах и делах, которые ещё нужно сделать. Ты — сосед.' },
       { id: 'people', name: 'People, Family & Relationships', desc: 'Family, friends, character, feelings, life events.',
         scenario: 'день рождения, где я впервые знакомлюсь с семьёй друга. Ты — разговорчивая тётя моего друга.' },

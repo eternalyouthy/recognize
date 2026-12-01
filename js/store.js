@@ -315,7 +315,7 @@
   }
 
   var SAFE_LANGS = { de: 1, en: 1, ru: 1 };
-  function sanitizeSettings(src, allowClientId) {
+  function sanitizeSettings(src) {
     var out = {};
     if (!src || typeof src !== 'object') return out;
     if (src.newPerSession != null) {
@@ -343,7 +343,6 @@
     if (SAFE_LANGS[src.knowLang]) out.knowLang = src.knowLang;
     if (SAFE_LANGS[src.learnLang]) out.learnLang = src.learnLang;
     if (out.knowLang && out.learnLang && out.knowLang === out.learnLang) { delete out.knowLang; delete out.learnLang; }
-    if (allowClientId && typeof src.gdriveClientId === 'string' && src.gdriveClientId.length <= 200) out.gdriveClientId = src.gdriveClientId;
     return out;
   }
 
@@ -365,7 +364,7 @@
   var settings = (function () {
     var s = readJSON(SETTINGS_KEY) || {};
     var de = readJSON(KEYS.de);   // settings of the former German-only app sit underneath (first run, partial files)
-    return Object.assign({}, DEFAULT_SETTINGS, sanitizeSettings(de && de.settings, true), sanitizeSettings(s, true));
+    return Object.assign({}, DEFAULT_SETTINGS, sanitizeSettings(de && de.settings), sanitizeSettings(s));
   })();
 
   var datas = {};      // lang -> progress data
@@ -556,9 +555,6 @@
     return { next: next, settings: newSettings };
   }
 
-  var suppressAutoSync = false;
-  var scheduleAutoSync = function () {};
-
   var store = {
     get data() { return D(); },
     get settings() { return settings; },
@@ -576,7 +572,6 @@
       ok = writeJSON(SETTINGS_KEY, settings) && ok;
       try { localStorage.setItem('gt.theme', settings.theme); } catch (e) { ok = false; }
       if (!ok && GT.toast) GT.toast('Could not save progress. Storage is blocked or full. Export your progress.');
-      if (!suppressAutoSync) scheduleAutoSync();
     },
     saveSettings: function () {
       writeJSON(SETTINGS_KEY, settings);
@@ -777,7 +772,6 @@
           (rollbackFailed ? ' Some languages may have been saved. Try again or export your progress.' : ''));
       }
       langs.forEach(function (lang) { datas[lang] = merged[lang]; });
-      if (langs.length) scheduleAutoSync();
       return { languages: langs, added: added, updated: updated, notes: notesN, bookmarks: bookmarksN };
     },
 
@@ -816,15 +810,14 @@
       langs.forEach(function (lang) { datas[lang] = mergedByLang[lang]; });
       if (newSettings && !opts.keepSettings) {
         var keepPair = { knowLang: settings.knowLang, learnLang: settings.learnLang };
-        var cleanS = sanitizeSettings(newSettings, false);
+        var cleanS = sanitizeSettings(newSettings);
         if (cleanS.knowLang && !cleanS.learnLang && cleanS.knowLang === keepPair.learnLang) delete cleanS.knowLang;
         if (cleanS.learnLang && !cleanS.knowLang && cleanS.learnLang === keepPair.knowLang) delete cleanS.learnLang;
         Object.assign(settings, DEFAULT_SETTINGS, cleanS, cleanS.knowLang ? {} : keepPair);
         // A file with only one side of the pair can still collide with the default of the other side.
         if (settings.knowLang === settings.learnLang) Object.assign(settings, keepPair);
       }
-      suppressAutoSync = !!opts.fromSync;
-      try { store.save(); } finally { suppressAutoSync = false; }
+      store.save();
       var verb = replace ? 'replaced' : 'merged';
       return langs.map(function (l) { return Object.keys(datas[l].cards).length + ' ' + l.toUpperCase() + ' cards'; }).join(' · ') + ' ' + verb;
     },
@@ -851,545 +844,10 @@
         throw new Error('Could not reset progress. Storage is blocked or full.');
       }
       langs.forEach(function (lang) { datas[lang] = next[lang]; });
-      scheduleAutoSync();
       return langs;
     },
     progressPrint: progressPrint
   };
-
-  /* ---- Sync folder / file via File System Access API (OneDrive / Google Drive Desktop / local folder) ----
-   * Stores only the FileSystemFileHandle + lastSync timestamp in IndexedDB ('etrnl.fs.v1');
-   * never touches localStorage and never sends user data over the network. */
-  var FS_DB = 'etrnl.fs.v1', FS_STORE = 'handles', FS_KEY = 'syncFile';
-  var syncHandle = null, autoSyncTimer = null;
-  var syncSupported = typeof window !== 'undefined' &&
-    typeof window.showSaveFilePicker === 'function' &&
-    typeof window.showOpenFilePicker === 'function' &&
-    typeof window.indexedDB !== 'undefined';
-
-  var syncState = {
-    supported: syncSupported,
-    connected: false,
-    permission: 'none',   // 'granted' | 'prompt' | 'denied' | 'none'
-    fileName: '',
-    lastSync: null,
-    busy: false,
-    error: null
-  };
-  var syncListeners = [];
-  function notifySync(dataChanged) {
-    syncListeners.forEach(function (fn) { try { fn(syncState, !!dataChanged); } catch (e) {} });
-  }
-
-  function idbOpen() {
-    return new Promise(function (resolve, reject) {
-      if (!syncSupported) return reject(new Error('Not supported'));
-      var req = indexedDB.open(FS_DB, 1);
-      req.onupgradeneeded = function () {
-        var db = req.result;
-        if (!db.objectStoreNames.contains(FS_STORE)) db.createObjectStore(FS_STORE);
-      };
-      req.onsuccess = function () { resolve(req.result); };
-      req.onerror = function () { reject(req.error || new Error('IndexedDB unavailable')); };
-    });
-  }
-  function idbGet() {
-    return idbOpen().then(function (db) {
-      return new Promise(function (resolve, reject) {
-        var tx = db.transaction(FS_STORE, 'readonly');
-        var r = tx.objectStore(FS_STORE).get(FS_KEY);
-        r.onsuccess = function () { db.close(); resolve(r.result || null); };
-        r.onerror = function () { db.close(); reject(r.error); };
-      });
-    });
-  }
-  function idbSet(val) {
-    return idbOpen().then(function (db) {
-      return new Promise(function (resolve, reject) {
-        var tx = db.transaction(FS_STORE, 'readwrite');
-        tx.objectStore(FS_STORE).put(val, FS_KEY);
-        tx.oncomplete = function () { db.close(); resolve(); };
-        tx.onerror = function () { db.close(); reject(tx.error); };
-      });
-    });
-  }
-  function idbDel() {
-    return idbOpen().then(function (db) {
-      return new Promise(function (resolve, reject) {
-        var tx = db.transaction(FS_STORE, 'readwrite');
-        tx.objectStore(FS_STORE).delete(FS_KEY);
-        tx.oncomplete = function () { db.close(); resolve(); };
-        tx.onerror = function () { db.close(); reject(tx.error); };
-      });
-    });
-  }
-
-  function queryPerm(handle, request) {
-    if (!handle) return Promise.resolve('none');
-    var opts = { mode: 'readwrite' };
-    var p = handle.queryPermission ? handle.queryPermission(opts) : Promise.resolve('granted');
-    return p.then(function (st) {
-      if (st === 'granted' || !request || !handle.requestPermission) return st;
-      return handle.requestPermission(opts);
-    }).catch(function () { return 'denied'; });
-  }
-
-  function syncNow(opts) {
-    opts = opts || {};
-    if (!syncHandle) return Promise.reject(new Error('No sync file connected.'));
-    if (syncState.busy) return Promise.resolve(null);
-    syncState.busy = true;
-    syncState.error = null;
-    notifySync(false);
-    var summary = '';
-    return queryPerm(syncHandle, !opts.silent).then(function (perm) {
-      syncState.permission = perm;
-      if (perm !== 'granted') {
-        throw new Error(opts.silent ? 'Permission needed — click Sync now to resume.' : 'File write permission was not granted.');
-      }
-      return syncHandle.getFile();
-    }).then(function (file) {
-      return file.text();
-    }).then(function (text) {
-      var trimmed = String(text || '').trim();
-      if (trimmed) {
-        summary = store.importJSON(trimmed, { replace: false, keepSettings: true, fromSync: true });
-      }
-      var payload = store.buildPayload(true);
-      suppressAutoSync = true;
-      try { store.save(); } finally { suppressAutoSync = false; }
-      return syncHandle.createWritable().then(function (writable) {
-        return writable.write(JSON.stringify(payload, null, 1)).then(function () {
-          return writable.close();
-        }, function (err) {
-          return (writable.abort ? writable.abort().catch(function () {}) : Promise.resolve()).then(function () { throw err; });
-        });
-      }).then(function () {
-        if (!summary) {
-          var langs = Object.keys(payload.progress);
-          summary = langs.map(function (l) { return Object.keys(payload.progress[l].cards).length + ' ' + l.toUpperCase() + ' cards'; }).join(' · ') + ' synced';
-        }
-      });
-    }).then(function () {
-      syncState.busy = false;
-      syncState.lastSync = Date.now();
-      syncState.error = null;
-      return idbSet({ handle: syncHandle, fileName: syncState.fileName, lastSync: syncState.lastSync }).catch(function () {}).then(function () {
-        notifySync(true);
-        return summary;
-      });
-    }).catch(function (err) {
-      syncState.busy = false;
-      syncState.error = err && err.message ? err.message : String(err);
-      notifySync(false);
-      if (!opts.silent) throw err;
-      return null;
-    });
-  }
-
-  function attachHandle(handle) {
-    syncHandle = handle;
-    syncState.connected = !!handle;
-    syncState.fileName = handle ? (handle.name || 'etrnl-sync.json') : '';
-    syncState.error = null;
-    return idbSet({ handle: handle, fileName: syncState.fileName, lastSync: syncState.lastSync }).catch(function () {}).then(function () {
-      return syncNow({ silent: false });
-    });
-  }
-
-  var gdAutoTimer = null;
-  var scheduleGdAutoSync = function () {};
-  scheduleAutoSync = function () {
-    if (syncHandle && syncState.permission === 'granted') {
-      clearTimeout(autoSyncTimer);
-      autoSyncTimer = setTimeout(function () { syncNow({ silent: true }); }, 1000);
-    }
-    scheduleGdAutoSync();
-  };
-
-  store.sync = {
-    get state() { return syncState; },
-    onChange: function (fn) { syncListeners.push(fn); },
-    init: function () {
-      if (!syncSupported) return Promise.resolve(syncState);
-      return idbGet().then(function (rec) {
-        if (!rec || !rec.handle) return syncState;
-        syncHandle = rec.handle;
-        syncState.connected = true;
-        syncState.fileName = rec.handle.name || rec.fileName || 'etrnl-sync.json';
-        syncState.lastSync = rec.lastSync || null;
-        return queryPerm(syncHandle, false).then(function (perm) {
-          syncState.permission = perm;
-          notifySync(false);
-          if (perm === 'granted') return syncNow({ silent: true }).then(function () { return syncState; });
-          return syncState;
-        });
-      }).catch(function () { return syncState; });
-    },
-    pickExisting: function () {
-      if (!syncSupported) return Promise.reject(new Error('File System Access API is not supported in this browser.'));
-      return window.showOpenFilePicker({
-        id: 'etrnl-sync',
-        multiple: false,
-        types: [{ description: 'ETRNL Progress JSON', accept: { 'application/json': ['.json'] } }]
-      }).then(function (list) {
-        if (!list || !list[0]) return null;
-        return attachHandle(list[0]);
-      });
-    },
-    createNew: function () {
-      if (!syncSupported) return Promise.reject(new Error('File System Access API is not supported in this browser.'));
-      return window.showSaveFilePicker({
-        id: 'etrnl-sync',
-        suggestedName: 'etrnl-sync.json',
-        types: [{ description: 'ETRNL Progress JSON', accept: { 'application/json': ['.json'] } }]
-      }).then(function (handle) {
-        if (!handle) return null;
-        return attachHandle(handle);
-      });
-    },
-    syncNow: function (opts) { return syncNow(opts); },
-    disconnect: function () {
-      clearTimeout(autoSyncTimer);
-      syncHandle = null;
-      syncState.connected = false;
-      syncState.permission = 'none';
-      syncState.fileName = '';
-      syncState.lastSync = null;
-      syncState.busy = false;
-      syncState.error = null;
-      return idbDel().catch(function () {}).then(function () { notifySync(false); });
-    }
-  };
-
-  /* ---- Google Drive appDataFolder sync via Google Identity Services (OAuth in the browser, no backend) ----
-   * Storage is the user's own Google Drive (hidden appDataFolder, file etrnl-progress.json). Nothing else is stored anywhere.
-   * - Connect = 2 clicks: "Connect Google Drive" → pick the Google account / Allow.
-   * - Afterwards it syncs by itself: ~2 s after every change, when the tab becomes visible, and every 2 min while open.
-   * - Browser-only OAuth gives 1-hour tokens and no refresh token, so a new tab (or after 1 h) re-authorises silently
-   *   on the first tap anywhere (Google's popup opens and closes on its own).
-   * - Merge is last-writer-wins per card on the unified clock (GT.now), with tombstones for removals and resets,
-   *   so an older state on another device can never overwrite a newer review.
-   * The access token lives only in memory (never in URL, localStorage or logs). */
-
-  // App owner: paste the OAuth "Web application" Client ID here once (it is public, not a secret).
-  // Then nobody has to enter anything: users only click Connect. Leave empty to enter it in the User tab instead.
-  var GD_CLIENT_ID = '';
-
-  var GD_DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.appdata';
-  var GD_SCOPE = GD_DRIVE_SCOPE + ' email';
-  var GD_FILE = 'etrnl-progress.json';
-  var GD_META_KEY = 'etrnl.gdrive.v1';
-  var GD_API = 'https://www.googleapis.com/drive/v3/files';
-  var GD_UPLOAD = 'https://www.googleapis.com/upload/drive/v3/files';
-  var GD_POLL_MS = 120000;
-
-  var gdToken = null, gdTokenExp = 0, gsiLoadPromise = null, gdClient = null, gdClientCid = '', gdPending = null;
-  var gdAutoTimer = null, gdPollTimer = null, gdAgain = false, gdTapArmed = false, gdEditSeq = 0, gdInitDone = false;
-  var gdMeta = readJSON(GD_META_KEY) || {};   // { enabled, email, fileId, remoteModified, lastSync, dirty }
-  function saveGdMeta() { writeJSON(GD_META_KEY, gdMeta); }
-  function gdClientId() { return String(GD_CLIENT_ID || settings.gdriveClientId || '').trim(); }
-  function gdTokenValid() { return !!gdToken && Date.now() < gdTokenExp - 60000; }
-
-  var gdState = {
-    isHttp: typeof location !== 'undefined' && /^https?:$/.test(location.protocol),
-    builtInClientId: !!GD_CLIENT_ID,
-    get hasClientId() { return !!gdClientId(); },
-    get enabled() { return !!gdMeta.enabled; },
-    get connected() { return !!gdMeta.enabled && gdTokenValid(); },
-    get email() { return gdMeta.email || ''; },
-    get lastSync() { return gdMeta.lastSync || null; },
-    get pending() { return !!gdMeta.dirty; },
-    needsTap: false,
-    busy: false,
-    error: null
-  };
-
-  function loadGSI() {
-    if (typeof window !== 'undefined' && window.google && window.google.accounts && window.google.accounts.oauth2) {
-      return Promise.resolve();
-    }
-    if (gsiLoadPromise) return gsiLoadPromise;
-    gsiLoadPromise = new Promise(function (resolve, reject) {
-      var s = document.createElement('script');
-      s.src = 'https://accounts.google.com/gsi/client';
-      s.async = true;
-      s.onload = function () { resolve(); };
-      s.onerror = function () { gsiLoadPromise = null; reject(new Error('Could not reach Google (offline?).')); };
-      document.head.appendChild(s);
-    });
-    return gsiLoadPromise;
-  }
-
-  /** Opens Google's token popup. Must start from a user gesture (click / tap), otherwise the browser blocks it. */
-  function requestToken() {
-    if (!gdState.isHttp) return Promise.reject(new Error('Google sign-in needs the hosted app (https://…) or http://localhost, not file://.'));
-    var cid = gdClientId();
-    if (!cid) return Promise.reject(new Error('Google OAuth Client ID is missing (see Setup below).'));
-    return loadGSI().then(function () {
-      return new Promise(function (resolve, reject) {
-        var oauth2 = window.google.accounts.oauth2;
-        if (!gdClient || gdClientCid !== cid) {
-          gdClientCid = cid;
-          gdClient = oauth2.initTokenClient({
-            client_id: cid,
-            scope: GD_SCOPE,
-            include_granted_scopes: true,
-            callback: function (resp) {
-              var p = gdPending; gdPending = null;
-              if (!p) return;
-              if (!resp || resp.error || !resp.access_token) {
-                return p.reject(new Error((resp && (resp.error_description || resp.error)) || 'Google sign-in was cancelled.'));
-              }
-              if (oauth2.hasGrantedAllScopes && !oauth2.hasGrantedAllScopes(resp, GD_DRIVE_SCOPE)) {
-                return p.reject(new Error('Please tick “See, create and delete its own configuration data in your Google Drive”.'));
-              }
-              gdToken = resp.access_token;
-              gdTokenExp = Date.now() + (Number(resp.expires_in) || 3599) * 1000;
-              p.resolve(gdToken);
-            },
-            error_callback: function (err) {
-              var p = gdPending; gdPending = null;
-              if (!p) return;
-              var t = err && err.type;
-              p.reject(new Error(t === 'popup_closed' ? 'Google sign-in was closed.' :
-                t === 'popup_failed_to_open' ? 'The browser blocked Google’s popup. Tap again or allow popups for this site.' :
-                (err && err.message) || 'Google sign-in failed.'));
-            }
-          });
-        }
-        if (gdPending) gdPending.reject(new Error('superseded'));
-        gdPending = { resolve: resolve, reject: reject };
-        var o = { prompt: '' };
-        if (gdMeta.email) o.login_hint = gdMeta.email;
-        gdClient.requestAccessToken(o);
-      });
-    });
-  }
-
-  function gdFetch(url, opts) {
-    opts = opts || {};
-    opts.headers = Object.assign({ Authorization: 'Bearer ' + gdToken }, opts.headers || {});
-    return fetch(url, opts).catch(function () {
-      throw new Error('Offline — will sync when the connection is back.');
-    }).then(function (res) {
-      if (res.status === 401) { gdToken = null; gdTokenExp = 0; throw new Error('Google session expired — tap anywhere to resume.'); }
-      if (!res.ok) throw new Error('Google Drive error (' + res.status + ').');
-      return res;
-    });
-  }
-
-  function gdFetchEmail() {
-    if (gdMeta.email) return Promise.resolve();
-    return gdFetch('https://www.googleapis.com/oauth2/v3/userinfo').then(function (r) { return r.json(); }).then(function (u) {
-      if (u && u.email) { gdMeta.email = u.email; saveGdMeta(); }
-    }).catch(function () {});
-  }
-
-  function localPrint() { return progressPrint(store.buildPayload(false).progress); }
-
-  function uploadPayload(fileId) {
-    var jsonStr = JSON.stringify(store.buildPayload(false));
-    var t0 = Date.now(), req;
-    if (fileId) {
-      req = gdFetch(GD_UPLOAD + '/' + encodeURIComponent(fileId) + '?uploadType=media&fields=id,modifiedTime', {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json; charset=UTF-8' },
-        body: jsonStr
-      });
-    } else {
-      var boundary = 'etrnl_gd_' + Date.now() + '_' + Math.random().toString(36).slice(2);
-      var meta = JSON.stringify({ name: GD_FILE, parents: ['appDataFolder'] });
-      req = gdFetch(GD_UPLOAD + '?uploadType=multipart&fields=id,modifiedTime', {
-        method: 'POST',
-        headers: { 'Content-Type': 'multipart/related; boundary=' + boundary },
-        body: '--' + boundary + '\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n' + meta +
-          '\r\n--' + boundary + '\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n' + jsonStr +
-          '\r\n--' + boundary + '--'
-      });
-    }
-    return req.then(function (r) { return r.json(); }).then(function (f) {
-      // Google's modifiedTime is the server clock at write time → offset of this device's clock.
-      var server = Date.parse(f && f.modifiedTime);
-      if (Number.isFinite(server)) setClockOffset(server - (t0 + Date.now()) / 2);
-      return f;
-    });
-  }
-
-  /** One sync round: pull (only if the Drive file changed) → merge → push (only if Drive lacks something). */
-  function gdSyncNow(opts) {
-    opts = opts || {};
-    if (gdState.busy) { gdAgain = true; return Promise.resolve(null); }
-    if (!gdTokenValid()) {
-      if (!opts.interactive) { armTapResume(); return Promise.resolve(null); }
-    }
-    gdState.busy = true;
-    gdState.error = null;
-    notifySync(false);
-    var seq = gdEditSeq, dataChanged = false, summary = '';
-    var tokenStep = gdTokenValid() ? Promise.resolve() : requestToken();
-    return tokenStep.then(function () {
-      gdState.needsTap = false;
-      if (!gdMeta.enabled) { gdMeta.enabled = true; gdMeta.dirty = true; saveGdMeta(); }
-      return gdFetchEmail();
-    }).then(function () {
-      var q = encodeURIComponent("name='" + GD_FILE + "' and trashed=false");
-      return gdFetch(GD_API + '?spaces=appDataFolder&pageSize=10&orderBy=modifiedTime%20desc&fields=files(id,modifiedTime)&q=' + q);
-    }).then(function (r) { return r.json(); }).then(function (list) {
-      var files = (list && list.files) || [];
-      var main = files[0] || null;
-      var extras = files.slice(1);   // two devices created the file at the same moment: merge all, keep one
-      var remoteChanged = !!main && (main.id !== gdMeta.fileId || main.modifiedTime !== gdMeta.remoteModified || extras.length > 0);
-      var before = localPrint(), remotePrint = null;
-      var pull = Promise.resolve();
-      if (remoteChanged) {
-        files.forEach(function (f) {
-          pull = pull.then(function () {
-            return gdFetch(GD_API + '/' + encodeURIComponent(f.id) + '?alt=media').then(function (r) { return r.text(); }).then(function (text) {
-              var trimmed = String(text || '').trim();
-              if (!trimmed) return;
-              var parsed = null;
-              try { parsed = JSON.parse(trimmed); } catch (e) { return; }   // corrupt file → overwritten below
-              if (f === main && parsed && parsed.app === 'etrnl' && parsed.progress) remotePrint = progressPrint(parsed.progress);
-              // Only a corrupt/foreign file may be skipped (and overwritten below). A storage failure must
-              // abort the sync: swallowing it would upload local-only progress over the Drive copy.
-              var usable = false;
-              try { usable = Object.keys(parseImportText(trimmed).next).length > 0; } catch (e) {}
-              if (!usable) return;
-              store.importJSON(trimmed, { replace: false, keepSettings: true, fromSync: true });
-            });
-          });
-        });
-      }
-      return pull.then(function () {
-        var after = localPrint();
-        dataChanged = after !== before;
-        var mustPush = !main || extras.length > 0 ||
-          (remoteChanged ? after !== remotePrint : (!!gdMeta.dirty || gdEditSeq !== seq));
-        var step = mustPush ? uploadPayload(main && main.id).then(function (f) {
-          gdMeta.fileId = (f && f.id) || (main && main.id) || gdMeta.fileId;
-          gdMeta.remoteModified = (f && f.modifiedTime) || null;
-          summary = 'saved to Drive';
-        }) : Promise.resolve().then(function () {
-          gdMeta.fileId = main.id;
-          gdMeta.remoteModified = main.modifiedTime;
-          summary = dataChanged ? 'updated from Drive' : 'up to date';
-        });
-        return step.then(function () {
-          var del = Promise.resolve();
-          extras.forEach(function (f) {
-            del = del.then(function () { return gdFetch(GD_API + '/' + encodeURIComponent(f.id), { method: 'DELETE' }).catch(function () {}); });
-          });
-          return del;
-        });
-      });
-    }).then(function () {
-      if (gdEditSeq === seq) gdMeta.dirty = false;
-      gdMeta.lastSync = Date.now();
-      saveGdMeta();
-      gdState.busy = false;
-      gdState.error = null;
-      startPoll();
-      notifySync(dataChanged);
-      if (gdAgain || gdEditSeq !== seq) { gdAgain = false; scheduleGdSoon(800); }
-      return summary;
-    }).catch(function (err) {
-      gdState.busy = false;
-      gdAgain = false;
-      var msg = err && err.message ? err.message : String(err);
-      if (msg !== 'superseded') gdState.error = msg;
-      if (!gdTokenValid() && gdMeta.enabled) armTapResume();
-      notifySync(false);
-      if (opts.interactive) throw err;
-      return null;
-    });
-  }
-
-  function scheduleGdSoon(ms) {
-    clearTimeout(gdAutoTimer);
-    gdAutoTimer = setTimeout(function () { gdSyncNow({}); }, ms);
-  }
-  function startPoll() {
-    clearInterval(gdPollTimer);
-    gdPollTimer = setInterval(function () {
-      if (gdMeta.enabled && gdTokenValid() && document.visibilityState === 'visible') gdSyncNow({});
-    }, GD_POLL_MS);
-  }
-
-  /** New tab or expired token: the first tap anywhere silently re-authorises (popups need a user gesture). */
-  function onFirstTap(e) {
-    var t = e && e.target;
-    if (t && t.closest && t.closest('[data-act^="gdrive-"]')) return;   // the Drive buttons handle it themselves
-    disarmTap();
-    if (!gdMeta.enabled || gdTokenValid()) return;
-    gdSyncNow({ interactive: true }).catch(function () {});
-  }
-  function armTapResume() {
-    if (!gdMeta.enabled || !gdState.isHttp || !gdClientId() || typeof document === 'undefined') return;
-    if (!gdState.needsTap) { gdState.needsTap = true; notifySync(false); }
-    if (gdTapArmed) return;
-    gdTapArmed = true;
-    loadGSI().catch(function () {});
-    document.addEventListener('pointerdown', onFirstTap, true);
-    document.addEventListener('keydown', onFirstTap, true);
-  }
-  function disarmTap() {
-    gdTapArmed = false;
-    document.removeEventListener('pointerdown', onFirstTap, true);
-    document.removeEventListener('keydown', onFirstTap, true);
-  }
-
-  scheduleGdAutoSync = function () {
-    if (!gdMeta.enabled) return;
-    gdEditSeq++;
-    if (!gdMeta.dirty) { gdMeta.dirty = true; saveGdMeta(); }
-    if (gdTokenValid()) scheduleGdSoon(2000);
-    else armTapResume();
-  };
-
-  store.gdrive = {
-    get state() { return gdState; },
-    /** Click 1 of 2: opens Google's popup (click 2 = choose account / Allow), then syncs. */
-    connect: function () { disarmTap(); return gdSyncNow({ interactive: true }); },
-    syncNow: function () { disarmTap(); return gdSyncNow({ interactive: true }); },
-    init: function () {
-      if (!gdMeta.enabled || !gdState.isHttp || !gdClientId()) return;
-      if (!gdTokenValid()) armTapResume();
-      if (gdInitDone) return;
-      gdInitDone = true;
-      document.addEventListener('visibilitychange', function () {
-        if (!gdMeta.enabled) return;
-        if (document.visibilityState === 'visible') {
-          if (gdTokenValid()) gdSyncNow({}); else armTapResume();
-        } else if (gdMeta.dirty && gdTokenValid()) {
-          gdSyncNow({});   // best effort: push before the tab is backgrounded / closed
-        }
-      });
-    },
-    disconnect: function () {
-      clearTimeout(gdAutoTimer);
-      clearInterval(gdPollTimer);
-      disarmTap();
-      var tok = gdToken;
-      gdToken = null; gdTokenExp = 0;
-      gdMeta = {};
-      saveGdMeta();
-      gdState.busy = false; gdState.error = null; gdState.needsTap = false;
-      if (tok && window.google && window.google.accounts && window.google.accounts.oauth2) {
-        try { window.google.accounts.oauth2.revoke(tok, function () {}); } catch (e) {}
-      }
-      notifySync(false);
-    }
-  };
-
-  if (typeof document !== 'undefined' && syncSupported) {
-    document.addEventListener('visibilitychange', function () {
-      if (document.visibilityState === 'visible' && syncHandle && syncState.permission === 'granted') {
-        clearTimeout(autoSyncTimer);
-        autoSyncTimer = setTimeout(function () { syncNow({ silent: true }); }, 1000);
-      }
-    });
-  }
 
   GT.store = store;
 })();

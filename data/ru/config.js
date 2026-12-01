@@ -221,7 +221,8 @@
           { label: 'Everyday Phrases', href: '#/expressions/everyday', tab: 'expressions', topic: 'everyday' },
           { label: 'Literary Phrases', href: '#/literature', match: ['literature'] }
         ] },
-      { id: 'practice', label: 'Practice', short: 'Practice', icon: 'spark', href: '#/practice' }
+      { id: 'practice', label: 'Practice', short: 'Practice', icon: 'spark', href: '#/practice' },
+      { id: 'review', label: 'Review', short: 'Review', icon: 'repeat', href: '#/review' }
     ],
     PRO_GROUPS: [
       { key: 'for-everyone', title: 'For Everyone', badge: 'Start here', desc: 'Essential for every profession: office communication, meetings, clients, presentations, careers and modern work. Complete this track first, then pick your field below.' },

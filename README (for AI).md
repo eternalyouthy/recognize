@@ -12,10 +12,10 @@ No server, no build step: works by double-clicking `index.html` and as a static 
 The interface is always English. Learning content (meanings, translations, explanations, hints, role-play
 prompts) follows the **I know** language.
 
-The **RECGZ logo** opens the start page (`#/start`): the **Before You Start** article (project philosophy) on the left, language pair + notes/updates on the right. The article is always in the **I know** language. The **Русский**, **English** and **Deutsch** buttons set **I know** (and changing **I know** switches the article). A shared link such as `#/start?lang=en` shows that article language without changing the reader's settings.
+The **RECGZ logo** opens the start page (`#/start`): the **Before You Start** article (project philosophy, collapsed to three paragraphs with Read More, then a wide Start/Continue button for the first Words topic of the learned language with new cards, then the author links) on the left, language pair + notes/updates on the right. The article is always in the **I know** language. The **Русский**, **English** and **Deutsch** buttons set **I know** (and changing **I know** switches the article). A shared link such as `#/start?lang=en` shows that article language without changing the reader's settings.
 
 ## Language pair
-Header (one row, right side): **Search** (`Ctrl+K` / `/`), language pair, **User**, **Settings**.
+Top tabs: Language · Professional · Expressions · Practice · Review (Review shows a small due-count badge; also in the phone bottom nav). Header (one row, right side): **Search** (`Ctrl+K` / `/`), language pair, **User**, **Settings**.
 The language-pair button (`RU → DE`) opens a small popup with two dropdowns:
 - **I know** — Russian (default), English, German
 - **I learn** — German (default), English, Russian
@@ -39,13 +39,11 @@ German B1 grammar was first written as five lessons; the Wortstellung and Perfek
 Grammar is grouped by CEFR level in every pack (A2 / B1 / B2 / C1 grammar). `GT.setupGrammarLevels` (js/core.js, run by the loader) sets each grammar topic's group from `topic.level`, the page's `level`, or a ` · B2` suffix in the topic name; `config.grammarFold` folds A1/A2 into B1 for German and English. New lessons: German `data/grammar_*.js` with `level` and a topic entry in js/topics.js (explanations `{ ru, en }`); English `data/en/grammar_levels_*.js` (`{ ru, de }`); Russian `data/ru/grammar_levels_*.js` with topics in data/ru/config.js (`{ en, de }`, `+` before the stressed vowel). German grammar: B1 lessons in data/grammar_*.js (the nine core B1 lessons have 16–17 drills each; `infinitiv` = zu-infinitive + lassen + Futur I, with reflexive verbs in grammar_reflexiv.js and n-declension in grammar_ndeklination.js — drills that moved between pages kept their `g-inf-*` ids), B2 lessons in data/grammar_b2_*.js (incl. participles as adjectives, adjective/noun + preposition, past infinitive, wer/was relative clauses, Futur II, word formation that links to Roots suffixes). A drill that moves to another page keeps its id and is removed from the old page. C1: German 5 lessons (data/grammar_c1_*.js), English 5 (data/en/grammar_c1.js + inversion), Russian 6 (data/ru/grammar_c1.js + word_order). The 33 original English catalogue lessons (english/data + data/en/grammar_practice.js) are enriched by data/en/grammar_expand_1–4.js via `GT.enrichGrammar(id, {...})`, which keeps existing drill ids and the source link and must load after the German overlays.
 
 ## Open it
-- **Locally:** double-click `index.html`, or serve the folder (see **Checks**). Google sign-in needs http(s), not `file://`.
+- **Locally:** double-click `index.html`, or serve the folder (see **Checks**).
 - **Hosted:** `https://etrnl.world/recognize/` (deployed with `deploy.cmd`, see below). On the phone: Add to Home Screen (PWA).
 
 Progress lives in the browser and per address. The **User** icon (`#/user`) offers:
 - **Progress Key** — a compact text key (`RECGZ2-all-…`, js/progress-key.js) with progress, notes and bookmarks of all languages; paste it on another device to merge.
-- **Google Drive** sync (browser OAuth, hidden `appDataFolder`, file `etrnl-progress.json`).
-- **Folder sync** — auto-sync a JSON file inside a Google Drive Desktop / OneDrive folder (File System Access API, desktop Chrome/Edge).
 - Export / import a JSON file.
 
 Per-card **notes** ("My note") and **bookmarks** are stored with progress and travel with the Progress Key and Drive sync.
@@ -132,7 +130,6 @@ Entry ids are permanent. Progress keys are `<id>#rec` / `<id>#prod` (drills: `<i
   Grammar `grammar:x#rec` → drill `grammar:x`, `#prod` → `grammar:x~prod`; affixes `affix:x#rec` → `affix:x`.
 - Export writes all languages in one file. Import accepts that file, old ETRNL/DEUTSCH exports and old
   English exports. By default (`Import & merge`), cards are merged non-destructively (Known is never lost; fresher review by `last` / `reps` / `due` wins; `later` and `log` are merged). `Replace from file` overwrites.
-- Folder sync (`GT.store.sync`): connects an existing or new `.json` file inside a synced desktop folder (OneDrive / Google Drive Desktop) via the File System Access API, persists the `FileSystemFileHandle` in IndexedDB (`etrnl.fs.v1`), and auto-merges + saves on changes and tab focus.
 
 ## Expressions structure
 Expressions = Idioms · Slang · Chunks · Everyday Phrases · Literary Phrases (sidebar: one collapsible group each, "All …" first, then categories). Sections and category names live once in `GT.EXP_SECTIONS` (js/core.js); every pack says which card goes where in `expressions_cats.js` (`GT.classifyExpressions`). Slang cards (`register: 'slang'`) are registered with their category as topic. Chunk functions are grouped by `GT.CHUNK_GROUPS`. `GT.setupExpressions` runs after a pack loads; unclassified or unknown ids show in Settings → Data.

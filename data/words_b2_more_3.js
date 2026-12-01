@@ -774,7 +774,7 @@ GT.register({
     id: 'c1_argumentation',
     name: 'Evidence & Nuance',
     level: 'c1',
-    group: 'C1 topics',
+    group: 'C1 topics · growing',
     desc: 'Precision, argumentation, hedging, nuance and critical evaluation.',
     scenario: 'дискуссия в аналитическом подкасте: мы разбираем спорное исследование, оцениваем аргументы, оговорки и контраргументы. Ты — ведущий.'
   });

@@ -268,7 +268,7 @@ GT.packs.en.config.TOPICS.words.push({
   "id": "c1_argumentation",
   "name": "Evidence & Nuance",
   "level": "c1",
-  "group": "C1 topics",
+  "group": "C1 topics · growing",
   "desc": "Precise language for assumptions, qualifications and reasoned conclusions.",
   "scenario": {
     "ru": "Мы проверяем предложение, обсуждаем исходные допущения и уточняем выводы. Ты мой коллега.",

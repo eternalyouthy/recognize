@@ -415,7 +415,8 @@
     if (tab === 'expressions' || tab === 'chunks' || tab === 'literature') return 'expressions';
     if (tab === 'practice') return 'practice';
     if (tab === 'start' || tab === 'about') return 'start';
-    if (tab === 'user' || tab === 'review' || tab === 'stats') return 'user';
+    if (tab === 'review' || tab === 'stats') return 'review';
+    if (tab === 'user') return 'user';
     return 'language';
   }
   /* Professional and Words share one classification in the sidebar (the top bar has no dropdowns):
@@ -538,6 +539,9 @@
     p = p || location.hash.replace(/^#\/?/, '').split('?')[0].split('/').filter(Boolean).map(safeDecode);
     var group = navGroupFor(active, p);
     userBtn.classList.toggle('active', group === 'user');
+    // Review tab: a quiet due-count badge (the top-bar DUE TODAY chip stays removed).
+    var dueN = ready && GT.items ? dueKeys('all', S.settings.reviewDirection || 'both').length : 0;
+    function badge(g) { return g.id === 'review' && dueN ? '<span class="nav-badge" aria-label="' + dueN + ' due">' + (dueN > 99 ? '99+' : dueN) + '</span>' : ''; }
     if (active === 'user') userBtn.setAttribute('aria-current', 'page'); else userBtn.removeAttribute('aria-current');
     var brand = $('.brand');
     if (group === 'start') brand.setAttribute('aria-current', 'page'); else brand.removeAttribute('aria-current');
@@ -554,10 +558,10 @@
             return '<a class="tab-menu-item' + (isNavItemActive(sub, active, p) ? ' active' : '') + '" href="' + sub.href + '" role="menuitem"' + st + '>' + esc(sub.label) + '</a>';
           }).join('') + '</div></div>';
       }
-      return '<a class="tab' + actCls + '" href="' + g.href + '"><span class="num">' + pad2(i + 1) + '</span>' + esc(g.label) + '</a>';
+      return '<a class="tab' + actCls + '" href="' + g.href + '"><span class="num">' + pad2(i + 1) + '</span>' + esc(g.label) + badge(g) + '</a>';
     }).join('');
     $('#bottomnav').innerHTML = NAV.map(function (g) {
-      return '<a class="bnav' + (g.id === group ? ' active' : '') + '" href="' + g.href + '">' + icon(g.icon) + '<span>' + esc(g.short) + '</span></a>';
+      return '<a class="bnav' + (g.id === group ? ' active' : '') + '" href="' + g.href + '">' + icon(g.icon) + '<span>' + esc(g.short) + '</span>' + badge(g) + '</a>';
     }).join('');
     renderBrand();
   }
@@ -830,6 +834,16 @@
     return '<div class="bys-author ' + cls + '" lang="en"><a class="btn" href="https://etrnl.world/" target="_blank" rel="noopener">About the author ↗</a>' +
       '<a class="btn" href="https://github.com/eternalyouthy/recognize" target="_blank" rel="noopener">Project on GitHub ↗</a></div>';
   }
+  /* Wide "Start" button under the article: the first Words topic of the learned language that still has new cards. */
+  function startCTA() {
+    var topics = (GT.TOPICS && GT.TOPICS.words) || [];
+    var name = esc(langMeta().name), i, c = null;
+    for (i = 0; i < topics.length; i++) { c = counts(itemsFor('words', topics[i].id)); if (c.fresh) break; }
+    if (i >= topics.length) return '<a class="bys-wide bys-start" href="#/review" lang="en">Review ' + name + ' <span aria-hidden="true">→</span></a>';
+    var t = topics[i], begun = i > 0 || c.learning + c.known > 0;
+    return '<a class="bys-wide bys-start" href="#/words/' + t.id + '/learn" lang="en" title="' + esc(t.name) + ' · ' + c.fresh + ' new words">' +
+      (begun ? 'Continue ' : 'Start learning ') + name + ' <span aria-hidden="true">→</span></a>';
+  }
   function viewStart(requested) {
     var languages = GT.KNOW_ORDER.filter(function (lang) { return GT.ABOUT[lang]; });
     var lang = languages.indexOf(requested) >= 0 ? requested : GT.know;
@@ -847,9 +861,9 @@
       '<span class="start-arrow" aria-hidden="true">→</span>' +
       '<label class="lang-field"><span class="label">I learn</span>' + langSelect('learn') + '</label></div>' +
       '<p class="start-hint">Meanings and explanations follow <b>I know</b>. You can change this any time with the globe button.</p></div>' +
-      startNotes(lang) + authorLinks('start-author') + '</aside>';
-    /* Phones: the article sits above the panel, collapsed to its first paragraph (Read More / Show Less),
-     * Desktop ignores all of this via CSS. */
+      startNotes(lang) + '</aside>';
+    /* The article is collapsed to its first three paragraphs (Read More / Show Less) on every screen size.
+     * Under it: a wide Start button for the learned language, then the author links. */
     var expanded = !!ui.bysExpanded;
     var mustRead = {
       ru: ['Важно', 'прочитать'],
@@ -865,9 +879,9 @@
       '<div class="bys-labels" aria-hidden="true">' + labels + '</div>' +
       '<nav class="seg-tabs about-languages" lang="en" aria-label="Article language">' + picker + '</nav></header>' +
       '<h1 class="about-title">' + esc(about.title) + '</h1><div class="about-body" id="bysBody">' + about.body + '</div>' +
-      '<div class="bys-controls" lang="en"><button class="bys-btn bys-toggle" type="button" data-act="bys-toggle" aria-controls="bysBody" aria-expanded="' + expanded + '">' +
+      '<div class="bys-controls" lang="en"><button class="bys-wide bys-toggle" type="button" data-act="bys-toggle" aria-controls="bysBody" aria-expanded="' + expanded + '">' +
       (expanded ? 'Show Less ↑' : 'Read More ↓') + '</button></div>' +
-      authorLinks('article-author') + '</article>';
+      startCTA() + authorLinks('article-author') + '</article>';
     page('<div class="start-grid">' + panel + article + '</div>', 'start');
     if (restoreFocus) $('.about-languages [aria-current="page"]', mainEl).focus({ preventScroll: true });
   }
@@ -2338,74 +2352,6 @@
   }
 
   /* ---------------- USER tab (#/user: Sync & Backup first, then Review & Stats) + settings ---------------- */
-  function agoText(ts) {
-    var m = Math.round((Date.now() - ts) / 60000);
-    if (m < 1) return 'just now';
-    if (m < 60) return m + ' min ago';
-    if (m < 24 * 60) return Math.round(m / 60) + ' h ago';
-    return fmtDateTime(ts);
-  }
-  function gdriveBoxHTML() {
-    var gd = S.gdrive ? S.gdrive.state : { isHttp: false };
-    var head = function (badge) {
-      return '<div class="box-head" style="margin-bottom:10px"><span class="label ice" style="margin:0">Google Drive sync</span>' + badge + '</div>';
-    };
-    var err = gd.error ? '<p class="note gd-err">' + esc(gd.error) + '</p>' : '';
-    var setup = gd.builtInClientId ? '' :
-      '<details class="gd-setup"' + (gd.hasClientId ? '' : ' open') + '><summary class="mono-muted">Setup · Google Client ID (once, by the app owner)</summary>' +
-        '<p class="note muted">1. <a href="https://console.cloud.google.com/apis/library/drive.googleapis.com" target="_blank" rel="noopener">Google Cloud Console</a> → enable <b>Google Drive API</b>.<br>' +
-        '2. <b>OAuth consent screen</b> → External → add your Gmail as test user (or Publish the app).<br>' +
-        '3. <b>Credentials → OAuth client ID → Web application</b> → Authorized JavaScript origins: <code>' + esc(location.origin) + '</code> (plus <code>http://localhost:8765</code> for local use).<br>' +
-        '4. Paste the Client ID below — or put it into <code>GD_CLIENT_ID</code> in <code>js/store.js</code> so every device only needs “Connect”.</p>' +
-        '<input type="text" class="gd-input" data-set="gdriveClientId" value="' + esc(S.settings.gdriveClientId || '') + '" placeholder="…apps.googleusercontent.com" spellcheck="false" autocomplete="off">' +
-      '</details>';
-
-    if (!gd.isHttp) {
-      return head('<span class="tag dim">Unavailable here</span>') +
-        '<p class="note muted">Google sign-in does not work when the app is opened as a file (<code>file://</code>). Open the hosted version (Netlify) or <code>http://localhost:8765</code>.</p>';
-    }
-    if (!gd.enabled) {
-      return head('<span class="tag dim">Off</span>') +
-        '<p class="note muted">Keeps progress identical on all your devices. Stored only in a hidden app folder of <b>your</b> Google Drive — no server, no database. Newer reviews always win, by a shared clock.</p>' +
-        '<div class="actions-row"><button class="btn primary" type="button" data-act="gdrive-connect"' + (gd.busy ? ' disabled' : '') + '>' +
-          icon('repeat') + (gd.busy ? 'Connecting…' : 'Connect Google Drive') + '</button></div>' + err + setup;
-    }
-    var badge, line;
-    if (gd.busy) { badge = '<span class="tag outline">Syncing…</span>'; line = 'Syncing with Google Drive…'; }
-    else if (gd.needsTap) { badge = '<span class="tag gold">Paused</span>'; line = 'Resumes on your first tap anywhere (Google needs one click per session).'; }
-    else { badge = '<span class="tag outline">Auto-sync on</span>'; line = gd.pending ? 'Changes waiting to upload…' : 'Everything saved. Syncs automatically after each change and when you return to the app.'; }
-    return head(badge) +
-      '<p class="note muted">' + (gd.email ? 'Account <b>' + esc(gd.email) + '</b>. ' : '') + esc(line) + '</p>' +
-      (gd.lastSync ? '<p class="mono-muted gd-when">Last sync: ' + esc(agoText(gd.lastSync)) + '</p>' : '') + err +
-      '<div class="actions-row actions-split">' +
-        '<button class="btn primary small" type="button" data-act="gdrive-sync"' + (gd.busy ? ' disabled' : '') + '>' + icon('repeat') + (gd.needsTap ? 'Resume' : 'Sync now') + '</button>' +
-        '<button class="btn ghost small" type="button" data-act="gdrive-disconnect">Disconnect</button>' +
-      '</div>';
-  }
-  function syncBoxHTML() {
-    var st = S.sync ? S.sync.state : { supported: false };
-    if (!st.supported) {
-      return '<div class="box-head" style="margin-bottom:10px"><span class="label" style="margin:0">Google Drive Desktop / OneDrive folder</span><span class="tag dim">Desktop Chrome / Edge</span></div>' +
-        '<p class="note muted">Local folder auto-sync uses the File System Access API in Chrome or Edge on desktop. On this browser or device, use Import & Export or Google Drive Cloud OAuth.</p>';
-    }
-    if (!st.connected) {
-      return '<div class="box-head" style="margin-bottom:10px"><span class="label" style="margin:0">Google Drive Desktop / OneDrive folder</span><span class="tag dim">Local file auto-sync</span></div>' +
-        '<p class="note muted">Or link a local JSON file directly inside your Google Drive Desktop or OneDrive folder on PC. Every review and new card automatically merges and saves to that file.</p>' +
-        '<div class="actions-row"><button class="btn" type="button" data-act="sync-open">' + icon('upload') + 'Connect existing sync file…</button>' +
-        '<button class="btn" type="button" data-act="sync-create">' + icon('download') + 'Create new sync file…</button></div>';
-    }
-    var granted = st.permission === 'granted';
-    var badge = granted ? '<span class="tag outline">Auto-sync on</span>' : '<span class="tag gold">Permission needed</span>';
-    return '<div class="box-head" style="margin-bottom:10px"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="label ice" style="margin:0">Synced folder file</span><code>' + esc(st.fileName || 'etrnl-sync.json') + '</code></div>' + badge + '</div>' +
-      '<p class="note muted">' + (granted ? 'Changes auto-merge and save to this file.' : 'Click Resume sync to grant file access for this browser session.') +
-      (st.lastSync ? ' Last synced: ' + fmtDateTime(st.lastSync) + '.' : '') + '</p>' +
-      (st.error ? '<p class="note" style="color:var(--gold);margin-top:8px">' + esc(st.error) + '</p>' : '') +
-      '<div class="actions-row actions-split">' +
-        '<button class="btn primary small" type="button" data-act="sync-now"' + (st.busy ? ' disabled' : '') + '>' + icon('repeat') + (st.busy ? 'Syncing…' : (granted ? 'Sync now' : 'Resume sync')) + '</button>' +
-        '<button class="btn small" type="button" data-act="sync-open">Change file…</button>' +
-        '<button class="btn ghost small" type="button" data-act="sync-disconnect">Disconnect</button>' +
-      '</div>';
-  }
   var progressKeyUI = null;
   function keyUI() {
     var k = progressKeyUI || (progressKeyUI = { key: '', input: '', adding: false, busy: false, message: '', error: false, instructions: false });
@@ -2478,26 +2424,7 @@
       '<div class="actions-row"><button class="btn primary" type="button" data-act="export">' + icon('download') + 'Export progress</button>' +
       '<label class="btn">' + icon('upload') + 'Import & merge<input type="file" id="importFile" accept=".json,application/json" hidden></label>' +
       '<label class="btn ghost small">' + icon('upload') + 'Replace from file<input type="file" id="importReplaceFile" accept=".json,application/json" hidden></label></div>' +
-      '</div>' +
-      // Hidden until the owner sets a Google Client ID (GD_CLIENT_ID in store.js), so visitors never see setup steps.
-      (S.gdrive && (S.gdrive.state.hasClientId || S.gdrive.state.enabled) ? '<div class="box" id="gdriveBox">' + gdriveBoxHTML() + '</div>' :
-        '<div class="box"><div class="box-head" style="margin-bottom:10px"><span class="label" style="margin:0">Cloud sync</span><span class="tag dim">Not available</span></div>' +
-        '<p class="note muted">There is no cloud sync: this site has no server or database and never collects your data. ' +
-        'All your progress is stored only in this browser on this device. Clearing site data or browser cache deletes it. ' +
-        'To keep a backup or move progress to another device, use <b>Export progress</b> and <b>Import & merge</b> above.</p></div>') +
-      '<div class="box" id="syncBox">' + syncBoxHTML() + '</div>';
-  }
-  function refreshSyncBox() {
-    var el = $('#syncBox');
-    if (el) el.innerHTML = syncBoxHTML();
-    var gdEl = $('#gdriveBox');
-    if (gdEl) gdEl.innerHTML = gdriveBoxHTML();
-  }
-  if (S.sync && S.sync.onChange) {
-    S.sync.onChange(function (_st, dataChanged) {
-      refreshSyncBox();
-      if (dataChanged && ready) redrawInPlace();
-    });
+      '</div>';
   }
   function viewUser() {
     var dir = S.settings.reviewDirection || 'both';
@@ -2505,8 +2432,8 @@
     var nRec = dueKeys('all', 'rec').length, nProd = dueKeys('all', 'prod').length;
     var knownItems = GT.items.filter(function (it) { return isItemKnown(it.id); }).length;
     var todayLog = S.data.log[S.dayKey()] || {};
-    var h = '<header class="page-head"><span class="eyebrow">05 · User · ' + esc(langMeta().name) + '</span><h1>User</h1><p class="lead">Import & export, Google Drive sync, spaced-repetition Review and Stats.</p></header>';
-    h += '<h3 class="section-title" style="margin-top:0">01 · Import, Export & Google Drive Sync</h3>';
+    var h = '<header class="page-head"><span class="eyebrow">05 · User · ' + esc(langMeta().name) + '</span><h1>User</h1><p class="lead">Progress key, import & export, spaced-repetition Review and Stats.</p></header>';
+    h += '<h3 class="section-title" style="margin-top:0">01 · Sync & Backup</h3>';
     h += syncAndBackupCardsHTML();
     h += '<h3 class="section-title">02 · Review (' + esc(langMeta().name) + ')</h3>';
     h += '<div class="box"><div class="box-head"><span class="label ice">Due today</span><span class="mono-muted">' + nRec + ' rec · ' + nProd + ' prod</span></div>' +
@@ -2678,7 +2605,7 @@
         copyPrompt(buildPrompt(practiceFromItems(today)));
         break;
       }
-      case 'export': S.exportJSON(); refreshSyncBox(); refreshProgressKey(); GT.toast('Progress exported'); break;
+      case 'export': S.exportJSON(); refreshProgressKey(); GT.toast('Progress exported'); break;
       case 'key-generate': runProgressKey(false); break;
       case 'key-open': {
         var k = keyUI(); k.adding = !k.adding; refreshProgressKey();
@@ -2696,43 +2623,6 @@
         });
         break;
       }
-      case 'sync-open':
-        S.sync.pickExisting().then(function (msg) { if (msg) GT.toast('Synced · ' + msg); }).catch(function (err) {
-          if (err && err.name !== 'AbortError') GT.toast(err.message || 'Sync failed');
-        });
-        break;
-      case 'sync-create':
-        S.sync.createNew().then(function (msg) { if (msg) GT.toast('Sync file ready · ' + msg); }).catch(function (err) {
-          if (err && err.name !== 'AbortError') GT.toast(err.message || 'Sync failed');
-        });
-        break;
-      case 'sync-now':
-        S.sync.syncNow({ silent: false }).then(function (msg) { if (msg) GT.toast('Synced · ' + msg); }).catch(function (err) {
-          GT.toast(err && err.message ? err.message : 'Sync failed');
-        });
-        break;
-      case 'sync-disconnect':
-        S.sync.disconnect().then(function () { GT.toast('Sync file disconnected'); });
-        break;
-      case 'gdrive-connect':
-      case 'gdrive-sync': {
-        var cidInp = document.querySelector('[data-set="gdriveClientId"]');
-        if (cidInp && cidInp.value.trim() !== (S.settings.gdriveClientId || '')) S.setSetting('gdriveClientId', cidInp.value.trim());
-        var first = name === 'gdrive-connect';
-        (first ? S.gdrive.connect() : S.gdrive.syncNow()).then(function (msg) {
-          if (first) { S.gdrive.init(); GT.toast('Google Drive connected · auto-sync on'); }
-          else if (msg) GT.toast('Google Drive · ' + msg);
-        }).catch(function (err) {
-          if (err && err.message !== 'superseded') GT.toast(err.message || 'Google Drive sync failed');
-        });
-        break;
-      }
-      case 'gdrive-disconnect':
-        if (confirm('Disconnect Google Drive on this device? Your progress stays here and in Drive.')) {
-          S.gdrive.disconnect();
-          GT.toast('Google Drive disconnected');
-        }
-        break;
       case 'reset-all':
         if (confirm('Reset progress in ALL languages on this device? Settings and theme are kept. You can restore your progress with a key saved before resetting. This reset is not sent to other devices.')) {
           try { S.resetAll(); } catch (e) { GT.toast(e.message); break; }
@@ -5913,8 +5803,6 @@
       activatePack(learnL);
       ready = true;
       route();
-      if (S.sync && S.sync.init) S.sync.init();
-      if (S.gdrive && S.gdrive.init) S.gdrive.init();
     });
   })();
 })();
