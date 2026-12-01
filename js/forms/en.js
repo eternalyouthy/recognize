@@ -301,7 +301,6 @@
       ru: en('at school, in bed, in prison') + ' — когда место используется по назначению (учиться, спать). Если говорим о здании: ' + en('The meeting is at the school.'),
       en: en('at school, in bed, in prison') + ' — the place is used for its purpose (to study, to sleep). For the building itself: ' + en('The meeting is at the school.'),
       de: en('at school, in bed, in prison') + ' — der Ort in seiner Funktion (lernen, schlafen). Für das Gebäude selbst: ' + en('The meeting is at the school.') }) + '</p>';
-    h += '<div class="actions"><a class="btn primary" href="#/articles/play">Try it yourself →</a></div>';
     return h;
   }
   function aanRulesHTML(esc) {

@@ -297,6 +297,10 @@ body.side-collapsed .side-toggle svg { transform: scaleX(-1); }
 .item-actions > .btn, .item-pager .btn { width: 100%; text-align: center; justify-content: center; }
 .item-pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
 .actions-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+/* A row of equal buttons stretched to the content width (Which form? pages, Cases across your languages) */
+.actions-fill { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.actions-fill > .btn { width: 100%; padding-inline: 16px; text-align: center; }
+@media (max-width: 640px) { .actions-fill { grid-auto-flow: row; } }
 /* Root page: Next (top) / Previous (bottom) on the left, AI prompt / Add all on the right, all the same size */
 .root-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .root-nav > .btn { width: 100%; padding: 12px 22px; text-align: center; }

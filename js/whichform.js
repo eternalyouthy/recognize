@@ -250,7 +250,9 @@
       var links = comparisons.map(function (m) {
         return '<a class="btn" href="#/' + d.route + '/play?mode=' + encodeURIComponent(m.id) + '">Play · ' + api.esc(m.label) + '</a>';
       }).join('');
-      api.page(api.crumbs('Language · ' + api.esc(d.label)) + d.reference(api) + (links ? '<div class="actions-row">' + links + '</div>' : ''), 'mid');
+      // One row under the reference: the main game first, then the comparison games, stretched to the content width
+      var row = '<a class="btn primary" href="#/' + d.route + '/play">Try it yourself →</a>' + links;
+      api.page(api.crumbs('Language · ' + api.esc(d.label)) + d.reference(api) + '<div class="actions actions-fill">' + row + '</div>', 'mid');
       if (params && params.s) setTimeout(function () { jumpTo(params.s, false); }, 40);
     },
     /** Consistency check for every language whose data is loaded (or one language). Must return []. */

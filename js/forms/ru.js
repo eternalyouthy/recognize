@@ -408,7 +408,6 @@
     ]);
 
     h += title({ ru: 'Род по окончанию', en: 'Gender from the ending', de: 'Genus nach der Endung' }, 'gender') + gendersHTML(esc);
-    h += '<div class="actions"><a class="btn primary" href="#/endings/play">Try it yourself →</a></div>';
     return h;
   }
 

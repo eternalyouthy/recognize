@@ -245,7 +245,6 @@
       '<p class="note muted ag-note">' + L('Двойные предлоги ' + de(PREP.two.join(', ')) + ': место (' + de('wo?') + ') → Dativ, направление (' + de('wohin?') + ') → Akkusativ.', 'Two-way prepositions ' + de(PREP.two.join(', ')) + ': location (' + de('wo?') + ') → Dativ, direction (' + de('wohin?') + ') → Akkusativ.') + '</p>';
 
     h += sectionTitle(L('Род по окончанию', 'Gender from the ending'), 'gender') + gendersHTML(esc);
-    h += '<div class="actions"><a class="btn primary" href="#/articles/play">Try it yourself →</a></div>';
     return h;
   }
   function gendersHTML(esc) {
