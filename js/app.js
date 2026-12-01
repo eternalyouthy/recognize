@@ -319,7 +319,7 @@
     var on = !!S.settings.hideBasics;
     var countTxt = on ? basicCount + ' hidden' : String(basicCount);
     return '<label class="basics-toggle" style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;color:var(--muted);user-select:none;white-space:nowrap' + (extraStyle ? ';' + extraStyle : '') + '">' +
-      '<input type="checkbox" data-act="toggle-basics"' + (on ? ' checked' : '') + ' style="width:15px;height:15px;margin:0;accent-color:var(--ice);cursor:pointer">' +
+      '<input type="checkbox" data-act="toggle-basics"' + (on ? ' checked' : '') + '>' +
       '<span>Hide basics <span class="mono-muted">(' + countTxt + ')</span></span></label>';
   }
   function matchFilter(it, f) {
@@ -1727,7 +1727,7 @@
     if (tab === 'chunks') h += tagFilter();
     if (tab === 'words') {
       var wBasicN = GT.items.filter(function (it) { return GT.inTab(it, 'words') && isBasicItem(it); }).length;
-      h += '<div class="actions-row" style="margin-bottom:28px;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px"><a class="btn" href="#/vocabulary">Search the whole catalogue (' + itemsFor('all', 'all').length + ')</a>' + basicsToggleHTML(wBasicN) + '</div>';
+      h += '<div class="actions-row" style="margin-bottom:28px;align-items:center;flex-wrap:wrap;gap:12px 24px"><a class="btn" href="#/vocabulary">Search the whole catalogue (' + itemsFor('all', 'all').length + ')</a>' + basicsToggleHTML(wBasicN) + '</div>';
     }
     var group = null, n = 0, list = GT.TOPICS[tab].filter(visibleTopic);
     list.forEach(function (t, i) {
