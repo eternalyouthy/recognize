@@ -1506,3 +1506,4 @@ if (GT.packs.de.roots["kommen"].ids.indexOf("telc26-entgegenkommen") < 0) { GT.p
   'b1-x27-bauchkrampf',
   'b1-x27-schwindelig',
 ].forEach(function (id) { GT.moveMember(id, 'words', 'health', 'body'); });
+GT.addMember('r-wenden-anwendung', 'it', 'dev');      // die Anwendung — application (software)

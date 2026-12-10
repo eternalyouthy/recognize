@@ -157,7 +157,19 @@
       ex('Nach dem Update der Bibliothek lässt sich das Projekt nicht mehr fehlerfrei [[kompilieren]].', 'После обновления библиотеки проект больше не компилируется без ошибок.', 'After updating the library, the project no longer compiles without errors.'), null, 'b2'),
     V('einspielen', 'einspielen', ['spielt ein', 'spielte ein', 'hat eingespielt'], '+ Akk.', 'устанавливать, накатывать (обновление, патч, бэкап)', 'to apply, install (a patch, update, backup)',
       ex('Die Admins [[spielen]] das Sicherheitsupdate heute Nacht um zwei [[ein]].', 'Админы накатят обновление безопасности сегодня ночью в два часа.', 'The admins are installing the security update tonight at two.'),
-      ['Очень типичный немецкий IT-глагол: ein Update / einen Patch / ein Backup einspielen.', 'Idiomatic German IT verb: ein Update / einen Patch / ein Backup einspielen (“roll in / apply”).'], 'b2')
+      ['Очень типичный немецкий IT-глагол: ein Update / einen Patch / ein Backup einspielen.', 'Idiomatic German IT verb: ein Update / einen Patch / ein Backup einspielen (“roll in / apply”).'], 'b2'),
+    N('tool', 'das', 'Tool', 'die Tools', 'инструмент, утилита (программа, плагин, скрипт или сервис под конкретную задачу)', 'tool (a program, plug-in, script or service for a specific task)',
+      ex('Für die Übersetzung der Logs haben wir ein praktisches [[Tool]] gefunden.', 'Для перевода логов мы нашли удобную утилиту.', 'We found a handy tool for translating the logs.'),
+      ['Самое частое слово в живой речи: ein praktisches Tool, ein internes Tool. Множественное число — die Tools.', 'The everyday word in spoken German: ein praktisches Tool, ein internes Tool. Plural: die Tools.'], 'b1'),
+    N('app', 'die', 'App', 'die Apps', 'приложение (на телефоне, а сейчас и на компьютере)', 'app (mobile and, nowadays, desktop)',
+      ex('Die neue [[App]] läuft auch unter Windows und macOS.', 'Новое приложение работает и под Windows, и под macOS.', 'The new app also runs on Windows and macOS.'),
+      ['Раньше — только про телефоны, сегодня свободно и про программы для компьютера (как в Windows 11 и macOS).', 'Once only for phones; today Germans use it freely for desktop programs too (as in Windows 11 and macOS).'], 'b1'),
+    N('hilfsprogramm', 'das', 'Hilfsprogramm', 'die Hilfsprogramme', 'вспомогательная программа, утилита', 'utility (program), helper program',
+      ex('Mit einem kleinen [[Hilfsprogramm]] lassen sich die Dateien automatisch umbenennen.', 'С помощью небольшой утилиты файлы можно переименовать автоматически.', 'A small utility lets you rename the files automatically.'),
+      ['Более официальный немецкий перевод слова «утилита»; в разговоре чаще говорят das Tool.', 'A more formal German word for “utility”; in conversation people usually say das Tool.'], 'b2'),
+    N('dienstprogramm', 'das', 'Dienstprogramm', 'die Dienstprogramme', 'служебная (системная) программа, утилита', 'system utility',
+      ex('Die Datenträgerbereinigung ist ein [[Dienstprogramm]], das bereits in Windows enthalten ist.', 'Очистка диска — это служебная программа, которая уже входит в Windows.', 'Disk Cleanup is a utility that already comes with Windows.'),
+      ['Типично для системных настроек и документации Windows / macOS (Festplattendienstprogramm — «Дисковая утилита» в macOS).', 'Typical of Windows / macOS system settings and docs (Festplattendienstprogramm is macOS “Disk Utility”).'], 'b2'),
   ]);
 
   /* ── 07 · Infrastructure (6) ─────────────────────────────────────────────── */
