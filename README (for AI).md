@@ -53,6 +53,7 @@ Per-card **notes** ("My note") and **bookmarks** are stored with progress and tr
 ## Architecture
 ```
 index.html            shell (topbar, globe popup, sidebar, bottom nav) — static script tags only
+css/fonts.css         self-hosted fonts (files in fonts/, OFL texts in fonts/licenses/) — never load fonts from Google
 css/app.css           the ETRNL design (void black, ice blue, 1px lines, constellation)
 js/core.js            pack registry, GT.register* API, membership index, localisation helpers GT.gl / GT.lx
 js/i18n.js            GT.LANGS (names, speech locales, voice heuristics) + GT.HINTS (learning hints per known language)

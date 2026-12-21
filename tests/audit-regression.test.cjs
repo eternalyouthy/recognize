@@ -1011,6 +1011,15 @@ async function testAppAndSW() {
   for (const u of swCtx.SHELL) {
     if (u !== './') assert(fs.existsSync(path.join(root, u)), 'Missing SW shell file on disk: ' + u);
   }
+  // Fonts are self-hosted: nothing is requested from a font server, and every font file exists
+  const fontCss = fs.readFileSync(path.join(root, 'css/fonts.css'), 'utf8');
+  for (const [name, text] of Object.entries({ 'index.html': html, 'sw.js': sw, 'css/fonts.css': fontCss, 'css/app.css': fs.readFileSync(path.join(root, 'css/app.css'), 'utf8') })) {
+    assert(!/fonts\.(googleapis|gstatic)\.com/.test(text), 'Google Fonts request in ' + name);
+  }
+  const fontFiles = [...fontCss.matchAll(/url\('\.\.\/(fonts\/[^']+)'\)/g)].map(m => m[1]);
+  assert(fontFiles.length > 40);
+  for (const f of fontFiles) assert(fs.existsSync(path.join(root, f)), 'Missing font file: ' + f);
+  assert(swCtx.SHELL.includes('css/fonts.css'));
   for (const s of scriptTags) assert(swCtx.SHELL.includes(s), 'index.html script missing from SW SHELL: ' + s);
 }
 

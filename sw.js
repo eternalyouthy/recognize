@@ -1,13 +1,14 @@
 /* Service worker: offline support for the language trainer.
  * Strategy: precache the app shell + data files; network-first for app files
- * (fresh when online, cached copy when offline); cache-first for Google Fonts.
+ * (fresh when online, cached copy when offline); cache-first for the self-hosted fonts.
  * Bump VERSION when you want to force a clean cache. */
 var CACHE_PREFIX = 'etrnl-recognize-';
-var VERSION = CACHE_PREFIX + '244';
+var VERSION = CACHE_PREFIX + '245';
+var FONT_CACHE = CACHE_PREFIX + 'fonts';
 importScripts('data/manifest.js');
 
 var SHELL = [
-  './', 'css/app.css',
+  './', 'css/fonts.css', 'css/app.css',
   'js/core.js', 'js/i18n.js', 'js/topics.js', 'js/loader.js', 'js/validate.js', 'js/fsrs.js', 'js/store.js', 'js/whichform.js', 'js/roulette.js', 'js/search.js', 'js/reading.js', 'js/compare.js', 'js/forms/de.js', 'js/forms/en.js', 'js/forms/ru.js', 'js/app.js',
   'js/progress-key.js', 'data/about.js', 'data/manifest.js', 'manifest.webmanifest',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'
@@ -39,7 +40,7 @@ self.addEventListener('install', function (e) {
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (keys) {
     return Promise.all(keys.filter(function (k) {
-      return k.startsWith(CACHE_PREFIX) && k !== VERSION && k !== VERSION + '-fonts';
+      return k.startsWith(CACHE_PREFIX) && k !== VERSION && k !== FONT_CACHE;
     }).map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }));
 });
@@ -48,16 +49,16 @@ self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
-  // Google Fonts: cache-first so the design fonts also work offline after the first visit.
-  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
-    e.respondWith(caches.open(VERSION + '-fonts').then(function (cache) {
+  if (!url.href.startsWith(self.registration.scope)) return;
+  // Own fonts: cache-first. File names carry the font version, so this cache outlives app updates.
+  if (url.href.indexOf(self.registration.scope + 'fonts/') === 0) {
+    e.respondWith(caches.open(FONT_CACHE).then(function (cache) {
       return cache.match(req).then(function (hit) {
-        return hit || fetch(req).then(function (res) { if (res && (res.ok || res.type === 'opaque')) cache.put(req, res.clone()); return res; });
+        return hit || fetch(req).then(function (res) { if (res && res.status === 200) cache.put(req, res.clone()); return res; });
       });
     }));
     return;
   }
-  if (!url.href.startsWith(self.registration.scope)) return;
   // App files: network first (so updates show up immediately), cache as offline fallback.
   // cache: 'no-cache' revalidates with the server, so a new deploy is never hidden by the HTTP cache.
   e.respondWith(fetch(req, { cache: 'no-cache' }).then(function (res) {
