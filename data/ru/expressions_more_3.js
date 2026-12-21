@@ -1289,11 +1289,6 @@ GT.register({
       'Darf ich höflich an die bevorstehende Abgabefrist erinnern.'),
 
     // smalltalk (4)
-    ch('kak-proshli-vyhodnye', 'smalltalk', ['everyday'], 'Как провёл (провел+а) выходн+ые?', 'A2', 'informal',
-      'How did you spend your weekend?', 'Wie hast du das Wochenende verbracht?',
-      'Доброе +утро! [[Как провёл выходн+ые?]] Удал+ось отдохн+уть?',
-      'Good morning! How was your weekend? Did you manage to rest?',
-      'Guten Morgen! Wie war dein Wochenende? Konntest du dich erholen?'),
     ch('davno-ne-obshchalis', 'smalltalk', ['everyday', 'workcomm'], 'Давно не пересек+ались — как дел+а на новом месте?', 'B2', 'informal',
       'Long time no catch up — how are things in the new role?', 'Lange nicht gesehen — wie läuft es an der neuen Stelle?',
       'Привет! [[Давно не пересек+ались — как дел+а на новом месте?]]',

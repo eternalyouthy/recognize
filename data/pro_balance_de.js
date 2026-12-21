@@ -22,14 +22,10 @@
   ]});
 
   GT.register({ tab: 'it', topic: 'legal_ip', items: [
-    item('de-probal-lip-1', 'Quellenangabe', 'die', 'die Quellenangaben', 'noun', 'ссылка на источник', 'source attribution / citation',
-      [{ t: 'Ohne korrekte [[Quellenangabe]] darf das Foto nicht erscheinen.', ru: 'Без точного указания источника публиковать фото нельзя.', en: 'Without proper attribution, the photo may not be published.' }]),
     item('de-probal-lip-2', 'Schutzrecht', 'das', 'die Schutzrechte', 'noun', 'исключительное / охранное право', 'intellectual property right',
       [{ t: 'Wir prüfen weltweit bestehende gewerbliche [[Schutzrechte]].', ru: 'Мы проверяем действующие промышленные охранные права по миру.', en: 'We review existing industrial IP rights worldwide.' }]),
     item('de-probal-lip-3', 'Erstveröffentlichung', 'die', 'die Erstveröffentlichungen', 'noun', 'первая публикация', 'first publication',
-      [{ t: 'Die Frist beginnt ab dem Jahr der [[Erstveröffentlichung]].', ru: 'Срок исчисляется с года первой публикации.', en: 'The term runs from the year of first publication.' }]),
-    item('de-probal-lip-4', 'Nutzungsrecht', 'das', 'die Nutzungsrechte', 'noun', 'право пользования (лицензионное)', 'right of use / usage right',
-      [{ t: 'Der Vertrag überträgt ein einfaches [[Nutzungsrecht]] für Europa.', ru: 'Договор передаёт простую лицензию для Европы.', en: 'The contract grants a non-exclusive usage right for Europe.' }])
+      [{ t: 'Die Frist beginnt ab dem Jahr der [[Erstveröffentlichung]].', ru: 'Срок исчисляется с года первой публикации.', en: 'The term runs from the year of first publication.' }])
   ]});
 
   GT.register({ tab: 'it', topic: 'svc_gastro', items: [
@@ -73,8 +69,6 @@
   ]});
 
   GT.register({ tab: 'it', topic: 'fin_marketing', items: [
-    item('de-probal-mkt-1', 'Konversionsrate', 'die', 'die Konversionsraten', 'noun', 'коэффициент конверсии', 'conversion rate',
-      [{ t: 'Nach dem Redesign stieg unsere [[Konversionsrate]] um drei Prozent.', ru: 'После редизайна наша конверсия выросла на три процента.', en: 'After the redesign, our conversion rate rose by three percent.' }]),
     item('de-probal-mkt-2', 'Kundenakquise', 'die', null, 'noun', 'привлечение клиентов', 'customer acquisition',
       [{ t: 'Empfehlungen senken die Kosten für neue [[Kundenakquise]].', ru: 'Рекомендации снижают затраты на привлечение новых клиентов.', en: 'Referrals lower the cost of new customer acquisition.' }])
   ]});
@@ -83,4 +77,18 @@
     item('de-probal-bur-1', 'Antragsformular', 'das', 'die Antragsformulare', 'noun', 'бланк заявления', 'application form',
       [{ t: 'Laden Sie das [[Antragsformular]] vor dem Termin beim Amt herunter.', ru: 'Скачайте бланк заявления до визита в ведомство.', en: 'Download the application form before your office appointment.' }])
   ]});
+
+  /* Words that already have a card elsewhere: the card also shows here and takes over the example sentence. */
+  function attach(id, topic, ex) {
+    var it = GT._target.byId[id];
+    if (!it) return;
+    GT.addMember(id, 'it', topic);
+    it.examples = (it.examples || []).concat([ex]);
+  }
+  attach('b2-m3-quellenangabe', 'legal_ip',
+    { t: 'Ohne korrekte [[Quellenangabe]] darf das Foto nicht erscheinen.', ru: 'Без точного указания источника публиковать фото нельзя.', en: 'Without proper attribution, the photo may not be published.' });
+  attach('pro-m4-nutzungsrecht', 'legal_ip',
+    { t: 'Der Vertrag überträgt ein einfaches [[Nutzungsrecht]] für Europa.', ru: 'Договор передаёт простую лицензию для Европы.', en: 'The contract grants a non-exclusive usage right for Europe.' });
+  attach('pro-m4-konversionsrate', 'fin_marketing',
+    { t: 'Nach dem Redesign stieg unsere [[Konversionsrate]] um drei Prozent.', ru: 'После редизайна наша конверсия выросла на три процента.', en: 'After the redesign, our conversion rate rose by three percent.' });
 })();

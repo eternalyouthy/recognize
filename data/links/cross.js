@@ -7584,7 +7584,7 @@ GT.link([
       "How did your weekend go? Get much rest?"
     ],
     "ru": [
-      "ru-ch-w2-kak-proshli-vyhodnye",
+      "ru-ch-vyhodnye",
       "Как провёл (провела́) выходны́е?"
     ]
   },

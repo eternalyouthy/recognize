@@ -14,15 +14,11 @@
       [{ t: 'Every [[public authority]] must give written reasons for a refusal.', ru: 'Каждое ведомство обязано письменно обосновать отказ.', de: 'Jede Behörde muss eine Ablehnung schriftlich begründen.' }]),
     w('en-pbal-bo4', 'official seal', 'noun', 'гербовая / официальная печать', 'Dienstsiegel / amtlicher Stempel',
       [{ t: 'Documents for abroad need a signature and an [[official seal]].', ru: 'Документам для заграницы нужны подпись и официальная печать.', de: 'Dokumente fürs Ausland brauchen Unterschrift und Dienstsiegel.' }]),
-    w('en-pbal-bo5', 'processing time', 'noun', 'срок рассмотрения заявления', 'Bearbeitungszeit',
-      [{ t: 'Standard [[processing time]] for visa renewals is four to six weeks.', ru: 'Стандартный срок рассмотрения продления визы — 4–6 недель.', de: 'Die reguläre Bearbeitungszeit beträgt vier bis sechs Wochen.' }]),
     w('en-pbal-bo6', 'legal residency', 'noun', 'законное пребывание / ВНЖ', 'rechtmäßiger Aufenthalt',
       [{ t: 'This card serves as proof of [[legal residency]] during travel.', ru: 'Эта карта подтверждает законное проживание в поездках.', de: 'Diese Karte dient als Nachweis des rechtmäßigen Aufenthalts.' }])
   ]});
 
   GT.register({ tab: 'it', topic: 'bureau_docs', items: [
-    w('en-pbal-bd1', 'apostille', 'noun', 'апостиль', 'Apostille',
-      [{ t: 'University diplomas often need an [[apostille]] before recognition.', ru: 'Дипломам часто нужен апостиль перед признанием за рубежом.', de: 'Hochschuldiplome benötigen oft eine Apostille.' }]),
     w('en-pbal-bd2', 'birth certificate', 'noun', 'свидетельство о рождении', 'Geburtsurkunde',
       [{ t: 'Please enclose an official copy of your [[birth certificate]].', ru: 'Приложите, пожалуйста, официальную копию свидетельства о рождении.', de: 'Bitte fügen Sie eine Kopie Ihrer Geburtsurkunde bei.' }]),
     w('en-pbal-bd3', 'official transcript', 'noun', 'официальная выписка оценок', 'amtlicher Notenspiegel',
@@ -64,10 +60,6 @@
   ]});
 
   GT.register({ tab: 'it', topic: 'fin_marketing', items: [
-    w('en-pbal-mkt1', 'conversion rate', 'noun', 'коэффициент конверсии', 'Konversionsrate',
-      [{ t: 'Simplifying checkout lifted our mobile [[conversion rate]] fast.', ru: 'Упрощение оплаты быстро подняло мобильную конверсию.', de: 'Ein einfacherer Checkout erhöhte die mobile Konversionsrate rasch.' }]),
-    w('en-pbal-mkt2', 'target audience', 'noun', 'целевая аудитория', 'Zielgruppe',
-      [{ t: 'Define your [[target audience]] before buying ad space.', ru: 'Определите целевую аудиторию до закупки рекламы.', de: 'Definieren Sie Ihre Zielgruppe vor dem Anzeigenkauf.' }]),
     w('en-pbal-mkt3', 'campaign brief', 'noun', 'бриф рекламной кампании', 'Kampagnenbriefing',
       [{ t: 'The agency approved the summer [[campaign brief]] yesterday.', ru: 'Агентство вчера утвердило бриф летней кампании.', de: 'Die Agentur hat gestern das Sommer-Briefing freigegeben.' }]),
     w('en-pbal-mkt4', 'product launch', 'noun', 'запуск нового продукта', 'Produkteinführung',
@@ -106,4 +98,20 @@
     w('en-pbal-gas1', 'table reservation', 'noun', 'бронь столика', 'Tischreservierung',
       [{ t: 'I have a [[table reservation]] for four under the name Patel at 7 p.m.', ru: 'У меня бронь столика на четверых на имя Патель на 19:00.', de: 'Ich habe eine Tischreservierung für vier Personen um 19 Uhr.' }])
   ]});
+
+  /* Words that already have a card elsewhere: the card also shows here and takes over the example sentence. */
+  function attach(id, topic, ex) {
+    var it = GT._target.byId[id];
+    if (!it) return;
+    GT.addMember(id, 'it', topic);
+    it.examples = (it.examples || []).concat([ex]);
+  }
+  attach('en:m4:processing-time', 'bureau_offices',
+    { t: 'Standard [[processing time]] for visa renewals is four to six weeks.', ru: 'Стандартный срок рассмотрения продления визы — 4–6 недель.', de: 'Die reguläre Bearbeitungszeit beträgt vier bis sechs Wochen.' });
+  attach('en:w2:official-stamp', 'bureau_docs',
+    { t: 'University diplomas often need an [[apostille]] before recognition.', ru: 'Дипломам часто нужен апостиль перед признанием за рубежом.', de: 'Hochschuldiplome benötigen oft eine Apostille.' });
+  attach('en:pro3:conversion-rate', 'fin_marketing',
+    { t: 'Simplifying checkout lifted our mobile [[conversion rate]] fast.', ru: 'Упрощение оплаты быстро подняло мобильную конверсию.', de: 'Ein einfacherer Checkout erhöhte die mobile Konversionsrate rasch.' });
+  attach('en:pro3:target-audience', 'fin_marketing',
+    { t: 'Define your [[target audience]] before buying ad space.', ru: 'Определите целевую аудиторию до закупки рекламы.', de: 'Definieren Sie Ihre Zielgruppe vor dem Anzeigenkauf.' });
 })();

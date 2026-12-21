@@ -139,8 +139,8 @@
     // smalltalk
     C('kak-dela', 'smalltalk', ['everyday', 'people'], 'Как дел+а? Как+ие нов+ости?', 'informal', 'How are things? What’s new?', 'Wie geht’s? Was gibt’s Neues?',
       ex('Прив+ет! [[Как дел+а]]? [[Как+ие нов+ости]]?', 'Hi! How are things? What’s new?', 'Hallo! Wie geht’s? Was gibt’s Neues?')),
-    C('vyhodnye', 'smalltalk', ['everyday', 'people'], 'Как провёл (провел+а) в+ыходные?', 'informal', 'How was your weekend?', 'Wie war dein Wochenende?',
-      ex('[[Как провёл в+ыходные]]? — Отл+ично, б+ыли на д+аче.', 'How was your weekend? — Great, we were at the dacha.', 'Wie war dein Wochenende? — Super, wir waren auf der Datscha.'),
+    C('vyhodnye', 'smalltalk', ['everyday', 'people'], 'Как провёл (провел+а) выходн+ые?', 'informal', 'How was your weekend?', 'Wie war dein Wochenende?',
+      ex('[[Как провёл выходн+ые]]? — Отл+ично, б+ыли на д+аче.', 'How was your weekend? — Great, we were at the dacha.', 'Wie war dein Wochenende? — Super, wir waren auf der Datscha.'),
       ['The verb agrees with the person: провёл (m), провела (f).', 'Das Verb richtet sich nach der Person: провёл (m), провела (f).']),
     C('pogoda', 'smalltalk', ['everyday'], 'Ну и погода сег+одня!', 'informal', 'What weather today!', 'Was für ein Wetter heute!',
       ex('[[Ну и пог+ода сег+одня]]! Опять дождь.', 'What weather today! Raining again.', 'Was für ein Wetter heute! Schon wieder Regen.')),

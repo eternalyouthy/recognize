@@ -46,9 +46,9 @@ Progress lives in the browser and per address. The **User** icon (`#/user`) offe
 - **Progress Key** — a compact text key (`RECGZ2-all-…`, js/progress-key.js) with progress, notes and bookmarks of all languages; paste it on another device to merge.
 - Export / import a JSON file.
 
-Per-card **notes** ("My note") and **bookmarks** are stored with progress and travel with the Progress Key and Drive sync.
+Per-card **notes** ("My note") and **bookmarks** are stored with progress and travel with the Progress Key.
 
-**Themes** (Settings): dark — Orbit (default), Holo Glass, Nordlicht; light — Autobahn, Swiss, Orbit light. Defined in `THEMES` in js/app.js + CSS variables in css/app.css.
+**Themes** (Settings), 13: dark — Orbit (default), Holo Glass, Nordlicht, Glut, Ton Nacht, Nachtzug, OLED; light — Autobahn, Swiss, Orbit light, Honig, Beton, Lavendel. Defined in `THEMES` in js/app.js + CSS variables in css/app.css.
 
 ## Architecture
 ```
@@ -129,7 +129,11 @@ Entry ids are permanent. Progress keys are `<id>#rec` / `<id>#prod` (drills: `<i
 ## Progress & storage
 - German progress keeps its key `gt.progress.v1` (untouched format). English: `etrnl.progress.en.v1`.
   Russian: `etrnl.progress.ru.v1`. Settings (incl. the language pair): `etrnl.settings.v1`.
-- The "I know" language never affects progress. "Reset progress" resets only the learned language.
+- The "I know" language never affects progress. "Reset progress" resets every language on this device (settings and theme stay).
+- **Several tabs:** every change is saved at once; `js/store.js` takes over what another tab wrote (`storage` event) and merges
+  (`mergeLangData`) if this tab saves before it noticed. The language pair stays per tab.
+- **Unreadable progress** is copied to `etrnl.damaged.<lang>` before anything can overwrite it; a notice offers it as a file.
+- Import & merge keeps this device's settings; the file's settings are taken only by *Replace* or when no cards exist yet.
 - The old standalone English app's progress (`etrnl.english.progress.v1`, simple interval scheduler) is
   converted once into FSRS cards the first time English is opened; the legacy key is left untouched.
   Grammar `grammar:x#rec` → drill `grammar:x`, `#prod` → `grammar:x~prod`; affixes `affix:x#rec` → `affix:x`.
@@ -149,8 +153,10 @@ Expressions = Idioms · Slang · Chunks · Everyday Phrases · Literary Phrases 
   `reorder` drills too) · Family duel (cloze + siblings from the same root) · Family builder (90 s, type relatives) ·
   Match pairs · Odd one out (by root, else by topic) · Dictation (TTS + cloze) · Blitz (60 s true/false) · Gender
   (`article` der/die/das, Russian `gender`; hidden when a pack has neither) · Prefixes & suffixes · Grammar.
-- **Typed answers:** `ae/oe/ue/ss` = umlauts, `ё` = `е`, stress marks ignored; 1 typo (2 in words ≥ 9 letters) =
-  "Almost" (counted); wrong German article is reported separately. Every typed task shows what is expected
+- **Typed answers:** `ae/oe/ue/ss` = umlauts, `ё` = `е`, stress marks ignored (typing in Review too, which allows no typos);
+  1 typo (2 in words ≥ 9 letters) = "Almost" (counted), but never in grammar drills (exact match) nor in the last two
+  letters of a cloze / dictation form. The dictionary form where the sentence needs another one = "form is different" (wrong).
+  Wrong German article is reported separately. `reorder` drills may list other valid orders in `accepted`. Every typed task shows what is expected
   (computed: dictionary form vs. inflected cloze surface, part of speech, two-part answers), and **Hint** opens
   meaning → dictionary form → first letters one by one. Texts live in `GT.HINTS.<know>.studio` (`h.*`, `truth`).
 - **Honesty note:** the 🥠 "Crack open the truth" fold (`studio.truth`) says that real speaking practice beats tapping. Shown folded on the Practice start page only, not on the results screen.

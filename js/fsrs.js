@@ -47,7 +47,8 @@
       var elapsed = Math.max(0, (now - lastTs) / DAY);
       var r = retrievability(elapsed, c.s);
       var sameDay = elapsed < 0.5;
-      c.d = nextD(typeof c.d === 'number' && Number.isFinite(c.d) ? clampD(c.d) : initD(3), g);
+      // Reference order (FSRS-5): stability is computed from the difficulty BEFORE this review; difficulty moves afterwards.
+      c.d = typeof c.d === 'number' && Number.isFinite(c.d) ? clampD(c.d) : initD(3);
       if (c.state === 'learning' || c.state === 'relearning') {
         c.s = sameDay ? shortTermS(c.s, g) : (g === 1 ? forgetS(c.d, c.s, r) : recallS(c.d, c.s, r, g));
         if (!(Number.isFinite(c.s) && c.s > 0)) c.s = 0.1;
@@ -67,6 +68,7 @@
           ivl = days(intervalDays(c.s, retention));
         }
       }
+      c.d = nextD(c.d, g);
     }
     c.reps += 1;
     c.last = now;

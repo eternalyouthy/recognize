@@ -21,11 +21,11 @@ For example, take the English *footprint* and the German *Fußabdruck*. Both des
 
 There are plenty of examples like this. Sometimes, understanding how a word is built makes it much easier to remember.
 
-This changed the way I approach language learning, and it's the main idea behind ETRNL.
+This changed the way I approach language learning, and it's the main idea behind RECGZ.
 
-## What is ETRNL?
+## What is RECGZ?
 
-**ETRNL Recognize** is a free, open-source project for learning languages through comparisons, patterns, and practice.
+**RECGZ** is a free, open-source project for learning languages through comparisons, patterns, and practice.
 
 It currently supports three languages: **Russian, English, and German**.
 
@@ -61,7 +61,7 @@ I'm not a linguist, and I don't think there's only one correct way to learn a la
 
 I simply found an approach that worked better for me and wanted to build a tool around it.
 
-I started ETRNL mainly for myself, but decided to make it available to anyone who might find it useful.
+I started RECGZ mainly for myself, but decided to make it available to anyone who might find it useful.
 
 **Compare. Recognize. Understand.**
 

@@ -110,6 +110,17 @@
         r3: '3. Твой язык — уровня {LVL}: короткие предложения, частотная лексика, без редких идиом. Говори естественно, как носитель.',
         r4: '4. НЕ перебивай и не исправляй меня посреди фразы. Сначала ответь в роли. Потом, в КОНЦЕ каждого обмена репликами, добавь короткий блок «Исправления:» — максимум 3 главные ошибки: мой вариант → правильный вариант + короткое объяснение ПО-РУССКИ. Если ошибок нет, напиши «Исправления: ✓».',
         r5: '5. Примерно через 10 обменов заверши сцену и скажи по-русски, какие слова и фразы я использовал(а) правильно, а какие избегал(а) или употребил(а) с ошибками.',
+        grammar: 'Целевая грамматика: ', and: ' и ', useList: 'как можно больше слов и фраз из списка', useGrammar: 'конструкцию «{G}»',
+        r2g: '2. Создавай ситуации и задавай вопросы, в которых мне естественно понадобится «{G}». Если я избегаю этой конструкции — мягко подталкивай к ней.',
+        r5g: '5. Примерно через 10 обменов заверши сцену и скажи по-русски, где я использовал(а) «{G}» правильно, а где — с ошибкой.',
+        steer: '6. Веди диалог так, чтобы мне несколько раз естественно понадобилась конструкция «{G}».',
+        w1: '1. Дай мне одно короткое реалистичное письменное задание на эту тему (80–120 слов: письмо, сообщение, отзыв или комментарий на форуме). Сформулируй его на языке, который я учу ({LN}).',
+        w2: '2. Попроси меня использовать {U}. Дождись моего текста, прежде чем исправлять.',
+        w3: '3. Когда я отвечу, дай: (а) построчные исправления с короткими объяснениями по-русски и (б) один естественный вариант, как написал бы носитель.',
+        e1: '1. Проведи со мной тренировку устного экзамена {EX}. Говори со мной ТОЛЬКО на языке, который я учу ({LN}).',
+        e2: '2. Часть 1: попроси меня коротко высказаться по теме (4–5 предложений). Часть 2: задай 2–3 вопроса «за и против». Часть 3: вместе со мной что-нибудь коротко спланируй.',
+        e3: '3. Мягко подталкивай меня использовать {U}. После каждой части дай короткий блок с исправлениями и оценкой по-русски.',
+        startTask: 'Начинай.',
         start: 'Начинай. Сама ролевая игра — только на изучаемом языке.'
       }
     },
@@ -192,6 +203,17 @@
         r3: '3. Keep your language at {LVL} level: short sentences, frequent vocabulary, no rare idioms. Speak naturally, like a native speaker.',
         r4: '4. Do NOT interrupt or correct me mid-sentence. First answer in your role. Then, at the END of each exchange, add a short “Correction:” block — at most 3 main mistakes: my version → correct version + a short explanation IN ENGLISH. If there are no mistakes, write “Correction: ✓”.',
         r5: '5. After about 10 exchanges, end the scene and tell me in English which words and phrases I used correctly and which I avoided or used with mistakes.',
+        grammar: 'Target grammar: ', and: ' and ', useList: 'as many words and phrases from the list as possible', useGrammar: 'the structure “{G}”',
+        r2g: '2. Create situations and ask questions in which I naturally need “{G}”. If I avoid the structure, nudge me gently towards it.',
+        r5g: '5. After about 10 exchanges, end the scene and tell me in English where I used “{G}” correctly and where I made mistakes.',
+        steer: '6. Steer the dialogue so that I naturally need “{G}” several times.',
+        w1: '1. Give me one short, realistic writing task on this topic (80–120 words: email, message, review or forum comment). Write the task in the language I am learning ({LN}).',
+        w2: '2. Ask me to use {U}. Wait for my text before correcting anything.',
+        w3: '3. After I reply, give me: (a) line-by-line corrections with short explanations in English, and (b) one natural version, as a native speaker would write it.',
+        e1: '1. Run a {EX} speaking exam simulation with me. Speak to me ONLY in the language I am learning ({LN}).',
+        e2: '2. Part 1: ask me for a short statement on the topic (4–5 sentences). Part 2: ask 2–3 follow-up questions for and against. Part 3: do a short joint planning task with me.',
+        e3: '3. Gently push me to use {U}. After each part, give me a compact block with corrections and exam feedback in English.',
+        startTask: 'Go ahead.',
         start: 'Go ahead. The role-play itself only in the language I am learning.'
       }
     },
@@ -274,6 +296,17 @@
         r3: '3. Dein Sprachniveau ist {LVL}: kurze Sätze, häufiger Wortschatz, keine seltenen Redewendungen. Sprich natürlich wie ein Muttersprachler.',
         r4: '4. Unterbrich und korrigiere mich NICHT mitten im Satz. Antworte zuerst in deiner Rolle. Füge dann AM ENDE jedes Austauschs einen kurzen Block „Korrektur:“ hinzu — höchstens 3 Hauptfehler: meine Version → richtige Version + kurze Erklärung AUF DEUTSCH. Wenn es keine Fehler gibt, schreib „Korrektur: ✓“.',
         r5: '5. Beende die Szene nach etwa 10 Wechseln und sag mir auf Deutsch, welche Wörter und Wendungen ich richtig benutzt und welche ich vermieden oder falsch verwendet habe.',
+        grammar: 'Zielgrammatik: ', and: ' und ', useList: 'möglichst viele Wörter und Wendungen aus der Liste', useGrammar: 'die Struktur „{G}“',
+        r2g: '2. Schaffe Situationen und stelle Fragen, in denen ich „{G}“ ganz natürlich brauche. Wenn ich die Struktur vermeide, schubse mich sanft dorthin.',
+        r5g: '5. Beende die Szene nach etwa 10 Wechseln und sag mir auf Deutsch, wo ich „{G}“ richtig benutzt und wo ich Fehler gemacht habe.',
+        steer: '6. Lenke den Dialog so, dass ich „{G}“ mehrmals ganz natürlich brauche.',
+        w1: '1. Gib mir eine kurze, realistische Schreibaufgabe zu diesem Thema (80–120 Wörter: E-Mail, Nachricht, Bewertung oder Forumsbeitrag). Formuliere sie in der Sprache, die ich lerne ({LN}).',
+        w2: '2. Bitte mich, {U} zu benutzen. Warte auf meinen Text, bevor du etwas korrigierst.',
+        w3: '3. Wenn ich geantwortet habe, gib mir: (a) Korrekturen Zeile für Zeile mit kurzen Erklärungen auf Deutsch und (b) eine natürliche Version, wie sie ein Muttersprachler schreiben würde.',
+        e1: '1. Simuliere mit mir die mündliche Prüfung {EX}. Sprich mit mir NUR in der Sprache, die ich lerne ({LN}).',
+        e2: '2. Teil 1: Bitte mich um eine kurze Stellungnahme zum Thema (4–5 Sätze). Teil 2: Stelle 2–3 Nachfragen zu Pro und Contra. Teil 3: Plane mit mir gemeinsam kurz etwas.',
+        e3: '3. Bring mich sanft dazu, {U} zu benutzen. Gib mir nach jedem Teil einen kompakten Block mit Korrekturen und Prüfungsfeedback auf Deutsch.',
+        startTask: 'Fang an.',
         start: 'Fang an. Das Rollenspiel selbst nur in der Sprache, die ich lerne.'
       }
     }

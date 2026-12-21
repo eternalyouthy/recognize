@@ -3,7 +3,7 @@
  * (fresh when online, cached copy when offline); cache-first for Google Fonts.
  * Bump VERSION when you want to force a clean cache. */
 var CACHE_PREFIX = 'etrnl-recognize-';
-var VERSION = CACHE_PREFIX + '243';
+var VERSION = CACHE_PREFIX + '244';
 importScripts('data/manifest.js');
 
 var SHELL = [
@@ -15,14 +15,24 @@ var SHELL = [
 // Every language pack (German, English, Russian …) and cross-language link files are precached for offline use.
 (self.GT_LINK_FILES || []).forEach(function (f) { SHELL.push(f); });
 Object.keys(self.GT_PACKS || {}).forEach(function (lang) {
+  // Deployed site: one content-hashed bundle per pack (js/loader.js loads the same URL).
+  var hash = (self.GT_BUNDLES || {})[lang];
+  if (hash) { SHELL.push('bundles/' + lang + '.js?v=' + hash); return; }
   var p = self.GT_PACKS[lang];
   (p.files || []).forEach(function (f) { SHELL.push((p.dir || '') + f); });
 });
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) {
-    // add individually so one missing file doesn't break the install
-    return Promise.all(SHELL.map(function (u) { return c.add(u).catch(function () {}); }));
+    // Add individually so one missing file doesn't break the install. A file that fails to download is taken from the
+    // previous version's cache (activate deletes that one), and an unchanged bundle is copied instead of downloaded again.
+    function fromOld(u) {
+      return caches.match(u).then(function (hit) { return hit ? c.put(u, hit).then(function () { return true; }) : false; }).catch(function () { return false; });
+    }
+    return Promise.all(SHELL.map(function (u) {
+      var add = function () { return c.add(u).then(function () { return true; }); };
+      return u.indexOf('?v=') > 0 ? fromOld(u).then(function (ok) { return ok || add().catch(function () {}); }) : add().catch(function () { return fromOld(u); });
+    }));
   }).then(function () { return self.skipWaiting(); }));
 });
 

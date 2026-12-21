@@ -1029,6 +1029,11 @@
           .replace(/<\/div>$/, '<button class="side-practice-close notice-close" type="button" data-act="hide-practice-reminder" aria-label="Hide this reminder" title="Hide (turn back on in Settings)">' + icon('x') + '</button></div>');
       }
     }
+    (S.damaged ? S.damaged() : []).forEach(function (x) {
+      out += notice('info', 'Saved ' + esc((GT.LANGS[x.lang] || { name: x.lang }).name) + ' progress could not be read, so this language starts empty. ' +
+        (x.kept ? 'The damaged data is kept in this browser. <button class="link-btn" type="button" data-act="damaged-save" data-lang="' + esc(x.lang) + '">Save it as a file</button>, or restore ' : 'Restore ') +
+        'your progress with a Progress Key or an exported file.', 'subtle');
+    });
     if (!S.storageOk()) out += notice('info', 'This browser is blocking local storage, so progress can’t be saved. Try another browser or host the app.', 'subtle');
     return out;
   }
@@ -1037,39 +1042,44 @@
   function wordLine(it) {
     if (it.type === 'chunk') return '- ' + plain(it.t) + ' (' + plain(meaningOf(it)) + ')';
     var s = '- ' + (it.article ? it.article + ' ' : '') + it.t;
-    if (it.gov) s += ' (' + it.gov + ')';
+    if (it.gov) s += ' (' + lxText(it, 'gov') + ')';
     return s + ' (' + meaningOf(it) + ')';
+  }
+  function promptLevel(o) { var m = /[ABC][12]/.exec(String(o.level || '').toUpperCase()); return m ? m[0] : ''; }
+  /** Speaking exam of the learned language at this level (B1 when the topic has no level). */
+  function examName(lvl) {
+    lvl = lvl || 'B1';
+    if (GT.learn === 'en') return 'Cambridge ' + ({ A1: 'A2 Key', A2: 'A2 Key', B1: 'B1 Preliminary', B2: 'B2 First' }[lvl] || 'C1 Advanced');
+    if (GT.learn === 'ru') return ({ A1: 'TORFL (ТРКИ) A1', A2: 'TORFL (ТРКИ) A2', B1: 'TORFL-1 (ТРКИ-1, B1)', B2: 'TORFL-2 (ТРКИ-2, B2)' }[lvl] || 'TORFL-3 (ТРКИ-3, C1)');
+    return 'Goethe / telc ' + lvl;
   }
   function buildPrompt(o, mode) {
     mode = mode || ui.promptMode || 'roleplay';
     var words = (o.items || []).filter(function (i) { return i.type === 'word'; });
     var chunks = (o.items || []).filter(function (i) { return i.type === 'chunk'; });
-    var H = function (k) { return GT.hint('prompt.' + k, { LVL: o.b2 ? 'B1–B2' : (GT.cfg('levelName') || 'B1') }); };
+    var lvl = promptLevel(o), G = o.grammarTitle || '', listed = words.length + chunks.length > 0;
+    var vars = { G: G, EX: examName(lvl), LVL: { A1: 'A1–A2', A2: 'A1–A2', B2: 'B1–B2', C1: 'B2–C1', C2: 'B2–C1' }[lvl] || GT.cfg('levelName') || 'B1' };
+    var H = function (k) { return GT.hint('prompt.' + k, vars); };
+    vars.U = [listed || !G ? H('useList') : '', G ? H('useGrammar') : ''].filter(Boolean).join(H('and'));
     var L = [];
     L.push(H('intro'));
     L.push('');
     L.push(H('topic') + o.topic);
-    if (o.grammarTitle) L.push('Target grammar: ' + o.grammarTitle);
+    if (o.grammarTitle) L.push(H('grammar') + G);
     L.push(H('scenario') + (o.scenario || H('scenarioDefault')));
     if (words.length) { L.push(''); L.push(H('words')); words.forEach(function (w) { L.push(wordLine(w)); }); }
     if (chunks.length) { L.push(''); L.push(H('chunks')); chunks.forEach(function (c) { L.push(wordLine(c)); }); }
     L.push('');
     L.push(H('rules'));
-    if (mode === 'writing') {
-      L.push('1. Give me one short, realistic writing task (80–120 words: email, message, review, or forum comment) on this topic in ' + langMeta().name + '.');
-      L.push('2. Ask me to use at least 6–8 items from the list' + (o.grammarTitle ? ' and practise "' + o.grammarTitle + '"' : '') + '. Wait for my text before correcting.');
-      L.push('3. After I reply, give me: (a) line-by-line corrections with short explanations in ' + GT.LANGS[GT.know].name + ', and (b) one natural native-sounding version.');
-    } else if (mode === 'exam') {
-      var lvl = o.b2 ? 'B2 (telc / Goethe B2)' : 'B1–B2 (Goethe / telc)';
-      L.push('1. Run a speaking exam simulation at ' + lvl + ' level in ' + langMeta().name + ' ONLY.');
-      L.push('2. Part 1: Ask me to give a short 4–5 sentence statement on the topic. Part 2: Ask 2–3 follow-up pro/contra questions. Part 3: Do a brief joint planning task together.');
-      L.push('3. Gently push me to use the vocabulary' + (o.grammarTitle ? ' and "' + o.grammarTitle + '"' : '') + '. Give a compact correction + exam feedback block in ' + GT.LANGS[GT.know].name + ' after each part.');
-    } else {
-      ['r1', 'r2', 'r3', 'r4', 'r5'].forEach(function (k) { L.push(H(k)); });
-      if (o.grammarTitle) L.push('6. Steer the dialogue so I naturally need to produce "' + o.grammarTitle + '" several times.');
+    if (mode === 'writing') ['w1', 'w2', 'w3'].forEach(function (k) { L.push(H(k)); });
+    else if (mode === 'exam') ['e1', 'e2', 'e3'].forEach(function (k) { L.push(H(k)); });
+    else {
+      // Without a word list (grammar page) the rules talk about the structure instead of "the list".
+      ['r1', listed ? 'r2' : 'r2g', 'r3', 'r4', listed ? 'r5' : 'r5g'].forEach(function (k) { L.push(H(k)); });
+      if (G && listed) L.push(H('steer'));
     }
     L.push('');
-    L.push(H('start'));
+    L.push(H(mode === 'roleplay' ? 'start' : 'startTask'));
     return L.join('\n');
   }
   /** Opens the AI-prompt panel in a slot, or closes it when it is already open there (button acts as a toggle). */
@@ -1115,16 +1125,17 @@
       else if (box.parentNode) box.parentNode.removeChild(box);
     };
   }
+  function promptDesc(o, mode) {
+    var topic = '<b>' + esc(o.topic) + '</b>';
+    if (mode === 'writing') return 'Gives you an 80–120 word writing task on ' + topic + ' and reviews your draft line by line.';
+    if (mode === 'exam') return 'Simulates a ' + esc(examName(promptLevel(o))) + ' speaking exam (presentation, pro/contra &amp; joint planning) on ' + topic + '.';
+    return 'Sets up a spoken role-play on ' + topic + (o.items.length ? ' using ' + plural(o.items.length, 'item') : '') + ', with corrections after each turn.';
+  }
   function practicePanel(o, title, closable) {
     ui.promptMode = ui.promptMode || 'roleplay';
     ui.lastPromptOpts = o;
     ui.lastPrompt = buildPrompt(o, ui.promptMode);
     var modes = [['roleplay', 'Role-play'], ['writing', 'Writing'], ['exam', 'Exam']];
-    var descMap = {
-      roleplay: 'Sets up a spoken role-play on <b>' + esc(o.topic) + '</b> using ' + plural(o.items.length, 'item') + ', with corrections after each turn.',
-      writing: 'Gives you an 80–120 word writing task on <b>' + esc(o.topic) + '</b> and reviews your draft line by line.',
-      exam: 'Simulates a Goethe / telc speaking exam (presentation, pro/contra &amp; joint planning) on <b>' + esc(o.topic) + '</b>.'
-    };
     return '<section class="practice" id="practicePanelBox"><div class="practice-head"><span class="label ice">Get AI Prompt to train</span>' +
       (closable ? '<button class="side-practice-close" type="button" data-act="practice-close" aria-label="Close" title="Close">' + icon('x') + '</button>' : '') + '</div>' +
       '<h3>' + esc(title || 'You’ve learned these. Now go use them in conversation.') + '</h3>' +
@@ -1133,7 +1144,7 @@
           return '<button type="button" class="cmd-pill' + (ui.promptMode === m[0] ? ' active' : '') + '" data-act="prompt-mode" data-v="' + m[0] + '">' + esc(m[1]) + '</button>';
         }).join('') +
       '</div>' +
-      '<p id="promptDesc">' + descMap[ui.promptMode] + '</p>' +
+      '<p id="promptDesc">' + promptDesc(o, ui.promptMode) + '</p>' +
       '<button class="btn primary" data-act="copy-prompt">Copy practice prompt →</button>' +
       '<details><summary>Show prompt</summary><pre id="promptPre">' + esc(ui.lastPrompt) + '</pre></details>' +
       '</section>';
@@ -1154,7 +1165,7 @@
     return {
       topic: t ? t.name : 'mixed topics',
       scenario: t ? GT.lx(t, 'scenario') || '' : '',
-      b2: t && t.level === 'b2',
+      level: t && t.level,
       items: items.slice(0, 15).concat(extra)
     };
   }
@@ -1318,9 +1329,10 @@
     else if (it.gender && GENDER_TAG[it.gender]) h += '<span class="tag ' + GENDER_TAG[it.gender][0] + '">' + GENDER_TAG[it.gender][1] + '</span>';
     else if (it.pos) h += '<span class="tag outline">' + esc(it.pos) + '</span>';
     if (it.aspect) h += '<span class="tag dim">' + esc(it.aspect === 'pf' ? 'perfective' : it.aspect === 'impf' ? 'imperfective' : it.aspect) + '</span>';
-    if (it.pos === 'noun' && (it.article || it.gender || it.plural)) h += '<span class="mono-muted upper">' + (it.plural ? 'Pl. ' + esc(it.plural) : 'No plural') + '</span>';
+    // An empty field means "not entered", not "has no plural": say nothing then.
+    if (it.pos === 'noun' && it.plural) h += '<span class="mono-muted upper">Pl. ' + esc(it.plural) + '</span>';
     if (it.forms) h += '<span class="forms">' + [it.forms.praes, it.forms.praet, it.forms.perf].filter(Boolean).map(esc).join('<span class="sep">·</span>') + '</span>';
-    if (it.gov) h += '<span class="gov">' + esc(it.gov) + '</span>';
+    if (it.gov) h += '<span class="gov">' + esc(lxText(it, 'gov')) + '</span>';
     if (it.region) h += '<span class="tag dim">' + esc(it.region) + ' only</span>';
     if (it.sep) h += '<span class="tag dim">' + esc(it.sep) + '</span>';
     if (it.stress) h += '<span class="mono-muted">' + esc(it.stress) + '</span>';
@@ -1467,7 +1479,7 @@
     var links = [];
     if (gid) links.push('<a class="chip small chip-link" href="#/grammar/' + encodeURIComponent(gid) + '">Grammar rule →</a>');
     links.push('<a class="chip small chip-link" href="#/practice?kind=gov">Practise gov →</a>');
-    return '<div class="box"><span class="label">Government</span><p class="gov-val" lang="' + GT.learn + '">' + esc(it.gov) + '</p><div class="fam" style="margin-top:10px">' + links.join('') + '</div></div>';
+    return '<div class="box"><span class="label">Government</span><p class="gov-val" lang="' + GT.learn + '">' + esc(lxText(it, 'gov')) + '</p><div class="fam" style="margin-top:10px">' + links.join('') + '</div></div>';
   }
   function ruLinkBox(it) {
     if (GT.know !== 'ru') return '';
@@ -1549,10 +1561,11 @@
       '<h3 class="label">Tone &amp; usage</h3><p class="note" lang="' + GT.lxLang(lit, 'tone') + '">' + esc(lxText(lit, 'tone')) + '</p></div></details>';
   }
 
+  var NOTE_SAVED = 'Saved in this browser · included in your Progress Key';
   function myNoteBox(it) {
     if (!it || it.type === 'drill') return '';
     var txt = S.note ? S.note(it.id) : '';
-    return '<div class="box"><div class="box-head" style="margin-bottom:8px"><span class="label" style="margin:0">My note</span><span class="mono-muted" id="itemNoteSaved" style="font-size:11px">' + (txt ? 'Saved locally · synced with Progress Key &amp; Drive' : 'Saved locally') + '</span></div>' +
+    return '<div class="box"><div class="box-head" style="margin-bottom:8px"><span class="label" style="margin:0">My note</span><span class="mono-muted" id="itemNoteSaved" style="font-size:11px">' + (txt ? NOTE_SAVED : 'Saved in this browser') + '</span></div>' +
       '<textarea class="mynote-ta" id="itemNoteInput" data-id="' + esc(it.id) + '" maxlength="1000" placeholder="Write a personal mnemonic or example…">' + esc(txt) + '</textarea>' +
       '<div class="actions-row" style="margin-top:8px"><button type="button" class="btn small" data-act="save-note" data-id="' + esc(it.id) + '">Save note</button></div></div>';
   }
@@ -2211,7 +2224,7 @@
   function reveal() {
     var R = rev, q = R.queue[R.i], it = GT.byId[q.id];
     if (q.mode === 'drill' && it.kind === 'reorder' && R.ds.built && R.ds.built.length) {
-      R.ds.verdict = norm(R.ds.built.map(function (i) { return it.tokens[i]; }).join(' ')) === norm(it.answer);
+      R.ds.verdict = reorderOk(it, R.ds.built);
       R.verdict = R.ds.verdict;
     }
     R.ds.revealed = true;
@@ -2288,6 +2301,11 @@
     }
     return h + '</div>';
   }
+  /** Built order is right when it matches the answer or one of the drill's other valid orders (`accepted`). */
+  function reorderOk(d, built) {
+    var got = norm(built.map(function (i) { return d.tokens[i]; }).join(' '));
+    return [d.answer].concat(d.accepted || []).some(function (a) { return norm(a) === got; });
+  }
   function drillStateFor(ctx, id) {
     if (ctx === 'review') return rev.ds;
     return ui.drillState[id] || (ui.drillState[id] = {});
@@ -2331,10 +2349,12 @@
     if (!pg) return page(h + '<div class="empty-state"><h3>Coming soon</h3><p>This grammar page arrives in a later batch.</p></div>', 'mid');
     var exLang = GT.lxLang(pg, 'explanation');
     h += (exLang !== GT.know ? '<p class="mono-muted" style="margin-bottom:12px">' + fbTag(exLang) + ' ' + esc(GT.hint('missing')) + '</p>' : '') + '<div class="prose" lang="' + exLang + '">' + lxText(pg, 'explanation') + '</div>';
-    (pg.tables || []).forEach(function (tb) { h += tableHTML(tb); });
+    var ovTables = pg.i18n && pg.i18n[GT.know] && pg.i18n[GT.know].tables;   // translated tables keep the original's target-language columns
+    (lxText(pg, 'tables') || []).forEach(function (tb, i) { h += tableHTML(ovTables && !tb.deCols && pg.tables[i] ? Object.assign({ deCols: pg.tables[i].deCols }, tb) : tb); });
+    var pitfalls = lxText(pg, 'pitfalls') || [];
     if (pg.examples && pg.examples.length) h += '<h3 class="section-title">Examples</h3>' + examplesHTML(pg.examples);
-    if (pg.pitfalls && pg.pitfalls.length) {
-      h += '<h3 class="section-title">' + (GT.know === 'ru' ? 'Pitfalls for Russian speakers' : 'Pitfalls') + '</h3><ul class="pitfalls">' + pg.pitfalls.map(function (p) {
+    if (pitfalls.length) {
+      h += '<h3 class="section-title">' + (GT.know === 'ru' ? 'Pitfalls for Russian speakers' : 'Pitfalls') + '</h3><ul class="pitfalls">' + pitfalls.map(function (p) {
         return '<li class="pitfall"><h5 lang="' + GT.lxLang(p, 'title') + '">' + esc(lxText(p, 'title')) + '</h5><p lang="' + GT.lxLang(p, 'html') + '">' + lxText(p, 'html') + '</p></li>';
       }).join('') + '</ul>';
     }
@@ -2581,7 +2601,7 @@
     return '<div class="box progress-key" id="progressKeyBox">' + progressKeyHTML() + '</div>' +
       '<div class="box">' +
       '<div class="box-head" style="margin-bottom:10px"><span class="label ice" style="margin:0">Import & Export</span><span class="mono-muted" style="font-size:12px">All languages · non-destructive merge</span></div>' +
-      '<p class="note muted">Export saves every language in one JSON file. <b>Import & merge</b> combines cards by latest review without losing Known items.' + (d.lastExport ? ' Last export: ' + fmtDate(d.lastExport) + '.' : '') + '</p>' +
+      '<p class="note muted">Export saves every language in one JSON file. <b>Import & merge</b> combines cards by latest review without losing Known items and keeps your settings.' + (d.lastExport ? ' Last export: ' + fmtDate(d.lastExport) + '.' : '') + '</p>' +
       '<div class="actions-row"><button class="btn primary" type="button" data-act="export">' + icon('download') + 'Export progress</button>' +
       '<label class="btn">' + icon('upload') + 'Import & merge<input type="file" id="importFile" accept=".json,application/json" hidden></label>' +
       '<label class="btn ghost small">' + icon('upload') + 'Replace from file<input type="file" id="importReplaceFile" accept=".json,application/json" hidden></label></div>' +
@@ -2694,6 +2714,9 @@
   }
   function refreshChrome(tab) { renderNav(tab); renderSidebar(tab, curPath()); }
 
+  /** Counts towards the daily goal only when the item enters the deck (call before changing its cards). */
+  function logLearned(id) { if (!S.hasAnyCard(id)) S.logActivity('learned'); }
+
   function act(name, el) {
     el = el || { dataset: {} };
     var now = GT.now(), id = el.dataset.id;
@@ -2702,20 +2725,20 @@
       case 'l-know':
         if (!learn || learn.i >= learn.queue.length) break;
         learn.known.push(learn.queue[learn.i]);
+        logLearned(learn.queue[learn.i]);
         S.setItemKnown(learn.queue[learn.i], now);
-        S.logActivity('learned');
         learn.i++; refreshChrome(learn.tab); drawLearn();
         break;
       case 'l-learn':
         if (!learn || learn.i >= learn.queue.length) break;
         learn.learned.push(learn.queue[learn.i]);
+        logLearned(learn.queue[learn.i]);
         S.addItemToReview(learn.queue[learn.i], now);
-        S.logActivity('learned');
         learn.i++; refreshChrome(learn.tab); drawLearn();
         break;
       case 'learn-more': if (learn) viewLearn(learn.tab, learn.id); break;
-      case 'item-know': if (!id || !GT.byId[id]) break; S.setItemKnown(id, now); S.logActivity('learned'); refreshChrome(GT.byId[id].tab); viewItem(id); break;
-      case 'item-learn': if (!id || !GT.byId[id]) break; S.addItemToReview(id, now); S.logActivity('learned'); refreshChrome(GT.byId[id].tab); viewItem(id); GT.toast('Added to reviews (recognition + production)'); break;
+      case 'item-know': if (!id || !GT.byId[id]) break; logLearned(id); S.setItemKnown(id, now); refreshChrome(GT.byId[id].tab); viewItem(id); break;
+      case 'item-learn': if (!id || !GT.byId[id]) break; logLearned(id); S.addItemToReview(id, now); refreshChrome(GT.byId[id].tab); viewItem(id); GT.toast('Added to reviews (recognition + production)'); break;
       case 'item-add-dir': if (!id || !GT.byId[id] || (el.dataset.dir !== 'rec' && el.dataset.dir !== 'prod')) break; S.addItemToReview(id, now, [el.dataset.dir]); refreshChrome(GT.byId[id].tab); viewItem(id); GT.toast('Card added'); break;
       case 'item-reset': if (id && GT.byId[id] && confirm('Remove this item from your deck? Its review history is lost.')) { S.removeItem(id); refreshChrome(GT.byId[id].tab); viewItem(id); } break;
       case 'rev-lang-all': setReviewLangs(learnedLangs(), learnedLangs()); break;
@@ -2738,6 +2761,7 @@
         $('#practiceSlot').innerHTML = practicePanel(o, 'Practice ' + t.name);
         break;
       }
+      case 'damaged-save': S.exportDamaged(el.dataset.lang); break;
       case 'copy-prompt': copyPrompt(ui.lastPrompt); break;
       /* Article language tabs = the "I know" language (kept in sync both ways). */
       case 'bys-lang': setLanguages('know', el.dataset.code); break;
@@ -2852,8 +2876,8 @@
       case 'root-toggle-all': ui.rootAll[id] = !ui.rootAll[id]; viewRoot(id); fitRootMaps(); break;
       case 'root-add': {
         if (!id || !GT.byId[id]) break;
+        logLearned(id);
         S.addItemToReview(id, now);
-        S.logActivity('learned');
         refreshChrome('roots'); GT.toast('Added to Review (rec + prod)');
         if (el.dataset.root) { drawRootDetail(el.dataset.root); var dot = document.querySelector('.rnode[data-id="' + CSS.escape(id) + '"]'); if (dot && !dot.querySelector('.rn-dot')) dot.insertAdjacentHTML('beforeend', '<i class="rn-dot"></i>'); }
         else if (rd) drawRootDrill();
@@ -2887,7 +2911,7 @@
       }
       case 'd-show': {
         var dd = GT.byId[id], st3 = drillStateFor('page', id);
-        if (dd.kind === 'reorder' && st3.built && st3.built.length) st3.verdict = norm(st3.built.map(function (k) { return dd.tokens[k]; }).join(' ')) === norm(dd.answer);
+        if (dd.kind === 'reorder' && st3.built && st3.built.length) st3.verdict = reorderOk(dd, st3.built);
         st3.revealed = true;
         redrawDrill('page', id);
         break;
@@ -2949,7 +2973,7 @@
         if (!inp) break;
         S.setNote(id, inp.value);
         var savedEl = $('#itemNoteSaved');
-        if (savedEl) savedEl.textContent = S.note(id) ? 'Saved locally · synced with Progress Key & Drive' : '';
+        if (savedEl) savedEl.textContent = S.note(id) ? NOTE_SAVED : '';
         GT.toast(S.note(id) ? 'Note saved' : 'Note cleared');
         break;
       }
@@ -2959,15 +2983,7 @@
         ui.lastPrompt = buildPrompt(ui.lastPromptOpts, ui.promptMode);
         var preEl = $('#promptPre'), descEl = $('#promptDesc');
         if (preEl) preEl.textContent = ui.lastPrompt;
-        if (descEl) {
-          var o = ui.lastPromptOpts;
-          var descMap = {
-            roleplay: 'Sets up a spoken role-play on <b>' + esc(o.topic) + '</b> using ' + plural(o.items.length, 'item') + ', with corrections after each turn.',
-            writing: 'Gives you an 80–120 word writing task on <b>' + esc(o.topic) + '</b> and reviews your draft line by line.',
-            exam: 'Simulates a Goethe / telc speaking exam (presentation, pro/contra &amp; joint planning) on <b>' + esc(o.topic) + '</b>.'
-          };
-          descEl.innerHTML = descMap[ui.promptMode] || '';
-        }
+        if (descEl) descEl.innerHTML = promptDesc(ui.lastPromptOpts, ui.promptMode);
         document.querySelectorAll('#practicePanelBox .prompt-modes .cmd-pill').forEach(function (b) {
           b.classList.toggle('active', b.dataset.v === ui.promptMode);
         });
@@ -3003,14 +3019,13 @@
           if (gItems.length >= 12) return;
           var ans = d.kind === 'choice' && d.options ? (lxText(d, 'options') || [])[d.answer] : d.answer;
           var hit = ans && findItemByHeadword(ans);
-          if (hit && gItems.indexOf(hit) < 0) gItems.push(hit);
-          else if (ans) gItems.push({ t: String(ans), en: lxText(d, 'explain') || lxText(d, 'q') || '', ru: '' });
+          if (hit && gItems.indexOf(hit) < 0) gItems.push(hit);   // real cards only: an ending or a clause is not a word to practise
         });
         gSlot.innerHTML = practicePanel({
           topic: lxText(gpg, 'title'),
           grammarTitle: lxText(gpg, 'title'),
           scenario: lxText(gpg, 'summary') || ('Practise "' + lxText(gpg, 'title') + '" actively in sentences.'),
-          b2: /B2|C1/i.test((GT.topic('grammar', id) || {}).level || ''),
+          level: (GT.topic('grammar', id) || {}).level || gpg.level,
           items: gItems.slice(0, 12)
         }, 'Practice · ' + lxText(gpg, 'title'), true);
         slidePanel(gSlot.querySelector('#practicePanelBox'), true);
@@ -3068,7 +3083,7 @@
     e.preventDefault();
     var R = rev, q = R.queue[R.i], it = GT.byId[q.id], val = $('#typeInput').value;
     R.typed = val;
-    R.verdict = expected(it, q).some(function (x) { return norm(x) === norm(val); });
+    R.verdict = !!fold(val) && expected(it, q).some(function (x) { return fold(x) === fold(val); });
     if (it.type === 'drill') { R.ds.verdict = R.verdict; R.ds.revealed = true; }
     R.revealed = true;
     drawReview();
@@ -3086,7 +3101,7 @@
     if (e.target && e.target.id === 'itemNoteInput' && e.target.dataset.id && S.setNote) {
       S.setNote(e.target.dataset.id, e.target.value);
       var savedEl = $('#itemNoteSaved');
-      if (savedEl) savedEl.textContent = S.note(e.target.dataset.id) ? 'Saved locally · synced with Progress Key & Drive' : '';
+      if (savedEl) savedEl.textContent = S.note(e.target.dataset.id) ? NOTE_SAVED : '';
     }
   });
   document.addEventListener('change', function (e) {
@@ -4127,8 +4142,11 @@
     return prev[b.length];
   }
   var DE_ART = /^(der|die|das|den|dem|des)\s+/;
-  /** -> 'ok' | 'almost' (typo) | 'article' (right noun, wrong article) | 'bad' */
-  function checkTyped(input, accepted, it) {
+  /** -> 'ok' | 'almost' (typo) | 'article' (right noun, wrong article) | 'form' (right word, wrong form) | 'bad'
+   * opts.exact: no typo tolerance (grammar drills: the ending is the answer).
+   * opts.inflected: the task asks for a form in context; opts.dict = dictionary forms, which are not an answer there. */
+  function checkTyped(input, accepted, it, opts) {
+    opts = opts || {};
     var fi = fold(input);
     if (!fi) return 'bad';
     var acc = accepted.filter(Boolean);
@@ -4137,11 +4155,16 @@
       var m = DE_ART.exec(fi);
       if (m && acc.some(function (a) { return fold(a).replace(DE_ART, '') === fi.slice(m[0].length); })) return 'article';
     }
+    if (opts.exact) return 'bad';
+    if ((opts.dict || []).some(function (a) { return a && fold(a) === fi; })) return 'form';
+    var form = false;
     for (var k = 0; k < acc.length; k++) {
       var fa = fold(acc[k]), tol = fa.length >= 9 ? 2 : fa.length >= 4 ? 1 : 0;
-      if (tol && editDist(fi, fa) <= tol) return 'almost';
+      if (!tol || editDist(fi, fa) > tol) continue;
+      if (!opts.inflected || fi.slice(-2) === fa.slice(-2)) return 'almost';
+      form = true;   // the slip is in the ending: that is grammar, not spelling
     }
-    return 'bad';
+    return form ? 'form' : 'bad';
   }
 
   /* ---- hints ---- */
@@ -4252,7 +4275,11 @@
       q.translation = trOf(clozeEx);
       q.say = plain(clozeEx.t);
       q.answer = surface;
-      q.accepted = [surface, it.t, plainHead(it)];
+      q.accepted = [surface];
+      q.inflected = true;
+      q.dict = [baseFormOf(it), it.t, plainHead(it)];
+      // Only when the sentence uses the dictionary form itself may it be typed with its article / "sich".
+      if (q.dict.some(function (d) { return fold(d) === fold(surface); })) { q.accepted = q.accepted.concat(q.dict); q.dict = []; }
       if (parts.length > 1) q.accepted.push(parts.join(''), parts.slice().reverse().join(''));
     } else {
       q.kind = 'translation';
@@ -4468,7 +4495,7 @@
           out.push({
             id: d.id, entry: d, kind: 'builder', hints: 0, badge: badge, task: SH('builder'),
             tokens: d.tokens.slice(), answerTokens: tokenize(d.answer), order: shuffledOrder(d.tokens.length), built: [],
-            answer: d.answer, translation: d.q ? lxText(d, 'q') : '',
+            answer: d.answer, accepted: d.accepted || [], translation: d.q ? lxText(d, 'q') : '',
             explain: lxText(d, 'explain') || '', linkHref: link, linkLabel: linkLabel
           });
         }
@@ -4507,12 +4534,12 @@
   }
   function makeGovQuestion(it) {
     if (!it || !it.gov) return null;
-    var ans = govCore(it.gov, it);
+    var ans = govCore(lxText(it, 'gov'), it);
     if (!ans) return null;
     var ansParts = govParts(it.gov, it), pool = [];
     GT.items.forEach(function (w) {
       if (!w.gov || w.id === it.id) return;
-      var g = govCore(w.gov, w);
+      var g = govCore(lxText(w, 'gov'), w);
       // A distractor must not share any alternative with the answer, or two options would both be correct.
       if (g === ans || pool.indexOf(g) >= 0 || govParts(w.gov, w).some(function (x) { return ansParts.indexOf(x) >= 0; })) return;
       pool.push(g);
@@ -4893,8 +4920,12 @@
     if (!S2 || S2.checked) return;
     var q = S2.questions[S2.i], v;
     if (val === null) v = 'revealed';
-    else if (q.options) v = norm(val) === norm(q.answer) ? 'ok' : 'bad';
-    else v = checkTyped(val, q.accepted && q.accepted.length ? q.accepted : [q.answer], q.entry && q.entry.type !== 'drill' ? q.entry : null);
+    // Options are compared literally: capitals and commas can be the very thing the question is about (Ihr / ihr).
+    else if (q.options) v = String(val) === String(q.answer) ? 'ok' : 'bad';
+    else {
+      var isDrill = q.entry && q.entry.type === 'drill';
+      v = checkTyped(val, q.accepted && q.accepted.length ? q.accepted : [q.answer], isDrill ? null : q.entry, { exact: isDrill, inflected: q.inflected, dict: q.dict });
+    }
     S2.input = val == null ? '' : String(val).trim();
     S2.verdict = v;
     S2.isCorrect = v === 'ok' || v === 'almost';
@@ -4905,7 +4936,7 @@
     if (!q || S2.checked || q.kind !== 'builder') return;
     var got = q.built.map(function (k) { return q.tokens[k]; }).join(' ');
     S2.input = got;
-    S2.verdict = fold(got) === fold(q.answer) ? 'ok' : 'bad';
+    S2.verdict = [q.answer].concat(q.accepted || []).some(function (a) { return fold(a) === fold(got); }) ? 'ok' : 'bad';
     S2.isCorrect = S2.verdict === 'ok';
     settleQuestion(q);
   }
@@ -5020,6 +5051,7 @@
     if (v === 'ok') txt = '✓ Correct';
     else if (v === 'almost') txt = '≈ Almost — mind the spelling. Your answer: <span class="yours">' + esc(S2.input) + '</span>';
     else if (v === 'article') txt = '✗ Right word, wrong article — it’s <span class="yours">' + esc(q.entry.article) + '</span>';
+    else if (v === 'form') txt = '✗ Close, but the form is different here. Your answer: <span class="yours">' + esc(S2.input) + '</span>';
     else if (v === 'revealed') txt = 'Answer revealed';
     else txt = S2.input ? '✗ Your answer: <span class="yours">' + esc(S2.input) + '</span>' : '✗ Not quite';
     if (q.kind === 'match' || q.kind === 'family' || q.kind === 'blitz') txt = (S2.isCorrect ? '✓ ' : '· ') + esc(S2.input || 'Done');
@@ -5215,7 +5247,7 @@
       h += '<p class="note muted" lang="' + GT.know + '" style="margin-top:14px">' + esc(q.explain) + '</p>';
     } else if (q.entry && q.entry.type !== 'drill') {
       h += entryCardHTML(q.entry);
-      if (q.kind === 'gov' && q.entry.gov) h += '<p class="note" style="margin-top:8px"><span class="label">Government</span> <span class="gov-val" lang="' + GT.learn + '">' + esc(q.entry.gov) + '</span></p>';
+      if (q.kind === 'gov' && q.entry.gov) h += '<p class="note" style="margin-top:8px"><span class="label">Government</span> <span class="gov-val" lang="' + GT.learn + '">' + esc(lxText(q.entry, 'gov')) + '</span></p>';
       if (q.kind === 'gender' && q.entry.plural) h += '<p class="note muted" lang="' + GT.learn + '" style="margin-top:8px">Plural: ' + esc(q.entry.plural) + '</p>';
       if (q.kind === 'duel') {
         h += '<div class="st-pairs" style="margin-top:16px">' + q.explainList.map(function (p) {
@@ -5381,7 +5413,7 @@
         else location.replace('#/words');
         break;
       case 'audio':
-        if (GT.reading) GT.reading.renderAudio(p[1] || params.scope || 'due', { page: page, esc: esc, crumbs: crumbsHTML });
+        if (GT.reading) GT.reading.renderAudio(p[1] || params.scope || '', { page: page, esc: esc, crumbs: crumbsHTML });
         else location.replace('#/practice');
         break;
       case 'start': viewStart(params.lang); break;

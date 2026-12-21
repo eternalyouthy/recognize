@@ -175,7 +175,7 @@ GT.registerGrammar({
       id: 'g-idf-d13', kind: 'reorder',
       q: { ru: 'Соберите вопрос. «Кто-нибудь что-нибудь для меня оставил?»', en: 'Build the question. “Has anyone dropped something off for me?”' },
       tokens: ['Hat', 'jemand', 'etwas', 'für mich', 'abgegeben?'],
-      answer: 'Hat jemand etwas für mich abgegeben?',
+      answer: 'Hat jemand etwas für mich abgegeben?', accepted: ['Hat jemand für mich etwas abgegeben?'],
       explain: { ru: 'Вопрос да/нет: глагол первым, Partizip II в конце.', en: 'Yes/no question: verb first, Partizip II at the end.' }
     }
   ]

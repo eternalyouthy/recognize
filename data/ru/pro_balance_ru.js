@@ -21,12 +21,8 @@
       [{ t: 'Миним+альный [[уст+авный капит+ал]] внесён на счёт.', en: 'The minimum share capital has been paid into the account.', de: 'Das Mindeststammkapital wurde eingezahlt.' }]),
     w('ru-pbal-lco4', 'юри+дический а́дрес'.replace('а́','+а').replace('+ди','д+и'), 'm', 'noun', 'registered business address', 'Geschäftssitz / ladungsfähige Anschrift',
       [{ t: 'Уведомл+ения прих+одят на [[юрид+ический +адрес]].', en: 'Official notices arrive at the registered address.', de: 'Amtliche Zustellungen gehen an den Geschäftssitz.' }]),
-    w('ru-pbal-lco5', 'должностн+ая инстр+укция', 'f', 'noun', 'job description / charter of duties', 'Stellenbeschreibung / Aufgabenkatalog',
-      [{ t: 'Об+язанности фикс+ирует [[должностн+ая инстр+укция]].', en: 'Duties are set out in the official job description.', de: 'Pflichten sind in der Stellenbeschreibung geregelt.' }]),
     w('ru-pbal-lco6', 'пр+аво п+одписи', 'n', 'noun', 'signing authority', 'Unterschriftsberechtigung',
-      [{ t: 'Генер+альный дир+ектор им+еет [[пр+аво п+одписи]].', en: 'The CEO holds signing authority.', de: 'Der Geschäftsführer hat Zeichnungsberechtigung.' }]),
-    w('ru-pbal-lco7', 'комм+ерческая т+айна', 'f', 'noun', 'trade secret / commercial confidentiality', 'Geschäftsgeheimnis',
-      [{ t: 'Алго+ритм расчёта — [[комм+ерческая т+айна]].'.replace('о+р','ор'), en: 'The pricing algorithm is a trade secret.', de: 'Der Kalkulationsalgorithmus ist Geschäftsgeheimnis.' }])
+      [{ t: 'Генер+альный дир+ектор им+еет [[пр+аво п+одписи]].', en: 'The CEO holds signing authority.', de: 'Der Geschäftsführer hat Zeichnungsberechtigung.' }])
   ]});
 
   GT.register({ tab: 'it', topic: 'svc_retail', items: [
@@ -51,16 +47,8 @@
       [{ t: 'Вся ист+ория прив+ивок есть в электр+онной [[медк+арте]].', en: 'Your entire vaccine history is in the digital chart.', de: 'Die gesamte Impfhistorie steht in der elektronischen Akte.' }]),
     w('ru-pbal-med2', 'курс леч+ения', 'm', 'noun', 'course of treatment', 'Behandlungszyklus / Therapie',
       [{ t: 'Не прерыв+айте [[курс леч+ения]] до конц+а нед+ели.', en: 'Do not stop the course of treatment before the end of the week.', de: 'Brechen Sie die Therapie nicht vor Wochenende ab.' }]),
-    w('ru-pbal-med3', 'обсл+едование', 'n', 'noun', 'medical check-up / examination', 'Untersuchung',
-      [{ t: 'Пл+ановое [[обсл+едование]] займёт тр+идцать мин+ут.', en: 'The routine examination takes thirty minutes.', de: 'Die Routineuntersuchung dauert dreißig Minuten.' }]),
-    w('ru-pbal-med4', 'прив+ивка', 'f', 'noun', 'vaccination / jab', 'Impfung',
-      [{ t: 'Ежег+одная [[прив+ивка]] от гр+иппа д+елается +осенью.', en: 'The annual flu vaccination is given in autumn.', de: 'Die jährliche Grippeimpfung erfolgt im Herbst.' }]),
-    w('ru-pbal-med5', 'давл+ение', 'n', 'noun', 'blood pressure', 'Blutdruck',
-      [{ t: 'Медсестр+а изм+ерила [[давл+ение]] перед приёмом.', en: 'The nurse checked blood pressure before the appointment.', de: 'Die Pflegekraft maß vor der Sprechstunde den Blutdruck.' }]),
     w('ru-pbal-med6', 'ан+ализ кр+ови', 'm', 'noun', 'blood test / blood count', 'Blutuntersuchung / Blutbild',
-      [{ t: 'Сд+айте +утренний [[ан+ализ кр+ови]] натощ+ак.', en: 'Take your morning blood test on an empty stomach.', de: 'Machen Sie die morgendliche Blutuntersuchung nüchtern.' }]),
-    w('ru-pbal-med7', 'профил+актика', 'f', 'noun', 'prevention / prophylaxis', 'Vorsorge / Prävention',
-      [{ t: 'Гиги+ена сна — л+учшая [[профил+актика]] уст+алости.', en: 'Sleep hygiene is the best prevention against fatigue.', de: 'Schlafhygiene ist die beste Vorsorge gegen Erschöpfung.' }])
+      [{ t: 'Сд+айте +утренний [[ан+ализ кр+ови]] натощ+ак.', en: 'Take your morning blood test on an empty stomach.', de: 'Machen Sie die morgendliche Blutuntersuchung nüchtern.' }])
   ]});
 
   GT.register({ tab: 'it', topic: 'fin_marketing', items: [
@@ -72,8 +60,6 @@
       [{ t: 'Цвет+а и шрифт+ы закреплен+ы в [[брендб+уке]].', en: 'Colours and fonts are specified in the brand book.', de: 'Farben und Schriften sind im Markenhandbuch festgelegt.' }]),
     w('ru-pbal-mkt4', 'рекл+амный бюдж+ет', 'm', 'noun', 'advertising budget', 'Werbebudget',
       [{ t: 'Распредел+ите [[рекл+амный бюдж+ет]] на три кан+ала.', en: 'Split the ad budget across three channels.', de: 'Verteilen Sie das Werbebudget auf drei Kanäle.' }]),
-    w('ru-pbal-mkt5', '+отклик', 'm', 'noun', 'response rate / audience engagement', 'Resonanz / Rücklauf',
-      [{ t: 'Н+овая расс+ылка дал+а выс+окий [[+отклик]].', en: 'The new newsletter produced a high response rate.', de: 'Der neue Newsletter erzielte eine hohe Resonanz.' }]),
     w('ru-pbal-mkt6', 'ф+окус-гр+уппа', 'f', 'noun', 'focus group', 'Fokusgruppe',
       [{ t: 'Сл+оганы тест+ировали на [[ф+окус-гр+уппе]].', en: 'The slogans were tested on a focus group.', de: 'Die Slogans wurden an einer Fokusgruppe getestet.' }])
   ]});
@@ -86,9 +72,7 @@
     w('ru-pbal-lab3', 'командир+овочные', 'pl', 'noun', 'business travel allowance / per diem', 'Reisekostenpauschale / Spesen',
       [{ t: 'Бухг+алтерия переч+ислила [[командир+овочные]] до в+ылета.', en: 'Accounting transferred the travel allowance before departure.', de: 'Die Buchhaltung überwies die Spesen vor Abflug.' }]),
     w('ru-pbal-lab4', 'отпускн+ые', 'pl', 'noun', 'holiday pay', 'Urlaubsgeld',
-      [{ t: '[[Отпускн+ые]] выпл+ачиваются за три дня до +отпуска.', en: 'Holiday pay is paid out three days before leave begins.', de: 'Das Urlaubsgeld wird drei Tage vor Urlaubsbeginn ausgezahlt.' }]),
-    w('ru-pbal-lab5', 'охр+ана труд+а', 'f', 'noun', 'occupational safety / workplace health & safety', 'Arbeitsschutz / Arbeitssicherheit',
-      [{ t: 'Ежег+одный инструкт+аж по [[охр+ане труд+а]] обяз+ателен.', en: 'Annual occupational safety briefing is mandatory.', de: 'Die jährliche Arbeitsschutz-Unterweisung ist Pflicht.' }])
+      [{ t: '[[Отпускн+ые]] выпл+ачиваются за три дня до +отпуска.', en: 'Holiday pay is paid out three days before leave begins.', de: 'Das Urlaubsgeld wird drei Tage vor Urlaubsbeginn ausgezahlt.' }])
   ]});
 
   GT.register({ tab: 'it', topic: 'fin_hr', items: [
@@ -181,4 +165,28 @@
       [{ t: 'Я на час [[зал+ип]] в ст+арый сери+ал.', en: 'I got totally hooked on an old series for an hour.', de: 'Ich bin eine Stunde an einer alten Serie kleben geblieben.' }],
       { en: 'From ли́пнуть (“stick”): getting glued to a screen, game or book.', de: 'Von ли́пнуть („kleben“): am Bildschirm hängen bleiben.' })
   ]});
+
+  /* Words that already have a card elsewhere: the card also shows here and takes over the example sentence. */
+  function attach(id, topic, ex) {
+    var it = GT._target.byId[id];
+    if (!it) return;
+    GT.addMember(id, 'it', topic);
+    it.examples = (it.examples || []).concat([ex]);
+  }
+  attach('ru-pro3-dolzhnostnaya', 'legal_corporate',
+    { t: 'Об+язанности фикс+ирует [[должностн+ая инстр+укция]].', en: 'Duties are set out in the official job description.', de: 'Pflichten sind in der Stellenbeschreibung geregelt.' });
+  attach('ru-content26-ip-secret', 'legal_corporate',
+    { t: 'Алгор+итм расчёта — [[комм+ерческая т+айна]].', en: 'The pricing algorithm is a trade secret.', de: 'Der Kalkulationsalgorithmus ist Geschäftsgeheimnis.' });
+  attach('ru-w-b2e-obsledovanie', 'med_clinical',
+    { t: 'Пл+ановое [[обсл+едование]] займёт тр+идцать мин+ут.', en: 'The routine examination takes thirty minutes.', de: 'Die Routineuntersuchung dauert dreißig Minuten.' });
+  attach('ru-w-b2e-privivka', 'med_clinical',
+    { t: 'Ежег+одная [[прив+ивка]] от гр+иппа д+елается +осенью.', en: 'The annual flu vaccination is given in autumn.', de: 'Die jährliche Grippeimpfung erfolgt im Herbst.' });
+  attach('ru-w-davlenie', 'med_clinical',
+    { t: 'Медсестр+а изм+ерила [[давл+ение]] перед приёмом.', en: 'The nurse checked blood pressure before the appointment.', de: 'Die Pflegekraft maß vor der Sprechstunde den Blutdruck.' });
+  attach('ru-w3-profilaktika', 'med_clinical',
+    { t: 'Гиги+ена сна — л+учшая [[профил+актика]] уст+алости.', en: 'Sleep hygiene is the best prevention against fatigue.', de: 'Schlafhygiene ist die beste Vorsorge gegen Erschöpfung.' });
+  attach('ru-x27-otklik', 'fin_marketing',
+    { t: 'Н+овая расс+ылка дал+а выс+окий [[+отклик]].', en: 'The new newsletter produced a high response rate.', de: 'Der neue Newsletter erzielte eine hohe Resonanz.' });
+  attach('ru-content26-trade-safety', 'legal_labour',
+    { t: 'Ежег+одный инструкт+аж по [[охр+ане труд+а]] обяз+ателен.', en: 'Annual occupational safety briefing is mandatory.', de: 'Die jährliche Arbeitsschutz-Unterweisung ist Pflicht.' });
 })();

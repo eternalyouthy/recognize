@@ -113,7 +113,7 @@
     return '<div class="rd-pop" id="rdPopover" role="dialog" aria-label="Word card">' +
       '<div class="rd-pop-head">' +
         '<div><strong class="rd-pop-hw" lang="' + esc(GT.learn) + '">' + head + '</strong> ' + stateBadge +
-        (it.gov ? ' <span class="gov">' + esc(it.gov) + '</span>' : '') + '</div>' +
+        (it.gov ? ' <span class="gov">' + esc(GT.lx(it, 'gov')) + '</span>' : '') + '</div>' +
         '<div class="rd-pop-ctl">' +
           '<button type="button" class="speak xs" data-rd="speak-pop" data-id="' + esc(it.id) + '" aria-label="Pronounce">🔊</button>' +
           '<button type="button" class="icon-btn rd-pop-x" data-rd="close-pop" aria-label="Close">✕</button>' +
@@ -278,7 +278,8 @@
   }
 
   function resolveAudioItems(scope) {
-    var S = GT.store, now = Date.now(), out = [], seen = Object.create(null);
+    // "Due" means due today, exactly as in Review.
+    var S = GT.store, eod = new Date().setHours(23, 59, 59, 999), out = [], seen = Object.create(null);
     function pushItem(it) {
       if (!it || it.type === 'drill' || seen[it.id]) return;
       seen[it.id] = true;
@@ -288,14 +289,12 @@
       if (S && S.data && S.data.cards) {
         Object.keys(S.data.cards).forEach(function (k) {
           var c = S.data.cards[k];
-          if (!c || c.state === 'known' || (c.due || 0) > now) return;
+          if (!c || c.state === 'known' || (c.due || 0) > eod) return;
           var parsed = GT.parseCardKey ? GT.parseCardKey(k) : { id: k };
           pushItem(GT.byId && GT.byId[parsed.id]);
         });
       }
-      if (!out.length) scope = 'deck';
-    }
-    if (scope === 'deck') {
+    } else if (scope === 'deck') {
       if (S && S.data && S.data.cards) {
         Object.keys(S.data.cards).forEach(function (k) {
           var parsed = GT.parseCardKey ? GT.parseCardKey(k) : { id: k };
@@ -311,9 +310,6 @@
       ((GT.members && GT.members['roots.' + rid]) || []).forEach(pushItem);
     } else if (scope === 'all') {
       (GT.items || []).forEach(pushItem);
-    }
-    if (!out.length && GT.TOPICS && GT.TOPICS.words && GT.TOPICS.words[0]) {
-      ((GT.members && GT.members['words.' + GT.TOPICS.words[0].id]) || []).forEach(pushItem);
     }
     if (au.shuffle) {
       out = out.slice();
@@ -403,7 +399,7 @@
   function audioBodyHTML() {
     var cur = au.items[au.idx] || au.items[0];
     if (!cur) {
-      return '<div class="empty-state"><h3>No cards in this audio source</h3><p>Pick a topic or learn a few words first.</p></div>';
+      return '<div class="empty-state"><h3>' + (au.scope === 'due' ? 'Nothing due for review' : 'No cards in this audio source') + '</h3><p>Pick another source above, for example a topic, or learn a few words first.</p></div>';
     }
     var ex = cur.examples && cur.examples[0];
     var stepLabel = au.step === 'word' ? 'Listening · Target word'
@@ -434,7 +430,9 @@
 
   function renderAudio(scope, api) {
     stopPassagePlay();
-    var targetScope = scope || au.scope || 'due';
+    // Opened without a source: due cards, else the deck, else the first topic. The Source menu shows which one it is.
+    var firstTopic = GT.TOPICS && GT.TOPICS.words && GT.TOPICS.words[0];
+    var targetScope = scope || ['due', 'deck'].find(function (s) { return resolveAudioItems(s).length; }) || (firstTopic ? 'topic:words.' + firstTopic.id : 'due');
     // Rebuild the list when the source or the learned language changed (cached items belong to one pack).
     if (au.scope !== targetScope || !au.items.length || au.lang !== GT.learn) {
       stopAudioPlayer();

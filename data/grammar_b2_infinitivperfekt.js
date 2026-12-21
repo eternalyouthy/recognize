@@ -162,7 +162,7 @@ GT.registerGrammar({
       id: 'g-pinf-d12', kind: 'reorder',
       q: { ru: 'Соберите фразу. «Я рад, что вовремя расторг договор аренды квартиры».', en: 'Build the sentence. “I’m glad to have given notice on the flat in time.”' },
       tokens: ['Ich', 'bin', 'froh,', 'die Wohnung', 'rechtzeitig', 'gekündigt', 'zu', 'haben.'],
-      answer: 'Ich bin froh, die Wohnung rechtzeitig gekündigt zu haben.',
+      answer: 'Ich bin froh, die Wohnung rechtzeitig gekündigt zu haben.', accepted: ['Ich bin froh, rechtzeitig die Wohnung gekündigt zu haben.'],
       explain: { ru: 'В конце: Partizip II (gekündigt) → zu → haben.', en: 'At the end: Partizip II (gekündigt) → zu → haben.' }
     }
   ]

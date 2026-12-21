@@ -1014,11 +1014,142 @@ async function testAppAndSW() {
   for (const s of scriptTags) assert(swCtx.SHELL.includes(s), 'index.html script missing from SW SHELL: ' + s);
 }
 
+/* Audit of 2026-12: answer checking, several tabs, damaged storage, language leaks, duplicate cards. */
+async function testAuditFixes() {
+  // Storage: another tab's change is taken over, and merged when this tab saves before noticing it
+  {
+    const storage = makeMockStorage();
+    const A = createHarness({ localStorage: storage }), B = createHarness({ localStorage: storage });
+    const tell = h => (h.winListeners.storage || []).forEach(fn => fn({ key: 'gt.progress.v1', newValue: storage.getItem('gt.progress.v1') }));
+    A.GT.store.data; B.GT.store.data;
+    A.GT.store.setNote('x', 'from A');
+    B.GT.store.setNote('y', 'from B');                       // B never got the event
+    let raw = JSON.parse(storage.getItem('gt.progress.v1'));
+    assert.equal(raw.notes.x.text, 'from A');
+    assert.equal(raw.notes.y.text, 'from B');
+    tell(A);
+    assert.equal(A.GT.store.note('y'), 'from B');
+    A.GT.store.setItemKnown('w', T); tell(B);
+    A.GT.store.reset();                                      // a reset must not come back from the other tab
+    tell(B);
+    B.GT.store.setNote('z', 'later');
+    raw = JSON.parse(storage.getItem('gt.progress.v1'));
+    assert.deepEqual(Object.keys(raw.cards), []);
+    assert.deepEqual(Object.keys(raw.notes), ['z']);
+  }
+  // Damaged progress is copied before it can be overwritten
+  {
+    const storage = makeMockStorage();
+    storage.setItem('gt.progress.v1', '{"cards":{"a#rec":');
+    const { GT } = createHarness({ localStorage: storage });
+    GT.store.setNote('x', 'new');
+    assert.equal(storage.getItem('etrnl.damaged.de'), '{"cards":{"a#rec":');
+    assert.deepEqual(unrealm(GT.store.damaged()), [{ lang: 'de', kept: true }]);
+  }
+  // Import & merge keeps settings of a device in use; a fresh browser takes the file's
+  {
+    const file = JSON.stringify({ app: 'etrnl', settings: { theme: 'swiss' }, progress: { de: fresh('de') } });
+    const used = createHarness().GT.store, empty = createHarness().GT.store;
+    used.setItemKnown('x', T);
+    used.importJSON(file); assert.equal(used.settings.theme, 'orbit');
+    empty.importJSON(file); assert.equal(empty.settings.theme, 'swiss');
+  }
+
+  const { ctx, GT, elements, winListeners } = createHarness({ loadPacks: true, loadApp: true });
+  await new Promise(r => setImmediate(r));
+  const go = h => { ctx.history.state = null; ctx.location.hash = h; (winListeners.hashchange || []).forEach(fn => fn()); };
+  const submit = target => (winListeners['doc:submit'] || []).forEach(fn => fn({ target, preventDefault() {} }));
+  const start = kind => {
+    submit({ dataset: { act: 'studio-start' }, elements: {
+      kind: { value: kind }, level: { value: 'all' }, section: { value: 'all' }, topic: { value: '', disabled: true },
+      limit: { value: '200' }, studied: { checked: false }, grammar: { value: '' } } });
+    return GT.studioState();
+  };
+  elements.stInput = { value: '', focus() {} };
+  const ask = (st, q, text) => {
+    Object.assign(st, { questions: [q], i: 0, checked: false });
+    elements.stInput.value = text;
+    submit({ dataset: { act: 'st-type' } });
+    return st.verdict;
+  };
+  await GT.setLanguages('learn', 'de');
+
+  // Grammar drills: the ending is the answer
+  let st = start('grammar');
+  const gap = { id: 't', entry: { type: 'drill' }, kind: 'grammar', hints: 0, context: '', answer: 'schwarzen', accepted: ['schwarzen'], options: null };
+  assert.equal(ask(st, gap, 'schwarzer'), 'bad');
+  assert.equal(ask(st, gap, 'Schwarzen'), 'ok');
+  // Cloze: only the form the sentence needs; typos inside the word are still forgiven
+  st = start('cloze');
+  const cloze = st.questions.find(q => q.kind === 'cloze' && q.inflected && q.parts === 1 && q.dict.length && q.answer.length > 8);
+  assert(cloze, 'no inflected cloze found');
+  assert.equal(ask(st, cloze, cloze.entry.t), 'form');
+  assert.equal(st.isCorrect, false);
+  assert.equal(ask(st, cloze, cloze.answer), 'ok');
+  assert.equal(ask(st, cloze, cloze.answer.slice(0, 3) + cloze.answer.slice(4)), 'almost');
+
+  // German noun without a plural entered: no claim about it
+  for (const it of GT.items.filter(i => i.pos === 'noun' && !i.plural).slice(0, 5)) {
+    go('#/item/' + encodeURIComponent(it.id));
+    assert(!/No plural/i.test(elements.main.innerHTML), 'false "No plural" on ' + it.id);
+  }
+
+  // Nothing in Russian on pages for people who do not know Russian (lines without any translation)
+  const cyr = /[а-яё]{3,}/i;
+  for (const [learn, know] of [['de', 'en'], ['en', 'de']]) {
+    await GT.setLanguages('learn', learn); await GT.setLanguages('know', know);
+    assert.deepEqual([GT.learn, GT.know], [learn, know]);
+    const leaks = [];
+    for (const it of Object.values(GT.packs[learn].byId)) {
+      if (cyr.test(String(GT.lx(it, 'gov') || ''))) leaks.push(it.id + ' gov');
+      if (it.type === 'drill') ['q', 'hint', 'explain'].forEach(f => { if (cyr.test(String(GT.lx(it, f) || ''))) leaks.push(it.id + ' ' + f); });
+      (it.examples || []).forEach((x, i) => { if (cyr.test(String(GT.lx(x, 'sense') || ''))) leaks.push(it.id + ' sense ' + i); });
+    }
+    for (const id of Object.keys(GT.grammar)) {
+      go('#/grammar/' + id);
+      const cells = [...elements.main.innerHTML.matchAll(/<t[dh][^>]*>(.*?)<\/t[dh]>|<h[35][^>]*>(.*?)<\/h[35]>/g)].map(m => m[1] || m[2] || '');
+      if (cells.some(c => cyr.test(c))) leaks.push('grammar ' + id);
+    }
+    assert.deepEqual(leaks, [], 'Russian shown to ' + know + ' speakers learning ' + learn);
+  }
+
+  // AI prompts are entirely in the known language and name the right exam
+  await GT.setLanguages('learn', 'en'); await GT.setLanguages('know', 'ru');
+  const ph = {};
+  for (const k of ['w1', 'w2', 'w3', 'e1', 'e2', 'e3', 'r2g', 'r5g', 'steer', 'grammar', 'useList', 'useGrammar', 'startTask']) {
+    ph[k] = Object.fromEntries(['ru', 'en', 'de'].map(l => [l, GT.HINTS[l].prompt[k]]));
+    assert(ph[k].ru && ph[k].en && ph[k].de && cyr.test(ph[k].ru) && !cyr.test(ph[k].en + ph[k].de), 'prompt text ' + k);
+  }
+
+  // One headword = one card (English splits real homonyms on purpose: en:<word>:<pos>:<sense>)
+  for (const lang of ['de', 'en', 'ru']) {
+    const seen = new Map(), dups = [];
+    for (const it of GT.packs[lang].items) {
+      if (it.type !== 'word') continue;
+      const key = String(it.t).normalize('NFD').replace(/\u0301/g, '').normalize('NFC').toLowerCase().trim() + '|' + it.pos + '|' + (it.article || it.gender || '');
+      const split = (/^en:[^:]+:[^:]+:/.exec(it.id) || [])[0];
+      if (seen.has(key) && !(split && split === seen.get(key).split)) dups.push(seen.get(key).id + ' = ' + it.id);
+      else seen.set(key, { id: it.id, split });
+    }
+    assert.deepEqual(dups, [], 'duplicate headwords in ' + lang);
+  }
+  // … and progress of the merged cards moves to the surviving ones
+  {
+    const storage = makeMockStorage();
+    const ru = fresh('ru');
+    ru.cards['ru-pbal-med5#rec'] = { state: 'known', known: T, last: T, added: T };
+    storage.setItem('etrnl.progress.ru.v1', JSON.stringify(ru));
+    const d = createHarness({ localStorage: storage }).GT.store.dataFor('ru');
+    assert.deepEqual(Object.keys(d.cards), ['ru-w-davlenie#rec']);
+  }
+}
+
 (async () => {
   await testProgressKey();
   testFSRS();
   await testStore();
   testPacksAndWhichForm();
   await testAppAndSW();
+  await testAuditFixes();
   console.log('PASS — audit-regression suite (Progress Key, FSRS, Store, 3 Packs, WhichForm, App, SW)');
 })();

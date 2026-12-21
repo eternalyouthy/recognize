@@ -531,11 +531,10 @@
       caption: { ru: 'had better · would rather · it’s time', de: 'had better · would rather · it’s time' },
       head: { ru: ['Конструкция', 'Форма глагола', 'Пример'], de: ['Konstruktion', 'Verbform', 'Beispiel'] },
       deCols: [0, 2],
-      rows: [
-        ['had better (совет/предупр.)', 'bare infinitive (не to!)', 'You’d better leave now.'],
-        ['would rather (сам / другой)', 'V / Past Simple', 'I’d rather stay. / I’d rather you didn’t.'],
-        ['it’s (high) time', 'Past Simple (о настоящем!)', 'It’s time we went home.']
-      ]
+      rows: {
+        ru: [['had better (совет/предупр.)', 'bare infinitive (не to!)', 'You’d better leave now.'], ['would rather (сам / другой)', 'V / Past Simple', 'I’d rather stay. / I’d rather you didn’t.'], ['it’s (high) time', 'Past Simple (о настоящем!)', 'It’s time we went home.']],
+        de: [['had better (Rat / Warnung)', 'bare infinitive (ohne to!)', 'You’d better leave now.'], ['would rather (selbst / andere)', 'V / Past Simple', 'I’d rather stay. / I’d rather you didn’t.'], ['it’s (high) time', 'Past Simple (für die Gegenwart!)', 'It’s time we went home.']]
+      }
     }]
   });
 
@@ -558,11 +557,10 @@
       caption: { ru: 'Mandative Subjunctive (C1)', de: 'Konjunktiv nach Forderungen (C1)' },
       head: { ru: ['После глаголов / прилаг.', 'Глагол (без -s / be!)'], de: ['Nach Verben / Adjektiven', 'Verb (ohne -s / be!)'] },
       deCols: [0, 1],
-      rows: [
-        ['insist / demand / recommend / suggest + that', 'that he submit / be informed immediately'],
-        ['it is essential / vital / crucial + that', 'that every member attend the briefing'],
-        ['Were / Had / Should (условная инверсия)', 'Were it simpler, we would switch today.']
-      ]
+      rows: {
+        ru: [['insist / demand / recommend / suggest + that', 'that he submit / be informed immediately'], ['it is essential / vital / crucial + that', 'that every member attend the briefing'], ['Were / Had / Should (условная инверсия)', 'Were it simpler, we would switch today.']],
+        de: [['insist / demand / recommend / suggest + that', 'that he submit / be informed immediately'], ['it is essential / vital / crucial + that', 'that every member attend the briefing'], ['Were / Had / Should (Inversion statt if)', 'Were it simpler, we would switch today.']]
+      }
     }]
   });
 })();

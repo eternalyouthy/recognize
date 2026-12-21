@@ -1693,3 +1693,27 @@ GT.packs.de.byId["r-sprechen-widersprechen"].note = {
   "en": "Inseparable (spelled wider-, NOT wieder-!): “er widerspricht”, “hat widersprochen”. Always with the dative! Noun: “der Widerspruch” (objection, formal appeal against an authority’s decision!).\n\nHere the figures contradict a report. Widersprechen can also mean disagree with a person; the German complement is dative.",
   "ru": "Неотделяемый (пишется wider-, НЕ wieder-!): «er widerspricht», «hat widersprochen». Всегда с Dativ! Существительное: «der Widerspruch» (возражение, обжалование решения ведомства!).\n\nВ этом примере факты противоречат отчёту. У widersprechen также есть значение «возражать человеку»; дополнение в немецком стоит в Dativ."
 };
+
+/* Government patterns, sense labels and drill sentences whose base text carries Russian words. */
+GT.localize('en', {
+  'b1-everyday-obwohl': { gov: 'verb at the end' },
+  'r-gehen-umgehen': { gov: 'mit + Dat. (sep.) / + Akk. (insep.)' },
+  'r-gehen-uebergehen': { gov: 'zu / in (sep.) · + Akk. (insep.)' },
+  'r-stehen-unterstehen': { gov: '+ Dat. (insep.)' },
+  'r-tragen-betragen': { gov: '+ Akk. (number / amount)' },
+  'r3-melden-abmelden': { senses: ['to deregister (give notice that you are moving away)', 'to log out'] },
+  'r3-treten-auftreten': { senses: ['to occur (of an error)', 'to perform, to appear on stage'] },
+  'r3-schalten-abschalten': { senses: ['to switch off, to unwind', 'to shut down a system'] },
+  'r3-passen-aufpassen': { senses: ['to be careful', 'to look after'] },
+  'r3-zahlen-auszahlen': { senses: ['to pay out', 'to pay off (sich)'] },
+  'de-g-x27-mp-1': { q: 'Du kannst das Fenster ___ aufmachen, hier ist es stickig. (friendly permission)' },
+  'de-g-x27-mp-2': { q: 'Hast du ___ wieder den Schlüssel vergessen? (surprised question)' },
+  'de-g-x27-mp-3': { q: 'Das Leben ist ___ nicht immer einfach. (accepting a fact)' },
+  'de-g-x27-kc-3': { q: 'Der Plan ist riskant; ___ sind die Kosten kaum kalkulierbar. (besides, moreover — conjunctive adverb)' },
+  'de-g-x27-mv-1': { q: 'Im Labor ___ man keine Speisen mitbringen (prohibition).' },
+  'de-g-x27-mv-3': { q: 'Mein Arzt meint, ich ___ mehr Wasser trinken. (recommendation)' },
+  'de-g-x27-zsv-1': { q: 'Wir wohnen ___ drei Jahren in Hamburg (and still live there).' },
+  'de-g-x27-zsv-4': { q: 'Wir bleiben ___ zehn Tage an der Ostsee (total length of the trip).' },
+  'de-g-x27-oow-2': { q: 'Kannst du mir sagen, ___ der Zug ankommt? (exact time)' },
+  'de-g-x27-oow-4': { q: '___ ich Zeit habe, gehe ich abends laufen. (every time that)' }
+});

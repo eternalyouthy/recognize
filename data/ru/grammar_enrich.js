@@ -43,7 +43,7 @@
       { id: 'ru-ge-chto-re1', kind: 'reorder',
         q: { en: 'Build: I want him to call tomorrow.', de: 'Bilde: Ich möchte, dass er morgen anruft.' },
         tokens: ['чт+обы', 'хоч+у,', 'позвон+ил', 'он', 'Я', 'з+автра'],
-        answer: 'Я хоч+у, чт+обы он позвон+ил з+автра',
+        answer: 'Я хоч+у, чт+обы он позвон+ил з+автра', accepted: ['Я хочу, чтобы он завтра позвонил', 'Я хочу, чтобы завтра он позвонил'],
         explain: { en: 'Different subjects (я ≠ он) require past tense (позвони́л) after что́бы.', de: 'Verschiedene Subjekte → Präteritum (позвони́л) nach что́бы.' } },
       { id: 'ru-ge-chto-re2', kind: 'reorder',
         q: { en: 'Build: We came to help you.', de: 'Bilde: Wir sind gekommen, um dir zu helfen.' },
@@ -77,7 +77,7 @@
       { id: 'ru-ge-imp-re1', kind: 'reorder',
         q: { en: 'Build: I felt cold in the room yesterday.', de: 'Bilde: Mir war gestern im Zimmer kalt.' },
         tokens: ['к+омнате', 'б+ыло', 'Мне', 'вчер+а', 'х+олодно', 'в'],
-        answer: 'Мне вчер+а б+ыло х+олодно в к+омнате',
+        answer: 'Мне вчер+а б+ыло х+олодно в к+омнате', accepted: ['Мне вчера было в комнате холодно', 'Мне вчера в комнате было холодно', 'Мне было вчера холодно в комнате', 'Мне было холодно вчера в комнате'],
         explain: { en: 'Impersonal past uses neuter бы́ло + short adverb in -о with Dative мне.', de: 'Unpersönliches Präteritum: мне + бы́ло + Adverb auf -о.' } },
       { id: 'ru-ge-imp-re2', kind: 'reorder',
         q: { en: 'Build: We had to wait for the bus.', de: 'Bilde: Wir mussten auf den Bus warten.' },
@@ -224,7 +224,7 @@
         answer: 'заб+удь', accepted: ['забудь'],
         explain: { en: 'Future stem забу́д- drops ending → забу́дь (softened with ь).', de: 'Stamm забу́д- → Imperativ забу́дь.' } },
       { id: 'ru-ge-imp-8', kind: 'reorder', q: { en: 'Build: Let us start the meeting now.', de: 'Bilde: Lasst uns die Besprechung jetzt beginnen.' },
-        tokens: ['встр+ечу', 'начнём', 'сейч+ас', 'Дав+ай'], answer: 'Дав+ай начнём встр+ечу сейч+ас',
+        tokens: ['встр+ечу', 'начнём', 'сейч+ас', 'Дав+ай'], answer: 'Дав+ай начнём встр+ечу сейч+ас', accepted: ['Давай сейчас начнём встречу', 'Давай начнём сейчас встречу'],
         explain: { en: 'Дава́й + 1st pl. future forms “let’s …”.', de: 'Дава́й + 1. Pl. Futur = „lasst uns …“.' } }
     ]
   });
@@ -238,7 +238,7 @@
         answer: 'пятьс+от', accepted: ['пятьсот'],
         explain: { en: '500 = пятьсо́т (from пять + сот).', de: '500 = пятьсо́т.' } },
       { id: 'ru-ge-num-8', kind: 'reorder', q: { en: 'Build: I have only two hours left.', de: 'Bilde: Mir bleiben nur noch zwei Stunden.' },
-        tokens: ['час+а', 'У', 'два', 'ост+алось', 'мен+я', 'т+олько'], answer: 'У мен+я ост+алось т+олько два час+а',
+        tokens: ['час+а', 'У', 'два', 'ост+алось', 'мен+я', 'т+олько'], answer: 'У мен+я ост+алось т+олько два час+а', accepted: ['У меня только два часа осталось'],
         explain: { en: 'Neuter verb оста́лось + 2–4 takes Genitive singular: два часа́.', de: 'Nach два steht Genitiv Singular: два часа́.' } }
     ]
   });
@@ -252,7 +252,7 @@
         answer: 'в+ышел', accepted: ['вышел'],
         explain: { en: 'вы́- + идти́ → вы́шел (exited out of).', de: 'вы́- + идти́ → вы́шел (hinausgegangen).' } },
       { id: 'ru-ge-mp-8', kind: 'reorder', q: { en: 'Build: Drop by my place on your way home.', de: 'Bilde: Komm auf dem Heimweg kurz bei mir vorbei.' },
-        tokens: ['ко', 'по', 'Зайд+и', 'мне', 'дор+оге', 'дом+ой'], answer: 'Зайд+и ко мне по дор+оге дом+ой',
+        tokens: ['ко', 'по', 'Зайд+и', 'мне', 'дор+оге', 'дом+ой'], answer: 'Зайд+и ко мне по дор+оге дом+ой', accepted: ['Зайди по дороге домой ко мне'],
         explain: { en: 'за- + идти́ → зайти́ ко мне (brief stop on the way).', de: 'зайти́ ко мне = kurz vorbeischauen.' } }
     ]
   });
@@ -283,7 +283,7 @@
       { id: 'ru-ge-wo-re5', kind: 'reorder',
         q: { en: 'Indirect yes/no question with ли: Tell me whether the store is open today.', de: 'Indirekte Ja/Nein-Frage mit ли: Sag mir, ob das Geschäft heute geöffnet ist.' },
         tokens: ['сег+одня', 'ли', 'откр+ыт', 'Скаж+и,', 'магаз+ин'],
-        answer: 'Скаж+и, откр+ыт ли сег+одня магаз+ин',
+        answer: 'Скаж+и, откр+ыт ли сег+одня магаз+ин', accepted: ['Скажи, открыт ли магазин сегодня'],
         explain: { en: 'ли stands immediately after the questioned predicate (откры́т ли).', de: 'ли steht direkt hinter dem erfragten Wort (откры́т ли).' } },
       { id: 'ru-ge-wo-re6', kind: 'reorder',
         q: { en: 'Question answering "When did the train arrive?":', de: 'Antwort auf „Wann ist der Zug angekommen?“:' },

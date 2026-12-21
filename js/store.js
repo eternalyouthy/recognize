@@ -33,21 +33,11 @@
   };
   function keyFor(lang) { return KEYS[lang] || ('etrnl.progress.' + lang + '.v1'); }
 
-  /* ---- unified clock ----
-   * Every sync-relevant timestamp is UTC epoch ms (timezone-independent). Device clocks can still drift,
-   * so after each Google Drive write we measure the offset to Google's server clock (file modifiedTime)
-   * and GT.now() = Date.now() + offset. All devices then stamp reviews/deletions on the same timeline. */
-  var CLOCK_KEY = 'etrnl.clock.v1';
-  var clockOffset = 0;
-  try { clockOffset = Number(JSON.parse(localStorage.getItem(CLOCK_KEY) || '{}').offset) || 0; } catch (e) {}
-  if (Math.abs(clockOffset) > 7 * DAY) clockOffset = 0;
-  function now() { return Date.now() + clockOffset; }
+  /* ---- clock ----
+   * Every sync-relevant timestamp is UTC epoch ms (timezone-independent). The old Google Drive sync also kept a
+   * server-clock offset in etrnl.clock.v1; Drive is gone and nothing could correct that value any more, so it is ignored. */
+  function now() { return Date.now(); }
   GT.now = now;
-  function setClockOffset(off) {
-    if (!Number.isFinite(off) || Math.abs(off) > 7 * DAY) return;
-    clockOffset = Math.abs(off) < 1500 ? 0 : Math.round(off);   // ignore network jitter
-    try { localStorage.setItem(CLOCK_KEY, JSON.stringify({ offset: clockOffset, at: Date.now() })); } catch (e) {}
-  }
 
   function fresh(lang) {
     return {
@@ -180,7 +170,16 @@
       'b2-gesellschaft-einsetzen': 'r-setzen-einsetzen',
       'it-sec-ablaufen': 'r-laufen-ablaufen',
       'b1-m2-streiten': 'b1-people-streiten',
-      'b2-arbeitswelt-abstimmen': 'pro-office-abstimmen'
+      'b2-arbeitswelt-abstimmen': 'pro-office-abstimmen',
+      'de-probal-lip-1': 'b2-m3-quellenangabe',
+      'de-probal-lip-4': 'pro-m4-nutzungsrecht',
+      'de-probal-mkt-1': 'pro-m4-konversionsrate'
+    },
+    en: {
+      'en-pbal-bo5': 'en:m4:processing-time',
+      'en-pbal-bd1': 'en:w2:official-stamp',
+      'en-pbal-mkt1': 'en:pro3:conversion-rate',
+      'en-pbal-mkt2': 'en:pro3:target-audience'
     },
     ru: {
       'ru-w-delo': 'ru-r-del-delo',
@@ -192,7 +191,16 @@
       'ru-pro-ispravlyat': 'ru-r27-r-prav-ispravit',
       'ru-pro4-dorabatyvat': 'ru-r28-rabot-dorabotat',
       'ru-w3-marshrut': 'ru-w-marshrut',
-      'ru-w2-dostovernyy': 'ru-w-dostoverny'
+      'ru-w2-dostovernyy': 'ru-w-dostoverny',
+      'ru-pbal-med3': 'ru-w-b2e-obsledovanie',
+      'ru-pbal-med4': 'ru-w-b2e-privivka',
+      'ru-pbal-med5': 'ru-w-davlenie',
+      'ru-pbal-med7': 'ru-w3-profilaktika',
+      'ru-pbal-mkt5': 'ru-x27-otklik',
+      'ru-pbal-lco5': 'ru-pro3-dolzhnostnaya',
+      'ru-pbal-lco7': 'ru-content26-ip-secret',
+      'ru-pbal-lab5': 'ru-content26-trade-safety',
+      'ru-ch-w2-kak-proshli-vyhodnye': 'ru-ch-vyhodnye'
     }
   };
   function mapLegacyKey(key, map) {
@@ -356,17 +364,37 @@
   }
 
   var storageOk = true;
+  var synced = Object.create(null);    // storage key -> raw text this tab last read or wrote (spots writes by other tabs)
+  var unsaved = Object.create(null);   // storage key -> true while the last write failed: memory is ahead of storage
   function readJSON(key) {
     var raw;
     try { raw = localStorage.getItem(key); }
     catch (e) { storageOk = false; return null; }
+    synced[key] = raw;
     if (!raw) return null;
     try { return JSON.parse(raw); }
     catch (e) { return null; }
   }
   function writeJSON(key, v) {
-    try { localStorage.setItem(key, JSON.stringify(v)); storageOk = true; return true; }
-    catch (e) { storageOk = false; return false; }
+    try {
+      var raw = JSON.stringify(v);
+      localStorage.setItem(key, raw);
+      synced[key] = raw; delete unsaved[key]; storageOk = true;
+      return true;
+    } catch (e) { unsaved[key] = true; storageOk = false; return false; }
+  }
+
+  /* ---- damaged progress: keep a copy before anything can overwrite it ---- */
+  function damagedKey(lang) { return 'etrnl.damaged.' + lang; }
+  var damagedNow = Object.create(null);   // lang -> was the copy kept? (found in this session)
+  function readProgress(lang) {
+    var key = keyFor(lang), v = readJSON(key), raw = synced[key];
+    if (raw && !isPlainObj(v)) {
+      try { localStorage.setItem(damagedKey(lang), raw); damagedNow[lang] = true; }
+      catch (e) { damagedNow[lang] = false; }
+      return null;
+    }
+    return v;
   }
 
   /* ---- settings (global) ---- */
@@ -381,7 +409,7 @@
 
   function loadLang(lang) {
     if (datas[lang]) return datas[lang];
-    var raw = readJSON(keyFor(lang)), res;
+    var raw = readProgress(lang), res;
     if (!raw && lang === 'en') {
       var legacy = readJSON(LEGACY_EN_KEY);
       if (legacy) {
@@ -539,6 +567,40 @@
     return stableStr(out);
   }
 
+  /* ---- several tabs ----
+   * Every change is saved at once, so another tab's write normally means: storage is newer, take it over.
+   * If this tab changed something before it noticed (or could not save), both versions are merged instead. */
+  function parsedRaw(raw) {
+    if (!raw) return null;
+    try { var v = JSON.parse(raw); return isPlainObj(v) ? v : null; } catch (e) { return null; }
+  }
+  function mergeForeign(lang) {
+    var key = keyFor(lang), raw;
+    try { raw = localStorage.getItem(key); } catch (e) { return; }
+    if (raw === synced[key]) return;
+    var other = parsedRaw(raw);
+    if (other) datas[lang] = mergeLangData(other, datas[lang], lang);
+  }
+  function adoptForeign(key, raw) {
+    if (raw === synced[key]) return;
+    var other = parsedRaw(raw);
+    if (!other) return;
+    if (key === SETTINGS_KEY) {
+      // The open language pair belongs to each tab; everything else is shared.
+      var pair = { knowLang: settings.knowLang, learnLang: settings.learnLang };
+      Object.assign(settings, sanitizeSettings(other), pair);
+      synced[key] = raw;
+      return;
+    }
+    var lang = Object.keys(datas).find(function (l) { return keyFor(l) === key; });
+    if (!lang) return;   // not loaded here yet: it will be read from storage when needed
+    datas[lang] = unsaved[key] ? mergeLangData(other, datas[lang], lang) : normalize(other, lang).data;
+    synced[key] = raw;
+  }
+  if (self.addEventListener) self.addEventListener('storage', function (e) {
+    if (e.key && (!e.storageArea || e.storageArea === localStorage)) adoptForeign(e.key, e.newValue);
+  });
+
   function parseImportText(text) {
     if (typeof text !== 'string' || text.length > 20000000) throw new Error('File is too large.');
     var parsed = JSON.parse(text), next = {}, newSettings = null;
@@ -564,6 +626,15 @@
     return { next: next, settings: newSettings };
   }
 
+  function downloadText(text, name) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+
   var store = {
     get data() { return D(); },
     get settings() { return settings; },
@@ -572,7 +643,16 @@
     use: function (lang) { active = lang; loadLang(lang); },
     dataFor: function (lang) { return loadLang(lang); },
     storageOk: function () { return storageOk; },
+    /** Languages whose saved progress was unreadable in this session: [{ lang, kept }]. */
+    damaged: function () { return Object.keys(damagedNow).map(function (l) { return { lang: l, kept: damagedNow[l] }; }); },
+    exportDamaged: function (lang) {
+      var raw = null;
+      try { raw = localStorage.getItem(damagedKey(lang)); } catch (e) {}
+      if (raw) downloadText(raw, 'recgz-damaged-progress-' + lang + '.json');
+    },
     save: function () {
+      D();
+      mergeForeign(active);
       var d = D(), ok = true;
       var out = d;
       // Keep the legacy German shape (settings inside) so old tooling / exports keep working.
@@ -708,13 +788,7 @@
     exportJSON: function () {
       var payload = store.buildPayload(true);
       store.save();
-      var blob = new Blob([JSON.stringify(payload, null, 1)], { type: 'application/json' });
-      var a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'etrnl-progress-' + dayKey() + '.json';
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      downloadText(JSON.stringify(payload, null, 1), 'etrnl-progress-' + dayKey() + '.json');
     },
 
     buildKeyProgress: function () {
@@ -775,6 +849,7 @@
           try {
             if (entry.raw === null) localStorage.removeItem(entry.key);
             else localStorage.setItem(entry.key, entry.raw);
+            synced[entry.key] = entry.raw;
           } catch (err) { rollbackFailed = true; }
         });
         throw new Error('Could not save progress. Storage is blocked or full.' +
@@ -795,6 +870,8 @@
       var langs = Object.keys(next);
       if (!langs.length) throw new Error('The file contains no progress.');
       var replace = !!opts.replace, mergedByLang = {}, saved = [], rollbackFailed = false;
+      // Merging must not change how this device is set up; a browser without any cards yet is a restore and takes the file's settings.
+      var hadCards = knownLangs().some(function (l) { return Object.keys(loadLang(l).cards).length > 0; });
       langs.forEach(function (lang) {
         mergedByLang[lang] = replace ? next[lang] : mergeLangData(loadLang(lang), next[lang], lang);
       });
@@ -811,13 +888,14 @@
           try {
             if (entry.raw === null) localStorage.removeItem(entry.key);
             else localStorage.setItem(entry.key, entry.raw);
+            synced[entry.key] = entry.raw;
           } catch (err) { rollbackFailed = true; }
         });
         throw new Error('Could not save progress. Storage is blocked or full.' +
           (rollbackFailed ? ' Some languages may have been saved. Try again or export your progress.' : ''));
       }
       langs.forEach(function (lang) { datas[lang] = mergedByLang[lang]; });
-      if (newSettings && !opts.keepSettings) {
+      if (newSettings && !opts.keepSettings && (replace || !hadCards)) {
         var keepPair = { knowLang: settings.knowLang, learnLang: settings.learnLang };
         var cleanS = sanitizeSettings(newSettings);
         if (cleanS.knowLang && !cleanS.learnLang && cleanS.knowLang === keepPair.learnLang) delete cleanS.knowLang;
@@ -833,7 +911,11 @@
     mergeCard: mergeCard,
     mergeLangData: mergeLangData,
     /** Reset the ACTIVE language on this device only. Saved progress keys can restore it. */
-    reset: function () { datas[active] = fresh(active); store.save(); },
+    reset: function () {
+      datas[active] = fresh(active);
+      try { synced[keyFor(active)] = localStorage.getItem(keyFor(active)); } catch (e) {}   // a reset replaces storage, it never merges
+      store.save();
+    },
     /** Reset EVERY language on this device only (settings, theme and clock stay). Saved progress keys can restore it. */
     resetAll: function () {
       var langs = knownLangs(), next = {}, saved = [];
@@ -848,7 +930,8 @@
       } catch (e) {
         storageOk = false;
         saved.reverse().forEach(function (entry) {
-          try { if (entry.raw === null) localStorage.removeItem(entry.key); else localStorage.setItem(entry.key, entry.raw); } catch (err) {}
+          try { if (entry.raw === null) localStorage.removeItem(entry.key); else localStorage.setItem(entry.key, entry.raw);
+            synced[entry.key] = entry.raw; } catch (err) {}
         });
         throw new Error('Could not reset progress. Storage is blocked or full.');
       }
