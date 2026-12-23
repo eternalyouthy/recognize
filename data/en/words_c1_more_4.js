@@ -298,7 +298,7 @@
     N('en:w8:viewing-figures', 'viewing figures', 'viewing figures', 'C1', 'рейтинги, число зрителей', 'die Einschaltquoten',
       ex('The final episode had record [[viewing figures]].', 'У последней серии было рекордное число зрителей.', 'Die letzte Folge hatte Rekordeinschaltquoten.'), ['Обычно во множественном числе.', 'Meist im Plural.']),
     N('en:w8:slander', 'slander', '', 'C1', 'клевета (устная)', 'die (mündliche) Verleumdung',
-      ex('She’s suing her former boss for [[slander]].', 'Она подала на бывшего начальника в суд за клевету.', 'Sie verklagt ihren früheren Chef wegen Verleumdung.'), ['Устная клевета — slander, письменная — libel.', 'Mündlich: slander, schriftlich: libel.'])
+      ex('She’s suing her former boss for [[slander]].', 'Она подала на бывшего начальника в суд за клевету.', 'Sie verklagt ihren früheren Chef wegen Verleumdung.'), ['Устная клевета — slander; письменная, а также в теле- и радиоэфире — libel.', 'Mündlich: slander; schriftlich oder im Rundfunk: libel.'])
   ]});
 
   GT.register({ tab: 'words', topic: 'c1_climate', items: [

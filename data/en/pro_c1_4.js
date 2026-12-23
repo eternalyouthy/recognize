@@ -138,7 +138,7 @@
     N('en:w8:expiry-date', 'expiry date', 'expiry dates', 'B2', 'дата окончания срока', 'das Ablaufdatum',
       ex('The contract has no [[expiry date]].', 'У договора нет даты окончания.', 'Der Vertrag hat kein Ablaufdatum.')),
     W('en:w8:enforceable', 'adj', 'enforceable', 'B2', 'имеющий юридическую силу, исполнимый', 'durchsetzbar',
-      ex('A contract signed under threat isn’t [[enforceable]].', 'Договор, подписанный под угрозой, не имеет юридической силы.', 'Ein unter Drohung unterschriebener Vertrag ist nicht durchsetzbar.')),
+      ex('The court ruled that the clause wasn’t [[enforceable]].', 'Суд решил, что этот пункт договора не имеет юридической силы.', 'Das Gericht entschied, dass die Klausel nicht durchsetzbar ist.')),
     N('en:w8:subcontractor', 'subcontractor', 'subcontractors', 'B2', 'субподрядчик', 'der Subunternehmer',
       ex('The builder blamed a [[subcontractor]] for the delay.', 'Строитель свалил вину за задержку на субподрядчика.', 'Der Bauunternehmer schob die Verzögerung auf einen Subunternehmer.'))
   ]});

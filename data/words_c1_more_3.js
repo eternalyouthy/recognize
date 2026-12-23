@@ -181,7 +181,7 @@
     N('w8-rechtsweg', 'der', 'Rechtsweg', '', 'B2', 'судебный порядок, обращение в суд', 'legal action, recourse to the courts',
       ex('Wenn die Firma nicht zahlt, bleibt nur der [[Rechtsweg]].', 'Если фирма не заплатит, останется только обращаться в суд.', 'If the company doesn’t pay, the only option is legal action.')),
     N('w8-anwaltskosten', 'die', 'Anwaltskosten', 'die Anwaltskosten', 'B2', 'расходы на адвоката', 'lawyer’s fees',
-      ex('Wer den Prozess verliert, zahlt auch die [[Anwaltskosten]] der Gegenseite.', 'Проигравший процесс оплачивает и адвоката другой стороны.', 'Whoever loses the case also pays the other side’s lawyer’s fees.'), ['Только во множественном числе.', 'Plural only.']),
+      ex('Wer den Prozess verliert, zahlt in der Regel auch die [[Anwaltskosten]] der Gegenseite.', 'Проигравший процесс обычно оплачивает и адвоката другой стороны.', 'Whoever loses the case usually also pays the other side’s lawyer’s fees.'), ['Только во множественном числе.', 'Plural only.']),
     N('w8-rechtsstreit', 'der', 'Rechtsstreit', 'die Rechtsstreite', 'B2', 'судебный спор, тяжба', 'legal dispute, lawsuit',
       ex('Der [[Rechtsstreit]] um das Grundstück dauert schon sechs Jahre.', 'Тяжба из-за участка длится уже шесть лет.', 'The legal dispute over the land has been going on for six years.'))
   ]});
@@ -192,7 +192,7 @@
     N('w8-krankenpflege', 'die', 'Krankenpflege', '', 'B2', 'уход за больными', 'nursing',
       ex('Sie arbeitet seit dreißig Jahren in der [[Krankenpflege]].', 'Она тридцать лет работает в сфере ухода за больными.', 'She has worked in nursing for thirty years.')),
     N('w8-abwehrkraefte', 'die', 'Abwehrkräfte', 'die Abwehrkräfte', 'B2', 'защитные силы организма', 'the body’s defences',
-      ex('Frische Luft stärkt die [[Abwehrkräfte]].', 'Свежий воздух укрепляет защитные силы организма.', 'Fresh air strengthens the body’s defences.'), ['Обычно только во множественном числе.', 'Usually only in the plural.']),
+      ex('Bewegung an der frischen Luft stärkt die [[Abwehrkräfte]].', 'Движение на свежем воздухе укрепляет защитные силы организма.', 'Exercise in the fresh air strengthens the body’s defences.'), ['Обычно только во множественном числе.', 'Usually only in the plural.']),
     W('w8-rezeptfrei', 'adj', 'rezeptfrei', 'B2', 'отпускаемый без рецепта', 'over-the-counter',
       ex('Das Schmerzmittel ist [[rezeptfrei]] erhältlich.', 'Это обезболивающее продаётся без рецепта.', 'This painkiller is available over the counter.')),
     N('w8-prellung', 'die', 'Prellung', 'die Prellungen', 'B2', 'ушиб', 'bruise, contusion',
