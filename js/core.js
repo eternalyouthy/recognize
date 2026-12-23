@@ -155,9 +155,9 @@
   ];
   /* Chunk functions grouped for the sidebar (ids with - or _). */
   GT.CHUNK_GROUPS = [
-    { name: 'Discussion', ids: ['opinion', 'agree', 'clarify', 'advice', 'negotiate', 'debate', 'nuance', 'feedback', 'declining'] },
-    { name: 'Problems & Services', ids: ['complain', 'problem', 'appointments'] },
-    { name: 'Calls, Emails & Small Talk', ids: ['phone', 'email', 'smalltalk', 'storytelling'] },
+    { name: 'Discussion', ids: ['opinion', 'agree', 'clarify', 'advice', 'negotiate', 'debate', 'persuading', 'doubting', 'nuance', 'feedback', 'declining'] },
+    { name: 'Problems & Services', ids: ['complain', 'problem', 'appointments', 'doctor'] },
+    { name: 'Calls, Emails & Small Talk', ids: ['phone', 'email', 'smalltalk', 'keep_talking', 'storytelling', 'apologising'] },
     { name: 'Talks & Writing', ids: ['present', 'essay', 'trends', 'summarising'] },
     { name: 'IT & Work', ids: ['it_standup', 'it_bug', 'it_help', 'it_meeting', 'interview'] }
   ];
@@ -280,6 +280,12 @@
     (T.chunks || []).forEach(function (t) {
       var k = t.id.replace(/-/g, '_');
       GT.CHUNK_GROUPS.forEach(function (g) { if (g.ids.indexOf(k) >= 0) t.group = g.name; });
+    });
+    // Content files push topics at runtime: keep each group together, so its heading appears once on the overview.
+    var groupOrder = GT.CHUNK_GROUPS.map(function (g) { return g.name; });
+    (T.chunks || []).sort(function (a, b) {
+      var x = groupOrder.indexOf(a.group), y = groupOrder.indexOf(b.group);
+      return (x < 0 ? groupOrder.length : x) - (y < 0 ? groupOrder.length : y);
     });
   };
 
