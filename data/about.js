@@ -133,7 +133,7 @@ GT.START_NOTES = {
     newsTitle: 'Последние обновления',
     news: [
       { date: '23.12.2026', items: [
-        { h: 'Большое пополнение', p: 'Около 3850 новых карточек в немецком и 3550 в английском. Главное: рывок с B1 на B2 и C1. Новые темы: психология, история, этика, архитектура, медиа, климат, миграция, деньги, право, характер, политика, искусство, технологии, а также семья, религия, спорт, кулинария, природа, мода, транспорт, война и дипломатия. Плюс идиомы, сленг, литературные цитаты и фразы для споров, собеседований, извинений и визита к врачу.' },
+        { h: 'Большое пополнение', p: 'Около 4400 новых карточек в немецком и 4100 в английском. Главное: рывок с B1 на B2 и C1. Новые темы: психология, история, этика, архитектура, медиа, климат, миграция, деньги, право, характер, политика, искусство, технологии, а также семья, религия, спорт, кулинария, природа, мода, транспорт, война и дипломатия. Плюс идиомы, сленг, литературные цитаты и фразы для споров, собеседований, извинений и визита к врачу.' },
         { h: 'Грамматика', p: '36 новых уроков в немецком и 38 в английском, плюс дополнительные упражнения к старым.' },
         { h: 'Чтение', p: 'Почти 190 новых текстов и диалогов: теперь свой есть почти у каждой темы, включая Professional, C1 и все темы с готовыми фразами.' },
         { h: 'Корни и словообразование', p: '67 новых немецких семей и 42 английские фразовые, больше приставок, суффиксов и международных корней в обоих языках.' }
@@ -198,7 +198,7 @@ GT.START_NOTES = {
     newsTitle: 'Latest updates',
     news: [
       { date: '23 Dec 2026', items: [
-        { h: 'A big top-up', p: 'About 3,850 new cards in German and 3,550 in English. The focus is the jump from B1 to B2 and C1: new topics on psychology, history, ethics, architecture, media, climate, migration, money, crime, character, politics, the arts and technology, as well as family, religion, sport, cooking, nature, fashion, traffic, war and diplomacy. Plus idioms, slang, literary quotes and phrases for debates, job interviews, apologies and visits to the doctor.' },
+        { h: 'A big top-up', p: 'About 4,400 new cards in German and 4,100 in English. The focus is the jump from B1 to B2 and C1: new topics on psychology, history, ethics, architecture, media, climate, migration, money, crime, character, politics, the arts and technology, as well as family, religion, sport, cooking, nature, fashion, traffic, war and diplomacy. Plus idioms, slang, literary quotes and phrases for debates, job interviews, apologies and visits to the doctor.' },
         { h: 'Grammar', p: '36 new lessons in German and 38 in English, plus extra drills for the older ones.' },
         { h: 'Reading', p: 'Almost 190 new texts and dialogues: almost every topic now has one, including Professional, C1 and all the topics with ready-made phrases.' },
         { h: 'Roots and word formation', p: '67 new German families, 42 English phrasal verb families, and more prefixes, suffixes and classical roots in both languages.' }
@@ -263,7 +263,7 @@ GT.START_NOTES = {
     newsTitle: 'Letzte Updates',
     news: [
       { date: '23.12.2026', items: [
-        { h: 'Großes Update', p: 'Rund 3.850 neue Karten für Deutsch und 3.550 für Englisch. Im Mittelpunkt steht der Sprung von B1 auf B2 und C1: neue Themen zu Psychologie, Geschichte, Ethik, Architektur, Medien, Klima, Migration, Geld, Justiz, Charakter, Politik, Kunst und Technik sowie Familie, Religion, Sport, Kochen, Natur, Mode, Verkehr, Krieg und Diplomatie. Dazu Redewendungen, Slang, literarische Zitate und Sätze für Debatten, Bewerbungsgespräche, Entschuldigungen und den Arztbesuch.' },
+        { h: 'Großes Update', p: 'Rund 4.400 neue Karten für Deutsch und 4.100 für Englisch. Im Mittelpunkt steht der Sprung von B1 auf B2 und C1: neue Themen zu Psychologie, Geschichte, Ethik, Architektur, Medien, Klima, Migration, Geld, Justiz, Charakter, Politik, Kunst und Technik sowie Familie, Religion, Sport, Kochen, Natur, Mode, Verkehr, Krieg und Diplomatie. Dazu Redewendungen, Slang, literarische Zitate und Sätze für Debatten, Bewerbungsgespräche, Entschuldigungen und den Arztbesuch.' },
         { h: 'Grammatik', p: '36 neue Lektionen für Deutsch und 38 für Englisch, dazu weitere Übungen für die älteren.' },
         { h: 'Lesen', p: 'Fast 190 neue Texte und Dialoge: Fast jedes Thema hat jetzt einen, auch in Professional, in C1 und bei allen Themen mit fertigen Sätzen.' },
         { h: 'Wurzeln und Wortbildung', p: '67 neue deutsche Wortfamilien, 42 englische Phrasal-Verb-Familien und mehr Präfixe, Suffixe und klassische Wurzeln in beiden Sprachen.' }

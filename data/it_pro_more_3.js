@@ -2832,7 +2832,7 @@ GT.register({
       ex('Bei einer [[Überbuchung]] organisiert das Hotel ein gleichwertiges Partnerzimmer.', 'При овербукинге отель организует равноценный номер в партнёрской гостинице.', 'In an overbooking, the hotel arranges an equivalent room at a partner hotel.')),
     N('kurtaxe', 'der', 'Pauschalpreis', 'die Pauschalpreise', 'фиксированная пакетная цена', 'flat rate, package price',
       ex('Der [[Pauschalpreis]] für drei Nächte enthält Frühstück und Tiefgarage.', 'Фиксированная цена пакета за три ночи включает завтрак и подземную парковку.', 'The package price for three nights includes breakfast and underground parking.')),
-    N('zimmerkategorie', 'die', 'Schlüsselkarte', 'die Schlüsselkarten', 'электронный ключ-карта (от номера)', 'key card',
+    N('zimmerkategorie', 'die', 'Schlüsselkarte', 'die Schlüsselkarten', 'электронная ключ-карта (от номера)', 'key card',
       ex('Bitte halten Sie die [[Schlüsselkarte]] am Aufzug kurz an das Lesegerät.', 'Пожалуйста, приложите ключ-карту к считывателю у лифта.', 'Please hold the key card briefly against the reader by the lift.')),
     N('stornogebuehr', 'die', 'Stornogebühr', 'die Stornogebühren', 'штраф / комиссия за отмену брони', 'cancellation fee',
       ex('Bis vierundzwanzig Stunden vor Anreise entfällt die [[Stornogebühr]].', 'До 24 часов до заезда комиссия за отмену не взимается.', 'Up to twenty-four hours before arrival, no cancellation fee applies.')),
