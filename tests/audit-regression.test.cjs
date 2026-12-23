@@ -850,8 +850,8 @@ async function testAppAndSW() {
   assert(qTool.some(r => r.href === '#/false-friends'), 'Global search missing False Friends tool');
 
   // 2) Reading & Audio passages (#/read, #/audio)
-  assert(GT.reading && Object.keys(GT.packs.de.passages).length === 69, 'DE passages expected 69');
-  assert.equal(Object.keys(GT.packs.en.passages).length, 68, 'EN passages expected 68');
+  assert(GT.reading && Object.keys(GT.packs.de.passages).length === 81, 'DE passages expected 81');
+  assert.equal(Object.keys(GT.packs.en.passages).length, 80, 'EN passages expected 80');
   for (const l of ['de', 'en', 'ru']) for (const key of Object.keys(GT.packs[l].passages)) {
     assert((GT.packs[l].members[key] || []).length, `passage for an empty topic: ${l} ${key}`);
     for (const s of GT.packs[l].passages[key].sentences) for (const m of s.t.matchAll(/\{\{[^|}]+\|([^}]+)\}\}/g)) assert(GT.packs[l].byId[m[1]], `passage links to a missing card: ${l} ${key} ${m[1]}`);
@@ -970,7 +970,7 @@ async function testAppAndSW() {
   assert.equal(pDe.items.filter(i => !i.level).length, 0, 'DE items still missing CEFR level');
   assert(pDe.items.filter(i => i.ru_link).length >= 100, 'DE ru_link below 100');
   const enChunks = pEn.items.filter(i => i.tab === 'chunks');
-  assert.equal(enChunks.length, 284, 'EN chunks count mismatch');
+  assert.equal(enChunks.length, 359, 'EN chunks count mismatch');
   assert(enChunks.every(c => c.topics && c.topics.length > 0), 'EN chunks missing topics tags');
   for (const tid of ['b2_housing', 'b2_relationships', 'b2_science', 'b2_rights', 'b2_health', 'b2_culture']) {
     assert((pEn.members['words.' + tid] || []).length >= 12, 'EN missing B2 everyday topic ' + tid);

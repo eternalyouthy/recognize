@@ -160,7 +160,16 @@ self.GT_DATA_FILES = [
   'expressions_c1.js',
   'roots_c1.js',
   'grammar_c1_plus.js',
-  'passages_de_3.js'
+  'passages_de_3.js',
+  // C1 expansion (2026-12-23, third batch)
+  'words_c1_themes.js',
+  'words_c1_themes_2.js',
+  'pro_c1_2.js',
+  'expressions_c1_2.js',
+  'literature_2.js',
+  'roots_c1_2.js',
+  'grammar_c1_plus_2.js',
+  'passages_de_4.js'
 ];
 
 self.GT_PACKS = {
@@ -228,7 +237,9 @@ self.GT_PACKS = {
       'data/en/passages_en.js',
       'data/en/passages_en_2.js',
       'data/en/words_b2_plus.js', 'data/en/words_c1_people_politics_arts.js', 'data/en/words_c1_vivid_digital.js', 'data/en/pro_c1.js',
-      'data/en/expressions_c1.js', 'data/en/verbs_families_4.js', 'data/en/grammar_c1_plus.js', 'data/en/passages_en_3.js'
+      'data/en/expressions_c1.js', 'data/en/verbs_families_4.js', 'data/en/grammar_c1_plus.js', 'data/en/passages_en_3.js',
+      'data/en/words_c1_themes.js', 'data/en/words_c1_themes_2.js', 'data/en/words_c1_more.js', 'data/en/pro_c1_2.js',
+      'data/en/expressions_c1_2.js', 'data/en/literature_2.js', 'data/en/verbs_families_5.js', 'data/en/grammar_c1_plus_2.js', 'data/en/passages_en_4.js'
     ]
   },
   // Russian: written natively for the shared engine (target `t`, glosses en/de, explanations { en, de }).

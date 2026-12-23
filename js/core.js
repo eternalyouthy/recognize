@@ -155,11 +155,11 @@
   ];
   /* Chunk functions grouped for the sidebar (ids with - or _). */
   GT.CHUNK_GROUPS = [
-    { name: 'Discussion', ids: ['opinion', 'agree', 'clarify', 'advice', 'negotiate', 'debate', 'nuance', 'feedback'] },
+    { name: 'Discussion', ids: ['opinion', 'agree', 'clarify', 'advice', 'negotiate', 'debate', 'nuance', 'feedback', 'declining'] },
     { name: 'Problems & Services', ids: ['complain', 'problem', 'appointments'] },
-    { name: 'Calls, Emails & Small Talk', ids: ['phone', 'email', 'smalltalk'] },
-    { name: 'Talks & Writing', ids: ['present', 'essay'] },
-    { name: 'IT & Work', ids: ['it_standup', 'it_bug', 'it_help', 'it_meeting'] }
+    { name: 'Calls, Emails & Small Talk', ids: ['phone', 'email', 'smalltalk', 'storytelling'] },
+    { name: 'Talks & Writing', ids: ['present', 'essay', 'trends', 'summarising'] },
+    { name: 'IT & Work', ids: ['it_standup', 'it_bug', 'it_help', 'it_meeting', 'interview'] }
   ];
   /** GT.classifyExpressions({ 'idioms-people': [ids], ... }, { slang: { desc, scenario } }) — per pack. */
   GT.classifyExpressions = function (map, topics) {
