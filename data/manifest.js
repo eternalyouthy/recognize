@@ -18,6 +18,8 @@ self.GT_DATA_FILES = [
   'words_b1_more.js',
   'words_b1_more_2.js',
   'words_b1_more_3.js',
+  'words_b1_goethe_2.js',
+  'words_b1_goethe_3.js',
   // Words: B2 themes
   'words_b2_beruf.js',
   'words_b2_beruf_2.js',
@@ -40,8 +42,10 @@ self.GT_DATA_FILES = [
   'words_b2_everyday_2.js',
   'words_b2_more_2.js',
   'words_b2_more_3.js',
+  'words_b2_dec23.js',
   'words_c1_society.js',
   'words_c1_emotions.js',
+  'words_c1_dec23.js',
   // Professional / IT & Security
   'it_security.js',
   'it_security_2.js',
@@ -70,6 +74,7 @@ self.GT_DATA_FILES = [
   'expressions_more_3.js',
   'expressions_slang.js',
   'expressions_cats.js',
+  'expressions_dec23.js',
   'literature.js',
   // Roots, prefixes, suffixes & classical roots
   'roots_bauen.js',
@@ -95,6 +100,7 @@ self.GT_DATA_FILES = [
   'prefixes.js',
   'suffixes.js',
   'classical_roots.js',
+  'affixes_more_dec23.js',
   // Grammar
   'grammar_wortstellung.js',
   'grammar_perfekt.js',
@@ -135,14 +141,17 @@ self.GT_DATA_FILES = [
   'grammar_artikel.js',
   'grammar_practice.js',
   'i18n/de.en.grammar_practice.js',
+  'grammar_more_dec23.js',
   // Late topic memberships (must stay last)
   'basics.js',
   'passages_de.js',
+  'passages_de_2.js',
   'de_ru_links_more.js',
   'pro_balance_de.js',
   'levels_exams_de.js',
   'memberships.js',
-  'roots_more.js'
+  'roots_more.js',
+  'roots_more_2.js'
 ];
 
 self.GT_PACKS = {
@@ -184,7 +193,7 @@ self.GT_PACKS = {
       'data/en/words_more.js', 'data/en/words_more_2.js', 'data/en/words_more_3.js', 'data/en/words_more_4.js',
       'data/en/it_more.js', 'data/en/it_more_2.js', 'data/en/it_topics_new.js', 'data/en/it_more_3.js', 'data/en/pro_bureau_legal.js', 'data/en/pro_service_ops.js', 'data/en/basics.js',
       'data/en/expressions_more.js', 'data/en/expressions_more_2.js', 'data/en/expressions_more_3.js',
-      'data/en/literature.js', 'data/en/slang.js', 'data/en/expressions_cats.js', 'data/en/chunks_topics.js',
+      'data/en/literature.js', 'data/en/slang.js', 'data/en/expressions_cats.js', 'data/en/chunks_topics.js', 'data/en/expressions_dec23.js',
       'data/en/grammar_articles.js',
       'data/en/grammar_practice.js',
       'data/en/grammar_levels_1.js',
@@ -196,13 +205,19 @@ self.GT_PACKS = {
       'data/en/grammar_expand_4.js',
       'data/en/grammar_c1.js',
       'data/en/grammar_expand_5.js',
+      'data/en/grammar_more_dec23.js',
+      'data/en/affixes_more_dec23.js',
       'data/en/verbs_families_3.js',
       'data/en/words_b2_everyday.js',
       'data/en/words_c1_society.js',
       'data/en/words_c1_emotions.js',
+      'data/en/words_b1_dec23.js',
+      'data/en/words_b2_dec23.js',
+      'data/en/words_c1_dec23.js',
       'data/en/enrich_fields.js',
       'data/en/pro_balance_en.js',
-      'data/en/passages_en.js'
+      'data/en/passages_en.js',
+      'data/en/passages_en_2.js'
     ]
   },
   // Russian: written natively for the shared engine (target `t`, glosses en/de, explanations { en, de }).

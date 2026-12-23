@@ -155,9 +155,10 @@
   ];
   /* Chunk functions grouped for the sidebar (ids with - or _). */
   GT.CHUNK_GROUPS = [
-    { name: 'Discussion', ids: ['opinion', 'agree', 'clarify'] },
+    { name: 'Discussion', ids: ['opinion', 'agree', 'clarify', 'advice', 'negotiate'] },
     { name: 'Problems & Services', ids: ['complain', 'problem', 'appointments'] },
     { name: 'Calls, Emails & Small Talk', ids: ['phone', 'email', 'smalltalk'] },
+    { name: 'Talks & Writing', ids: ['present', 'essay'] },
     { name: 'IT & Work', ids: ['it_standup', 'it_bug', 'it_help', 'it_meeting'] }
   ];
   /** GT.classifyExpressions({ 'idioms-people': [ids], ... }, { slang: { desc, scenario } }) — per pack. */

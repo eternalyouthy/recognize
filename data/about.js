@@ -132,6 +132,12 @@ GT.START_NOTES = {
     ],
     newsTitle: 'Последние обновления',
     news: [
+      { date: '23.12.2026', items: [
+        { h: 'Большое пополнение', p: 'Почти 1000 новых карточек в немецком и больше 600 в английском: слова B1, B2 и C1, идиомы, сленг, повседневные фразы и чанки. В C1 появились темы про экономику, науку, язык и точные глаголы для письма.' },
+        { h: 'Грамматика', p: '10 новых уроков в немецком и 12 в английском, плюс дополнительные упражнения к старым.' },
+        { h: 'Чтение', p: '80 новых текстов и диалогов: теперь почти у каждой темы, включая Professional и C1, есть свой.' },
+        { h: 'Корни и словообразование', p: '24 новые немецкие семьи, больше приставок, суффиксов и международных корней в обоих языках.' }
+      ] },
       { date: '01.12.2026', items: [
         { h: 'Новая главная', p: 'Статья сворачивается до трёх абзацев, под ней большие кнопки Read More и Start: Start сразу открывает первую тему, где ещё есть новые слова. Последние обновления переехали под кнопки, в отдельное окно со стикерами.' },
         { h: 'Review', p: 'В меню появилась вкладка Review со счётчиком карточек, которые пора повторить. Кнопки во время заучивания теперь закреплены внизу экрана.' },
@@ -191,6 +197,12 @@ GT.START_NOTES = {
     ],
     newsTitle: 'Latest updates',
     news: [
+      { date: '23 Dec 2026', items: [
+        { h: 'A big top-up', p: 'Almost 1,000 new cards in German and over 600 in English: B1, B2 and C1 words, idioms, slang, everyday phrases and chunks. C1 gained topics on the economy, science, language and precise verbs for writing.' },
+        { h: 'Grammar', p: '10 new lessons in German and 12 in English, plus extra drills for the older ones.' },
+        { h: 'Reading', p: '80 new texts and dialogues: almost every topic now has one, including Professional and C1.' },
+        { h: 'Roots and word formation', p: '24 new German families, and more prefixes, suffixes and classical roots in both languages.' }
+      ] },
       { date: '1 Dec 2026', items: [
         { h: 'New start page', p: 'The article folds to three paragraphs, with big Read More and Start buttons under it: Start opens the first topic that still has new words. Latest updates moved under the buttons, into their own window of sticky notes.' },
         { h: 'Review', p: 'The menu has a Review tab with a badge counting the cards due. While learning, the action buttons now stay pinned to the bottom of the screen.' },
@@ -250,6 +262,12 @@ GT.START_NOTES = {
     ],
     newsTitle: 'Letzte Updates',
     news: [
+      { date: '23.12.2026', items: [
+        { h: 'Großes Update', p: 'Fast 1.000 neue Karten für Deutsch und über 600 für Englisch: Wörter auf B1, B2 und C1, Redewendungen, Slang, Alltagssätze und Chunks. In C1 gibt es neue Themen: Wirtschaft, Wissenschaft, Sprache und präzise Verben zum Schreiben.' },
+        { h: 'Grammatik', p: '10 neue Lektionen für Deutsch und 12 für Englisch, dazu weitere Übungen für die älteren.' },
+        { h: 'Lesen', p: '80 neue Texte und Dialoge: Fast jedes Thema hat jetzt einen, auch in Professional und C1.' },
+        { h: 'Wurzeln und Wortbildung', p: '24 neue deutsche Wortfamilien und mehr Präfixe, Suffixe und klassische Wurzeln in beiden Sprachen.' }
+      ] },
       { date: '01.12.2026', items: [
         { h: 'Neue Startseite', p: 'Der Artikel ist auf drei Absätze eingeklappt, darunter große Read-More- und Start-Buttons: Start öffnet das erste Thema, in dem es noch neue Wörter gibt. Die letzten Updates stehen jetzt unter den Buttons, in einem eigenen Fenster mit Notizzetteln.' },
         { h: 'Review', p: 'Im Menü gibt es einen Review-Tab mit einem Zähler für fällige Karten. Beim Lernen bleiben die Buttons jetzt unten am Bildschirm fixiert.' },

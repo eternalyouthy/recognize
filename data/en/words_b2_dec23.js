@@ -1,0 +1,226 @@
+/* English B2 topics brought up to a fuller size (2026-12-23). British spelling, original examples, permanent ids. Glosses: ru + de. */
+(function () {
+  'use strict';
+  function ex(t, ru, de) { return { t: t, ru: ru, de: de }; }
+  function X(o, level, ru, de, e, note) {
+    o.level = level; o.ru = ru; o.de = de;
+    o.examples = Array.isArray(e) ? e : [e];
+    if (note) o.note = { ru: note[0], de: note[1] };
+    return o;
+  }
+  function N(id, t, plural, level, ru, de, e, note) {
+    var o = { id: id, pos: 'noun', t: t };
+    if (plural) o.plural = plural;
+    return X(o, level, ru, de, e, note);
+  }
+  function V(id, t, forms, level, ru, de, e, note) {
+    return X({ id: id, pos: 'verb', t: t, forms: { praes: forms[0], praet: forms[1], perf: forms[2] } }, level, ru, de, e, note);
+  }
+  function W(id, pos, t, level, ru, de, e, note) { return X({ id: id, pos: pos, t: t }, level, ru, de, e, note); }
+
+  GT.register({ tab: 'words', topic: 'b2_housing', items: [
+    N('en:d23:estate-agent', 'estate agent', 'estate agents', 'B2', 'риелтор', 'der Immobilienmakler',
+      ex('The [[estate agent]] showed us five flats in one day.', 'Риелтор показал нам пять квартир за один день.', 'Der Makler zeigte uns fünf Wohnungen an einem Tag.')),
+    N('en:d23:detached-house', 'detached house', 'detached houses', 'B2', 'отдельно стоящий дом', 'das Einfamilienhaus (frei stehend)',
+      ex('They dream of a [[detached house]] with a big garden.', 'Они мечтают об отдельном доме с большим садом.', 'Sie träumen von einem frei stehenden Haus mit großem Garten.')),
+    N('en:d23:terraced-house', 'terraced house', 'terraced houses', 'B2', 'дом в сплошном ряду, таунхаус', 'das Reihenhaus',
+      ex('We grew up in a narrow [[terraced house]] in Leeds.', 'Мы выросли в узком таунхаусе в Лидсе.', 'Wir sind in einem schmalen Reihenhaus in Leeds aufgewachsen.')),
+    N('en:d23:planning-permission', 'planning permission', '', 'B2', 'разрешение на строительство', 'die Baugenehmigung',
+      ex('You need [[planning permission]] to build an extension.', 'Чтобы сделать пристройку, нужно разрешение на строительство.', 'Für einen Anbau braucht man eine Baugenehmigung.')),
+    N('en:d23:plumber', 'plumber', 'plumbers', 'B2', 'сантехник', 'der Klempner',
+      ex('The [[plumber]] charged £120 to fix the leak.', 'Сантехник взял 120 фунтов за устранение течи.', 'Der Klempner hat 120 Pfund für die Reparatur des Lecks verlangt.'), ['Буква b не произносится: /ˈplʌmə/.', 'Das b ist stumm: /ˈplʌmə/.']),
+    N('en:d23:mould', 'mould', '', 'B2', 'плесень', 'der Schimmel',
+      ex('There’s black [[mould]] on the bathroom ceiling.', 'На потолке ванной чёрная плесень.', 'An der Badezimmerdecke ist schwarzer Schimmel.')),
+    W('en:d23:damp', 'adj', 'damp', 'B2', 'сырой, влажный', 'feucht',
+      ex('The walls are [[damp]] and the paint is coming off.', 'Стены сырые, и краска отслаивается.', 'Die Wände sind feucht und die Farbe blättert ab.')),
+    N('en:d23:draught', 'draught', 'draughts', 'B2', 'сквозняк', 'der (Luft-)Zug',
+      ex('There’s a cold [[draught]] coming from the window.', 'Из окна тянет холодом.', 'Vom Fenster her zieht es kalt.')),
+    N('en:d23:homeowner', 'homeowner', 'homeowners', 'B2', 'домовладелец', 'der Hausbesitzer',
+      ex('[[Homeowners]] are worried about rising interest rates.', 'Домовладельцы обеспокоены ростом процентных ставок.', 'Hausbesitzer sorgen sich wegen der steigenden Zinsen.')),
+    N('en:d23:lodger', 'lodger', 'lodgers', 'B2', 'квартирант', 'der Untermieter',
+      ex('To pay the bills, she took in a [[lodger]].', 'Чтобы платить по счетам, она пустила квартиранта.', 'Um die Rechnungen zu bezahlen, nahm sie einen Untermieter auf.')),
+    N('en:d23:suburb', 'suburb', 'suburbs', 'B2', 'пригород', 'der Vorort',
+      ex('They moved to a quiet [[suburb]] when the baby was born.', 'Когда родился ребёнок, они переехали в тихий пригород.', 'Als das Baby kam, zogen sie in einen ruhigen Vorort.')),
+    N('en:d23:outskirts', 'outskirts', 'outskirts', 'B2', 'окраина', 'der Stadtrand',
+      ex('The new stadium is on the [[outskirts]] of town.', 'Новый стадион находится на окраине города.', 'Das neue Stadion liegt am Stadtrand.')),
+    W('en:d23:cramped', 'adj', 'cramped', 'B2', 'тесный', 'beengt, eng',
+      ex('Five of us shared a [[cramped]] two-room flat.', 'Мы впятером ютились в тесной двухкомнатной квартире.', 'Wir teilten uns zu fünft eine enge Zweizimmerwohnung.')),
+    W('en:d23:run-down', 'adj', 'run-down', 'B2', 'запущенный, обветшалый', 'heruntergekommen',
+      ex('The area used to be [[run-down]], but now it’s fashionable.', 'Раньше этот район был запущенным, а теперь он в моде.', 'Die Gegend war früher heruntergekommen, heute ist sie angesagt.')),
+    N('en:d23:gentrification', 'gentrification', '', 'B2', 'джентрификация', 'die Gentrifizierung',
+      ex('[[Gentrification]] has pushed many old residents out.', 'Джентрификация вытеснила многих старожилов.', 'Die Gentrifizierung hat viele Alteingesessene verdrängt.'))
+  ]});
+
+  GT.register({ tab: 'words', topic: 'b2_relationships', items: [
+    N('en:d23:commitment', 'commitment', 'commitments', 'B2', 'обязательство, серьёзность отношений', 'die Bindung, die Verpflichtung',
+      ex('He’s afraid of [[commitment]] and avoids the subject.', 'Он боится серьёзных отношений и избегает этой темы.', 'Er hat Bindungsangst und meidet das Thema.')),
+    N('en:d23:soulmate', 'soulmate', 'soulmates', 'B2', 'родственная душа', 'der Seelenverwandte',
+      ex('She’s convinced that she’s found her [[soulmate]].', 'Она уверена, что нашла свою родственную душу.', 'Sie ist überzeugt, ihren Seelenverwandten gefunden zu haben.')),
+    N('en:d23:in-laws', 'in-laws', 'in-laws', 'B2', 'родственники супруга(и)', 'die Schwiegereltern, die angeheiratete Familie',
+      ex('We’re spending Christmas with my [[in-laws]].', 'Рождество мы проводим у родителей моей жены.', 'Weihnachten verbringen wir bei meinen Schwiegereltern.')),
+    N('en:d23:upbringing', 'upbringing', '', 'B2', 'воспитание', 'die Erziehung, das Elternhaus',
+      ex('He had a very strict [[upbringing]].', 'У него было очень строгое воспитание.', 'Er wurde sehr streng erzogen.')),
+    N('en:d23:white-lie', 'white lie', 'white lies', 'B2', 'ложь во спасение', 'die Notlüge',
+      ex('I told a [[white lie]] so as not to hurt her feelings.', 'Я немного приврал, чтобы не ранить её чувства.', 'Ich habe zu einer Notlüge gegriffen, um sie nicht zu verletzen.')),
+    N('en:d23:loyalty', 'loyalty', 'loyalties', 'B2', 'верность, преданность', 'die Loyalität, die Treue',
+      ex('His [[loyalty]] to his friends is remarkable.', 'Его преданность друзьям удивительна.', 'Seine Treue zu seinen Freunden ist bemerkenswert.')),
+    N('en:d23:separation', 'separation', 'separations', 'B2', 'разделение; расставание, раздельное проживание', 'die Trennung',
+      ex('The [[separation]] was hard for the whole family.', 'Расставание далось тяжело всей семье.', 'Die Trennung war für die ganze Familie schwer.')),
+    W('en:d23:tactful', 'adj', 'tactful', 'B2', 'тактичный', 'taktvoll',
+      ex('She was [[tactful]] enough not to mention the divorce.', 'Ей хватило такта не упоминать о разводе.', 'Sie war taktvoll genug, die Scheidung nicht zu erwähnen.')),
+    W('en:d23:clingy', 'adj', 'clingy', 'B2', 'прилипчивый, навязчивый', 'klammernd',
+      ex('He became so [[clingy]] that she ended the relationship.', 'Он стал таким навязчивым, что она прекратила отношения.', 'Er klammerte so sehr, dass sie die Beziehung beendete.')),
+    W('en:d23:compatible', 'adj', 'compatible', 'B2', 'совместимый, подходящий друг другу', 'kompatibel, zueinander passend',
+      ex('We’re good friends, but we’re not [[compatible]] as a couple.', 'Мы хорошие друзья, но как пара мы не подходим друг другу.', 'Wir sind gute Freunde, aber als Paar passen wir nicht zusammen.')),
+    W('en:d23:fall-out-with', 'phrasal verb', 'fall out with', 'B2', 'рассориться с', 'sich zerstreiten mit',
+      ex('She [[fell out with]] her brother over the inheritance.', 'Она рассорилась с братом из-за наследства.', 'Sie hat sich mit ihrem Bruder wegen des Erbes zerstritten.')),
+    W('en:d23:make-up-with', 'phrasal verb', 'make up with', 'B2', 'помириться с', 'sich versöhnen mit',
+      ex('Have you [[made up with]] Tom yet?', 'Ты уже помирился с Томом?', 'Hast du dich schon mit Tom versöhnt?')),
+    W('en:d23:break-up-with', 'phrasal verb', 'break up with', 'B2', 'расстаться с', 'Schluss machen mit',
+      ex('He [[broke up with]] her by text message.', 'Он расстался с ней по СМС.', 'Er hat per SMS mit ihr Schluss gemacht.')),
+    W('en:d23:look-up-to', 'phrasal verb', 'look up to', 'B2', 'смотреть снизу вверх, восхищаться', 'aufschauen zu',
+      ex('I’ve always [[looked up to]] my grandfather.', 'Я всегда восхищался своим дедушкой.', 'Ich habe immer zu meinem Großvater aufgeschaut.')),
+    W('en:d23:take-for-granted', 'phrase', 'take for granted', 'B2', 'воспринимать как должное', 'als selbstverständlich ansehen',
+      ex('Don’t [[take]] your friends [[for granted]].', 'Не воспринимай друзей как нечто само собой разумеющееся.', 'Sieh deine Freunde nicht als selbstverständlich an.')),
+    V('en:d23:reassure', 'reassure', ['reassures', 'reassured', 'reassured'], 'B2', 'успокаивать, заверять', 'beruhigen, versichern',
+      ex('He [[reassured]] me that everything would be fine.', 'Он заверил меня, что всё будет хорошо.', 'Er versicherte mir, dass alles gut wird.'))
+  ]});
+
+  GT.register({ tab: 'words', topic: 'b2_science', items: [
+    N('en:d23:experiment', 'experiment', 'experiments', 'B2', 'эксперимент', 'das Experiment',
+      ex('The [[experiment]] was repeated under different conditions.', 'Эксперимент повторили в других условиях.', 'Das Experiment wurde unter anderen Bedingungen wiederholt.')),
+    N('en:d23:laboratory', 'laboratory', 'laboratories', 'B2', 'лаборатория', 'das Labor',
+      ex('All samples are stored in the [[laboratory]].', 'Все образцы хранятся в лаборатории.', 'Alle Proben werden im Labor aufbewahrt.'), ['В разговоре — lab.', 'Umgangssprachlich: lab.']),
+    N('en:d23:discovery', 'discovery', 'discoveries', 'B2', 'открытие', 'die Entdeckung',
+      ex('The [[discovery]] of DNA changed medicine for ever.', 'Открытие ДНК навсегда изменило медицину.', 'Die Entdeckung der DNA hat die Medizin für immer verändert.')),
+    N('en:d23:invention', 'invention', 'inventions', 'B2', 'изобретение', 'die Erfindung',
+      ex('The wheel is probably our most useful [[invention]].', 'Колесо — пожалуй, самое полезное наше изобретение.', 'Das Rad ist wohl unsere nützlichste Erfindung.')),
+    N('en:d23:theory', 'theory', 'theories', 'B2', 'теория', 'die Theorie',
+      ex('In [[theory]] it should work, but nobody has tested it.', 'В теории это должно работать, но никто не проверял.', 'In der Theorie müsste es funktionieren, aber niemand hat es getestet.')),
+    N('en:d23:patent', 'patent', 'patents', 'B2', 'патент', 'das Patent',
+      ex('The company holds a [[patent]] on the battery.', 'Компании принадлежит патент на эту батарею.', 'Das Unternehmen besitzt ein Patent auf die Batterie.')),
+    N('en:d23:control-group', 'control group', 'control groups', 'B2', 'контрольная группа', 'die Kontrollgruppe',
+      ex('The [[control group]] received no treatment.', 'Контрольная группа не получала лечения.', 'Die Kontrollgruppe erhielt keine Behandlung.')),
+    N('en:d23:placebo', 'placebo', 'placebos', 'B2', 'плацебо', 'das Placebo',
+      ex('Half of the patients were given a [[placebo]].', 'Половине пациентов дали плацебо.', 'Die Hälfte der Patienten bekam ein Placebo.')),
+    N('en:d23:trial', 'trial', 'trials', 'B2', 'испытание; судебный процесс', 'die (klinische) Studie; der Prozess',
+      ex('The vaccine has passed its first clinical [[trial]].', 'Вакцина прошла первое клиническое испытание.', 'Der Impfstoff hat die erste klinische Studie bestanden.')),
+    N('en:d23:finding', 'finding', 'findings', 'B2', 'результат исследования, вывод', 'das (Forschungs-)Ergebnis',
+      ex('The [[findings]] were published in March.', 'Результаты опубликовали в марте.', 'Die Ergebnisse wurden im März veröffentlicht.')),
+    N('en:d23:gene', 'gene', 'genes', 'B2', 'ген', 'das Gen',
+      ex('Scientists have identified the [[gene]] that causes the disease.', 'Учёные определили ген, вызывающий эту болезнь.', 'Forscher haben das Gen gefunden, das die Krankheit verursacht.')),
+    N('en:d23:gravity', 'gravity', '', 'B2', 'гравитация, сила тяжести', 'die Schwerkraft',
+      ex('[[Gravity]] on the Moon is much weaker than on Earth.', 'Сила тяжести на Луне гораздо слабее, чем на Земле.', 'Die Schwerkraft ist auf dem Mond viel schwächer als auf der Erde.')),
+    V('en:d23:evolve', 'evolve', ['evolves', 'evolved', 'evolved'], 'B2', 'развиваться, эволюционировать', 'sich entwickeln',
+      ex('Birds [[evolved]] from dinosaurs.', 'Птицы произошли от динозавров.', 'Vögel haben sich aus Dinosauriern entwickelt.')),
+    V('en:d23:analyse', 'analyse', ['analyses', 'analysed', 'analysed'], 'B2', 'анализировать', 'analysieren',
+      ex('The team is still [[analysing]] the data.', 'Команда ещё анализирует данные.', 'Das Team analysiert die Daten noch.')),
+    V('en:d23:conclude', 'conclude', ['concludes', 'concluded', 'concluded'], 'B2', 'приходить к выводу; завершать', 'schlussfolgern; abschließen',
+      ex('The authors [[conclude]] that sleep improves memory.', 'Авторы приходят к выводу, что сон улучшает память.', 'Die Autoren kommen zu dem Schluss, dass Schlaf das Gedächtnis verbessert.')),
+    W('en:d23:scientific', 'adj', 'scientific', 'B2', 'научный', 'wissenschaftlich',
+      ex('There’s no [[scientific]] evidence for this claim.', 'Этому утверждению нет научных доказательств.', 'Für diese Behauptung gibt es keine wissenschaftlichen Belege.'))
+  ]});
+
+  GT.register({ tab: 'words', topic: 'b2_rights', items: [
+    V('en:d23:sue', 'sue', ['sues', 'sued', 'sued'], 'B2', 'подавать в суд на', 'verklagen',
+      ex('They [[sued]] the airline for compensation.', 'Они подали в суд на авиакомпанию, требуя компенсации.', 'Sie haben die Fluggesellschaft auf Entschädigung verklagt.')),
+    N('en:d23:jury', 'jury', 'juries', 'B2', 'присяжные; жюри', 'die Geschworenen; die Jury',
+      ex('The [[jury]] took two days to reach a decision.', 'Присяжным понадобилось два дня, чтобы принять решение.', 'Die Geschworenen brauchten zwei Tage für ihre Entscheidung.')),
+    N('en:d23:sentence', 'sentence', 'sentences', 'B2', 'приговор; предложение', 'das Strafmaß; der Satz',
+      ex('He’s serving a ten-year [[sentence]].', 'Он отбывает десятилетний срок.', 'Er verbüßt eine zehnjährige Haftstrafe.')),
+    N('en:d23:custody', 'custody', '', 'B2', 'опека; заключение под стражу', 'das Sorgerecht; die Untersuchungshaft',
+      ex('After the divorce, the mother got [[custody]] of the children.', 'После развода мать получила опеку над детьми.', 'Nach der Scheidung bekam die Mutter das Sorgerecht.')),
+    N('en:d23:solicitor', 'solicitor', 'solicitors', 'B2', 'юрист, поверенный (Великобритания)', 'der Rechtsanwalt (in GB, meist außergerichtlich)',
+      ex('Ask a [[solicitor]] to check the contract.', 'Попроси юриста проверить договор.', 'Lass den Vertrag von einem Anwalt prüfen.'), ['В суде выступает обычно barrister.', 'Vor Gericht tritt meist ein barrister auf.']),
+    N('en:d23:barrister', 'barrister', 'barristers', 'B2', 'адвокат, выступающий в суде (Великобритания)', 'der (vor Gericht plädierende) Anwalt',
+      ex('The [[barrister]] questioned the witness for an hour.', 'Адвокат час допрашивал свидетеля.', 'Der Anwalt befragte den Zeugen eine Stunde lang.')),
+    N('en:d23:compensation', 'compensation', '', 'B2', 'компенсация, возмещение', 'die Entschädigung',
+      ex('Passengers are entitled to [[compensation]] for long delays.', 'Пассажиры имеют право на компенсацию за долгую задержку.', 'Bei langen Verspätungen haben Fahrgäste Anspruch auf Entschädigung.')),
+    N('en:d23:settlement', 'settlement', 'settlements', 'B2', 'соглашение, урегулирование', 'der Vergleich, die Einigung',
+      ex('The two sides reached a [[settlement]] out of court.', 'Стороны достигли соглашения без суда.', 'Beide Seiten einigten sich außergerichtlich.')),
+    N('en:d23:will', 'will', 'wills', 'B2', 'завещание', 'das Testament',
+      ex('She left the house to her niece in her [[will]].', 'По завещанию она оставила дом племяннице.', 'Sie vermachte das Haus in ihrem Testament ihrer Nichte.')),
+    V('en:d23:inherit', 'inherit', ['inherits', 'inherited', 'inherited'], 'B2', 'наследовать', 'erben',
+      ex('He [[inherited]] a small fortune from his uncle.', 'Он унаследовал небольшое состояние от дяди.', 'Er hat von seinem Onkel ein kleines Vermögen geerbt.')),
+    N('en:d23:inheritance', 'inheritance', 'inheritances', 'B2', 'наследство', 'das Erbe',
+      ex('They argued for years about the [[inheritance]].', 'Они годами спорили из-за наследства.', 'Sie stritten jahrelang um das Erbe.')),
+    N('en:d23:offence', 'offence', 'offences', 'B2', 'правонарушение; обида', 'die Straftat; die Beleidigung',
+      ex('Driving without insurance is a criminal [[offence]].', 'Вождение без страховки — уголовное правонарушение.', 'Fahren ohne Versicherung ist eine Straftat.')),
+    N('en:d23:offender', 'offender', 'offenders', 'B2', 'правонарушитель', 'der Straftäter',
+      ex('Young [[offenders]] are offered special training.', 'Юным правонарушителям предлагают специальное обучение.', 'Jungen Straftätern wird eine besondere Ausbildung angeboten.')),
+    N('en:d23:warrant', 'warrant', 'warrants', 'B2', 'ордер', 'der (Haft-/Durchsuchungs-)Befehl',
+      ex('The police can’t search the house without a [[warrant]].', 'Без ордера полиция не может обыскать дом.', 'Ohne Durchsuchungsbefehl darf die Polizei das Haus nicht durchsuchen.')),
+    N('en:d23:legal-aid', 'legal aid', '', 'B2', 'бесплатная юридическая помощь', 'die Prozesskostenhilfe',
+      ex('People on low incomes can apply for [[legal aid]].', 'Люди с низким доходом могут подать заявку на бесплатную юридическую помощь.', 'Geringverdiener können Prozesskostenhilfe beantragen.'))
+  ]});
+
+  GT.register({ tab: 'words', topic: 'b2_health', items: [
+    N('en:d23:allergy', 'allergy', 'allergies', 'B2', 'аллергия', 'die Allergie',
+      ex('She has a severe nut [[allergy]].', 'У неё сильная аллергия на орехи.', 'Sie hat eine schwere Nussallergie.')),
+    N('en:d23:antibiotic', 'antibiotic', 'antibiotics', 'B2', 'антибиотик', 'das Antibiotikum',
+      ex('[[Antibiotics]] don’t work against viruses.', 'Антибиотики не действуют на вирусы.', 'Antibiotika wirken nicht gegen Viren.')),
+    N('en:d23:anaesthetic', 'anaesthetic', 'anaesthetics', 'B2', 'анестетик, наркоз', 'das Narkosemittel, die Betäubung',
+      ex('The dentist gave me a local [[anaesthetic]].', 'Стоматолог сделал мне местную анестезию.', 'Der Zahnarzt gab mir eine örtliche Betäubung.')),
+    N('en:d23:blood-test', 'blood test', 'blood tests', 'B2', 'анализ крови', 'der Bluttest',
+      ex('The [[blood test]] showed that she lacks iron.', 'Анализ крови показал, что ей не хватает железа.', 'Der Bluttest ergab, dass ihr Eisen fehlt.')),
+    N('en:d23:obesity', 'obesity', '', 'B2', 'ожирение', 'die Fettleibigkeit',
+      ex('[[Obesity]] increases the risk of heart disease.', 'Ожирение повышает риск болезней сердца.', 'Fettleibigkeit erhöht das Risiko von Herzkrankheiten.')),
+    N('en:d23:addiction', 'addiction', 'addictions', 'B2', 'зависимость', 'die Sucht',
+      ex('He managed to overcome his gambling [[addiction]].', 'Ему удалось преодолеть игровую зависимость.', 'Er hat seine Spielsucht überwunden.')),
+    N('en:d23:migraine', 'migraine', 'migraines', 'B2', 'мигрень', 'die Migräne',
+      ex('Bright light can trigger a [[migraine]].', 'Яркий свет может вызвать мигрень.', 'Helles Licht kann eine Migräne auslösen.')),
+    N('en:d23:stroke', 'stroke', 'strokes', 'B2', 'инсульт', 'der Schlaganfall',
+      ex('After the [[stroke]] he had to learn to speak again.', 'После инсульта ему пришлось заново учиться говорить.', 'Nach dem Schlaganfall musste er wieder sprechen lernen.')),
+    N('en:d23:heart-attack', 'heart attack', 'heart attacks', 'B2', 'инфаркт', 'der Herzinfarkt',
+      ex('Chest pain can be a sign of a [[heart attack]].', 'Боль в груди может быть признаком инфаркта.', 'Schmerzen in der Brust können auf einen Herzinfarkt hindeuten.')),
+    N('en:d23:transplant', 'transplant', 'transplants', 'B2', 'трансплантация', 'die Transplantation',
+      ex('She’s been waiting for a kidney [[transplant]] for two years.', 'Она два года ждёт пересадки почки.', 'Sie wartet seit zwei Jahren auf eine Nierentransplantation.')),
+    N('en:d23:gp', 'GP', 'GPs', 'B2', 'терапевт, семейный врач (Великобритания)', 'der Hausarzt',
+      ex('Make an appointment with your [[GP]] first.', 'Сначала запишись к своему терапевту.', 'Mach zuerst einen Termin bei deinem Hausarzt.'), ['Сокращение от general practitioner.', 'Abkürzung für general practitioner.']),
+    N('en:d23:waiting-list', 'waiting list', 'waiting lists', 'B2', 'лист ожидания', 'die Warteliste',
+      ex('There’s a long [[waiting list]] for this operation.', 'На эту операцию длинная очередь.', 'Für diese Operation gibt es eine lange Warteliste.')),
+    N('en:d23:wheelchair', 'wheelchair', 'wheelchairs', 'B2', 'инвалидная коляска', 'der Rollstuhl',
+      ex('The museum is accessible by [[wheelchair]].', 'Музей доступен для людей на колясках.', 'Das Museum ist mit dem Rollstuhl zugänglich.')),
+    W('en:d23:infectious', 'adj', 'infectious', 'B2', 'инфекционный, заразный', 'ansteckend, Infektions-',
+      ex('Measles is a highly [[infectious]] disease.', 'Корь — очень заразная болезнь.', 'Masern sind eine hochansteckende Krankheit.')),
+    W('en:d23:painful', 'adj', 'painful', 'B2', 'болезненный', 'schmerzhaft',
+      ex('The injection was less [[painful]] than I expected.', 'Укол оказался менее болезненным, чем я ожидал.', 'Die Spritze war weniger schmerzhaft als erwartet.'))
+  ]});
+
+  GT.register({ tab: 'words', topic: 'b2_culture', items: [
+    N('en:d23:sculpture', 'sculpture', 'sculptures', 'B2', 'скульптура', 'die Skulptur',
+      ex('The [[sculpture]] is made entirely of recycled metal.', 'Скульптура целиком сделана из переработанного металла.', 'Die Skulptur besteht ganz aus recyceltem Metall.')),
+    N('en:d23:composer', 'composer', 'composers', 'B2', 'композитор', 'der Komponist',
+      ex('The [[composer]] was only twenty when he wrote it.', 'Композитору было всего двадцать, когда он это написал.', 'Der Komponist war erst zwanzig, als er es schrieb.')),
+    N('en:d23:conductor', 'conductor', 'conductors', 'B2', 'дирижёр; кондуктор', 'der Dirigent; der Schaffner',
+      ex('The [[conductor]] raised his baton and the hall fell silent.', 'Дирижёр поднял палочку, и зал затих.', 'Der Dirigent hob den Taktstock und im Saal wurde es still.')),
+    N('en:d23:choir', 'choir', 'choirs', 'B2', 'хор', 'der Chor',
+      ex('She sings in the church [[choir]].', 'Она поёт в церковном хоре.', 'Sie singt im Kirchenchor.'), ['Произносится /ˈkwaɪə/.', 'Aussprache: /ˈkwaɪə/.']),
+    N('en:d23:box-office', 'box office', 'box offices', 'B2', 'касса (театра, кино); кассовые сборы', 'die Theaterkasse; das Einspielergebnis',
+      ex('You can collect the tickets at the [[box office]].', 'Билеты можно забрать в кассе.', 'Sie können die Karten an der Kasse abholen.')),
+    N('en:d23:screenplay', 'screenplay', 'screenplays', 'B2', 'сценарий', 'das Drehbuch',
+      ex('He won an award for best [[screenplay]].', 'Он получил награду за лучший сценарий.', 'Er hat einen Preis für das beste Drehbuch gewonnen.')),
+    N('en:d23:landmark', 'landmark', 'landmarks', 'B2', 'достопримечательность, символ места', 'das Wahrzeichen',
+      ex('The bridge is the city’s most famous [[landmark]].', 'Этот мост — самый известный символ города.', 'Die Brücke ist das bekannteste Wahrzeichen der Stadt.')),
+    N('en:d23:portrait', 'portrait', 'portraits', 'B2', 'портрет', 'das Porträt',
+      ex('A [[portrait]] of her grandfather hangs in the hall.', 'В прихожей висит портрет её дедушки.', 'Im Flur hängt ein Porträt ihres Großvaters.')),
+    N('en:d23:poetry', 'poetry', '', 'B2', 'поэзия', 'die Lyrik, die Dichtung',
+      ex('I never understood [[poetry]] at school.', 'В школе я никогда не понимал поэзию.', 'In der Schule habe ich Gedichte nie verstanden.')),
+    N('en:d23:narrator', 'narrator', 'narrators', 'B2', 'рассказчик', 'der Erzähler',
+      ex('The [[narrator]] turns out to be the murderer.', 'Рассказчик оказывается убийцей.', 'Der Erzähler entpuppt sich als der Mörder.')),
+    N('en:d23:publisher', 'publisher', 'publishers', 'B2', 'издатель, издательство', 'der Verlag',
+      ex('Three [[publishers]] rejected the book.', 'Три издательства отвергли эту книгу.', 'Drei Verlage haben das Buch abgelehnt.')),
+    N('en:d23:best-seller', 'best-seller', 'best-sellers', 'B2', 'бестселлер', 'der Bestseller',
+      ex('His second novel became an instant [[best-seller]].', 'Его второй роман сразу стал бестселлером.', 'Sein zweiter Roman wurde sofort ein Bestseller.')),
+    V('en:d23:exhibit', 'exhibit', ['exhibits', 'exhibited', 'exhibited'], 'B2', 'выставлять, экспонировать', 'ausstellen',
+      ex('Her photographs have been [[exhibited]] all over Europe.', 'Её фотографии выставлялись по всей Европе.', 'Ihre Fotografien wurden in ganz Europa ausgestellt.')),
+    V('en:d23:improvise', 'improvise', ['improvises', 'improvised', 'improvised'], 'B2', 'импровизировать', 'improvisieren',
+      ex('The band [[improvised]] for almost ten minutes.', 'Группа импровизировала почти десять минут.', 'Die Band improvisierte fast zehn Minuten lang.')),
+    W('en:d23:overrated', 'adj', 'overrated', 'B2', 'переоценённый', 'überbewertet',
+      ex('In my opinion, the film is completely [[overrated]].', 'По-моему, этот фильм совершенно переоценён.', 'Meiner Meinung nach ist der Film völlig überbewertet.')),
+    W('en:d23:gripping', 'adj', 'gripping', 'B2', 'захватывающий', 'fesselnd, packend',
+      ex('It’s a [[gripping]] story from start to finish.', 'Это захватывающая история от начала до конца.', 'Es ist eine fesselnde Geschichte von Anfang bis Ende.')),
+    W('en:d23:thought-provoking', 'adj', 'thought-provoking', 'B2', 'заставляющий задуматься', 'zum Nachdenken anregend',
+      ex('The documentary was genuinely [[thought-provoking]].', 'Документальный фильм действительно заставил задуматься.', 'Der Dokumentarfilm hat wirklich zum Nachdenken angeregt.'))
+  ]});
+})();

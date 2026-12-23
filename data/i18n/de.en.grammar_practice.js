@@ -56,7 +56,7 @@
       },
       {
         title: "Separable prefixes stay attached at the end",
-        html: "Because the finite verb moves to the end, separable prefixes reunite with the stem: <em>Wann fährt der Zug ab? → Weißt du, wann der Zug [[abfährt]]?</em>"
+        html: "Because the finite verb moves to the end, separable prefixes reunite with the stem: <em>Wann fährt der Zug ab? → Weißt du, wann der Zug <b>abfährt</b>?</em>"
       }
     ]
   }, ["I don't yet know whether the shop will open today.","Do you know what time the shop opens? At nine."]);

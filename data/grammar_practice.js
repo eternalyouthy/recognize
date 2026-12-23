@@ -166,7 +166,7 @@
       },
       {
         title: "Отделяемая приставка в косвенном вопросе",
-        html: "В конце придаточного глагол пишется слитно с приставкой: <em>Wann fährt der Zug ab? → Weißt du, wann der Zug [[abfährt]]?</em>"
+        html: "В конце придаточного глагол пишется слитно с приставкой: <em>Wann fährt der Zug ab? → Weißt du, wann der Zug <b>abfährt</b>?</em>"
       }
     ],
     examples: [
