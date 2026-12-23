@@ -155,7 +155,7 @@
   ];
   /* Chunk functions grouped for the sidebar (ids with - or _). */
   GT.CHUNK_GROUPS = [
-    { name: 'Discussion', ids: ['opinion', 'agree', 'clarify', 'advice', 'negotiate'] },
+    { name: 'Discussion', ids: ['opinion', 'agree', 'clarify', 'advice', 'negotiate', 'debate', 'nuance', 'feedback'] },
     { name: 'Problems & Services', ids: ['complain', 'problem', 'appointments'] },
     { name: 'Calls, Emails & Small Talk', ids: ['phone', 'email', 'smalltalk'] },
     { name: 'Talks & Writing', ids: ['present', 'essay'] },

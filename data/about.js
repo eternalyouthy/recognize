@@ -133,10 +133,10 @@ GT.START_NOTES = {
     newsTitle: 'Последние обновления',
     news: [
       { date: '23.12.2026', items: [
-        { h: 'Большое пополнение', p: 'Почти 1000 новых карточек в немецком и больше 600 в английском: слова B1, B2 и C1, идиомы, сленг, повседневные фразы и чанки. В C1 появились темы про экономику, науку, язык и точные глаголы для письма.' },
-        { h: 'Грамматика', p: '10 новых уроков в немецком и 12 в английском, плюс дополнительные упражнения к старым.' },
-        { h: 'Чтение', p: '80 новых текстов и диалогов: теперь почти у каждой темы, включая Professional и C1, есть свой.' },
-        { h: 'Корни и словообразование', p: '24 новые немецкие семьи, больше приставок, суффиксов и международных корней в обоих языках.' }
+        { h: 'Большое пополнение', p: 'Около 1700 новых карточек в немецком и 1200 в английском. Главное: рывок с B1 на B2 и C1. Новые темы про характер, решения, политику, искусство, технологии, образный язык и связки, плюс идиомы, сленг и фразы для споров и фидбэка.' },
+        { h: 'Грамматика', p: '17 новых уроков в немецком и 19 в английском, плюс дополнительные упражнения к старым.' },
+        { h: 'Чтение', p: '100 новых текстов и диалогов: теперь почти у каждой темы, включая Professional и C1, есть свой.' },
+        { h: 'Корни и словообразование', p: '38 новых немецких семей и 13 английских фразовых, больше приставок, суффиксов и международных корней в обоих языках.' }
       ] },
       { date: '01.12.2026', items: [
         { h: 'Новая главная', p: 'Статья сворачивается до трёх абзацев, под ней большие кнопки Read More и Start: Start сразу открывает первую тему, где ещё есть новые слова. Последние обновления переехали под кнопки, в отдельное окно со стикерами.' },
@@ -198,10 +198,10 @@ GT.START_NOTES = {
     newsTitle: 'Latest updates',
     news: [
       { date: '23 Dec 2026', items: [
-        { h: 'A big top-up', p: 'Almost 1,000 new cards in German and over 600 in English: B1, B2 and C1 words, idioms, slang, everyday phrases and chunks. C1 gained topics on the economy, science, language and precise verbs for writing.' },
-        { h: 'Grammar', p: '10 new lessons in German and 12 in English, plus extra drills for the older ones.' },
-        { h: 'Reading', p: '80 new texts and dialogues: almost every topic now has one, including Professional and C1.' },
-        { h: 'Roots and word formation', p: '24 new German families, and more prefixes, suffixes and classical roots in both languages.' }
+        { h: 'A big top-up', p: 'About 1,700 new cards in German and 1,200 in English. The focus is the jump from B1 to B2 and C1: new topics on character, decisions, politics, the arts, technology, vivid language and linking words, plus idioms, slang and phrases for debates and feedback.' },
+        { h: 'Grammar', p: '17 new lessons in German and 19 in English, plus extra drills for the older ones.' },
+        { h: 'Reading', p: '100 new texts and dialogues: almost every topic now has one, including Professional and C1.' },
+        { h: 'Roots and word formation', p: '38 new German families, 13 English phrasal verb families, and more prefixes, suffixes and classical roots in both languages.' }
       ] },
       { date: '1 Dec 2026', items: [
         { h: 'New start page', p: 'The article folds to three paragraphs, with big Read More and Start buttons under it: Start opens the first topic that still has new words. Latest updates moved under the buttons, into their own window of sticky notes.' },
@@ -263,10 +263,10 @@ GT.START_NOTES = {
     newsTitle: 'Letzte Updates',
     news: [
       { date: '23.12.2026', items: [
-        { h: 'Großes Update', p: 'Fast 1.000 neue Karten für Deutsch und über 600 für Englisch: Wörter auf B1, B2 und C1, Redewendungen, Slang, Alltagssätze und Chunks. In C1 gibt es neue Themen: Wirtschaft, Wissenschaft, Sprache und präzise Verben zum Schreiben.' },
-        { h: 'Grammatik', p: '10 neue Lektionen für Deutsch und 12 für Englisch, dazu weitere Übungen für die älteren.' },
-        { h: 'Lesen', p: '80 neue Texte und Dialoge: Fast jedes Thema hat jetzt einen, auch in Professional und C1.' },
-        { h: 'Wurzeln und Wortbildung', p: '24 neue deutsche Wortfamilien und mehr Präfixe, Suffixe und klassische Wurzeln in beiden Sprachen.' }
+        { h: 'Großes Update', p: 'Rund 1.700 neue Karten für Deutsch und 1.200 für Englisch. Im Mittelpunkt steht der Sprung von B1 auf B2 und C1: neue Themen zu Charakter, Entscheidungen, Politik, Kunst, Technik, bildhafter Sprache und Konnektoren, dazu Redewendungen, Slang und Sätze für Debatten und Feedback.' },
+        { h: 'Grammatik', p: '17 neue Lektionen für Deutsch und 19 für Englisch, dazu weitere Übungen für die älteren.' },
+        { h: 'Lesen', p: '100 neue Texte und Dialoge: Fast jedes Thema hat jetzt einen, auch in Professional und C1.' },
+        { h: 'Wurzeln und Wortbildung', p: '38 neue deutsche Wortfamilien, 13 englische Phrasal-Verb-Familien und mehr Präfixe, Suffixe und klassische Wurzeln in beiden Sprachen.' }
       ] },
       { date: '01.12.2026', items: [
         { h: 'Neue Startseite', p: 'Der Artikel ist auf drei Absätze eingeklappt, darunter große Read-More- und Start-Buttons: Start öffnet das erste Thema, in dem es noch neue Wörter gibt. Die letzten Updates stehen jetzt unter den Buttons, in einem eigenen Fenster mit Notizzetteln.' },
