@@ -139,3 +139,73 @@ GT.registerPassages([
     ]
   }
 ]);
+
+/* Passages for the five chunk topics. */
+GT.registerPassages([
+  {
+    tab: 'chunks', topic: 'storytelling', level: 'B2', kind: 'dialogue',
+    title: { de: 'Das Pferd im Treppenhaus', ru: 'Лошадь в подъезде', en: 'The horse in the stairwell' },
+    sentences: [
+      { speaker: 'Nele', t: '{{Du glaubst nicht, was mir passiert ist|ch-w6-du-glaubst-nicht-was-mir-passiert-ist}}! Bei uns im Treppenhaus stand ein Pferd.', ru: 'Ты не поверишь, что со мной случилось! У нас в подъезде стояла лошадь.', en: 'You won’t believe what happened to me! There was a horse in our stairwell.' },
+      { speaker: 'Omar', t: 'Ein Pferd? Wann war das denn?', ru: 'Лошадь? Когда это было?', en: 'A horse? When was that?' },
+      { speaker: 'Nele', t: '{{Das muss so um 2018 gewesen sein|ch-w6-das-muss-so-um-gewesen-sein}}, ich wohnte noch in Leipzig.', ru: 'Где-то в 2018 году, я тогда ещё жила в Лейпциге.', en: 'It must have been around 2018. I was still living in Leipzig.' },
+      { speaker: 'Nele', t: '{{Kaum war ich|ch-w6-kaum-war-ich-da}} zur Haustür hereingekommen, da schnaubte mir etwas ins Ohr. {{Ich dachte, ich sehe nicht recht|ch-w6-ich-dachte-ich-sehe-nicht-recht}}!', ru: 'Едва я вошла в дом, как что-то фыркнуло мне в ухо. Я глазам своим не поверила!', en: 'I had barely come through the front door when something snorted in my ear. I couldn’t believe my eyes!' },
+      { speaker: 'Omar', t: 'Und wem gehörte es?', ru: 'И чья она была?', en: 'And whose was it?' },
+      { speaker: 'Nele', t: '{{Wie sich herausstellte|ch-w6-wie-sich-herausstellte}}, war es aus dem Zirkus nebenan weggelaufen. {{Und dann kam das Beste|ch-w6-und-dann-kam-das-beste}}: Mein Nachbar wollte es mit einer Tiefkühlpizza hinauslocken.', ru: 'Как оказалось, она сбежала из цирка по соседству. А потом случилось самое интересное: сосед решил выманить её замороженной пиццей.', en: 'As it turned out, it had run away from the circus next door. And then came the best part: my neighbour tried to lure it out with a frozen pizza.' },
+      { speaker: 'Omar', t: 'Und, hat es geklappt?', ru: 'И что, получилось?', en: 'And did it work?' },
+      { speaker: 'Nele', t: 'Nein, aber {{am Ende ging zum Glück alles gut aus|ch-w6-am-ende-ging-zum-glueck-alles-gut-aus}}. {{Und die Moral von der Geschichte|ch-w6-und-die-moral-von-der-geschichte}}: Hab immer einen Apfel in der Tasche!', ru: 'Нет, но, к счастью, всё закончилось хорошо. А мораль такова: всегда носи с собой яблоко!', en: 'No, but luckily it all ended well. And the moral of the story is: always keep an apple in your bag!' }
+    ]
+  },
+  {
+    tab: 'chunks', topic: 'interview', level: 'B2', kind: 'dialogue',
+    title: { de: 'Das zweite Gespräch', ru: 'Второе собеседование', en: 'The second interview' },
+    sentences: [
+      { speaker: 'Frau Berger', t: 'Herr Aydin, warum möchten Sie zu uns wechseln?', ru: 'Господин Айдын, почему вы хотите перейти к нам?', en: 'Mr Aydin, why would you like to join us?' },
+      { speaker: 'Herr Aydin', t: '{{Was mich an der Stelle reizt, ist|ch-w6-was-mich-an-der-stelle-reizt-ist}} die Nähe zu den Kunden. {{In meiner letzten Position war ich|ch-w6-in-meiner-letzten-position-war-ich-fuer-ve}} nur für die Planung verantwortlich.', ru: 'В этой вакансии меня привлекает близость к клиентам. На прошлом месте я отвечал только за планирование.', en: 'What appeals to me about the job is being close to the customers. In my last position I was only responsible for planning.' },
+      { speaker: 'Frau Berger', t: 'Was ist Ihnen dort schwergefallen?', ru: 'Что вам там давалось трудно?', en: 'What did you find difficult there?' },
+      { speaker: 'Herr Aydin', t: '{{Eine Herausforderung war für mich|ch-w6-eine-herausforderung-war-fuer-mich-zu}}, auch einmal Nein zu sagen. {{Daraus habe ich gelernt, dass|ch-w6-daraus-habe-ich-gelernt-dass}} klare Absprachen allen helfen.', ru: 'Непростой задачей для меня было иногда говорить «нет». Из этого я вынес урок, что чёткие договорённости помогают всем.', en: 'One challenge for me was saying no now and then. It taught me that clear agreements help everyone.' },
+      { speaker: 'Frau Berger', t: 'Und wie sieht es mit dem Gehalt aus?', ru: 'А что насчёт зарплаты?', en: 'And what about salary?' },
+      { speaker: 'Herr Aydin', t: '{{Darf ich kurz darüber nachdenken|ch-w6-darf-ich-kurz-darueber-nachdenken}}? … {{Meine Gehaltsvorstellung liegt bei|ch-w6-meine-gehaltsvorstellung-liegt-bei}} 54.000 Euro brutto im Jahr.', ru: 'Можно мне немного подумать?.. Я рассчитываю на 54 000 евро в год до вычета налогов.', en: 'May I think about that for a moment? … My salary expectation is 54,000 euros gross a year.' },
+      { speaker: 'Frau Berger', t: 'Das klingt machbar. Haben Sie noch Fragen?', ru: 'Звучит реально. У вас ещё есть вопросы?', en: 'That sounds doable. Do you have any more questions?' },
+      { speaker: 'Herr Aydin', t: 'Ja, zwei: {{Wie würden Sie die Unternehmenskultur beschreiben|ch-w6-wie-wuerden-sie-die-unternehmenskultur-bes}}? Und {{wie geht es im Bewerbungsverfahren weiter|ch-w6-wie-geht-es-im-bewerbungsverfahren-weiter}}?', ru: 'Да, два: как бы вы описали корпоративную культуру? И каковы следующие шаги отбора?', en: 'Yes, two: how would you describe the company culture? And what happens next in the application process?' }
+    ]
+  },
+  {
+    tab: 'chunks', topic: 'trends', level: 'B2', kind: 'text',
+    title: { de: 'Weniger Autos, volle Radwege', ru: 'Меньше машин, полные велодорожки', en: 'Fewer cars, full cycle lanes' },
+    sentences: [
+      { t: '{{Die Daten stammen aus|ch-w6-die-daten-stammen-aus}} einer Verkehrszählung, die unsere Stadt jedes Jahr im Mai durchführt.', ru: 'Данные взяты из подсчёта транспорта, который наш город проводит каждый год в мае.', en: 'The data comes from a traffic count that our city carries out every May.' },
+      { t: '{{Seit 2019 zeichnet sich ein klarer Trend ab|ch-w6-seit-zeichnet-sich-ein-klarer-trend-ab}}: Immer mehr Menschen steigen aufs Rad um.', ru: 'С 2019 года вырисовывается чёткая тенденция: всё больше людей пересаживается на велосипед.', en: 'Since 2019 a clear trend has been emerging: more and more people are switching to bikes.' },
+      { t: '{{Die Zahl der Radfahrer ist um 30 Prozent gestiegen|ch-w6-die-zahl-der-ist-um-prozent-gestiegen}}, der Autoverkehr {{ist auf 9.000 Fahrten am Tag zurückgegangen|ch-w6-ist-auf-zurueckgegangen}}.', ru: 'Число велосипедистов выросло на 30 процентов, а автомобильное движение сократилось до 9000 поездок в день.', en: 'The number of cyclists has risen by 30 per cent, while car traffic has fallen to 9,000 journeys a day.' },
+      { t: '{{Auf den ersten Blick|ch-w6-auf-den-ersten-blick-bei-naeherem-hinsehen}} ist das ein voller Erfolg, bei näherem Hinsehen aber sind viele Radwege längst zu schmal.', ru: 'На первый взгляд это полный успех, но при ближайшем рассмотрении многие велодорожки давно стали слишком узкими.', en: 'At first glance this is a complete success, but on closer inspection many cycle lanes have long been too narrow.' },
+      { t: '{{Das hängt vor allem mit|ch-w6-das-haengt-vor-allem-mit-zusammen}} der alten Straßenplanung zusammen, die nur an Autos dachte.', ru: 'Это связано прежде всего со старой планировкой улиц, в которой думали только о машинах.', en: 'This is mainly due to the old road planning, which only had cars in mind.' },
+      { t: '{{Sollte sich diese Entwicklung fortsetzen|ch-w6-sollte-sich-diese-entwicklung-fortsetzen}}, braucht die Stadt bald doppelt so viele Fahrradständer.', ru: 'Если эта тенденция сохранится, городу скоро понадобится вдвое больше велопарковок.', en: 'If this trend continues, the city will soon need twice as many bike racks.' }
+    ]
+  },
+  {
+    tab: 'chunks', topic: 'declining', level: 'B2', kind: 'dialogue',
+    title: { de: 'Ein Amt für Herrn Petrov', ru: 'Должность для господина Петрова', en: 'A post for Mr Petrov' },
+    sentences: [
+      { speaker: 'Frau Lang', t: 'Wir suchen einen neuen Vorsitzenden für den Gartenverein und haben sofort an Sie gedacht!', ru: 'Мы ищем нового председателя садового общества и сразу подумали о вас!', en: 'We’re looking for a new chair for the gardening club, and we thought of you straight away!' },
+      { speaker: 'Herr Petrov', t: 'Das ehrt mich. {{So gern ich helfen würde|ch-w6-so-gern-ich-wuerde}}, {{dafür fehlt mir im Moment die Zeit|ch-w6-dafuer-fehlt-mir-im-moment-die-zeit}}.', ru: 'Это честь для меня. Как бы мне ни хотелось помочь, на это у меня сейчас нет времени.', en: 'I’m honoured. Much as I’d like to help, I don’t have the time for it at the moment.' },
+      { speaker: 'Frau Lang', t: 'Es sind wirklich nur zwei Abende pro Woche.', ru: 'Это правда всего два вечера в неделю.', en: 'It really is only two evenings a week.' },
+      { speaker: 'Herr Petrov', t: '{{Ich weiß Ihr Angebot zu schätzen, aber|ch-w6-ich-weiss-ihr-angebot-zu-schaetzen-aber}} ich habe drei kleine Kinder.', ru: 'Я ценю ваше предложение, но у меня трое маленьких детей.', en: 'I appreciate your offer, but I have three small children.' },
+      { speaker: 'Frau Lang', t: 'Dann vielleicht nächstes Jahr?', ru: 'Тогда, может, в следующем году?', en: 'Next year, perhaps?' },
+      { speaker: 'Herr Petrov', t: '{{Ich möchte Ihnen keine falschen Hoffnungen machen|ch-w6-ich-moechte-ihnen-keine-falschen-hoffnunge}}. {{Wäre es für Sie auch in Ordnung, wenn|ch-w6-waere-es-fuer-sie-auch-in-ordnung-wenn}} ich nur beim Sommerfest helfe?', ru: 'Не хочу внушать вам ложных надежд. Вас устроило бы, если бы я помог только на летнем празднике?', en: 'I don’t want to raise false hopes. Would it be all right with you if I just helped at the summer party?' },
+      { speaker: 'Frau Lang', t: 'Sehr gern! Können Sie singen?', ru: 'С удовольствием! А петь вы умеете?', en: 'Gladly! Can you sing?' },
+      { speaker: 'Herr Petrov', t: '{{Da muss ich leider passen|ch-w6-da-muss-ich-leider-passen}}. Aber ich grille hervorragend.', ru: 'Тут я, к сожалению, пас. Зато отлично жарю на гриле.', en: 'I’m afraid I’ll have to pass on that. But I’m excellent at the barbecue.' }
+    ]
+  },
+  {
+    tab: 'chunks', topic: 'summarising', level: 'B2', kind: 'text',
+    title: { de: 'Eine Woche ohne Handy', ru: 'Неделя без телефона', en: 'A week without a phone' },
+    sentences: [
+      { t: '{{Der Text handelt von|ch-w6-der-text-handelt-von}} zwanzig Menschen, die eine Woche lang auf ihr Handy verzichtet haben.', ru: 'В тексте речь идёт о двадцати людях, которые на неделю отказались от телефона.', en: 'The text is about twenty people who gave up their phones for a week.' },
+      { t: '{{Im Mittelpunkt steht die Frage, ob|ch-w6-im-mittelpunkt-steht-die-frage-ob}} wir ohne ständige Nachrichten besser schlafen.', ru: 'В центре внимания — вопрос, лучше ли мы спим без постоянных сообщений.', en: 'The central question is whether we sleep better without constant messages.' },
+      { t: '{{Die Autorin vertritt die Ansicht, dass|ch-w6-die-autorin-vertritt-die-ansicht-dass}} nicht das Gerät das Problem ist, sondern die Gewohnheit.', ru: 'Автор придерживается мнения, что проблема не в устройстве, а в привычке.', en: 'The author takes the view that the problem is not the device but the habit.' },
+      { t: '{{Ohne ins Detail zu gehen|ch-w6-ohne-ins-detail-zu-gehen}}: Die meisten schliefen länger, aber drei gaben schon am zweiten Tag auf.', ru: 'Не вдаваясь в подробности: большинство спало дольше, но трое сдались уже на второй день.', en: 'Without going into detail: most of them slept longer, but three gave up on the second day.' },
+      { t: '{{Festzuhalten bleibt, dass|ch-w6-festzuhalten-bleibt-dass}} zwanzig Teilnehmer für einen Beweis nicht genügen.', ru: 'В итоге можно констатировать, что двадцати участников для доказательства мало.', en: 'In conclusion, it should be noted that twenty participants are not enough to prove anything.' },
+      { t: 'Der Rat der Autorin {{lässt sich in einem Satz zusammenfassen|ch-w6-das-laesst-sich-in-einem-satz-zusammenfass}}: Leg das Handy nachts in die Küche.', ru: 'Совет автора можно выразить одной фразой: на ночь оставляй телефон на кухне.', en: 'The author’s advice can be summed up in one sentence: leave your phone in the kitchen at night.' }
+    ]
+  }
+]);

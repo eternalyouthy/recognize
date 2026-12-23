@@ -11,7 +11,12 @@ const http = require('node:http');
 const zlib = require('node:zlib');
 let playwright;
 try { playwright = require(process.env.PLAYWRIGHT_MODULE_PATH || 'playwright'); }
-catch (_) { playwright = require(path.resolve(path.dirname(process.execPath), '../node_modules/playwright')); }
+catch (_) {
+  // Global installs (npm i -g playwright): Windows keeps them in %APPDATA%/npm, others next to node.
+  const globals = [process.env.APPDATA && path.join(process.env.APPDATA, 'npm/node_modules/playwright'),
+    path.resolve(path.dirname(process.execPath), '../lib/node_modules/playwright'), path.resolve(path.dirname(process.execPath), '../node_modules/playwright')].filter(Boolean);
+  playwright = require(globals.find(p => fs.existsSync(p)) || 'playwright');
+}
 const root = path.resolve(__dirname, '..');
 const swSource = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
 const swCache = 'etrnl-recognize-' + /CACHE_PREFIX \+ '(\d+)'/.exec(swSource)[1];
@@ -103,7 +108,13 @@ async function main() {
   const snapshot = page => page.evaluate(() => JSON.parse(JSON.stringify(GT.store.data)));
   const storage = page => page.evaluate(() => Object.fromEntries(Object.keys(localStorage).sort().map(k => [k, localStorage.getItem(k)])));
   const key = page => page.evaluate(() => GT.store.generateProgressKey());
-  const add = (page, value) => page.evaluate(value => GT.store.addProgressKey(value), value);
+  // Keys omit empty notes/bookmarks (SW v194); the import summary counts them. No fixture here has any, so both counts must be 0.
+  const inKey = d => { const out = { ...d }; for (const k of ['notes', 'bookmarks']) if (out[k] && !Object.keys(out[k]).length) delete out[k]; return out; };
+  const add = async (page, value) => {
+    const { notes, bookmarks, ...rest } = await page.evaluate(value => GT.store.addProgressKey(value), value);
+    assert.deepEqual({ notes, bookmarks }, { notes: 0, bookmarks: 0 });
+    return rest;
+  };
   const seed = (page, value) => page.evaluate(value => GT.store.importJSON(JSON.stringify({ app: 'etrnl', progress: { [value.language]: value } }), { replace: true, keepSettings: true }), value);
   try {
     a = await device(data); b = await device(fresh());
@@ -121,11 +132,12 @@ async function main() {
     results.push('Frozen v1 and v2 compatibility fixtures decode exactly (keep these fixtures unchanged for future codec versions).');
     const original = await snapshot(a), beforeGenerate = await storage(a), ka = await key(a);
     assert.match(ka, /^RECGZ2-all-[A-Za-z0-9_-]+$/);
-    assert.deepEqual(await a.evaluate(k => GT.progressKey.decode(k), ka), { progress: { de: original } });
+    assert.deepEqual(await a.evaluate(k => GT.progressKey.decode(k), ka), { progress: { de: inKey(original) } });
     assert.deepEqual(await storage(a), beforeGenerate);
-    assert.equal(await a.evaluate(() => GT.now() - Date.now()), 120000);
+    // The Drive-sync clock offset is ignored since SW v222: a leftover etrnl.clock.v1 must not shift time.
+    assert.equal(await a.evaluate(() => { const t = Date.now(), n = GT.now(); return n >= t && n <= Date.now(); }), true);
     const splitKey = ka.match(/.{1,61}/g).join(' \r\n\t');
-    assert.deepEqual(await a.evaluate(k => GT.progressKey.decode(k), splitKey), { progress: { de: original } });
+    assert.deepEqual(await a.evaluate(k => GT.progressKey.decode(k), splitKey), { progress: { de: inKey(original) } });
     const added = await add(b, splitKey);
     assert.equal(added.added, Object.keys(data.cards).length);
     assert.equal(added.updated, 0);
@@ -241,7 +253,7 @@ async function main() {
       const foreignKey = await a.evaluate(d => GT.progressKey.encode(d, d.language), foreign);
       await add(a, foreignKey);
       assert.deepEqual(await snapshot(a), beforeDE);
-      assert.deepEqual(await a.evaluate(l => GT.store.dataFor(l), lang), foreign);
+      assert.deepEqual(inKey(await a.evaluate(l => GT.store.dataFor(l), lang)), foreign);
     }
     await a.reload(); await a.waitForSelector('[data-act="key-generate"]');
     assert(await a.evaluate(() => !!GT.store.dataFor('ru').cards['future-unknown-drill']));
@@ -459,7 +471,7 @@ async function main() {
     await d.evaluate(() => { GT.store.setSetting('theme', 'nord'); GT.store.setSetting('speechRate', 1); });
     const settingsFor = page => page.evaluate(() => JSON.stringify({ settings: GT.store.settings, clock: localStorage.getItem('etrnl.clock.v1'), theme: localStorage.getItem('gt.theme'), lang: GT.store.lang }));
     const settingsC = await settingsFor(c), settingsD = await settingsFor(d), ck = await key(c);
-    assert.deepEqual(await c.evaluate(k => GT.progressKey.decode(k), ck), { progress: ma });
+    assert.deepEqual(await c.evaluate(k => GT.progressKey.decode(k), ck), { progress: Object.fromEntries(Object.entries(ma).map(([l, d]) => [l, inKey(d)])) });
     assert.equal(await c.evaluate(progress => GT.progressKey.encodeAll({ ru: progress.ru, en: progress.en, de: progress.de }), ma), ck);
     const initialAdd = await add(d, ck);
     assert.deepEqual(initialAdd, { languages: ['de', 'en', 'ru'], added: Object.values(ma).reduce((n, p) => n + Object.keys(p.cards).length, 0), updated: 0 });

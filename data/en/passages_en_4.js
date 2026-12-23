@@ -62,7 +62,7 @@ GT.registerPassages([
     title: { en: 'The river comes back', ru: 'Река возвращается', de: 'Der Fluss kehrt zurück' },
     sentences: [
       { t: 'For fifty years the lower valley was protected by concrete {{flood defences|en:w6:flood-defence}}.', ru: 'Пятьдесят лет низовья долины защищала бетонная дамба.', de: 'Fünfzig Jahre lang schützte eine Hochwassermauer aus Beton das untere Tal.' },
-      { t: 'The fields behind it were {{fertile|en:w6:fertile}} at first, then dry, then nearly {{barren|en:w6:barren}}.', ru: 'Поля за ней сначала были плодородными, потом сухими, а потом почти бесплодными.', de: 'Die Felder dahinter waren zuerst fruchtbar, dann trocken, dann fast unfruchtbar.' },
+      { t: 'The fields behind them were {{fertile|en:w6:fertile}} at first, then dry, then nearly {{barren|en:w6:barren}}.', ru: 'Поля за ней сначала были плодородными, потом сухими, а потом почти бесплодными.', de: 'Die Felder dahinter waren zuerst fruchtbar, dann trocken, dann fast unfruchtbar.' },
       { t: 'Last spring the wall was opened, and the river was allowed to wander again.', ru: 'Прошлой весной дамбу открыли, и реке снова позволили петлять.', de: 'Letztes Frühjahr wurde die Mauer geöffnet, und der Fluss durfte sich wieder seinen Weg suchen.' },
       { t: 'It is an experiment in {{conservation|en:w6:conservation}}, and not everyone was in favour of it.', ru: 'Это эксперимент по охране природы, и поддержали его не все.', de: 'Es ist ein Experiment im Naturschutz, und nicht alle waren dafür.' },
       { t: 'But the {{ecosystem|en:w6:ecosystem}} has recovered faster than predicted, and an {{endangered|en:w6:endangered}} heron is nesting by the old pump.', ru: 'Но экосистема восстановилась быстрее, чем ожидали, а у старого насоса гнездится цапля исчезающего вида.', de: 'Doch das Ökosystem hat sich schneller erholt als vorhergesagt, und an der alten Pumpe brütet ein vom Aussterben bedrohter Reiher.' }
@@ -137,6 +137,78 @@ GT.registerPassages([
       { speaker: 'Mrs Pell', t: 'Then let’s not {{lose sight of|en:w6:lose-sight-of}} what the hall is for. Safety should {{take precedence|en:w6:take-precedence}} over new curtains.', ru: 'Тогда не будем забывать, для чего нужен этот зал. Безопасность важнее новых штор.', de: 'Dann verlieren wir nicht aus den Augen, wozu das Haus da ist. Sicherheit sollte Vorrang vor neuen Vorhängen haben.' },
       { speaker: 'Mr Shah', t: 'Perhaps we can {{find some common ground|en:w6:common-ground}}: a jumble sale to pay for the roof?', ru: 'Может, найдём что-то общее: устроим распродажу, чтобы оплатить крышу?', de: 'Vielleicht finden wir eine gemeinsame Basis: ein Flohmarkt, um das Dach zu bezahlen?' },
       { speaker: 'Chair', t: 'It looks as if we’ve {{reached a consensus|en:w6:reach-a-consensus}}. The curtains can wait.', ru: 'Похоже, мы пришли к согласию. Шторы подождут.', de: 'Es sieht so aus, als wären wir uns einig. Die Vorhänge können warten.' }
+    ]
+  }
+]);
+
+/* Passages for the five chunk topics. */
+GT.registerPassages([
+  {
+    tab: 'chunks', topic: 'storytelling', level: 'B2', kind: 'dialogue',
+    title: { en: 'The goat on the bus', ru: 'Коза в автобусе', de: 'Die Ziege im Bus' },
+    sentences: [
+      { speaker: 'Josh', t: '{{You’ll never guess what happened|en:w6x:ch:youll-never-guess-what-happened}} on the number 42 bus.', ru: 'Ни за что не угадаешь, что случилось в сорок втором автобусе.', de: 'Du errätst nie, was im 42er-Bus passiert ist.' },
+      { speaker: 'Priya', t: 'Go on, then.', ru: 'Ну, рассказывай.', de: 'Na, erzähl schon.' },
+      { speaker: 'Josh', t: '{{No sooner had I|en:w6x:ch:no-sooner-had-i-than}} sat down than a goat got on. {{I couldn’t believe my eyes|en:w6x:ch:i-couldnt-believe-my-eyes}}.', ru: 'Не успел я сесть, как вошла коза. Я глазам своим не поверил.', de: 'Kaum hatte ich mich hingesetzt, da stieg eine Ziege ein. Ich traute meinen Augen nicht.' },
+      { speaker: 'Priya', t: 'A goat? On its own?', ru: 'Коза? Одна?', de: 'Eine Ziege? Ganz allein?' },
+      { speaker: 'Josh', t: '{{As it turned out|en:w6x:ch:as-it-turned-out}}, it belonged to the driver’s sister. {{Here’s the best bit|en:w6x:ch:heres-the-best-bit}}: it had its own ticket!', ru: 'Как оказалось, это была коза сестры водителя. А вот самое интересное: у неё был свой билет!', de: 'Wie sich herausstellte, gehörte sie der Schwester des Fahrers. Und jetzt kommt das Beste: Sie hatte eine eigene Fahrkarte!' },
+      { speaker: 'Priya', t: 'Hang on, my phone’s ringing … Sorry about that.', ru: 'Погоди, телефон звонит… Извини.', de: 'Moment, mein Handy klingelt … Entschuldige.' },
+      { speaker: 'Josh', t: '{{Anyway, where was I|en:w6x:ch:anyway-where-was-i}}? Oh yes. {{To cut a long story short|en:w6x:ch:to-cut-a-long-story-short}}, it ate my train ticket and I missed a job interview.', ru: 'Так, на чём я остановился? Ах да. Короче говоря, она съела мой билет на поезд, и я пропустил собеседование.', de: 'Also, wo war ich? Ach ja. Um es kurz zu machen: Sie fraß meine Zugfahrkarte, und ich verpasste ein Vorstellungsgespräch.' },
+      { speaker: 'Josh', t: '{{I can laugh about it now|en:w6x:ch:i-can-laugh-about-it-now}}. {{The moral of the story is|en:w6x:ch:the-moral-of-the-story-is}}: never hold a ticket near a goat.', ru: 'Теперь я могу над этим смеяться. Мораль такова: никогда не держи билет рядом с козой.', de: 'Heute kann ich darüber lachen. Die Moral von der Geschichte: Halte nie eine Fahrkarte in die Nähe einer Ziege.' }
+    ]
+  },
+  {
+    tab: 'chunks', topic: 'interview', level: 'B2', kind: 'dialogue',
+    title: { en: 'Friendly, noisy and full of cake', ru: 'Дружно, шумно и всегда с тортом', de: 'Freundlich, laut und voller Kuchen' },
+    sentences: [
+      { speaker: 'Ms Grant', t: 'So, Leo, why this job?', ru: 'Итак, Лео, почему именно эта работа?', de: 'Also, Leo, warum gerade diese Stelle?' },
+      { speaker: 'Leo', t: '{{What appeals to me about this role is|en:w6x:ch:what-appeals-to-me-about-this-role-is}} the mix of office work and site visits. {{In my previous role, I was responsible for|en:w6x:ch:in-my-previous-role-i-was-responsible-for}} a team of four.', ru: 'В этой должности меня привлекает сочетание работы в офисе и выездов на объекты. На прошлом месте я отвечал за команду из четырёх человек.', de: 'An dieser Stelle reizt mich die Mischung aus Büroarbeit und Terminen vor Ort. In meiner letzten Position war ich für ein vierköpfiges Team verantwortlich.' },
+      { speaker: 'Ms Grant', t: 'Tell me about a time when something went wrong.', ru: 'Расскажите о случае, когда что-то пошло не так.', de: 'Erzählen Sie mir von einer Situation, in der etwas schiefging.' },
+      { speaker: 'Leo', t: '{{Could I have a moment to think about that|en:w6x:ch:could-i-have-a-moment-to-think-about-that}}? … {{One challenge I faced was|en:w6x:ch:one-challenge-i-faced-was}} losing our biggest client in my first month.', ru: 'Можно мне немного подумать?.. Одной из трудностей, с которыми я столкнулся, была потеря крупнейшего клиента в первый же месяц.', de: 'Dürfte ich kurz darüber nachdenken? … Eine Herausforderung war, dass wir gleich in meinem ersten Monat unseren größten Kunden verloren.' },
+      { speaker: 'Leo', t: '{{What I took away from that was|en:w6x:ch:what-i-took-away-from-that-was}} that you should ring people before problems pile up.', ru: 'Из этого я вынес, что людям нужно звонить раньше, чем накопятся проблемы.', de: 'Daraus habe ich gelernt, dass man die Leute anrufen sollte, bevor sich die Probleme häufen.' },
+      { speaker: 'Ms Grant', t: 'Good answer. And your salary expectations?', ru: 'Хороший ответ. А ваши ожидания по зарплате?', de: 'Gute Antwort. Und Ihre Gehaltsvorstellung?' },
+      { speaker: 'Leo', t: '{{I’m looking for something in the region of|en:w6x:ch:im-looking-for-something-in-the-region-of}} £38,000. {{How would you describe the company culture|en:w6x:ch:how-would-you-describe-the-company-culture}}, by the way?', ru: 'Я рассчитываю примерно на 38 000 фунтов. Кстати, как бы вы описали корпоративную культуру?', de: 'Ich stelle mir etwa 38.000 Pfund vor. Wie würden Sie übrigens die Unternehmenskultur beschreiben?' },
+      { speaker: 'Ms Grant', t: 'Friendly, noisy and full of cake.', ru: 'Дружно, шумно и всегда с тортом.', de: 'Freundlich, laut und voller Kuchen.' }
+    ]
+  },
+  {
+    tab: 'chunks', topic: 'trends', level: 'B2', kind: 'text',
+    title: { en: 'What happened to the village pub?', ru: 'Что случилось с деревенским пабом?', de: 'Was ist aus dem Dorfpub geworden?' },
+    sentences: [
+      { t: '{{The data is taken from|en:w6x:ch:the-data-is-taken-from}} a survey of two hundred villages.', ru: 'Данные взяты из опроса двухсот деревень.', de: 'Die Daten stammen aus einer Umfrage in zweihundert Dörfern.' },
+      { t: 'The number of village pubs {{peaked in|en:w6x:ch:peaked-in}} 1998 and {{has fallen to|en:w6x:ch:has-fallen-to}} 140 since then.', ru: 'Больше всего деревенских пабов было в 1998 году, с тех пор их число сократилось до 140.', de: 'Die Zahl der Dorfpubs erreichte 1998 ihren Höchststand und ist seitdem auf 140 zurückgegangen.' },
+      { t: '{{At first glance|en:w6x:ch:at-first-glance-but-on-closer-inspection}}, people are simply drinking less, but on closer inspection, they are drinking at home instead.', ru: 'На первый взгляд люди просто стали меньше пить, но при ближайшем рассмотрении оказывается, что теперь они пьют дома.', de: 'Auf den ersten Blick trinken die Leute einfach weniger, bei näherem Hinsehen aber trinken sie nun zu Hause.' },
+      { t: '{{This is largely due to|en:w6x:ch:this-is-largely-due-to}} high prices and poor bus services.', ru: 'Это связано главным образом с высокими ценами и плохим автобусным сообщением.', de: 'Das liegt größtenteils an den hohen Preisen und den schlechten Busverbindungen.' },
+      { t: 'At the same time, {{there has been a steady increase in|en:w6x:ch:there-has-been-a-steady-increase-in}} community pubs, which the villagers own themselves.', ru: 'В то же время неуклонно растёт число общественных пабов, которыми владеют сами жители.', de: 'Gleichzeitig nimmt die Zahl der Gemeinschaftspubs, die den Dorfbewohnern selbst gehören, stetig zu.' },
+      { t: '{{On average, people|en:w6x:ch:on-average-people}} drop in twice a week, often just for a coffee.', ru: 'В среднем люди заходят туда два раза в неделю, часто просто на кофе.', de: 'Im Schnitt schauen die Leute zweimal pro Woche vorbei, oft nur auf einen Kaffee.' },
+      { t: '{{If this trend continues|en:w6x:ch:if-this-trend-continues}}, every third village pub could belong to its regulars by 2040.', ru: 'Если эта тенденция сохранится, к 2040 году каждый третий деревенский паб может принадлежать своим завсегдатаям.', de: 'Wenn sich dieser Trend fortsetzt, könnte bis 2040 jeder dritte Dorfpub seinen Stammgästen gehören.' }
+    ]
+  },
+  {
+    tab: 'chunks', topic: 'declining', level: 'B2', kind: 'dialogue',
+    title: { en: 'Saying no to Aunt Vera', ru: 'Как отказать тёте Вере', de: 'Nein sagen zu Tante Vera' },
+    sentences: [
+      { speaker: 'Vera', t: 'I’ve signed you up for my pottery class, darling. Every Saturday!', ru: 'Дорогая, я записала тебя на свои занятия керамикой. Каждую субботу!', de: 'Ich habe dich für meinen Töpferkurs angemeldet, Liebes. Jeden Samstag!' },
+      { speaker: 'Nina', t: '{{I appreciate the offer, but|en:w6x:ch:i-appreciate-the-offer-but}} Saturday is my only free day.', ru: 'Я ценю твоё предложение, но суббота — мой единственный свободный день.', de: 'Ich weiß das Angebot zu schätzen, aber der Samstag ist mein einziger freier Tag.' },
+      { speaker: 'Vera', t: 'Then come on Tuesdays.', ru: 'Тогда приходи по вторникам.', de: 'Dann komm dienstags.' },
+      { speaker: 'Nina', t: '{{Much as I’d like to|en:w6x:ch:much-as-id-like-to}} join you, {{I’m afraid I’ve got too much on at the moment|en:w6x:ch:im-afraid-ive-got-too-much-on-at-the-momen}}.', ru: 'Как бы мне ни хотелось составить тебе компанию, боюсь, у меня сейчас слишком много дел.', de: 'So gern ich mitmachen würde, ich habe im Moment leider zu viel um die Ohren.' },
+      { speaker: 'Vera', t: 'You could at least show something at our exhibition in June.', ru: 'Ты могла бы хотя бы выставить что-нибудь на нашей июньской выставке.', de: 'Du könntest wenigstens etwas bei unserer Ausstellung im Juni zeigen.' },
+      { speaker: 'Nina', t: '{{I don’t want to get your hopes up|en:w6x:ch:i-dont-want-to-get-your-hopes-up}}. My last vase looked like a shoe.', ru: 'Не хочу тебя обнадёживать. Моя последняя ваза была похожа на ботинок.', de: 'Ich will dir keine falschen Hoffnungen machen. Meine letzte Vase sah aus wie ein Schuh.' },
+      { speaker: 'Vera', t: 'It was a lovely shoe!', ru: 'Это был чудесный ботинок!', de: 'Es war ein wunderschöner Schuh!' },
+      { speaker: 'Nina', t: '{{Would it be all right if we|en:w6x:ch:would-it-be-all-right-if-we-instead}} just had lunch instead?', ru: 'Ничего, если мы вместо этого просто пообедаем вместе?', de: 'Wäre es in Ordnung, wenn wir stattdessen einfach zusammen zu Mittag essen?' }
+    ]
+  },
+  {
+    tab: 'chunks', topic: 'summarising', level: 'B2', kind: 'text',
+    title: { en: 'Notes on the four-day week', ru: 'Заметки о четырёхдневной неделе', de: 'Notizen zur Viertagewoche' },
+    sentences: [
+      { t: '{{The article deals with|en:w6x:ch:the-article-deals-with}} companies that have tried out a four-day week.', ru: 'В статье речь идёт о компаниях, которые опробовали четырёхдневную рабочую неделю.', de: 'Der Artikel handelt von Firmen, die eine Viertagewoche ausprobiert haben.' },
+      { t: '{{The key question is whether|en:w6x:ch:the-key-question-is-whether}} people can do the same work in less time.', ru: 'Ключевой вопрос — можно ли сделать ту же работу за меньшее время.', de: 'Die entscheidende Frage ist, ob man dieselbe Arbeit in weniger Zeit schafft.' },
+      { t: '{{The author argues that|en:w6x:ch:the-author-argues-that}} most meetings could be half as long.', ru: 'Автор утверждает, что большинство совещаний могли бы быть вдвое короче.', de: 'Der Autor vertritt die Ansicht, dass die meisten Besprechungen halb so lang sein könnten.' },
+      { t: '{{Without going into too much detail|en:w6x:ch:without-going-into-too-much-detail}}, eight out of ten firms kept the new system after the trial.', ru: 'Не вдаваясь в подробности: восемь из десяти фирм сохранили новую систему после испытания.', de: 'Ohne zu sehr ins Detail zu gehen: Acht von zehn Firmen behielten das neue Modell nach der Testphase bei.' },
+      { t: 'Most of them were offices, though; hospitals and shops can’t simply close on Fridays.', ru: 'Правда, в основном это были офисы: больницы и магазины не могут просто закрываться по пятницам.', de: 'Allerdings waren das meist Büros; Krankenhäuser und Geschäfte können freitags nicht einfach schließen.' },
+      { t: '{{In other words|en:w6x:ch:in-other-words}}, it depends on the job.', ru: 'Другими словами, всё зависит от работы.', de: 'Mit anderen Worten: Es kommt auf die Arbeit an.' },
+      { t: '{{The main takeaway is that|en:w6x:ch:the-main-takeaway-is-that}} shorter hours only work if the workload shrinks too.', ru: 'Главный вывод: сокращение рабочего времени оправдывает себя, только если уменьшается и объём работы.', de: 'Die wichtigste Erkenntnis ist, dass kürzere Arbeitszeiten nur funktionieren, wenn auch das Arbeitspensum schrumpft.' }
     ]
   }
 ]);

@@ -208,7 +208,7 @@
       ch('de-g-kong-3', 'Nur ein Prozent der Bevölkerung ___ betroffen.', ['ist', 'sind', 'seid'], 'ein Prozent → ед. число.', 'ein Prozent → singular.'),
       ch('de-g-kong-4', 'Das ___ meine beiden Schwestern.', ['sind', 'ist', 'sein'], 'Существительное во мн. числе.', 'The noun is plural.'),
       gap('de-g-kong-5', 'Entweder mein Bruder oder ich ___ heute kochen. (müssen)', 'muss', 'Ближайшая часть — ich.', 'The nearest part is ich.'),
-      ch('de-g-kong-6', 'Brot und Käse ___ auf dem Tisch.', ['liegen', 'liegt', 'liegst'], 'und → мн. число.', 'und → plural.'),
+      ch('de-g-kong-6', 'Das Brot und der Käse ___ auf dem Tisch.', ['liegen', 'liegt', 'liegst'], 'und → мн. число.', 'und → plural.'),
       ch('de-g-kong-7', b('Где согласование неверное?', 'Which sentence has wrong agreement?'), ['Die Anzahl der Plätze sind begrenzt.', 'Eine Gruppe von Schülern wartete draußen.', 'Eine Gruppe von Schülern warteten draußen.'], 'die Anzahl → только ед. число: ist begrenzt.', 'die Anzahl is always singular: ist begrenzt.'),
       gap('de-g-kong-8', 'Zwanzig Prozent der Stimmen ___ ungültig. (sein, Präsens)', 'sind', '20 Prozent → мн. число.', '20 Prozent → plural.')
     ]

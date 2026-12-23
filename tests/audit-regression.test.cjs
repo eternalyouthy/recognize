@@ -267,6 +267,11 @@ async function testProgressKey() {
   const k = await GT.progressKey.encodeAll({ de: d });
   assert.deepEqual(unrealm(await GT.progressKey.decode(k)), { progress: { de: d } });
 
+  // Ids named like Object.prototype members must survive the merge too (legacy-id map lookup).
+  const opaqueMerge = GT.store.mergeLangData(fresh(), d, 'de');
+  assert.equal(opaqueMerge.later.toString, T + 1, 'later id "toString" lost in merge');
+  assert.equal(opaqueMerge.deleted.hasOwnProperty, T + 2, 'deleted id "hasOwnProperty" lost in merge');
+
   let seed = 74649;
   const rand = n => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed % n; };
   const canonical = v => {
@@ -850,8 +855,8 @@ async function testAppAndSW() {
   assert(qTool.some(r => r.href === '#/false-friends'), 'Global search missing False Friends tool');
 
   // 2) Reading & Audio passages (#/read, #/audio)
-  assert(GT.reading && Object.keys(GT.packs.de.passages).length === 81, 'DE passages expected 81');
-  assert.equal(Object.keys(GT.packs.en.passages).length, 80, 'EN passages expected 80');
+  assert(GT.reading && Object.keys(GT.packs.de.passages).length === 86, 'DE passages expected 86');
+  assert.equal(Object.keys(GT.packs.en.passages).length, 85, 'EN passages expected 85');
   for (const l of ['de', 'en', 'ru']) for (const key of Object.keys(GT.packs[l].passages)) {
     assert((GT.packs[l].members[key] || []).length, `passage for an empty topic: ${l} ${key}`);
     for (const s of GT.packs[l].passages[key].sentences) for (const m of s.t.matchAll(/\{\{[^|}]+\|([^}]+)\}\}/g)) assert(GT.packs[l].byId[m[1]], `passage links to a missing card: ${l} ${key} ${m[1]}`);
@@ -1094,7 +1099,7 @@ async function testAuditFixes() {
   assert.equal(ask(st, gap, 'Schwarzen'), 'ok');
   // Cloze: only the form the sentence needs; typos inside the word are still forgiven
   st = start('cloze');
-  const cloze = st.questions.find(q => q.kind === 'cloze' && q.inflected && q.parts === 1 && q.dict.length && q.answer.length > 8);
+  const cloze = st.questions.find(q => q.kind === 'cloze' && q.inflected && q.parts === 1 && q.dict.length && q.answer.length > 8 && /^\p{L}{5}/u.test(q.answer));   // the typo below drops character 4: it must be a letter, not the comma of “Ach, …”
   assert(cloze, 'no inflected cloze found');
   assert.equal(ask(st, cloze, cloze.entry.t), 'form');
   assert.equal(st.isCorrect, false);

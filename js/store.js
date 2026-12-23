@@ -209,8 +209,8 @@
     return map[m[1]] + (m[2] || '');
   }
   function migrateLegacyIds(cards, later, deleted, notes, bookmarks, lang) {
-    var map = LEGACY_ID_MAP[lang];
-    if (!map) return false;
+    if (!LEGACY_ID_MAP[lang]) return false;
+    var map = Object.assign(Object.create(null), LEGACY_ID_MAP[lang]);   // no prototype: ids such as "toString" must not match
     var changed = false, touchedKeys = Object.create(null);
     Object.keys(cards).forEach(function (k) {
       var nk = mapLegacyKey(k, map);

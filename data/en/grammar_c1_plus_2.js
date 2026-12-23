@@ -59,7 +59,7 @@
       ch('en-g-redc-5', 'Once ___, the cake keeps for a week.', ['baked', 'baking', 'bake'], 'Пирог испекли — пассив.', 'Der Kuchen wird gebacken: Passiv.'),
       ch('en-g-redc-6', b('В каком предложении нет ошибки?', 'Welcher Satz ist richtig?'), ['While walking home, I met an old friend.', 'While walking home, my phone rang.', 'While walking home, it started to rain.'], 'Домой шёл я, а не телефон и не дождь.', 'Nach Hause ging ich, nicht das Telefon oder der Regen.'),
       ch('en-g-redc-7', 'When ___ doubt, leave it out.', ['in', 'it is', 'being'], 'when in doubt — «если сомневаешься».', 'when in doubt = im Zweifel.'),
-      ord('en-g-redc-8', 'Как и ожидалось, поезд опоздал.', 'Wie erwartet hatte der Zug Verspätung.', ['As', 'expected,', 'the train', 'was', 'late.'], 'as expected — без подлежащего.', 'as expected steht ohne Subjekt.', ['The train was late, as expected.'])
+      ord('en-g-redc-8', 'Как и ожидалось, поезд опоздал.', 'Wie erwartet hatte der Zug Verspätung.', ['As', 'expected,', 'the train', 'was', 'late.'], 'as expected — без подлежащего.', 'as expected steht ohne Subjekt.', ['The train was late, as expected.', 'The train, as expected, was late.', 'The train was, as expected, late.'])
     ]
   });
 
@@ -248,7 +248,7 @@
       gap('en-g-sadv-5', b('___, the flat is small, but it’s in the centre. (признаю; admit)', '___, the flat is small, but it’s in the centre. (zugegeben; admit)'), 'Admittedly', 'admittedly — «надо признать».', 'admittedly = zugegebenermaßen.', ['Granted', 'I admit']),
       ch('en-g-sadv-6', 'He left without his coat; he was ___ in a hurry.', ['clearly', 'clear', 'more clearly'], 'После be — наречие уверенности.', 'Nach be steht das Adverb der Sicherheit.'),
       ch('en-g-sadv-7', '___ speaking, a whale is not a fish.', ['Strictly', 'Strict', 'Strictness'], 'strictly speaking — «строго говоря».', 'strictly speaking = streng genommen.'),
-      ord('en-g-sadv-8', 'К сожалению, магазин закрылся.', 'Leider hat der Laden dichtgemacht.', ['Sadly,', 'the shop', 'has', 'closed', 'down.'], 'Наречие, затем подлежащее и глагол.', 'Adverb, dann Subjekt und Verb.')
+      ord('en-g-sadv-8', 'К сожалению, магазин закрылся.', 'Leider hat der Laden dichtgemacht.', ['Sadly,', 'the shop', 'has', 'closed', 'down.'], 'Наречие, затем подлежащее и глагол.', 'Adverb, dann Subjekt und Verb.', ['The shop has sadly closed down.', 'The shop has closed down, sadly.'])
     ]
   });
 
@@ -319,7 +319,7 @@
       ch('en-g-negc-5', '«Not unhappy with the result» =', ['fairly pleased with it', 'very sad about it', 'angry about it'], 'Двойное отрицание — осторожное «да».', 'Doppelte Verneinung = vorsichtiges Ja.'),
       ch('en-g-negc-6', 'He didn’t start school ___ he was seven.', ['until', 'since', 'by'], 'not … until — «только в семь».', 'not … until = erst mit sieben.'),
       ch('en-g-negc-7', 'She left without saying ___.', ['anything', 'nothing', 'something not'], 'without уже отрицание.', 'without verneint schon.'),
-      ord('en-g-negc-8', 'Проблема отнюдь не решена.', 'Das Problem ist keineswegs gelöst.', ['The problem', 'is', 'by no means', 'solved.'], 'by no means — после be.', 'by no means steht nach be.')
+      ord('en-g-negc-8', 'Проблема отнюдь не решена.', 'Das Problem ist keineswegs gelöst.', ['The problem', 'is', 'by no means', 'solved.'], 'by no means — после be; в начале фразы — с инверсией.', 'by no means steht nach be; am Satzanfang mit Inversion.', ['By no means is the problem solved.'])
     ]
   });
 
@@ -354,7 +354,7 @@
       ch('en-g-purp-5', 'I’ve printed the map ___ you to take with you.', ['for', 'that', 'so'], 'for sb to do.', 'for sb to do.'),
       ch('en-g-purp-6', 'Take an umbrella ___ it rains.', ['in case', 'so that', 'in order that'], '«На случай, если» → in case.', '„falls“ → in case.'),
       gap('en-g-purp-7', 'They built a wall in ___ to keep the sea out.', 'order', 'in order to.', 'in order to.'),
-      ord('en-g-purp-8', 'Говори громче, чтобы все тебя слышали.', 'Sprich lauter, damit dich alle hören.', ['Speak up', 'so that', 'everyone', 'can', 'hear', 'you.'], 'so that + can.', 'so that + can.')
+      ord('en-g-purp-8', 'Говори громче, чтобы все тебя слышали.', 'Sprich lauter, damit dich alle hören.', ['Speak up', 'so that', 'everyone', 'can', 'hear', 'you.'], 'so that + can.', 'so that + can.', ['So that everyone can hear you, speak up.'])
     ]
   });
 
