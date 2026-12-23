@@ -64,6 +64,7 @@
     { id: 'false-friends', title: 'False friends reference', sub: 'bekommen ≠ become, актуальный ≠ actual, магазин ≠ Magazin', keys: 'false friends ложные друзья переводчика', href: '#/false-friends', badge: 'Compare' },
     { id: 'tenses', title: 'Tenses & aspect across 3 languages', sub: 'Perfekt / Present Perfect / НСВ & СВ overview', keys: 'tenses aspect времена вид глагола compare', href: '#/tenses', badge: 'Compare' },
     { id: 'audio', title: 'Hands-free audio / Shadowing mode', sub: 'Listen and repeat out loud without looking at the screen', keys: 'audio listening shadowing hands-free аудирование слушать', href: '#/audio', badge: 'Audio' },
+    { id: 'read', title: 'Long texts with questions', sub: 'Reports, opinions, interviews and stories for reading and listening', keys: 'reading texts listening comprehension passages чтение тексты вопросы lesen texte', href: '#/read', badge: 'Reading' },
     { id: 'practice', title: 'Practice Studio', sub: 'Quizzes, Sentence builder, Government, Stress, Blitz, Dictation', keys: 'practice studio games тренировка игры', href: '#/practice', badge: 'Practice' }
   ];
 

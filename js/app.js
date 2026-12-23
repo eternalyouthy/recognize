@@ -1531,9 +1531,11 @@
     return '<div class="crumbs"><span class="eyebrow">' + left + '</span>' +
       (pct != null ? '<div class="crumb-progress"><div class="track"><i style="width:' + pct + '%"></i></div><span>' + pct + '%</span></div>' : '') + '</div>';
   }
+  /** Topic name without a level prefix the breadcrumb already shows ('B2' + 'B2 · Housing & Living'). */
+  function noLevel(name, lvl) { return name.indexOf(lvl + ' · ') === 0 ? name.slice(lvl.length + 3) : name; }
   function itemCrumb(it, extra) {
-    var t = topicOf(it);
-    return esc(levelLabel(it)) + ' · <a href="#/' + it.tab + '/' + it.topic + '">' + esc(t ? t.name : it.topic) + '</a>' + (extra ? ' · ' + extra : '');
+    var t = topicOf(it), lvl = levelLabel(it);
+    return esc(lvl) + ' · <a href="#/' + it.tab + '/' + it.topic + '">' + esc(t ? noLevel(t.name, lvl) : it.topic) + '</a>' + (extra ? ' · ' + extra : '');
   }
 
   function literatureSide(it) {
@@ -1770,7 +1772,8 @@
       var pg = proGroups().find(function (g) { return g.subs.some(function (s) { return s.tab === 'it' && s.topic === t.id; }); });
       return '<a href="#/professional">Professional</a>' + (pg ? ' · <a href="#/professional/' + pg.key + '">' + esc(pg.title) + '</a>' : '') + ' · ' + (extra ? '<a href="#/it/' + t.id + '">' + esc(t.name) + '</a> · ' + extra : esc(t.name));
     }
-    return '<a href="#/' + tab + '">' + esc(lvl) + '</a> · ' + (extra ? '<a href="#/' + tab + '/' + t.id + '">' + esc(t.name) + '</a> · ' + extra : esc(t.name));
+    var nm = noLevel(t.name, lvl);
+    return '<a href="#/' + tab + '">' + esc(lvl) + '</a> · ' + (extra ? '<a href="#/' + tab + '/' + t.id + '">' + esc(nm) + '</a> · ' + extra : esc(nm));
   }
 
   /* Category chips under an Idioms / Slang / Everyday Phrases heading: All + each category. */
@@ -4847,6 +4850,14 @@
         lang: GT.know
       });
     }
+    if (GT.reading && GT.reading.longTexts && GT.reading.longTexts().length) {
+      games.push({
+        href: '#/read',
+        tag: 'Reading',
+        title: 'Long texts',
+        desc: 'Reports, opinions, interviews and stories to read or listen to, with comprehension questions.'
+      });
+    }
     games.push({
       href: '#/audio',
       tag: 'Audio',
@@ -5409,7 +5420,7 @@
         break;
       case 'practice': viewPractice(params); break;
       case 'read':
-        if (GT.reading && p[1] && p[2]) GT.reading.renderRead(p[1], p[2], { page: page, esc: esc, crumbs: crumbsHTML });
+        if (GT.reading) GT.reading.renderRead(p[1], p[2], { page: page, esc: esc, crumbs: crumbsHTML }, p[3]);
         else location.replace('#/words');
         break;
       case 'audio':

@@ -42,6 +42,8 @@ A fourth batch the same day (SW v250) evens out the thin sections: about 1,220 G
 
 A fifth batch the same day (SW v251) brings every B2–C1 word topic to at least 50 cards and every Professional topic to at least 45 in both languages: 542 German and 541 English cards. Files (same names in `data/en/`): `words_c1_more_3.js` (B2 topics), `words_c1_more_4.js` (C1 topics), `pro_c1_4.js`. De–en links: last block of `data/links/cross.js`. Same sources and rules as the second batch.
 
+**Long texts** (SW v253): 30 per language in `data/texts_de.js` and `data/en/texts_en.js`, 200–280 words each, B2–C1, with 4–5 comprehension questions; reports, opinion pieces, interviews, work situations, dialogues and stories, spread over Words, Professional and Expressions. The English ones are written from scratch, not mirrored from the German ones. Written for this project; people and places are invented or generic.
+
 German B2 has 112 cards across eight curated topics. Changing World of Work and Media & Digital Life have 16 cards each. Wellbeing, Environment, Economy, Society and Education have 12 each, and Career Paths has 20. The new cards cover common combinations and give Russian and English translations. The seven updated role-plays practise comparing options, weighing evidence and explaining decisions. [CEFR B2 descriptors](https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4) · [Goethe B2 speaking model](https://bfu.goethe.de/b2_mod_2MX6/sprechen.php)
 
 German B1 grammar was first written as five lessons; the Wortstellung and Perfekt lessons cover verb placement, the sentence bracket, auxiliary choice and past-tense usage in conversation and written accounts. They include Russian and English explanations and link to the existing Nebensätze lesson. [Sentence bracket](https://grammis.ids-mannheim.de/systematische-grammatik/1241) · [Auxiliary choice](https://grammis.ids-mannheim.de/progr%40mm/5316) · [Past tenses in context](https://lernplattform.goethe.de/pluginfile.php/1534641/mod_folder/content/0/DTonlineA2_K10_GR-RM_Rueckschau_EN.pdf)
@@ -74,7 +76,7 @@ js/fsrs.js            FSRS-5 scheduler (shared)
 js/store.js           progress per learned language + global settings, export/import
 js/app.js             all views (language-neutral), router, language switching, themes, Practice Studio, User page
 js/search.js          global Search / command palette (Ctrl+K, Cmd+K, /) across all sections, optionally all 3 packs
-js/reading.js         reading passages (#/read/<tab>/<topic>) + hands-free audio / shadowing player (#/audio[/<scope>])
+js/reading.js         reading passages (#/read/<tab>/<topic>[/<passage id>]), long texts with questions (index: #/read) + hands-free audio / shadowing player (#/audio[/<scope>])
 js/compare.js         Compare hubs: #/compare, #/roots/compare, #/compare/prefixes, #/false-friends, #/tenses
                       (data in data/links/compare.js, data/links/families.js)
 js/roulette.js        Root Roulette (#/roots/roulette): pick the right prefix/particle for a root; sandbox, no FSRS
@@ -131,9 +133,16 @@ tests/                node tests (see Checks). Not deployed.
 | `ru` / `en` / `de` | short meaning (gloss) in that known language — `GT.gl(obj)` picks the right one |
 | `note`, `sense`, `explain`, `meaningExplanation`, grammar `explanation` … | a string in the pack's base language (`baseKnown`: `ru` for German/English, `en` for Russian), or `{ en: '…', de: '…' }`; overlays add `obj.i18n[lang][field]` — `GT.lx(obj, field)` |
 | `examples: [{ t, ru/en/de, sense? }]` | `[[target]]` marks the cloze answer |
+| `GT.registerPassages([{ … }])` | reading texts, see **Reading passages** below |
 | `alsoIn: [['it','security']]` | extra topic membership (one card, shared progress) |
 | `rootId`, `prefix`, `prefixDrill`, `core`, `transparency`, `meaningType`, `why` | see **Content rules** below |
 | Russian extras | `gender: 'm'|'f'|'n'|'pl'`, `aspect: 'impf'|'pf'`, stress written with `+` before the vowel (`говор+ить`) |
+
+**Reading passages.** `GT.registerPassages([{ id?, tab, topic, level, kind, title: { <learn>, ru, en }, sentences: [{ t, ru, en|de, speaker?, para? }], questions? }])`. A topic holds a **list** of passages
+(`pack.passages['tab.topic']`), in file order; the short passage opens on the topic page, the others are linked. `id` is part of the address and permanent (`de-lt-…`, `en-lt-…`; without one the
+position is used: `#/read/words/health/1`). `kind`: dialogue · report · opinion · interview · work · story · text. `{{surface|item-id}}` links a word to its card, `para: true` starts a new paragraph.
+`questions: [{ q, options: [3+], answer: <index>, ref: <sentence index> | [indexes] }]` are in the learned language; `ref` is the sentence shown as evidence after an answer. The validator checks ids, tokens,
+translations, options, answers and refs. A passage with questions counts as a long text: own page, translation hidden at first, "Listen without text". Page head: one small line above the title, one meta line below it.
 
 Entry ids are permanent. Progress keys are `<id>#rec` / `<id>#prod` (drills: `<id>`).
 

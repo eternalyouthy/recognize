@@ -1,6 +1,8 @@
 /* Reading & Listening Passages + Hands-Free Audio / Shadowing Mode (js/reading.js).
  * Routes:
+ *   #/read                 list of all long texts (passages with comprehension questions)
  *   #/read/<tab>/<topic>   dedicated topic passage reader (or example sentences fallback)
+ *   #/read/<tab>/<topic>/<id>  one passage of a topic that has several
  *   #/audio                hands-free shadowing player (default: due cards or deck)
  *   #/audio/<scope>        hands-free player for a specific scope (due | deck | topic:<tab>.<id> | root:<id>)
  * Also provides inline passage box for viewTopic(tab, id) via GT.reading.topicBoxHTML(tab, id). */
@@ -43,19 +45,58 @@
   var rd = {
     open: true,
     showTr: true,
+    showTrLong: false,   // long texts start without the translation: read first, then check
+    hideText: false,     // long texts: listen without reading
+    answers: {},         // question index -> chosen option (this visit only, nothing is saved)
     rate: 0.9,
     playing: false,
     paused: false,
     sentIdx: -1,
     activePassage: null,
     selectedItemId: null,
+    selectedSent: 0,
     seqToken: 0
   };
 
-  function passageFor(tab, topic) {
-    var key = tab + '.' + topic;
-    if (GT.passages && GT.passages[key]) return GT.passages[key];
-    return null;
+  function passagesFor(tab, topic) { return (GT.passages && GT.passages[tab + '.' + topic]) || []; }
+  /** One passage of a topic: by id, else the first. */
+  function passageFor(tab, topic, id) {
+    var list = passagesFor(tab, topic);
+    return (id && list.find(function (ps) { return ps.id === id; })) || list[0] || null;
+  }
+  function isLong(ps) { return !!(ps && ps.questions && ps.questions.length); }
+  function trOn(ps) { return isLong(ps) ? rd.showTrLong : rd.showTr; }
+  var KINDS = { dialogue: 'Dialogue', report: 'Report', opinion: 'Opinion', interview: 'Interview', work: 'At work', story: 'Story' };
+  function kindName(ps) { return KINDS[ps.kind] || 'Text'; }
+  function wordCount(ps) {
+    return ps.sentences.reduce(function (n, s) { return n + (stripTokens(s.t).match(/[\p{L}\p{N}][\p{L}\p{N}’'.,:-]*/gu) || []).length; }, 0);
+  }
+  function readHref(ps) { return '#/read/' + encodeURIComponent(ps.tab) + '/' + encodeURIComponent(ps.topic) + '/' + encodeURIComponent(ps.id); }
+  /** All texts with questions of the active pack, in the order of the menu. */
+  function longTexts() {
+    var out = [], T = GT.TOPICS || {};
+    ['words', 'it', 'expressions', 'chunks', 'literature'].forEach(function (tab) {
+      (T[tab] || []).forEach(function (t) { if (!t.hidden) passagesFor(tab, t.id).forEach(function (ps) { if (isLong(ps)) out.push(ps); }); });
+    });
+    return out;
+  }
+  /** "Report · 223 words · 4 questions": always one line (.rd-meta). */
+  function longMeta(ps, short) {
+    return (short ? '' : kindName(ps) + ' · ') + wordCount(ps) + ' words · ' + ps.questions.length + ' questions';
+  }
+  /** The one line under the title of a reading page: level, kind, length, questions. */
+  function pageMeta(ps) {
+    if (ps.isFallback) return 'Example sentences from this topic';
+    return (ps.level ? ps.level + ' · ' : '') + (isLong(ps) ? longMeta(ps) : (KINDS[ps.kind] ? kindName(ps) + ' · ' : '') + wordCount(ps) + ' words');
+  }
+  /** Open another passage: playback, card popover and answers belong to the previous one. */
+  function activate(ps) {
+    if (rd.activePassage === ps) return;
+    stopPassagePlay();
+    rd.activePassage = ps;
+    rd.selectedItemId = null;
+    rd.answers = {};
+    rd.hideText = false;
   }
 
   function fallbackPassage(tab, topic) {
@@ -83,15 +124,15 @@
     return ps.title[GT.know] || '';
   }
 
-  function renderTokensHTML(str) {
+  function renderTokensHTML(str, idx) {
     var out = '', last = 0, re = /\{\{([^|{}]+)\|([^{}]+)\}\}/g, m;
     while ((m = re.exec(str))) {
       if (m.index > last) out += esc(str.slice(last, m.index));
       var surf = m[1], id = m[2], exists = GT.byId && GT.byId[id];
       if (exists) {
         var inDeck = GT.store && GT.store.hasAnyCard && GT.store.hasAnyCard(id);
-        out += '<button type="button" class="rd-tok' + (inDeck ? ' in-deck' : '') + (rd.selectedItemId === id ? ' active' : '') +
-          '" data-rd="tok" data-id="' + esc(id) + '">' + esc(surf) + '</button>';
+        out += '<button type="button" class="rd-tok' + (inDeck ? ' in-deck' : '') + (rd.selectedItemId === id && rd.selectedSent === idx ? ' active' : '') +
+          '" data-rd="tok" data-id="' + esc(id) + '" data-idx="' + idx + '">' + esc(surf) + '</button>';
       } else {
         out += '<mark class="hl">' + esc(surf) + '</mark>';
       }
@@ -130,19 +171,20 @@
 
   function passageBodyHTML(ps) {
     if (!ps) return '';
-    var sents = ps.sentences.map(function (s, i) {
+    var long = isLong(ps), showTr = trOn(ps);
+    var sents = long && rd.hideText ? '' : ps.sentences.map(function (s, i) {
       var tr = gl(s);
       var playCls = rd.playing && rd.sentIdx === i ? ' playing' : '';
-      return '<div class="rd-sent' + playCls + '" data-rd-idx="' + i + '">' +
+      return '<div class="rd-sent' + playCls + (long && s.para && i ? ' rd-para' : '') + '" data-rd-idx="' + i + '">' +
         '<button type="button" class="speak xs rd-sbtn" data-rd="play-from" data-idx="' + i + '" aria-label="Play sentence" title="Play from here">▶</button>' +
         '<div class="rd-sbody">' +
           '<p class="rd-st" lang="' + esc(GT.learn) + '">' +
             (s.speaker ? '<span class="rd-spk">' + esc(s.speaker) + ':</span> ' : '') +
-            renderTokensHTML(s.t) +
+            renderTokensHTML(s.t, i) +
           '</p>' +
-          (rd.showTr && tr ? '<p class="rd-str" lang="' + esc(GT.know) + '">' + esc(tr) + '</p>' : '') +
+          (showTr && tr ? '<p class="rd-str" lang="' + esc(GT.know) + '">' + esc(tr) + '</p>' : '') +
         '</div>' +
-      '</div>';
+      '</div>' + (rd.selectedItemId && rd.selectedSent === i ? popoverHTML() : '');
     }).join('');
 
     var rates = [0.75, 0.9, 1.0, 1.15].map(function (r) {
@@ -153,30 +195,61 @@
     return '<div class="rd-controls">' +
       '<button type="button" class="btn primary small" data-rd="toggle-play">' + esc(playLabel) + '</button>' +
       (rd.playing ? '<button type="button" class="btn ghost small" data-rd="stop-play">Stop</button>' : '') +
-      '<button type="button" class="btn small" data-rd="toggle-tr">' + (rd.showTr ? 'Hide translation' : 'Show translation') + '</button>' +
+      '<button type="button" class="btn small" data-rd="toggle-tr">' + (showTr ? 'Hide translation' : 'Show translation') + '</button>' +
+      (long ? '<button type="button" class="btn small" data-rd="toggle-text" aria-pressed="' + rd.hideText + '">' + (rd.hideText ? 'Show text' : 'Listen without text') + '</button>' : '') +
       '<label class="rd-rate">Speed <select data-rd-rate aria-label="Reading speed">' + rates + '</select></label>' +
-      '<a class="btn ghost small" href="#/audio/topic:' + encodeURIComponent(ps.tab + '.' + ps.topic) + '">Shadowing audio →</a>' +
+      (long ? '' : '<a class="btn ghost small" href="#/audio/topic:' + encodeURIComponent(ps.tab + '.' + ps.topic) + '">Shadowing audio →</a>') +
     '</div>' +
-    popoverHTML() +
-    '<div class="rd-sents">' + sents + '</div>';
+    (long && rd.hideText ? '<p class="notice rd-hidden">The text is hidden. Press <b>Listen all</b>, answer the questions, then show the text to check.</p>'
+      : '<div class="rd-sents' + (long ? ' rd-long' : '') + '">' + sents + '</div>') +
+    (long ? questionsHTML(ps) : '');
+  }
+
+  /* Comprehension questions: one try each; afterwards the sentence that proves the answer is quoted. */
+  function questionsHTML(ps) {
+    var done = Object.keys(rd.answers).length, right = 0;
+    var h = ps.questions.map(function (q, qi) {
+      var pick = rd.answers[qi], answered = pick != null;
+      if (answered && pick === q.answer) right++;
+      return '<li class="rd-q" data-rd-q="' + qi + '"><p class="rd-qt" lang="' + esc(GT.learn) + '">' + esc(q.q) + '</p><div class="options">' +
+        q.options.map(function (o, oi) {
+          var cls = !answered ? '' : oi === q.answer ? ' ok' : oi === pick ? ' bad' : '';
+          return '<button type="button" class="opt wide' + cls + '" data-rd="answer" data-q="' + qi + '" data-o="' + oi + '"' + (answered ? ' disabled' : '') +
+            ' lang="' + esc(GT.learn) + '">' + esc(o) + '</button>';
+        }).join('') + '</div>' +
+        (answered ? '<div class="rd-ev" tabindex="-1"><span class="label' + (pick === q.answer ? ' ice' : '') + '">' + (pick === q.answer ? 'Correct' : 'Not quite') + ' · in the text</span>' +
+          [].concat(q.ref).map(function (r) {
+            var s = ps.sentences[r], tr = gl(s);
+            return '<p class="rd-st" lang="' + esc(GT.learn) + '">' + esc(stripTokens(s.t)) + '</p>' + (tr ? '<p class="rd-str" lang="' + esc(GT.know) + '">' + esc(tr) + '</p>' : '');
+          }).join('') + '</div>' : '') + '</li>';
+    }).join('');
+    return '<section class="rd-qs" aria-label="Questions about the text"><h3 class="section-title">Questions</h3><ol class="rd-qlist">' + h + '</ol>' +
+      (done ? '<p class="rd-score" role="status">' + right + ' of ' + ps.questions.length + ' correct' + (done < ps.questions.length ? ' so far' : '') +
+        ' <button type="button" class="btn ghost small" data-rd="reset-q">Try again</button></p>' : '') + '</section>';
+  }
+  function longLinksHTML(list) {
+    return '<div class="rd-links">' + list.map(function (ps) {
+      return '<a class="rd-link" href="' + readHref(ps) + '"><span class="rd-meta">' + esc((ps.level ? ps.level + ' · ' : '') + kindName(ps) + ' · ' + wordCount(ps) + ' words') + '</span><b lang="' + esc(GT.learn) + '">' + esc(passageTitle(ps)) + '</b></a>';
+    }).join('') + '</div>';
   }
 
   function topicBoxHTML(tab, topic) {
-    var ps = passageFor(tab, topic);
-    if (!ps) return '';
-    rd.activePassage = ps;
+    // The short passage opens on the topic page; long texts are linked, each has its own page.
+    var list = passagesFor(tab, topic), ps = list.find(function (x) { return !isLong(x); }), long = list.filter(isLong);
+    if (!ps) return long.length ? '<section class="box navy rd-box"><span class="label ice" style="margin:0">Read &amp; Listen</span>' + longLinksHTML(long) + '</section>' : '';
+    activate(ps);
     var sub = passageSubTitle(ps);
     return '<section class="box navy rd-box" id="rdBox">' +
       '<div class="box-head rd-head">' +
-        '<div><span class="label ice" style="margin:0">Read &amp; Listen · ' + esc(ps.kind === 'dialogue' ? 'Dialogue' : 'Text') + '</span>' +
+        '<div><span class="label ice" style="margin:0">Read &amp; Listen · ' + esc(kindName(ps)) + '</span>' +
         '<h3 class="rd-title" lang="' + esc(GT.learn) + '">' + esc(passageTitle(ps)) + (sub ? ' <span class="mono-muted">· ' + esc(sub) + '</span>' : '') + '</h3></div>' +
         '<div class="rd-head-acts">' +
-          '<a class="btn ghost small" href="#/read/' + encodeURIComponent(tab) + '/' + encodeURIComponent(topic) + '">Full view</a>' +
+          '<a class="btn ghost small" href="' + readHref(ps) + '">Full view</a>' +
           '<button type="button" class="btn small" data-rd="toggle-box" aria-expanded="' + rd.open + '">' + (rd.open ? 'Collapse' : 'Read passage') + '</button>' +
         '</div>' +
       '</div>' +
       (rd.open ? '<div class="rd-inner">' + passageBodyHTML(ps) + '</div>' : '') +
-    '</section>';
+    '</section>' + (long.length ? '<section class="box navy rd-box"><span class="label ice" style="margin:0">Long texts with questions</span>' + longLinksHTML(long) + '</section>' : '');
   }
 
   function refreshReader() {
@@ -227,23 +300,42 @@
     if (typeof speechSynthesis !== 'undefined') { try { speechSynthesis.cancel(); } catch (e) {} }
   }
 
-  function renderRead(tab, topic, api) {
+  /** #/read — every long text of the learned language, by section. */
+  function renderReadIndex(api) {
+    var groups = { words: 'Words', it: 'Professional', expressions: 'Expressions', chunks: 'Expressions', literature: 'Expressions' }, out = {}, all = longTexts();
+    all.forEach(function (ps) { var g = groups[ps.tab]; (out[g] || (out[g] = [])).push(ps); });
+    var h = api.crumbs('<a href="#/practice">Practice</a>') + '<header class="page-head rd-ph">' +
+      '<h1>Long texts</h1><p class="lead">Read or listen, then answer the questions. Every highlighted word opens its card.</p></header>';
+    if (!all.length) h += '<div class="empty-state"><h3>No long texts yet</h3><p>Every topic page has a short passage or example sentences to read.</p></div>';
+    Object.keys(out).forEach(function (g) {
+      h += '<h3 class="section-title">' + g + '</h3><div class="grid">' + out[g].map(function (ps) {
+        var tp = GT.topic && GT.topic(ps.tab, ps.topic);
+        return '<a class="tile" href="' + readHref(ps) + '"><div class="tile-top"><span>' + esc(ps.level || '') + '</span><span class="ct">' + esc(kindName(ps)) + '</span></div>' +
+          '<h4 lang="' + esc(GT.learn) + '">' + esc(passageTitle(ps)) + '</h4>' + (tp ? '<p>' + esc(tp.name) + '</p>' : '') + '<p class="rd-meta">' + esc(longMeta(ps, true)) + '</p></a>';
+      }).join('') + '</div>';
+    });
+    api.page(h, 'mid');
+  }
+
+  function renderRead(tab, topic, api, id) {
     stopAudioPlayer();
-    var ps = passageFor(tab, topic) || fallbackPassage(tab, topic);
-    rd.activePassage = ps;
+    if (!tab || !topic) { stopPassagePlay(); renderReadIndex(api); return; }
+    var ps = passageFor(tab, topic, id) || fallbackPassage(tab, topic);
+    activate(ps);
     rd.open = true;
     var tp = GT.topic && GT.topic(tab, topic);
-    var crumb = api.crumbs('<a href="#/' + encodeURIComponent(tab) + '/' + encodeURIComponent(topic) + '">' + esc(tp ? tp.name : topic) + '</a> · Read &amp; Listen');
+    var crumb = api.crumbs('<a href="#/' + encodeURIComponent(tab) + '/' + encodeURIComponent(topic) + '">' + esc(tp ? tp.name : topic) + '</a>');
     if (!ps) {
       api.page(crumb + '<div class="empty-state"><h3>No reading text here yet</h3><p>Add examples or words to this topic first.</p></div>', 'mid');
       return;
     }
-    var h = crumb + '<header class="page-head"><span class="eyebrow">Reading &amp; Listening · ' + esc(ps.level || '') + '</span>' +
+    var h = crumb + '<header class="page-head rd-ph">' +
       '<h1 lang="' + esc(GT.learn) + '">' + esc(passageTitle(ps)) + '</h1>' +
-      (ps.isFallback ? '<p class="lead">Example sentences from this topic. Tap any highlighted word to see its card or save it to Review.</p>' :
-        '<p class="lead">Tap any highlighted word for a quick card &amp; +Review button, or press <b>Listen all</b> to hear the full ' + (ps.kind === 'dialogue' ? 'dialogue' : 'passage') + '.</p>') +
-      '</header>' +
-      '<div class="box rd-page" id="rdPageBody">' + passageBodyHTML(ps) + '</div>';
+      '<p class="rd-meta">' + esc(pageMeta(ps)) + '</p></header>' +
+      '<div class="box rd-page" id="rdPageBody">' + passageBodyHTML(ps) + '</div>' +
+      (isLong(ps) ? '' : '<p class="rd-hint">Tap a highlighted word to open its card.</p>');
+    var more = passagesFor(tab, topic).filter(function (x) { return x !== ps && isLong(x); });
+    if (more.length) h += '<h3 class="section-title">More to read in this topic</h3>' + longLinksHTML(more);
     api.page(h, 'mid');
   }
 
@@ -471,7 +563,16 @@
       if (rBtn) {
         var act = rBtn.dataset.rd;
         if (act === 'toggle-box') { rd.open = !rd.open; if (!rd.open) stopPassagePlay(); refreshReader(); }
-        else if (act === 'toggle-tr') { rd.showTr = !rd.showTr; refreshReader(); }
+        else if (act === 'toggle-tr') { if (isLong(rd.activePassage)) rd.showTrLong = !rd.showTrLong; else rd.showTr = !rd.showTr; refreshReader(); }
+        else if (act === 'toggle-text') { rd.hideText = !rd.hideText; rd.selectedItemId = null; refreshReader(); }
+        else if (act === 'answer') {
+          var qi = Number(rBtn.dataset.q);
+          if (rd.answers[qi] == null) rd.answers[qi] = Number(rBtn.dataset.o);
+          refreshReader();
+          var ev = document.querySelector('.rd-q[data-rd-q="' + qi + '"] .rd-ev');
+          if (ev && ev.focus) ev.focus({ preventScroll: true });   // the clicked button is disabled now
+        }
+        else if (act === 'reset-q') { rd.answers = {}; refreshReader(); }
         else if (act === 'toggle-play') {
           if (!rd.playing) playSentenceAt(rd.sentIdx >= 0 ? rd.sentIdx : 0);
           else if (rd.paused) { rd.paused = false; playSentenceAt(rd.sentIdx >= 0 ? rd.sentIdx : 0); }
@@ -481,7 +582,9 @@
         else if (act === 'play-from') { playSentenceAt(Number(rBtn.dataset.idx) || 0); }
         else if (act === 'tok') {
           var id = rBtn.dataset.id;
-          rd.selectedItemId = rd.selectedItemId === id ? null : id;
+          var si = Number(rBtn.dataset.idx) || 0;
+          rd.selectedItemId = rd.selectedItemId === id && rd.selectedSent === si ? null : id;
+          rd.selectedSent = si;
           refreshReader();
         }
         else if (act === 'close-pop') { rd.selectedItemId = null; refreshReader(); }
@@ -563,6 +666,8 @@
     renderRead: renderRead,
     renderAudio: renderAudio,
     passageFor: passageFor,
+    passagesFor: passagesFor,
+    longTexts: longTexts,
     stop: function () { stopPassagePlay(); stopAudioPlayer(); rd.selectedItemId = null; }
   };
 })();

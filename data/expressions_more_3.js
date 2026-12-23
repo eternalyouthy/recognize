@@ -107,7 +107,7 @@
 
   GT.register({ tab: 'expressions', topic: 'idioms', type: 'chunk', items: [
     // idioms-people (6)
-    I('ein-herz-und-eine-seele', ['people'], 'Ein Herz und eine Seele sein', 'informal', 'быть душа в душу, не разлей вода', 'to be two peas in a pod, inseparable',
+    I('ein-herz-und-eine-seele', ['people'], 'Ein Herz und eine Seele sein', 'informal', 'быть душа в душу, не разлей вода', 'to be inseparable, be bosom friends',
       [ex('Seit der Schulzeit sind die beiden [[ein Herz und eine Seele]].', 'Со школьных лет они двое — не разлей вода.', 'Since school days, those two have been inseparable.')]),
     I('aus-der-haut-fahren', ['people'], 'Aus der Haut fahren', 'informal', 'выйти из себя, потерять терпение', 'to lose one’s temper, fly off the handle',
       [ex('Als die Software zum dritten Mal abstürzte, wäre er fast [[aus der Haut gefahren]].', 'Когда программа упала в третий раз, он чуть не вышел из себя.', 'When the software crashed for the third time, he nearly flew off the handle.')],

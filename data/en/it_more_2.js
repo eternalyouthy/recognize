@@ -119,7 +119,7 @@
     W('confidentiality', 'noun', 'confidentiality', 'C1', 'конфиденциальность', 'Vertraulichkeit',
       ex('Encryption protects the [[confidentiality]] of medical records.', 'Шифрование защищает конфиденциальность медицинских записей.', 'Verschlüsselung schützt die Vertraulichkeit medizinischer Daten.'),
       ['Первая из трёх букв триады CIA в ИБ: Confidentiality, Integrity, Availability.', 'Das C in der CIA-Triade der IT-Sicherheit (Vertraulichkeit, Integrität, Verfügbarkeit).']),
-    W('integrity', 'noun', 'integrity', 'C1', 'целостность (данных, систем)', 'Integrität',
+    W('integrity', 'noun', 'integrity', 'C1', 'целостность (данных); порядочность (человека)', 'Integrität; Rechtschaffenheit',
       ex('Verify the hash to confirm the file’s [[integrity]].', 'Проверьте хеш, чтобы подтвердить целостность файла.', 'Prüfen Sie den Hash, um die Integrität der Datei zu bestätigen.'),
       ['В ИБ — неизменность данных (data integrity); о человеке — честность и принципиальность.', 'In der IT: Datenunversehrtheit; auf Menschen bezogen bedeutet es Rechtschaffenheit.']),
     W('vulnerability-scan', 'noun', 'vulnerability scan', 'B2', 'сканирование уязвимостей', 'Schwachstellenscan',

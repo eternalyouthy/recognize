@@ -5167,10 +5167,6 @@ GT.link([
       "exp-idiom-x27-ein-herz-und-eine-seele",
       "Ein Herz und eine Seele sein"
     ],
-    "en": [
-      "en:x27:idiom:two-peas-in-a-pod",
-      "two peas in a pod"
-    ],
     "ru": [
       "ru-ex-idiom-x27-ne-razley-voda",
       "не разле́й вода́"
@@ -9537,5 +9533,6 @@ GT.link([
   {"de":["w8-palette","die Palette"],"en":["en:w6:pallet","pallet"]},
   {"de":["w8-spediteur","der Spediteur"],"en":["en:w8:haulier","haulier"]},
   {"de":["w8-bohrmaschine","die Bohrmaschine"],"en":["en:w8:drill","drill"]},
-  {"de":["w8-wasserwaage","die Wasserwaage"],"en":["en:w8:spirit-level","spirit level"]}
+  {"de":["w8-wasserwaage","die Wasserwaage"],"en":["en:w8:spirit-level","spirit level"]},
+  {"en":["en:x27:idiom:two-peas-in-a-pod","two peas in a pod"],"ru":["ru-ex-idiom-dve-kapli","как две ка́пли воды́"]}
 ]);

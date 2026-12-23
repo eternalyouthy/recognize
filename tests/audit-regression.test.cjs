@@ -855,16 +855,89 @@ async function testAppAndSW() {
   assert(qTool.some(r => r.href === '#/false-friends'), 'Global search missing False Friends tool');
 
   // 2) Reading & Audio passages (#/read, #/audio)
-  assert(GT.reading && Object.keys(GT.packs.de.passages).length === 119, 'DE passages expected 119');
-  assert.equal(Object.keys(GT.packs.en.passages).length, 118, 'EN passages expected 118');
+  const passages = l => Object.values(GT.packs[l].passages).flat();
+  const short = l => passages(l).filter(ps => !ps.questions).length, long = l => passages(l).filter(ps => ps.questions).length;
+  assert.deepEqual(['de', 'en', 'ru'].map(short), [119, 118, 16], 'short passages de / en / ru');
+  assert.deepEqual(['de', 'en', 'ru'].map(long), [30, 30, 0], 'long texts de / en / ru');
+  const cyrText = /[а-яё]/i;
   for (const l of ['de', 'en', 'ru']) for (const key of Object.keys(GT.packs[l].passages)) {
     assert((GT.packs[l].members[key] || []).length, `passage for an empty topic: ${l} ${key}`);
-    for (const s of GT.packs[l].passages[key].sentences) for (const m of s.t.matchAll(/\{\{[^|}]+\|([^}]+)\}\}/g)) assert(GT.packs[l].byId[m[1]], `passage links to a missing card: ${l} ${key} ${m[1]}`);
+    for (const ps of GT.packs[l].passages[key]) {
+      for (const s of ps.sentences) for (const m of s.t.matchAll(/\{\{[^|}]+\|([^}]+)\}\}/g)) assert(GT.packs[l].byId[m[1]], `passage links to a missing card: ${l} ${key} ${m[1]}`);
+      if (!ps.questions) continue;
+      const other = l === 'de' ? 'en' : 'de', at = l + ' ' + ps.id;
+      const words = ps.sentences.map(s => s.t.replace(/\{\{([^|}]+)\|[^}]+\}\}/g, '$1')).join(' ').split(/\s+/).length;
+      assert(words >= 190 && words <= 360, `${at}: ${words} words`);
+      assert(ps.questions.length >= 4, at + ': 4+ questions');
+      assert(ps.title.ru && ps.title[other] && ps.title[l] && /^(B2|C1)$/.test(ps.level), at + ': title in three languages, level');
+      assert(ps.sentences.every(s => cyrText.test(s.ru) && !cyrText.test(s.t + s[other])), at + ': Russian leaked or missing');
+      assert(ps.questions.every(q => !cyrText.test(q.q + q.options.join(''))), at + ': questions must be in the learned language');
+    }
   }
-  assert.equal(Object.keys(GT.packs.ru.passages).length, 16, 'RU passages expected 16');
+  // The right option must not be recognisable by its position or by being the longest one
+  for (const l of ['de', 'en']) {
+    const qs = passages(l).flatMap(ps => ps.questions || []);
+    if (qs.length < 40) continue;
+    for (let i = 0; i < 3; i++) assert(qs.filter(q => q.answer === i).length / qs.length > 0.2, l + ': answers cluster by position');
+    assert(qs.filter(q => q.options.every((o, i) => i === q.answer || o.length < q.options[q.answer].length)).length / qs.length < 0.5, l + ': the right answer is usually the longest');
+  }
+
+  // A topic holds several passages; none replaces another, repeated ids are reported, bad questions are caught
+  {
+    const p = GT.definePack('xx', { baseKnown: 'ru', TOPICS: { words: [{ id: 'a', name: 'A' }] } });
+    GT._target = p;
+    const sent = [{ t: 'Eins.', ru: 'Один.', en: 'One.' }];
+    GT.registerPassages([
+      { tab: 'words', topic: 'a', title: 'one', sentences: sent },
+      { tab: 'words', topic: 'a', title: 'two', sentences: sent },
+      { tab: 'words', topic: 'a', id: 'x', title: 'three', sentences: sent, questions: [{ q: 'Q?', options: ['a', 'b', 'c'], answer: 1, ref: 0 }] },
+      { tab: 'words', topic: 'a', id: 'x', title: 'again', sentences: sent },
+      { tab: 'words', topic: 'a', id: 'y', title: 'bad', sentences: sent, questions: [{ q: 'Q?', options: ['a', 'a', 'c'], answer: 3, ref: 4 }] }
+    ]);
+    GT._target = null;
+    assert.deepEqual(unrealm(p.passages['words.a'].map(x => x.id)), ['1', '2', 'x', 'y']);
+    assert.deepEqual(unrealm(p.duplicates), ['passage:x']);
+    const errs = GT.validatePack(p).filter(e => e.startsWith('passage'));
+    assert(['different options', 'answer out of range', 'ref must point', 'missing de translation'].every(m => errs.some(e => e.includes('/y') && e.includes(m))), errs.join('\n'));
+    assert(!errs.some(e => /\/[12]/.test(e)), 'short passages need only the base language');
+    delete GT.packs.xx;
+  }
+
+  // Long text: own page, links from the topic page, questions answered once with the proving sentence, text hidden for listening
+  await GT.setLanguages('learn', 'de'); await GT.setLanguages('know', 'en');
+  {
+    const ps = passages('de').find(x => x.id === 'de-lt-werkstatt'), q = ps.questions[0];
+    const click = d => { elements.rdPageBody = elements.rdPageBody || { innerHTML: '' }; (winListeners['doc:click'] || []).forEach(fn => fn({ target: { closest: s => (s === '[data-rd]' ? { dataset: d } : null) }, preventDefault() {} })); return elements.rdPageBody.innerHTML; };
+    triggerHash('#/words/b2_umwelt');
+    assert(elements.main.innerHTML.includes('#/read/words/b2_umwelt/de-lt-werkstatt'), 'topic page must link its long text');
+    assert(elements.main.innerHTML.includes('id="rdBox"'), 'the short passage stays on the topic page');
+    triggerHash('#/read');
+    assert(elements.main.innerHTML.includes('#/read/words/b2_umwelt/de-lt-werkstatt'), 'list of long texts');
+    triggerHash('#/read/words/b2_umwelt/de-lt-werkstatt');
+    const page = elements.main.innerHTML;
+    assert(page.includes('data-rd="answer"') && !page.includes('rd-ev') && !page.includes('rd-str'), 'long text starts without answers and translation');
+    let h = click({ rd: 'answer', q: '0', o: String((q.answer + 1) % 3) });
+    assert(h.includes('Not quite') && h.includes('opt wide bad') && h.includes('opt wide ok') && h.includes('0 of ' + ps.questions.length), 'wrong answer shows the right one and the score');
+    h = click({ rd: 'answer', q: '0', o: String(q.answer) });
+    assert(h.includes('Not quite'), 'a question can be answered only once');
+    h = click({ rd: 'reset-q' });
+    assert(!h.includes('rd-ev'));
+    h = click({ rd: 'answer', q: '0', o: String(q.answer) });
+    assert(h.includes('Correct') && !/[а-яё]{3}/i.test(h), 'right answer, nothing in Russian for know = en');
+    h = click({ rd: 'toggle-text' });
+    assert(!h.includes('rd-sent') && h.includes('data-rd="answer"'), 'listening mode hides the text but not the questions');
+    click({ rd: 'toggle-text' });
+    delete elements.rdPageBody;
+    triggerHash('#/read/words/b2_umwelt');
+    assert(!elements.main.innerHTML.includes('data-rd="answer"') && elements.main.innerHTML.includes('de-lt-werkstatt'), 'old address still opens the short passage');
+    triggerHash('#/read/words/b2_umwelt/toString');
+    assert(elements.main.innerHTML.includes('id="rdPageBody"'));
+  }
+  await GT.setLanguages('know', 'ru');
   await GT.setLanguages('learn', 'de');
   triggerHash('#/read/words/everyday');
-  assert(elements.main.innerHTML.includes('Reading &amp; Listening'), 'Read view missing Reading & Listening header');
+  assert(elements.main.innerHTML.includes('class="rd-meta"'), 'Read view missing its one-line meta');
+  assert.equal((elements.main.innerHTML.match(/class="eyebrow"/g) || []).length, 1, 'a reading page has one small line above the title');
   triggerHash('#/audio');
   assert(elements.main.innerHTML.includes('Hands-free Audio'), 'Audio landing broken');
 
@@ -938,7 +1011,7 @@ async function testAppAndSW() {
       const cnt = (pk.members['it.' + t.id] || []).length;
       if (cnt > 0) assert(cnt >= 20, `${k}.it.${t.id} below 20: ${cnt}`);
     });
-    for (const [pkey, psg] of Object.entries(pk.passages || {})) {
+    for (const [pkey, psg] of Object.entries(pk.passages || {}).flatMap(([key, list]) => list.map(ps => [key + '/' + ps.id, ps]))) {
       assert(psg.sentences && psg.sentences.length >= 3, `${k} passage ${pkey} < 3 sentences`);
       for (const s of psg.sentences) {
         for (const m of String(s.t || '').matchAll(/\{\{([^}|]+)\|([^}]+)\}\}/g)) {

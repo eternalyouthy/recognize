@@ -30,7 +30,7 @@
     return {
       lang: lang, loaded: false, loading: null,
       items: [], byId: Object.create(null), grammar: Object.create(null), roots: Object.create(null), prefixes: Object.create(null), suffixes: Object.create(null), classical: Object.create(null),
-      passages: Object.create(null),
+      passages: Object.create(null), passageIds: Object.create(null),
       suffixOrder: [], classicalOrder: [], duplicates: [], loadErrors: [], members: Object.create(null),
       config: { TOPICS: {}, NAV: [], PRO_SUBS: [], ROOT_PLAN: [], PREFIX_PLAN: [], baseKnown: 'ru', features: {}, intro: {} }
     };
@@ -330,13 +330,26 @@
     if (!p.classical[c.id]) p.classicalOrder.push(c.id);
     p.classical[c.id] = c;
   };
-  /** GT.registerPassages([{ tab, topic, level?, kind, title, sentences: [{ speaker?, t, ru, en, de }] }]) */
+  /**
+   * GT.registerPassages([{ tab, topic, id?, level?, kind, title, sentences: [{ speaker?, para?, t, ru, en, de }], questions? }])
+   * p.passages['<tab>.<topic>'] is a LIST: a topic holds any number of passages, in load order.
+   * id        route part (#/read/<tab>/<topic>/<id>), unique in the pack; required for texts with questions.
+   *           Passages without one get their position in the topic ('1', '2' …).
+   * para      true on a sentence that starts a new paragraph.
+   * questions [{ q, options: [..], answer: <index>, ref: <sentence index> | [indices] }] in the learned language;
+   *           ref = the sentence(s) that prove the answer, shown after answering.
+   */
   GT.registerPassages = function (list) {
     var p = target();
     (list || []).forEach(function (ps) {
       if (!ps || !ps.tab || !ps.topic) return;
+      var key = ps.tab + '.' + ps.topic, arr = p.passages[key] || (p.passages[key] = []);
+      if (ps.id) {
+        if (p.passageIds[ps.id]) { p.duplicates.push('passage:' + ps.id); return; }
+        p.passageIds[ps.id] = true;
+      } else ps.id = String(arr.length + 1);
       normalize(p, ps);
-      p.passages[ps.tab + '.' + ps.topic] = ps;
+      arr.push(ps);
     });
   };
 

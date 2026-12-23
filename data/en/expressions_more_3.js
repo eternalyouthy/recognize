@@ -1250,8 +1250,8 @@ GT.packs.en.byId["en:it2:core-hours"].note = {
 
   GT.register({ tab: 'expressions', topic: 'idioms', type: 'chunk', items: [
     // idioms-people (5)
-    I('two-peas-in-a-pod', 'two peas in a pod', 'B2', 'два сапога пара, неразлучные друзья', 'ein Herz und eine Seele',
-      ex('Those two designers are [[two peas in a pod]] — they finish each other’s sentences.', 'Эти двое дизайнеров — не разлей вода, буквально с полуслова друг друга понимают.', 'Die beiden Designer sind ein Herz und eine Seele — sie vollenden die Sätze des anderen.'), null, 'informal'),
+    I('two-peas-in-a-pod', 'two peas in a pod', 'B2', 'похожи как две капли воды, два сапога пара', 'sich gleichen wie ein Ei dem anderen',
+      ex('Those two designers are [[two peas in a pod]] — they finish each other’s sentences.', 'Эти двое дизайнеров — два сапога пара: договаривают друг за друга фразы.', 'Die beiden Designer gleichen sich wie ein Ei dem anderen — sie vollenden sogar die Sätze des anderen.'), null, 'informal'),
     I('thick-skin', 'have thick skin', 'B2', 'быть толстокожим, стойко переносить критику', 'ein dickes Fell haben',
       ex('Working in live customer support teaches you to [[have thick skin]].', 'Работа в живой поддержке учит не принимать резкие реплики близко к сердцу.', 'Im direkten Kundensupport lernt man, ein dickes Fell zu haben.')),
     I('wrong-side-of-bed', 'get up on the wrong side of the bed', 'B2', 'встать не с той ноги', 'mit dem linken Fuß aufstehen',

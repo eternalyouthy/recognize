@@ -132,6 +132,10 @@ GT.START_NOTES = {
     ],
     newsTitle: 'Последние обновления',
     news: [
+      { date: '24.12.2026', items: [
+        { h: 'Длинные тексты с вопросами', p: 'По 30 текстов для немецкого и английского, уровни B2–C1: репортажи, колонки, интервью, рабочие ситуации и рассказы. Читай или слушай без текста, потом отвечай на вопросы: сайт покажет место, где был ответ. Искать в Practice, плитка Long texts, или на страницах тем.' },
+        { h: 'Мелочи', p: 'Шапка у страниц чтения стала короче, а звёздочка закладки теперь закрашивается, когда карточка сохранена.' }
+      ] },
       { date: '23.12.2026', items: [
         { h: 'Большое пополнение', p: 'Около 4400 новых карточек в немецком и 4100 в английском. Главное: рывок с B1 на B2 и C1. Новые темы: психология, история, этика, архитектура, медиа, климат, миграция, деньги, право, характер, политика, искусство, технологии, а также семья, религия, спорт, кулинария, природа, мода, транспорт, война и дипломатия. Плюс идиомы, сленг, литературные цитаты и фразы для споров, собеседований, извинений и визита к врачу.' },
         { h: 'Грамматика', p: '36 новых уроков в немецком и 38 в английском, плюс дополнительные упражнения к старым.' },
@@ -197,6 +201,10 @@ GT.START_NOTES = {
     ],
     newsTitle: 'Latest updates',
     news: [
+      { date: '24 Dec 2026', items: [
+        { h: 'Long texts with questions', p: '30 texts each for German and English at B2–C1: reports, opinion pieces, interviews, situations at work and stories. Read them or listen with the text hidden, then answer the questions, and the site shows you where the answer was. You’ll find them in Practice under Long texts, and on the topic pages.' },
+        { h: 'Small things', p: 'Reading pages have a shorter header, and the bookmark star is now filled in when a card is saved.' }
+      ] },
       { date: '23 Dec 2026', items: [
         { h: 'A big top-up', p: 'About 4,400 new cards in German and 4,100 in English. The focus is the jump from B1 to B2 and C1: new topics on psychology, history, ethics, architecture, media, climate, migration, money, crime, character, politics, the arts and technology, as well as family, religion, sport, cooking, nature, fashion, traffic, war and diplomacy. Plus idioms, slang, literary quotes and phrases for debates, job interviews, apologies and visits to the doctor.' },
         { h: 'Grammar', p: '36 new lessons in German and 38 in English, plus extra drills for the older ones.' },
@@ -262,6 +270,10 @@ GT.START_NOTES = {
     ],
     newsTitle: 'Letzte Updates',
     news: [
+      { date: '24.12.2026', items: [
+        { h: 'Lange Texte mit Fragen', p: 'Je 30 Texte für Deutsch und Englisch auf B2–C1: Berichte, Kommentare, Interviews, Situationen aus dem Beruf und Geschichten. Lies sie oder hör sie mit ausgeblendetem Text, beantworte dann die Fragen, und die Seite zeigt dir die Stelle mit der Antwort. Zu finden in Practice unter Long texts und auf den Themenseiten.' },
+        { h: 'Kleinigkeiten', p: 'Die Leseseiten haben einen kürzeren Kopf, und der Lesezeichen-Stern ist jetzt ausgefüllt, wenn eine Karte gespeichert ist.' }
+      ] },
       { date: '23.12.2026', items: [
         { h: 'Großes Update', p: 'Rund 4.400 neue Karten für Deutsch und 4.100 für Englisch. Im Mittelpunkt steht der Sprung von B1 auf B2 und C1: neue Themen zu Psychologie, Geschichte, Ethik, Architektur, Medien, Klima, Migration, Geld, Justiz, Charakter, Politik, Kunst und Technik sowie Familie, Religion, Sport, Kochen, Natur, Mode, Verkehr, Krieg und Diplomatie. Dazu Redewendungen, Slang, literarische Zitate und Sätze für Debatten, Bewerbungsgespräche, Entschuldigungen und den Arztbesuch.' },
         { h: 'Grammatik', p: '36 neue Lektionen für Deutsch und 38 für Englisch, dazu weitere Übungen für die älteren.' },

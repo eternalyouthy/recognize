@@ -57,15 +57,29 @@
     });
     (cfg.ROOT_PLAN || []).forEach(function (r) { if (!p.roots[r]) errs.push('root plan: ' + r + ' not loaded (shown as "soon")'); });
     Object.keys(p.passages || {}).forEach(function (pk) {
-      var ps = p.passages[pk];
-      if (!ps || !Array.isArray(ps.sentences) || !ps.sentences.length) { errs.push('passage ' + pk + ': empty sentences'); return; }
-      ps.sentences.forEach(function (s, idx) {
-        if (!has(s.t)) errs.push('passage ' + pk + '[' + idx + ']: missing t');
-        if (!has(s[base])) errs.push('passage ' + pk + '[' + idx + ']: missing ' + base + ' translation');
-        var m, re = /\{\{([^|{}]+)\|([^{}]+)\}\}/g;
-        while ((m = re.exec(s.t || ''))) {
-          if (!p.byId[m[2]]) errs.push('passage ' + pk + '[' + idx + ']: unknown item id "' + m[2] + '"');
-        }
+      (p.passages[pk] || []).forEach(function (ps) {
+        var at = 'passage ' + pk + '/' + ps.id;
+        if (!Array.isArray(ps.sentences) || !ps.sentences.length) { errs.push(at + ': empty sentences'); return; }
+        // Texts with questions need the translation in every known language; short passages only in the base one.
+        var need = ps.questions ? Object.keys(GT.LANGS).filter(function (l) { return l !== lang; }) : [base];
+        ps.sentences.forEach(function (s, idx) {
+          if (!has(s.t)) errs.push(at + '[' + idx + ']: missing t');
+          need.forEach(function (l) { if (!has(s[l])) errs.push(at + '[' + idx + ']: missing ' + l + ' translation'); });
+          var m, re = /\{\{([^|{}]+)\|([^{}]+)\}\}/g;
+          while ((m = re.exec(s.t || ''))) {
+            if (!p.byId[m[2]] || p.byId[m[2]].type === 'drill') errs.push(at + '[' + idx + ']: unknown item id "' + m[2] + '"');
+          }
+          if (/\{\{|\}\}/.test(String(s.t || '').replace(re, ''))) errs.push(at + '[' + idx + ']: broken {{…|id}} token');
+        });
+        if (!ps.questions) return;
+        if (!Array.isArray(ps.questions) || !ps.questions.length) errs.push(at + ': empty questions');
+        else ps.questions.forEach(function (q, qi) {
+          var o = q.options || [], refs = [].concat(q.ref == null ? [] : q.ref), w = at + ' question ' + (qi + 1);
+          if (!has(q.q)) errs.push(w + ': missing text');
+          if (o.length < 3 || o.some(function (x, i) { return !has(x) || o.indexOf(x) !== i; })) errs.push(w + ': needs 3+ different options');
+          if (typeof q.answer !== 'number' || o[q.answer] == null) errs.push(w + ': answer out of range');
+          if (!refs.length || refs.some(function (r) { return !ps.sentences[r]; })) errs.push(w + ': ref must point to a sentence');
+        });
       });
     });
     (GT.links || []).forEach(function (g, idx) {
