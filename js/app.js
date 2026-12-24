@@ -931,9 +931,9 @@
       var parts = Math.ceil(g.items.length / 3) || 1, size = Math.ceil(g.items.length / parts);
       for (var i = 0; i < parts; i++) notes.push({ date: g.date, part: parts > 1 ? (i + 1) + '/' + parts : '', items: g.items.slice(i * size, (i + 1) * size) });
     });
-    // The heading is a fold button (open by default): arrows in both corners point up while open, down when folded.
+    // The heading is a fold button (folded by default): arrows in both corners point up while open, down when folded.
     var chev = '<span class="news-chev" aria-hidden="true">↓</span>';   // same arrow as Read More, turned up while open
-    return '<details class="news-board" open>' +
+    return '<details class="news-board">' +
       '<summary class="news-board-head" lang="en">' + chev + '<span class="label ice">Latest updates</span>' + chev + '</summary>' +
       '<div class="news-scroll" tabindex="0" lang="' + lang + '">' + notes.map(function (g) {
         return '<article class="news-note">' + (g.date ? '<time class="news-date">' + esc(g.date) +
@@ -4538,7 +4538,28 @@
   }
   /** Comparable keys of a pattern's alternatives: "jdn. (Akk.) / mit + Dat." → ["acc", "mit dat"]; RU/EN/DE case labels unified. */
   var GOV_CASES = { akk: 'acc', acc: 'acc', 'вин': 'acc', dat: 'dat', 'дат': 'dat', gen: 'gen', 'род': 'gen', instr: 'ins', 'тв': 'ins', prep: 'prp', 'предл': 'prp', nom: 'nom', 'им': 'nom' };
-  function govParts(s, it) {
+  /** English patterns: only the preposition or complement type counts ("~ sb of + crime" and "~ of + noun" both → "of").
+   *  "obj" = the pattern allows a plain object ("~ + noun"). A verb that takes an object plus something else gets it too
+   *  (`answer`), because "~ + noun" would then be no wrong option for it. */
+  var GOV_EN_PREPS = 'about against around as at before between among by for from in into of off on onto out over through to towards under upon with'.split(' ');
+  function govPartsEn(core, answer) {
+    var keys = [], afterPrep = false;
+    function add(k) { if (keys.indexOf(k) < 0) keys.push(k); }
+    core.toLowerCase().replace(/\([^()]{3,}\)/g, ' ').replace(/\bsb\/sth\b|\bsth\/sb\b/g, 'sb').split(/\s*[/;·]\s*/).forEach(function (x) {
+      var prep = false;
+      if (/^\s*~?\s*\+?\s*(sb|sth|a)\b/.test(x) && answer) add('obj');
+      if (/\bto\)?[\s+-]*(inf|be)\b/.test(x)) { add('inf'); x = x.replace(/\(?\bto\)?[\s+-]*(inf|be)\b.*/, ' '); }
+      else if (/\+ inf\b/.test(x)) { add('bare inf'); x = ' '; }
+      if (/\b(that|whether|why|how)\b/.test(x)) add('that');
+      x.split(/[^a-z-]+/).forEach(function (w) { if (GOV_EN_PREPS.indexOf(w) >= 0) { add(w); prep = true; } });
+      if (/-ing\b/.test(x)) { if (!prep && !afterPrep) add('ing'); }
+      else if (/^\s*~?\s*\+\s*[a-z]/.test(x) && !prep) add('obj');
+      afterPrep = prep;
+    });
+    return keys;
+  }
+  function govParts(s, it, answer) {
+    if (GT.learn === 'en') return govPartsEn(govCore(s, it), answer);
     return govCore(s, it).toLowerCase().split(/\s*[/;·]\s*/).map(function (x) {
       return x.replace(/[A-Za-zА-Яа-яЁё]+/g, function (w) { return GOV_CASES[w] || w; })
         .replace(/(^|\s)(jdn|jdm|etw|sb|sth|~)\.?(?=\s|$|\()/g, ' ').replace(/[+().]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -4548,7 +4569,7 @@
     if (!it || !it.gov) return null;
     var ans = govCore(lxText(it, 'gov'), it);
     if (!ans) return null;
-    var ansParts = govParts(it.gov, it), pool = [];
+    var ansParts = govParts(it.gov, it, true), pool = [];
     GT.items.forEach(function (w) {
       if (!w.gov || w.id === it.id) return;
       var g = govCore(lxText(w, 'gov'), w);
@@ -4867,6 +4888,14 @@
         desc: 'Reports, opinions, interviews and stories to read or listen to, with comprehension questions.'
       });
     }
+    if (GT.reading && GT.reading.modelTexts && GT.reading.modelTexts().length) {
+      games.push({
+        href: '#/read/models',
+        tag: 'Writing',
+        title: 'Model texts',
+        desc: 'Emails, complaints, applications, essays, summaries and charts: a task, useful phrases and a model answer.'
+      });
+    }
     games.push({
       href: '#/audio',
       tag: 'Audio',
@@ -5019,6 +5048,7 @@
     S2.input = q.right + ' right · ' + q.wrongs.length + ' wrong';
     settleQuestion(q);
   }
+  GT.govQuestion = makeGovQuestion; GT.govParts = govParts;   // for tests
   GT.studioState = function () { return studio; };   // for QA / console
   function studioHint() {
     var S2 = studio, q = S2 && S2.questions[S2.i];

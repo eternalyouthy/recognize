@@ -645,6 +645,28 @@ async function testAppAndSW() {
     }
   }
 
+  // English verb patterns: a wrong option never shares a preposition or complement type with the right one
+  await GT.setLanguages('learn', 'en');
+  const govOf = h => GT.items.find(i => i.gov && i.t === h);
+  const keysOf = (h, ans) => GT.govParts(govOf(h).gov, govOf(h), ans).slice().sort().join(',');
+  assert.equal(keysOf('accuse', true), 'obj,of');
+  assert.equal(keysOf('insist', true), 'on,that,upon');
+  assert.equal(keysOf('let', true), 'bare inf,obj,to');
+  assert.equal(keysOf('avoid', true), 'ing,obj');
+  let govAsked = 0;
+  GT.items.filter(i => i.gov).forEach(it => {
+    const q = GT.govQuestion(it);
+    if (!q) return;
+    govAsked++;
+    assert(GT.govParts(it.gov, it, true).length, 'no complement recognised in the pattern of ' + it.t + ': ' + it.gov);
+    assert.equal(new Set(q.options).size, 4, 'gov options for ' + it.t);
+    const right = GT.govParts(it.gov, it, true);
+    q.options.filter(o => o !== q.answer).forEach(o => {
+      assert(!GT.govParts(o, null).some(k => right.includes(k)), it.t + ': wrong option "' + o + '" also fits "' + q.answer + '"');
+    });
+  });
+  assert(govAsked >= 200, 'English gov questions: ' + govAsked);
+
   // Verify False Friends trainer across all 6 (know, learn) pairs symmetrically (both side=0 and side=1, zero raw +)
   for (const learn of ['de', 'en', 'ru']) {
     for (const know of ['ru', 'en', 'de']) {
@@ -1095,7 +1117,7 @@ async function testAppAndSW() {
     assert(pg.tables && pg.tables.length > 0, 'EN grammar missing table: ' + gid);
     assert((pg.drills || []).length >= 8, 'EN grammar <8 drills: ' + gid);
   });
-  assert(pEn.items.filter(i => i.gov).length >= 60, 'EN gov below 60');
+  assert(pEn.items.filter(i => i.gov).length >= 200, 'EN gov below 200');
   assert(pEn.items.filter(i => i.why).length >= 40, 'EN why below 40');
   assert(pEn.items.filter(i => i.meaningType).length >= 30, 'EN meaningType below 30');
   assert(pEn.items.filter(i => i.variations && i.variations.length).length >= 90, 'EN variations below 90');
@@ -1208,8 +1230,12 @@ async function testAuditFixes() {
   assert.equal(ask(st, gap, 'schwarzer'), 'bad');
   assert.equal(ask(st, gap, 'Schwarzen'), 'ok');
   // Cloze: only the form the sentence needs; typos inside the word are still forgiven
-  st = start('cloze');
-  const cloze = st.questions.find(q => q.kind === 'cloze' && q.inflected && q.parts === 1 && q.dict.length && q.answer.length > 8 && /^\p{L}{5}/u.test(q.answer));   // the typo below drops character 4: it must be a letter, not the comma of “Ach, …”
+  // A round is at most 25 random questions, so one round may hold no suitable question: draw again
+  let cloze = null;
+  for (let round = 0; round < 40 && !cloze; round++) {
+    st = start('cloze');
+    cloze = st.questions.find(q => q.kind === 'cloze' && q.inflected && q.parts === 1 && q.dict.length && q.answer.length > 8 && /^\p{L}{5}/u.test(q.answer));   // the typo below drops character 4: it must be a letter, not the comma of “Ach, …”
+  }
   assert(cloze, 'no inflected cloze found');
   assert.equal(ask(st, cloze, cloze.entry.t), 'form');
   assert.equal(st.isCorrect, false);

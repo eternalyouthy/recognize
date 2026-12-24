@@ -259,7 +259,7 @@ self.GT_PACKS = {
       'data/en/literature_3.js', 'data/en/verbs_families_6.js', 'data/en/grammar_c1_plus_3.js', 'data/en/passages_en_5.js',
       'data/en/words_c1_more_3.js', 'data/en/words_c1_more_4.js', 'data/en/pro_c1_4.js',
       'data/en/texts_en.js',
-      'data/en/practice_en.js',
+      'data/en/practice_en.js', 'data/en/gov_verbs.js',
       'data/en/grammar_practice_2.js'
     ]
   },
