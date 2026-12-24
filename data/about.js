@@ -133,6 +133,7 @@ GT.START_NOTES = {
     newsTitle: 'Последние обновления',
     news: [
       { date: '24.12.2026', items: [
+        { h: 'Мои ошибки', p: 'Вопросы из Practice и упражнений по грамматике, где был неверный ответ, теперь собираются в списке My mistakes, и их можно пройти отдельно. Запись исчезает после двух правильных ответов в разные дни. Список переносится вместе с прогрессом.' },
         { h: 'Игра на сочетания слов', p: 'В Practice появилась игра Collocations: видишь перевод и фразу с пропуском (eine Diagnose ___) и возвращаешь слово. Больше 1000 карточек, немецкий и английский. На C1 слово нужно вписать самому, на остальных уровнях выбрать из четырёх.' },
         { h: 'Длинные тексты с вопросами', p: 'По 30 текстов для немецкого и английского, уровни B2–C1: репортажи, колонки, интервью, рабочие ситуации и рассказы. Читай или слушай без текста, потом отвечай на вопросы: сайт покажет место, где был ответ. Искать в Practice, плитка Long texts, или на страницах тем.' },
         { h: 'Сочетания слов', p: 'Больше чем у 1000 важных слов B2–C1 (507 немецких и 515 английских) появился второй пример и список типичных сочетаний с переводом. Ищи их на карточке под примерами.' },
@@ -208,6 +209,7 @@ GT.START_NOTES = {
     newsTitle: 'Latest updates',
     news: [
       { date: '24 Dec 2026', items: [
+        { h: 'My mistakes', p: 'Questions you get wrong in Practice and in grammar drills are now collected in My mistakes, and you can practise just those. An entry goes away after two correct answers on different days. The list moves with your progress.' },
         { h: 'Collocations game', p: 'New in Practice: you see the translation and a phrase with a gap (___ an exception) and put the missing word back. It covers more than 1,000 cards, German and English. At C1 you type the word; at the other levels you choose from four.' },
         { h: 'Long texts with questions', p: '30 texts each for German and English at B2–C1: reports, opinion pieces, interviews, situations at work and stories. Read them or listen with the text hidden, then answer the questions, and the site shows you where the answer was. You’ll find them in Practice under Long texts, and on the topic pages.' },
         { h: 'Collocations', p: 'More than 1,000 key words at B2–C1 (507 German, 515 English) now have a second example and a list of typical collocations with translations. You’ll find them on the card, below the examples.' },
@@ -283,6 +285,7 @@ GT.START_NOTES = {
     newsTitle: 'Letzte Updates',
     news: [
       { date: '24.12.2026', items: [
+        { h: 'Meine Fehler', p: 'Fragen aus Practice und den Grammatikübungen, die du falsch beantwortest, landen jetzt in der Liste My mistakes, und du kannst nur diese üben. Nach zwei richtigen Antworten an verschiedenen Tagen verschwindet ein Eintrag. Die Liste zieht mit deinem Fortschritt um.' },
         { h: 'Spiel mit Wortverbindungen', p: 'Neu in Practice: Bei „Collocations“ siehst du die Übersetzung und einen Ausdruck mit Lücke (eine Diagnose ___) und ergänzt das fehlende Wort. Über 1000 Karten für Deutsch und Englisch. Auf C1 tippst du das Wort, sonst wählst du aus vier.' },
         { h: 'Lange Texte mit Fragen', p: 'Je 30 Texte für Deutsch und Englisch auf B2–C1: Berichte, Kommentare, Interviews, Situationen aus dem Beruf und Geschichten. Lies sie oder hör sie mit ausgeblendetem Text, beantworte dann die Fragen, und die Seite zeigt dir die Stelle mit der Antwort. Zu finden in Practice unter Long texts und auf den Themenseiten.' },
         { h: 'Feste Verbindungen', p: 'Über 1000 wichtige Wörter auf B2–C1 (507 deutsche und 515 englische) haben jetzt ein zweites Beispiel und eine Liste typischer Wortverbindungen mit Übersetzung. Sie stehen auf der Karte unter den Beispielen.' },

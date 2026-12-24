@@ -51,6 +51,7 @@
       log: {},            // 'YYYY-MM-DD' -> { reviews, learned }
       notes: {},          // item id -> { text, ts }
       bookmarks: {},      // item id -> { on, ts }
+      mistakes: {},       // question key -> { ts, at, n, ok } wrong answers to practise again (see mistakes below)
       lastPractice: null,
       lastExport: null
     };
@@ -114,6 +115,47 @@
     });
     return out;
   }
+  /* ---- My mistakes ----
+   * Questions answered wrong in Practice, grammar drills and games; separate from the FSRS cards.
+   * Key: '<kind>|<id>[|<detail>]' (js/app.js knows how to ask it again). Entry: ts = last wrong answer, n = wrong answers,
+   * ok = local day of the first correct answer since then, at = last change. A correct answer on another day removes the
+   * entry: it stays as { at, off: true } for a while, so that another device does not bring it back.
+   * Both lists are limited; the newest entries stay, chosen the same way on every device. */
+  var MISTAKES_MAX = 200, MISTAKES_GONE_MAX = 100;
+  function limitMistakes(map) {
+    var out = {};
+    [[false, MISTAKES_MAX], [true, MISTAKES_GONE_MAX]].forEach(function (g) {
+      var t = function (k) { return g[0] ? map[k].at : map[k].ts; };
+      Object.keys(map).filter(function (k) { return !!map[k].off === g[0]; })
+        .sort(function (a, b) { return t(b) - t(a) || (a < b ? -1 : 1); }).slice(0, g[1])
+        .forEach(function (k) { out[k] = map[k]; });
+    });
+    return out;
+  }
+  function safeMistakesMap(src) {
+    var out = {};
+    if (!isPlainObj(src)) return out;
+    Object.keys(src).forEach(function (k) {
+      var m = src[k];
+      if (!/^[a-z]+\|[^|]/.test(k) || k.length > 200 || !isPlainObj(m)) return;
+      var ts = safeTs(m.ts, 0), at = Math.max(safeTs(m.at, 0), ts);
+      if (!at) return;
+      out[k] = m.off === true ? { at: at, off: true } :
+        { ts: ts || at, at: at, n: Math.max(1, Math.min(999, safeTs(m.n, 1))), ok: /^\d{4}-\d\d-\d\d$/.test(m.ok) ? m.ok : '' };
+    });
+    return limitMistakes(out);
+  }
+  function mergeMistakes(a, b, resetAt) {
+    var out = {};
+    [a, b].forEach(function (src) {
+      Object.keys(src).forEach(function (k) {
+        var m = src[k], o = out[k];
+        if (resetAt && m.at < resetAt) return;
+        if (!o || m.at > o.at || (m.at === o.at && stableStr(m) > stableStr(o))) out[k] = m;
+      });
+    });
+    return limitMistakes(out);
+  }
   function safeTs(v, fallback) { return Number.isSafeInteger(v) && v >= 0 ? v : fallback; }
   function knownLangs() {
     var set = Object.assign({}, KEYS, datas);
@@ -126,7 +168,7 @@
     return Object.keys(set).sort();
   }
 
-  var PROGRESS_FIELDS = ['version', 'language', 'created', 'cards', 'later', 'deleted', 'resetAt', 'log', 'notes', 'bookmarks', 'lastPractice', 'lastExport', 'settings'];
+  var PROGRESS_FIELDS = ['version', 'language', 'created', 'cards', 'later', 'deleted', 'resetAt', 'log', 'notes', 'bookmarks', 'mistakes', 'lastPractice', 'lastExport', 'settings'];
   function extraFields(src, fields) {
     var out = {};
     Object.keys(src || {}).forEach(function (k) { if (safeKey(k) && fields.indexOf(k) < 0) out[k] = src[k]; });
@@ -284,6 +326,7 @@
         log: safeLogMap(d.log),
         notes: notes,
         bookmarks: bookmarks,
+        mistakes: safeMistakesMap(d.mistakes),
         lastPractice: safeTs(d.lastPractice, null),
         lastExport: safeTs(d.lastExport, null)
       })
@@ -545,6 +588,7 @@
       log: log,
       notes: notes,
       bookmarks: bookmarks,
+      mistakes: mergeMistakes(a.mistakes, b.mistakes, resetAt),
       lastPractice: lp && lp >= resetAt ? lp : null,
       lastExport: Math.max(a.lastExport || 0, b.lastExport || 0) || null
     });
@@ -561,8 +605,8 @@
     Object.keys(progress || {}).sort().forEach(function (lang) {
       var d = normalize(progress[lang], lang).data;
       if (!Object.keys(d.cards).length && !Object.keys(d.later).length && !Object.keys(d.log).length &&
-          !Object.keys(d.deleted).length && !Object.keys(d.notes || {}).length && !Object.keys(d.bookmarks || {}).length && !d.resetAt) return;
-      out[lang] = { cards: d.cards, later: d.later, deleted: d.deleted, resetAt: d.resetAt, log: d.log, notes: d.notes, bookmarks: d.bookmarks };
+          !Object.keys(d.deleted).length && !Object.keys(d.notes || {}).length && !Object.keys(d.bookmarks || {}).length && !Object.keys(d.mistakes).length && !d.resetAt) return;
+      out[lang] = { cards: d.cards, later: d.later, deleted: d.deleted, resetAt: d.resetAt, log: d.log, notes: d.notes, bookmarks: d.bookmarks, mistakes: d.mistakes };
     });
     return stableStr(out);
   }
@@ -772,13 +816,41 @@
       return Object.keys(b).filter(function (id) { return b[id] && b[id].on; });
     },
 
+    /** Open mistakes of the learned language: { key: { ts, at, n, ok } }. */
+    mistakes: function () {
+      var m = D().mistakes || {}, out = {};
+      Object.keys(m).forEach(function (k) { if (!m[k].off) out[k] = m[k]; });
+      return out;
+    },
+    /** Record an answer. Wrong: the question joins the list (or starts again). Right: only matters for a listed question;
+     *  the second right answer must come on another day than the first. -> 'added' | 'once' | 'done' | '' */
+    noteAnswer: function (key, right, when) {
+      if (!safeKey(key)) return '';
+      var d = D(), t = when || now(), list = d.mistakes || (d.mistakes = {}), m = list[key], open = m && !m.off, day = dayKey(t), res;
+      var at = Math.max(t, m ? m.at + 1 : 0);
+      if (!right) { list[key] = { ts: t, at: at, n: Math.min(999, (open ? m.n : 0) + 1), ok: '' }; res = 'added'; }
+      else if (!open || m.ok === day) return '';
+      else if (!m.ok) { list[key] = { ts: m.ts, at: at, n: m.n, ok: day }; res = 'once'; }
+      else { list[key] = { at: at, off: true }; res = 'done'; }
+      d.mistakes = limitMistakes(list);
+      store.save();
+      return res;
+    },
+    /** Remove one entry, or all open ones without a key. */
+    dropMistake: function (key) {
+      var d = D(), list = d.mistakes || {};
+      (key ? [key] : Object.keys(list)).forEach(function (k) { if (list[k] && !list[k].off) list[k] = { at: Math.max(now(), list[k].at + 1), off: true }; });
+      d.mistakes = limitMistakes(list);
+      store.save();
+    },
+
     buildPayload: function (markExport) {
       var now = Date.now(), progress = {};
       knownLangs().forEach(function (lang) {
         var d = loadLang(lang);
         if (markExport && lang === active) d.lastExport = now;
         if (Object.keys(d.cards).length || Object.keys(d.later).length || Object.keys(d.log).length ||
-            Object.keys(d.deleted || {}).length || Object.keys(d.notes || {}).length || Object.keys(d.bookmarks || {}).length || d.resetAt || lang === active) {
+            Object.keys(d.deleted || {}).length || Object.keys(d.notes || {}).length || Object.keys(d.bookmarks || {}).length || Object.keys(d.mistakes || {}).length || d.resetAt || lang === active) {
           progress[lang] = d;
         }
       });
@@ -800,9 +872,11 @@
         var hasBookmarks = !!(d.bookmarks && Object.keys(d.bookmarks).length);
         if (!hasNotes) delete d.notes;
         if (!hasBookmarks) delete d.bookmarks;
+        var hasMistakes = !!(d.mistakes && Object.keys(d.mistakes).length);
+        if (!hasMistakes) delete d.mistakes;
         // Keep deletions, notes, bookmarks and future metadata, even without cards. A reset alone is not progress.
         if (Object.keys(d.cards).length || Object.keys(d.later).length || Object.keys(d.log).length ||
-            Object.keys(d.deleted).length || hasNotes || hasBookmarks || d.lastPractice || d.lastExport ||
+            Object.keys(d.deleted).length || hasNotes || hasBookmarks || hasMistakes || d.lastPractice || d.lastExport ||
             Object.keys(extraFields(d, PROGRESS_FIELDS)).length) progress[lang] = d;
       });
       return progress;

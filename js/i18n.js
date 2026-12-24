@@ -71,6 +71,7 @@
         stress: 'Русское ударение: нажмите на ударную гласную в слове (без подсказок!).',
         falsefriends: 'Ложные друзья переводчика: отличите реальное значение слова от привычной ловушки.',
         colloc: 'Устойчивые сочетания: видите перевод и фразу с пропуском, возвращаете недостающее слово. На уровне C1 слово вводится, до C1 — выбирается из четырёх.',
+        mistakes: 'Вопросы, на которые вы ответили неверно. Запись исчезает после двух правильных ответов без подсказок в разные дни. На расписание Review это не влияет.',
         h: {
           collocPick: 'Какое слово здесь принято употреблять?', collocType: 'Впишите недостающее слово. Первая буква: {A}, всего букв: {N}.',
           asIs: 'Вставьте слово в словарной форме — менять ничего не нужно.',
@@ -166,6 +167,7 @@
         stress: 'Russian stress: click the stressed vowel in each word.',
         falsefriends: 'False friends: pick the real meaning and avoid the look-alike trap.',
         colloc: 'Collocations: you see the translation and the phrase with a gap, and put the missing word back. C1 cards ask you to type it, the others offer four options.',
+        mistakes: 'Questions you answered wrong. An entry goes away after two correct answers without hints on two different days. Your Review schedule is not affected.',
         h: {
           collocPick: 'Which word belongs here?', collocType: 'Type the missing word. First letter: {A}, letters: {N}.',
           asIs: 'Use the word in its dictionary form — no change needed.',
@@ -261,6 +263,7 @@
         stress: 'Russische Betonung: Klicke auf den betonten Vokal im Wort.',
         falsefriends: 'Falsche Freunde: Wähle die echte Bedeutung und vermeide die Verwechslungsfalle.',
         colloc: 'Kollokationen: Du siehst die Übersetzung und den Ausdruck mit einer Lücke und ergänzt das fehlende Wort. Bei C1-Karten tippst du es ein, sonst wählst du aus vier Optionen.',
+        mistakes: 'Fragen, die du falsch beantwortet hast. Ein Eintrag verschwindet nach zwei richtigen Antworten ohne Hinweise an zwei verschiedenen Tagen. Dein Review-Plan bleibt unverändert.',
         h: {
           collocPick: 'Welches Wort gehört hierher?', collocType: 'Tippe das fehlende Wort ein. Erster Buchstabe: {A}, Buchstaben: {N}.',
           asIs: 'Setze das Wort in der Grundform ein — nichts ändern.',

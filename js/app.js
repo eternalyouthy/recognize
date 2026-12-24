@@ -2911,6 +2911,7 @@
       case 'd-opt': {
         var d = GT.byId[id], st = drillStateFor(el.dataset.ctx, id);
         st.chosen = Number(el.dataset.i); st.verdict = st.chosen === d.answer; st.revealed = true;
+        if (el.dataset.ctx === 'page') S.noteAnswer('drill|' + id, st.verdict);
         if (el.dataset.ctx === 'review') { rev.verdict = st.verdict; rev.revealed = true; }
         redrawDrill(el.dataset.ctx, id);
         break;
@@ -2923,7 +2924,7 @@
       }
       case 'd-show': {
         var dd = GT.byId[id], st3 = drillStateFor('page', id);
-        if (dd.kind === 'reorder' && st3.built && st3.built.length) st3.verdict = reorderOk(dd, st3.built);
+        if (dd.kind === 'reorder' && st3.built && st3.built.length) { st3.verdict = reorderOk(dd, st3.built); S.noteAnswer('drill|' + id, st3.verdict); }
         st3.revealed = true;
         redrawDrill('page', id);
         break;
@@ -2942,7 +2943,10 @@
         drawPractice();
         break;
       }
-      case 'st-again': studio = null; viewPractice(ui.lastStudioParams || {}); break;
+      case 'st-again': studio = null; openPractice(ui.lastStudioParams || {}); break;
+      case 'mk-start': startMistakes(); break;
+      case 'mk-drop': S.dropMistake(el.dataset.key); viewMistakes(); break;
+      case 'mk-clear': if (confirm('Remove all mistakes from this list? Your Review cards are not affected.')) { S.dropMistake(); viewMistakes(); } break;
       case 'st-build': case 'st-unbuild': {
         var bq = studio && studio.questions[studio.i], bi = Number(el.dataset.i);
         if (!bq || studio.checked || bq.kind !== 'builder') break;
@@ -3079,6 +3083,7 @@
     if (e.target.closest('.tab-menu-item')) closeNavMenus();
     var navPractice = e.target.closest('a[href="#/practice"]');
     if (navPractice && location.hash === '#/practice' && studio) { e.preventDefault(); viewPractice({}); return; }
+    if (e.target.closest('a[href="#/practice/mistakes"]') && location.hash === '#/practice/mistakes') { e.preventDefault(); viewMistakes(); return; }
     var sp = e.target.closest('[data-speak]');
     if (sp) { e.preventDefault(); e.stopPropagation(); speak(sp.dataset.speak, sp, sp.dataset.speakLang); return; }
     var el = e.target.closest('[data-act]');
@@ -4051,7 +4056,7 @@
   }
 
   /* ---------------- PRACTICE / LEARNING STUDIO ----------------
-   * A sandbox. Nothing is saved and nothing touches FSRS Review. Setup: level → words → game.
+   * A sandbox: nothing touches FSRS Review; only wrong answers are kept, in My mistakes (store.js). Setup: level → words → game.
    * Wrong answers come back once at the end of the same session (kept in memory only).
    * Typed answers: umlauts may be written ae/oe/ue/ss, ё = е, stress marks are ignored, one typo (two in long
    * words) counts as "almost". Every typed task says what is expected; the Hint button opens further hints. */
@@ -4338,7 +4343,7 @@
   function makeBuilderQuestion(it, ex) {
     var toks = tokenize(ex.t);
     if (toks.length < 4 || toks.length > 12) return null;
-    return { id: 'b:' + it.id, entry: it, kind: 'builder', hints: 0, task: SH('builder'), tokens: toks, answerTokens: toks, order: shuffledOrder(toks.length), built: [], answer: toks.join(' '), translation: trOf(ex), ex: ex };
+    return { id: 'b:' + it.id, exNo: (it.examples || []).indexOf(ex), entry: it, kind: 'builder', hints: 0, task: SH('builder'), tokens: toks, answerTokens: toks, order: shuffledOrder(toks.length), built: [], answer: toks.join(' '), translation: trOf(ex), ex: ex };
   }
   function makeDuelQuestion(it) {
     if (!it.rootId || it.type === 'chunk') return null;
@@ -4489,8 +4494,14 @@
     var out = [];
     Object.keys(GT.grammar).forEach(function (gid) {
       if (grammarId && gid !== grammarId) return;
+      out = out.concat(grammarQuestions(gid, GT.grammar[gid].drills || []));
+    });
+    return out;
+  }
+  function grammarQuestions(gid, drills) {
+    var out = [];
       var pg = GT.grammar[gid], badge = 'Grammar · ' + lxText(pg, 'title'), link = '#/grammar/' + gid, linkLabel = 'Open ' + lxText(pg, 'title');
-      (pg.drills || []).forEach(function (d) {
+      drills.forEach(function (d) {
         if (d.kind === 'choice') {
           var dOpts = drillOptions(d);
           out.push({
@@ -4516,7 +4527,6 @@
           });
         }
       });
-    });
     return out;
   }
   /* Government pattern without example words: "для + Род. (для всех)" → "для + Род.". Short case labels in
@@ -4676,7 +4686,10 @@
     var both = list.filter(function (ff) { return ff.pair.indexOf(GT.learn) >= 0 && ff.pair.indexOf(GT.know) >= 0; });
     var one = list.filter(function (ff) { return ff.pair.indexOf(GT.learn) >= 0; });
     var chosen = both.length >= 4 ? both : (one.length >= 4 ? one : list);
-    return chosen.map(function (ff) {
+    return falseFriendQuestions(chosen);
+  }
+  function falseFriendQuestions(list) {
+    return list.map(function (ff) {
       var side = ff.pair[1] === GT.learn ? 1 : 0;
       var word = ffStress(side === 0 ? ff.w1 : ff.w2);
       var otherWord = ffStress(side === 0 ? ff.w2 : ff.w1);
@@ -4858,8 +4871,10 @@
     var defStudied = params.studied === true || params.studied === '1' || params.studied === 'true';
     var lc = levelCounts();
     var h = '<header class="page-head"><span class="eyebrow">04 · Learning Studio · ' + esc(langMeta().name) + '</span><h1>Practice</h1>' +
-      '<p class="lead">Short games with words, word families, grammar and expressions. A sandbox: nothing is saved here and nothing changes your Review schedule.</p></header>';
+      '<p class="lead">Short games with words, word families, grammar and expressions. Nothing here changes your Review schedule; wrong answers go to My mistakes.</p></header>';
     h += truthHTML();
+    var mkN = openMistakes().length;
+    if (mkN) h += '<div class="actions" style="margin:0 0 24px"><a class="btn" href="#/practice/mistakes">My mistakes · ' + mkN + ' →</a></div>';
     h += '<form class="box" data-act="studio-start">' +
       '<span class="label ice">Session settings</span>' +
       '<div class="studio-grid">' +
@@ -4934,6 +4949,12 @@
       });
     }
     games.push({
+      href: '#/practice/mistakes',
+      tag: 'Repeat',
+      title: 'My mistakes',
+      desc: 'Questions you got wrong, saved for another try. An entry goes after correct answers on two different days.'
+    });
+    games.push({
       href: '#/audio',
       tag: 'Audio',
       title: 'Hands-free Shadowing',
@@ -4998,6 +5019,7 @@
     if (S2.isCorrect) S2.correct++;
     else { var c = retryCopy(q); if (c) S2.questions.push(c); }
     noteSeen(q);
+    noteMistakes(q, S2.isCorrect);
     stopStudioTimer();
     drawPractice();
   }
@@ -5033,7 +5055,7 @@
     if (!q.sel || q.sel.side === side) { q.sel = { side: side, i: i }; drawPractice(); return; }
     var l = side === 'l' ? i : q.sel.i, r = side === 'r' ? i : q.sel.i;
     if (l === r) q.done.push(l);
-    else { q.errors++; q.wrong = { l: l, r: r }; }
+    else { q.errors++; q.wrong = { l: l, r: r }; if ((q.missed = q.missed || []).indexOf(q.pairs[l].id) < 0) q.missed.push(q.pairs[l].id); }
     q.sel = null;
     if (q.done.length === q.pairs.length) {
       S2.verdict = q.errors ? 'bad' : 'ok';
@@ -5148,7 +5170,7 @@
   }
   function drawPractice() {
     var S2 = studio;
-    if (!S2) return viewPractice(ui.lastStudioParams || {});
+    if (!S2) return openPractice(ui.lastStudioParams || {});
     if (S2.i >= S2.questions.length) return drawPracticeDone();
     var q = S2.questions[S2.i];
     var pct = Math.round(S2.i / S2.questions.length * 100);
@@ -5375,7 +5397,8 @@
     var fixed = retries.filter(function (q) { return q.result === 'ok' || q.result === 'almost'; }).length;
     var lead = firsts.length ? okFirst + ' of ' + firsts.length + ' right on the first try' + (retries.length ? ' · ' + fixed + ' of ' + retries.length + ' fixed on the second try' : '') + '.' : 'Session ended.';
     var h = '<div class="st-done"><header class="page-head"><span class="eyebrow">Practice · Done</span><h1>Session complete</h1><p class="lead">' + esc(lead) + '</p></header>';
-    h += '<div class="actions-row actions-split"><button class="btn primary" type="button" data-act="st-again">New session</button><a class="btn" href="#/review">Review due</a></div>';
+    h += '<div class="actions-row actions-split"><button class="btn primary" type="button" data-act="st-again">' + (S2.opts.kind === 'mistakes' ? 'Back to the list' : 'New session') + '</button>' +
+      (S2.opts.kind !== 'mistakes' && openMistakes().length ? '<a class="btn" href="#/practice/mistakes">My mistakes · ' + openMistakes().length + '</a>' : '<a class="btn" href="#/review">Review due</a>') + '</div>';
     var summaries = S2.questions.filter(function (q) { return q.result && (q.kind === 'family' || q.kind === 'blitz' || q.kind === 'match'); });
     if (summaries.length) {
       h += '<div class="box" style="margin-top:28px"><span class="label ice">Rounds</span><div class="st-pairs" style="margin-top:12px">' + summaries.map(function (q) {
@@ -5390,6 +5413,126 @@
     h += '</div>';
     page(h, 'mid');
   }
+
+  /* ---------------- My mistakes (#/practice/mistakes) ----------------
+   * The list lives in store.js (S.mistakes / S.noteAnswer). A key names the question, so it can be asked again:
+   *   <studio kind>|<card id> · colloc|<card id>|<missing word> · builder|<card id>|<example no.> · drill|<drill id> ·
+   *   ff|<false friend id> · affix|<question id>
+   * Odd one out, Match pairs and Blitz save the words that went wrong as "recognition". Family builder saves nothing. */
+  function mistakeKey(q) {
+    if (q.mkey) return q.mkey;
+    var it = q.entry;
+    if (it && it.type === 'drill') return 'drill|' + it.id;
+    if (q.kind === 'falsefriends') return 'ff|' + q.ffRef.id;
+    if (q.kind === 'affix') return 'affix|' + q.id;
+    if (!it) return '';
+    if (q.kind === 'colloc') return 'colloc|' + it.id + '|' + q.answer;
+    if (q.kind === 'builder') return 'builder|' + it.id + '|' + q.exNo;
+    return q.kind + '|' + it.id;
+  }
+  /** Second tries don't count, and a correct answer counts only without hints. */
+  function noteMistakes(q, right) {
+    if (q.retry) return;
+    var words = q.kind === 'match' ? q.missed : q.kind === 'blitz' ? q.wrongs.map(function (c) { return c.id; }) :
+      q.kind === 'odd' ? (right ? [] : [q.oddMeta.oddId]) : q.kind === 'family' ? [] : null;
+    if (words) { (words || []).forEach(function (id) { S.noteAnswer('recognition|' + id, false); }); return; }
+    if (q.kind === 'match') return;
+    var key = mistakeKey(q);
+    if (key && !(right && q.hints)) q.noted = S.noteAnswer(key, right);
+  }
+  function mistakeRef(key) {
+    var p = key.split('|'), r = { kind: p[0], id: p[1], more: p.slice(2).join('|') };
+    if (r.kind === 'ff') { r.ff = (GT.FALSE_FRIENDS || []).filter(function (x) { return x.id === r.id && x.pair.indexOf(GT.learn) >= 0; })[0]; return r.ff ? r : null; }
+    if (r.kind === 'affix') return r;
+    r.it = Object.prototype.hasOwnProperty.call(GT.byId, r.id) ? GT.byId[r.id] : null;
+    if (!r.it) return null;
+    if (r.kind === 'drill') return r.it.type === 'drill' && GT.grammar[r.it.topic] ? r : null;
+    if (r.it.type === 'drill' || !Object.prototype.hasOwnProperty.call(STUDIO_MODES, r.kind)) return null;
+    if (r.kind === 'colloc') { r.gap = (r.it.collocGaps || []).filter(function (g) { return g[1] === r.more; })[0]; return r.gap ? r : null; }
+    if (r.kind === 'builder') { r.ex = (r.it.examples || [])[Number(r.more)]; return r.ex ? r : null; }
+    return r;
+  }
+  /** The question behind a key, or null when the card is gone or the browser can't ask it. */
+  function mistakeQuestion(key) {
+    var r = mistakeRef(key), q = null;
+    if (!r) return null;
+    switch (r.kind) {
+      case 'ff': q = falseFriendQuestions([r.ff])[0]; break;
+      case 'affix': q = buildAffixQuestions().filter(function (x) { return x.id === r.id; })[0]; break;
+      case 'drill': q = grammarQuestions(r.it.topic, [r.it])[0]; break;
+      case 'colloc': q = makeCollocQuestion(r.it, r.it.collocGaps.indexOf(r.gap)); break;
+      case 'builder': q = makeBuilderQuestion(r.it, r.ex); break;
+      case 'gov': q = makeGovQuestion(r.it); break;
+      case 'duel': q = makeDuelQuestion(r.it); break;
+      case 'gender': q = makeGenderQuestion(r.it); break;
+      case 'stress': q = makeStressQuestion(r.it); break;
+      case 'derivative': q = derivBaseOf(r.it) ? makeStudioEntryQuestion(r.it, 'derivative') : null; break;
+      default: q = makeStudioEntryQuestion(r.it, r.kind === 'dictation' && !tts.ok ? 'cloze' : r.kind);
+    }
+    if (q) q.mkey = key;
+    return q || null;
+  }
+  /** Keys that can be shown: the ones still to do today first, newest first; then those already answered right today. */
+  function openMistakes() {
+    var m = S.mistakes(), today = S.dayKey();
+    return Object.keys(m).filter(mistakeRef).sort(function (a, b) {
+      return (m[a].ok === today ? 1 : 0) - (m[b].ok === today ? 1 : 0) || m[b].ts - m[a].ts || (a < b ? -1 : 1);
+    });
+  }
+  function mistakeQuestions(limit) {
+    var out = [];
+    openMistakes().forEach(function (k) { if (out.length < limit) { var q = mistakeQuestion(k); if (q) out.push(q); } });
+    return shuffle(out);
+  }
+  function startMistakes() {
+    var qs = mistakeQuestions(12);
+    if (!qs.length) { GT.toast('Nothing here can be asked in this browser.'); return; }
+    ui.lastStudioParams = { mistakes: true };
+    studio = { opts: { kind: 'mistakes' }, questions: qs, total: qs.length, i: 0, correct: 0, checked: false, isCorrect: false, verdict: null, input: '', seen: [] };
+    drawPractice();
+    window.scrollTo(0, 0);
+  }
+  function openPractice(params) { if (params.mistakes) viewMistakes(); else viewPractice(params); }
+  function mistakeRowHTML(key, m) {
+    var r = mistakeRef(key), left, right, label, href;
+    var L = function (s) { return '<span lang="' + GT.learn + '">' + esc(s) + '</span>'; }, K = function (s) { return '<span lang="' + GT.know + '">' + esc(s) + '</span>'; };
+    if (r.kind === 'ff') {
+      left = L(ffStress(r.ff.pair[1] === GT.learn ? r.ff.w2 : r.ff.w1)); right = ''; label = 'False friends'; href = '#/false-friends';
+    } else if (r.kind === 'affix') {
+      var bits = r.id.split(':'), w = bits[0] === 'pf' && GT.byId[bits[1]], a = bits[0] === 'sf' ? GT.suffixes[bits[1]] : GT.prefixes[bits[1]];
+      left = L(w ? plainHead(w) : a ? a.label : bits[1]); right = w ? K(meaningOf(w)) : ''; label = STUDIO_MODES.affix; href = '#/roots/' + (w ? 'p-' + w.prefix : (bits[0] === 'sf' ? 's-' : 'p-') + bits[1]);
+    } else if (r.kind === 'drill') {
+      var pg = GT.grammar[r.it.topic];
+      left = r.it.kind === 'reorder' ? L(r.it.answer) : L(String(lxText(r.it, 'q')).replace(/_{3,}/g, '____'));
+      right = L(r.it.kind === 'reorder' ? '' : String(drillAnswerText(r.it))); label = lxText(pg, 'title'); href = '#/grammar/' + encodeURIComponent(r.it.topic);
+    } else {
+      var c = r.gap && r.it.colloc[r.gap[0]], x = c || r.ex;
+      left = L(x ? plain(x.t) : plainHead(r.it)); right = K(x ? trOf(x) : meaningOf(r.it)); label = studioModeName(r.kind); href = '#/item/' + encodeURIComponent(r.id);
+    }
+    return '<li class="mk-row"><a class="mk-main" href="' + href + '"><span class="mk-t">' + left + '</span>' + (right ? '<span class="mk-tr">' + right + '</span>' : '') +
+      '<span class="mono-muted">' + esc(label) + (m.n > 1 ? ' · wrong ' + m.n + ' times' : '') + (m.ok ? ' · right once' + (m.ok === S.dayKey() ? ' today' : '') : '') + '</span></a>' +
+      '<button class="mk-x" type="button" data-act="mk-drop" data-key="' + esc(key) + '" aria-label="Remove from the list" title="Remove from the list">×</button></li>';
+  }
+  function viewMistakes() {
+    stopStudioTimer();
+    studio = null;
+    ui.keyHandler = null;
+    ui.lastStudioParams = { mistakes: true };
+    var keys = openMistakes(), m = S.mistakes(), today = S.dayKey(), todo = keys.filter(function (k) { return m[k].ok !== today; }).length;
+    var h = crumbsHTML('<a href="#/practice">Practice</a> · ' + esc(langMeta().name)) + '<header class="page-head"><h1>My mistakes</h1>' +
+      '<p class="mono-muted" style="margin-top:8px">' + (keys.length ? plural(keys.length, 'question') + (todo < keys.length ? ' · ' + (keys.length - todo) + ' done today' : '') : 'Nothing here') + '</p></header>';
+    if (!keys.length) {
+      h += '<div class="empty-state"><h3>No mistakes saved</h3><p>Questions you get wrong in Practice, in the games or in grammar drills are collected here, so you can try them again.</p>' +
+        '<div class="actions" style="justify-content:center"><a class="btn primary" href="#/practice">Open Practice →</a></div></div>';
+      return page(h, 'mid');
+    }
+    h += '<p class="note" lang="' + GT.know + '">' + esc(GT.hint('studio.mistakes')) + '</p>';
+    h += '<div class="actions-row"><button class="btn primary" type="button" data-act="mk-start">Practise ' + Math.min(12, keys.length) + (keys.length > 12 ? ' of ' + keys.length : '') + ' →</button>' +
+      '<button class="btn ghost" type="button" data-act="mk-clear">Clear the list</button></div>';
+    h += '<ul class="mk-list">' + keys.map(function (k) { return mistakeRowHTML(k, m[k]); }).join('') + '</ul>';
+    page(h, 'mid');
+  }
+  GT.mistakesApi = { key: mistakeKey, question: mistakeQuestion, open: openMistakes };   // for tests
 
   /* ---------------- router ---------------- */
   function parseQuery(qs) {
@@ -5497,7 +5640,7 @@
         if (GT.compare) GT.compare.renderTenses({ page: page, esc: esc, crumbs: crumbsHTML });
         else location.replace('#/grammar');
         break;
-      case 'practice': viewPractice(params); break;
+      case 'practice': if (p[1] === 'mistakes') viewMistakes(); else viewPractice(params); break;
       case 'read':
         if (GT.reading) GT.reading.renderRead(p[1], p[2], { page: page, esc: esc, crumbs: crumbsHTML }, p[3]);
         else location.replace('#/words');
@@ -5591,7 +5734,7 @@
     if (q.entry && q.entry.type !== 'drill' && STUDIO_CLASSIC.indexOf(q.kind) >= 0) {
       if (isChecked) return q;
       var nq = makeStudioEntryQuestion(q.entry, q.kind);
-      nq.retry = q.retry; nq.hints = q.hints; nq.played = q.played;
+      nq.retry = q.retry; nq.hints = q.hints; nq.played = q.played; nq.mkey = q.mkey;
       return nq;
     }
     switch (q.kind) {

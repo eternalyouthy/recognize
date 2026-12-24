@@ -108,8 +108,8 @@ async function main() {
   const snapshot = page => page.evaluate(() => JSON.parse(JSON.stringify(GT.store.data)));
   const storage = page => page.evaluate(() => Object.fromEntries(Object.keys(localStorage).sort().map(k => [k, localStorage.getItem(k)])));
   const key = page => page.evaluate(() => GT.store.generateProgressKey());
-  // Keys omit empty notes/bookmarks (SW v194); the import summary counts them. No fixture here has any, so both counts must be 0.
-  const inKey = d => { const out = { ...d }; for (const k of ['notes', 'bookmarks']) if (out[k] && !Object.keys(out[k]).length) delete out[k]; return out; };
+  // Keys omit empty notes/bookmarks (SW v194) and mistakes (v262); the import summary counts them. No fixture here has any, so both counts must be 0.
+  const inKey = d => { const out = { ...d }; for (const k of ['notes', 'bookmarks', 'mistakes']) if (out[k] && !Object.keys(out[k]).length) delete out[k]; return out; };
   const add = async (page, value) => {
     const { notes, bookmarks, ...rest } = await page.evaluate(value => GT.store.addProgressKey(value), value);
     assert.deepEqual({ notes, bookmarks }, { notes: 0, bookmarks: 0 });

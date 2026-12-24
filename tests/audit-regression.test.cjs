@@ -1278,6 +1278,136 @@ async function testCollocations() {
   }
 }
 
+/** My mistakes: saved per learned language, separate from FSRS, gone after two right answers on different days. */
+async function testMistakes() {
+  const KEY = 'gt.progress.v1', D0 = new Date(2026, 5, 1, 12).getTime();
+  const plain = v => JSON.parse(JSON.stringify(v));   // values from the page's own realm
+  const mulberry = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  // Rules, limit and old data
+  {
+    const storage = makeMockStorage();
+    const old = { version: 2, language: 'de', created: 1000, cards: { 'x#rec': { state: 'known', known: 5000, last: 5000, added: 5000 } }, later: { y: 6000 }, deleted: {}, resetAt: 0,
+      log: { '2026-01-01': { reviews: 3, learned: 1 } }, notes: { x: { text: 'n', ts: 7000 } }, bookmarks: { x: { on: true, ts: 7000 } }, lastPractice: 8000, lastExport: null, future: { a: 1 } };
+    storage.setItem(KEY, JSON.stringify(old));
+    const { GT } = createHarness({ localStorage: storage }), S = GT.store;
+    assert.deepEqual(plain(S.data), Object.assign({ mistakes: {} }, old), 'progress saved before My mistakes loads unchanged');
+    assert.equal(S.noteAnswer('cloze|x', true, D0), '', 'a right answer adds nothing');
+    assert.equal(S.noteAnswer('cloze|x', false, D0), 'added');
+    assert.equal(S.noteAnswer('cloze|x', true, D0 + 1000), 'once');
+    assert.equal(S.noteAnswer('cloze|x', true, D0 + 2000), '', 'twice on one day counts once');
+    assert.equal(S.noteAnswer('cloze|x', false, D0 + DAY), 'added', 'wrong again: starts over');
+    assert.deepEqual(plain(S.mistakes()['cloze|x']), { ts: D0 + DAY, at: D0 + DAY, n: 2, ok: '' });
+    assert.equal(S.noteAnswer('cloze|x', true, D0 + 2 * DAY), 'once');
+    assert.equal(S.noteAnswer('cloze|x', true, D0 + 5 * DAY), 'done');
+    assert.deepEqual(plain(S.mistakes()), {});
+    assert.deepEqual(plain(S.data.cards), old.cards, 'FSRS cards are not touched');
+    assert.deepEqual(plain(S.data.log), old.log);
+    for (let i = 0; i < 260; i++) S.noteAnswer('gov|w' + i, false, D0 + i);
+    assert.equal(Object.keys(S.mistakes()).length, 200, 'the list is limited');
+    assert(!S.mistakes()['gov|w59'] && S.mistakes()['gov|w60'], 'the oldest mistakes go first');
+    S.dropMistake();
+    assert.equal(Object.keys(S.mistakes()).length, 0);
+    assert.equal(Object.keys(S.data.mistakes).length, 100, 'removal marks are limited too');
+    // Languages stay apart
+    S.use('en');
+    S.noteAnswer('ff|a', false, D0);
+    S.use('de');
+    assert(!S.mistakes()['ff|a'] && S.dataFor('en').mistakes['ff|a']);
+  }
+  // Export / import, Progress Key, merge
+  {
+    const A = createHarness().GT.store, hB = createHarness(), B = hB.GT.store;
+    A.noteAnswer('colloc|r-treffen|Entscheidung', false, D0);
+    A.noteAnswer('drill|g-1', false, D0 + 1);
+    const file = JSON.stringify(A.buildPayload());
+    B.noteAnswer('drill|g-2', false, D0 + 2);
+    B.importJSON(file);
+    assert.deepEqual(Object.keys(B.mistakes()).sort(), ['colloc|r-treffen|Entscheidung', 'drill|g-1', 'drill|g-2']);
+    B.dropMistake('drill|g-1');
+    B.importJSON(file);
+    assert(!B.mistakes()['drill|g-1'], 'an older file does not bring a removed mistake back');
+    const C = createHarness().GT.store;
+    await C.addProgressKey(await B.generateProgressKey());
+    assert.deepEqual(plain(C.data.mistakes), plain(B.data.mistakes), 'the Progress Key carries mistakes');
+    assert.equal(C.progressPrint({ de: C.data }), B.progressPrint({ de: B.data }));
+    A.resetAll();
+    assert.deepEqual(plain(A.mistakes()), {});
+    await A.addProgressKey(await B.generateProgressKey());
+    assert.deepEqual(plain(A.data.mistakes), plain(B.data.mistakes), 'a saved key restores them after a reset');
+    // Damaged entries are dropped, the rest survives
+    const raw = '{"mistakes":{"cloze|a":{"ts":5,"at":9,"n":"x","ok":"soon"},"cloze|b":7,"BAD":{"ts":5},"cloze|c":{"ts":-1},"__proto__":{"ts":5},"cloze|d":{"at":4,"off":true,"x":1}},"cards":{}}';
+    assert.deepEqual(plain(B.mergeLangData(JSON.parse(raw), {}, 'de').mistakes), { 'cloze|a': { ts: 5, at: 9, n: 1, ok: '' }, 'cloze|d': { at: 4, off: true } });
+    // Merging is commutative and repeatable
+    const rnd = mulberry(7), make = () => { const m = {}; for (let i = 0; i < 260; i++) if (rnd() < 0.8) { const ts = Math.floor(rnd() * 50) + 1, at = ts + Math.floor(rnd() * 5); m['gov|' + i] = rnd() < 0.3 ? { at, off: true } : { ts, at, n: 1 + Math.floor(rnd() * 3), ok: rnd() < 0.5 ? '' : '2026-06-01' }; } return { cards: {}, created: 1, mistakes: m }; };
+    for (let i = 0; i < 40; i++) {
+      const x = make(), y = make(), xy = B.mergeLangData(x, y, 'de'), yx = B.mergeLangData(y, x, 'de');
+      assert.deepEqual(plain(xy.mistakes), plain(yx.mistakes));
+      assert.deepEqual(plain(B.mergeLangData(xy, y, 'de').mistakes), plain(xy.mistakes));
+    }
+  }
+  // Every game: a wrong answer is listed, can be asked again and leaves the list
+  const { ctx, GT, elements, triggerHash, clickFns, submitFns } = await openApp(), S = GT.store;
+  const click = dataset => { const el = makeEl('button'); el.dataset = dataset; clickFns.forEach(fn => fn({ target: { closest: s => (s === '[data-act]' ? el : null) }, preventDefault() {} })); };
+  const start = kind => submitFns.forEach(fn => fn({ target: { dataset: { act: 'studio-start' }, elements: { kind: { value: kind }, level: { value: 'all' }, section: { value: 'all' }, topic: { value: '', disabled: true }, limit: { value: '8' }, studied: { checked: false }, grammar: { value: '' } } }, preventDefault() {} }));
+  for (const lang of ['de', 'en', 'ru']) {
+    await GT.setLanguages('know', lang === 'en' ? 'de' : 'en');
+    await GT.setLanguages('learn', lang);
+    triggerHash('#/practice/mistakes');
+    assert(elements.main.innerHTML.includes('No mistakes saved'));
+    const cards = JSON.stringify(S.data.cards), log = JSON.stringify(S.data.log);
+    for (const kind of ['recognition', 'translation', 'cloze', 'derivative', 'duel', 'colloc', 'gender', 'affix', 'grammar', 'gov', 'falsefriends', 'odd', 'builder', 'stress']) {
+      if ((lang === 'en' && kind === 'gender') || (lang === 'ru' && kind === 'colloc') || (lang !== 'ru' && kind === 'stress')) continue;
+      S.dropMistake();
+      triggerHash('#/practice');
+      start(kind);
+      const st = GT.studioState(), q = st.questions[0];
+      if (q.kind === 'stress') click({ act: 'st-stress', v: String(q.answerIdx + 1) }); else if (q.kind === 'builder') click({ act: 'st-bcheck' }); else click({ act: 'st-reveal' });
+      assert.equal(st.isCorrect, false, lang + ' ' + kind);
+      const key = GT.mistakesApi.open()[0];
+      assert(key && GT.mistakesApi.open().length === 1, lang + ' ' + kind + ': the wrong answer is saved');
+      const again = GT.mistakesApi.question(key);
+      assert(again && again.mkey === key, lang + ' ' + key + ' can be asked again');
+      if (kind !== 'odd') assert.equal(GT.mistakesApi.key(Object.assign({}, again, { mkey: '' })), key, 'the same question comes back');
+      triggerHash('#/practice/mistakes');
+      assert(elements.main.innerHTML.includes('data-act="mk-start"') && elements.main.innerHTML.includes('class="mk-row"'), lang + ' ' + kind + ' row');
+      if (lang !== 'ru') assert(!/[а-яё]/i.test(elements.main.innerHTML.replace(/<select[\s\S]*?<\/select>/g, '')), lang + ' ' + kind + ': no Russian for people who do not know it');
+      click({ act: 'mk-start' });
+      assert.equal(GT.studioState().questions.length, 1);
+    }
+    // Match and Blitz: the words that went wrong are kept
+    S.dropMistake();
+    triggerHash('#/practice'); start('match');
+    { const q = GT.studioState().questions[0]; click({ act: 'st-match', side: 'l', i: '0' }); click({ act: 'st-match', side: 'r', i: '1' }); q.pairs.forEach((_, i) => { click({ act: 'st-match', side: 'l', i: String(i) }); click({ act: 'st-match', side: 'r', i: String(i) }); });
+      assert.deepEqual(plain(GT.mistakesApi.open()), ['recognition|' + q.pairs[0].id]); }
+    S.dropMistake();
+    triggerHash('#/practice'); start('blitz');
+    { const c = GT.studioState().questions[0].cards[0]; click({ act: 'st-blitz', v: c.truth ? '0' : '1' }); click({ act: 'st-end' }); assert.deepEqual(plain(GT.mistakesApi.open()), ['recognition|' + c.id]); }
+    // Grammar page drills
+    S.dropMistake();
+    const gid = Object.keys(GT.grammar).find(g => GT.grammar[g].drills.some(d => d.kind === 'choice')), d = GT.grammar[gid].drills.find(x => x.kind === 'choice');
+    triggerHash('#/grammar/' + gid);
+    click({ act: 'd-opt', id: d.id, ctx: 'page', i: String(d.answer ? 0 : 1) });
+    assert.deepEqual(plain(GT.mistakesApi.open()), ['drill|' + d.id]);
+    // Hints and second tries do not count as right; a plain right answer does
+    triggerHash('#/practice/mistakes'); click({ act: 'mk-start' });
+    let st = GT.studioState(); st.questions[0].hints = 1;
+    click({ act: 'st-choice', v: st.questions[0].answer });
+    assert.equal(S.mistakes()['drill|' + d.id].ok, '');
+    triggerHash('#/practice/mistakes'); click({ act: 'mk-start' }); st = GT.studioState();
+    click({ act: 'st-choice', v: st.questions[0].answer });
+    assert.equal(S.mistakes()['drill|' + d.id].ok, S.dayKey());
+    S.data.mistakes['drill|' + d.id].ok = '2020-01-01';
+    triggerHash('#/practice/mistakes'); click({ act: 'mk-start' }); st = GT.studioState();
+    click({ act: 'st-choice', v: st.questions[0].answer });
+    assert.deepEqual(plain(S.mistakes()), {}, 'right on a second day: gone');
+    assert.equal(JSON.stringify(S.data.cards) + JSON.stringify(S.data.log), cards + log, 'Review is not touched');
+    // A mistake whose card no longer exists stays quiet
+    S.noteAnswer('cloze|no-such-card', false); S.noteAnswer('cloze|toString', false);
+    triggerHash('#/practice/mistakes');
+    assert(elements.main.innerHTML.includes('No mistakes saved'));
+  }
+}
+
 async function testAuditFixes() {
   // Storage: another tab's change is taken over, and merged when this tab saves before noticing it
   {
@@ -1412,13 +1542,14 @@ async function testAuditFixes() {
 }
 
 // All parts run by default; name one or more to run them alone (they are independent, so several processes can share the work):
-//   node tests/audit-regression.test.cjs core studio roulette app collocations fixes
+//   node tests/audit-regression.test.cjs core studio roulette app collocations mistakes fixes
 const PARTS = {
   core: async () => { await testProgressKey(); testFSRS(); await testStore(); testPacksAndWhichForm(); },
   studio: testStudio,
   roulette: testRoulette,
   app: testAppAndSW,
   collocations: testCollocations,
+  mistakes: testMistakes,
   fixes: testAuditFixes
 };
 if (require.main === module) (async () => {

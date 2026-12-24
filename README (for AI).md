@@ -179,8 +179,13 @@ Entry ids are permanent. Progress keys are `<id>#rec` / `<id>#prod` (drills: `<i
 Expressions = Idioms · Slang · Chunks · Everyday Phrases · Literary Phrases (sidebar: one collapsible group each, "All …" first, then categories). Sections and category names live once in `GT.EXP_SECTIONS` (js/core.js); every pack says which card goes where in `expressions_cats.js` (`GT.classifyExpressions`). Slang cards (`register: 'slang'`) are registered with their category as topic. Chunk functions are grouped by `GT.CHUNK_GROUPS`. `GT.setupExpressions` runs after a pack loads; unclassified or unknown ids show in Settings → Data.
 
 ## Practice Studio (`#/practice`, js/app.js "PRACTICE / LEARNING STUDIO")
-- **A sandbox:** nothing is saved and nothing touches FSRS Review (no rating buttons). Wrong answers come back once
-  at the end of the same session (memory only).
+- **A sandbox:** nothing touches FSRS Review (no rating buttons). Wrong answers come back once at the end of the same
+  session and are saved in **My mistakes**.
+- **My mistakes** (`#/practice/mistakes`): wrong answers from every Practice game and from the drills on grammar pages. Stored per learned language in
+  `data.mistakes`, apart from the FSRS cards: `'<kind>|<id>[|<detail>]' → { ts, at, n, ok }` (the key names the question, `mistakeKey` / `mistakeQuestion` in app.js).
+  Two right answers without hints on two different days remove an entry; second tries in the same session don't count. A removed entry stays as `{ at, off: true }` so another
+  device can't bring it back. Limits: 200 open entries, 100 removal marks, newest kept. Merge = last change wins; files, Progress Keys and older app versions carry the field along.
+  Odd one out, Match pairs and Blitz save the words that went wrong as `recognition`; Family builder saves nothing. New question kinds need a branch in `mistakeKey`, `mistakeRef` and `mistakeQuestion`.
 - **Setup:** 1 Level (A1–A2 / B1 / B2 / C1–C2 from `item.level` or the topic's `level`; untagged items pass every
   level) · Questions · 2 Words from (section) + Topic · 3 What to train. URL params: `kind`, `scope`
   (`words|professional|expressions|literature|roots|root:<id>|topic:<tab>.<id>`), `level`.
