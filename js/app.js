@@ -3098,6 +3098,9 @@
     if (e.target.closest('.tab-menu-item')) closeNavMenus();
     var navPractice = e.target.closest('a[href="#/practice"]');
     if (navPractice && location.hash === '#/practice' && studio) { e.preventDefault(); viewPractice({}); return; }
+    // "Continue" after a step of Today that was ended early points to the address already open: start it again.
+    var again = e.target.closest('a[href*="today="]');
+    if (again && again.getAttribute('href') === location.hash && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); route(); return; }
     if (e.target.closest('a[href="#/practice/mistakes"]') && location.hash === '#/practice/mistakes') { e.preventDefault(); viewMistakes(); return; }
     var sp = e.target.closest('[data-speak]');
     if (sp) { e.preventDefault(); e.stopPropagation(); speak(sp.dataset.speak, sp, sp.dataset.speakLang); return; }
@@ -4626,10 +4629,12 @@
     var g = gaps[idx != null && gaps[idx] ? idx : Math.floor(Math.random() * gaps.length)], c = it.colloc[g[0]];
     var parts = c && trOf(c) ? GT.collocSplit(c.t, g[1]) : [];
     if (parts.length !== 2) return null;
-    var typed = /^C/.test(levelOf(it));
+    var typed = /^C/.test(levelOf(it)), before = parts[0];
+    // "an ____" must not point to the only option with a vowel.
+    if (GT.learn === 'en' && !typed && g[2].some(function (w) { return /^[aeiou]/i.test(w) !== /^[aeiou]/i.test(g[1]); })) before = before.replace(/(^|\s)(a)n?$/i, '$1$2(n)');
     var q = {
       id: 'co:' + it.id + ':' + gaps.indexOf(g), entry: it, kind: 'colloc', hints: 0, colloc: c, gapNo: gaps.indexOf(g),
-      context: (parts[0] + ' ________ ' + parts[1]).replace(/\s+([,.;:!?])/g, '$1').trim(), translation: trOf(c),
+      context: (before + ' ________ ' + parts[1]).replace(/\s+([,.;:!?])/g, '$1').trim(), translation: trOf(c),
       answer: g[1], accepted: [g[1]], options: typed ? null : shuffle([g[1]].concat(g[2])), optLang: GT.learn,
       inflected: true, say: c.t, explain: ''
     };
@@ -5570,7 +5575,13 @@
     Object.keys(GT.passages || {}).some(function (k) { return (hit = GT.passages[k].find(function (ps) { return k + '/' + ps.id === id && !ps.task; })); });
     return hit || null;
   }
-  function todayTopic() { return ((GT.TOPICS && GT.TOPICS.words) || []).filter(function (t) { return counts(itemsFor('words', t.id)).fresh; })[0] || null; }
+  /** New words of a topic; without the ones put off with "Later" unless asked for. */
+  function todayFresh(t, all) { return itemsFor('words', t.id).filter(function (it) { return it.learnable !== false && !S.hasAnyCard(it.id) && (all || !S.data.later[it.id]); }).length; }
+  /** The first topic with a few new words; leftovers and words put off come last. */
+  function todayTopic() {
+    var T = (GT.TOPICS && GT.TOPICS.words) || [];
+    return T.find(function (t) { return todayFresh(t) >= 3; }) || T.find(function (t) { return todayFresh(t); }) || T.find(function (t) { return todayFresh(t, true); }) || null;
+  }
   function todayDue() { return dueKeys('all', S.settings.reviewDirection || 'both').length || dueKeys('all', 'both').length; }
   function todayMistakes() { var m = S.mistakes(), day = S.dayKey(); return openMistakes().filter(function (k) { return m[k].ok !== day; }); }
   function todayLesson(st) { return st.gid && Object.prototype.hasOwnProperty.call(GT.grammar, st.gid) ? GT.grammar[st.gid] : null; }
@@ -5630,10 +5641,10 @@
     return '#/practice?today=' + st.k;
   }
   function todayWhat(st) {
-    if (st.k === 'review') return plural(st.n, 'card');
-    if (st.k === 'words') { var t = todayTopic(); return plural(st.n, 'word') + (t ? ' · ' + t.name : ''); }
+    if (st.k === 'review') return plural(st.st ? st.n : Math.min(st.n, todayDue()), 'card');
+    if (st.k === 'words') { var t = todayTopic(); return plural(st.st || !t ? st.n : Math.min(st.n, todayFresh(t, true)), 'word') + (t && !st.st ? ' · ' + t.name : ''); }
     if (st.k === 'text') { var ps = todayText(st.id); return ps.questions ? plural(ps.questions.length, 'question') + ' · read it or listen first' : 'Read it or listen first'; }
-    if (st.k === 'mistakes') return plural(st.n, 'question') + ' you got wrong before';
+    if (st.k === 'mistakes') return plural(st.st ? st.n : Math.min(st.n, todayMistakes().length), 'question') + ' you got wrong before';
     return st.kind === 'colloc' ? 'Collocations · ' + plural(st.n, 'question') : 'Grammar · ' + plural(st.n, 'question') + ' · ' + String(GT.topic('grammar', st.gid).name).split(':')[0].trim();
   }
   /** Buttons at the end of a step. finished = false: the learner stopped early, the step stays open. */
@@ -5654,7 +5665,7 @@
     if (!p) return page(h + '</header><div class="empty-state"><h3>Nothing to do right now</h3><p>There is nothing new or due in this language. <a class="link-btn" href="#/practice">Open Practice</a></p></div>', 'mid');
     var open = todayOpen(p), done = p.steps.filter(function (st) { return st.st === 'done'; }).length;
     var min = open.reduce(function (s, st) { return s + todayMinutes(st); }, 0);
-    h += '<p class="mono-muted" style="margin-top:8px">' + (open.length ? 'about ' + min + ' min' + (open.length < p.steps.length ? ' left' : '') + ' · ' : '') + done + ' of ' + p.steps.length + ' done</p></header>';
+    h += '<p class="rd-meta" style="margin-top:8px">' + (open.length ? 'about ' + min + ' min' + (open.length < p.steps.length ? ' left' : '') + ' · ' : '') + done + ' of ' + p.steps.length + ' done</p></header>';
     h += open.length ? '<p class="note" lang="' + GT.know + '">' + esc(GT.hint('studio.today')) + '</p><div class="actions-row"><a class="btn primary" href="' + esc(todayHref(open[0])) + '">' +
         (open.length < p.steps.length ? 'Continue' : 'Start') + ': ' + TODAY_STEPS[open[0].k] + ' →</a></div>' :
       '<div class="empty-state"><h3>That’s it for today</h3><p>Anything more is extra.</p><div class="actions" style="justify-content:center"><a class="btn" href="#/practice">Practice</a><a class="btn ghost" href="#/start">Start page</a></div></div>';
@@ -5708,7 +5719,7 @@
     ui.lastStudioParams = { mistakes: true };
     var keys = openMistakes(), m = S.mistakes(), today = S.dayKey(), todo = keys.filter(function (k) { return m[k].ok !== today; }).length;
     var h = crumbsHTML('<a href="#/practice">Practice</a> · ' + esc(langMeta().name)) + '<header class="page-head"><h1>My mistakes</h1>' +
-      '<p class="mono-muted" style="margin-top:8px">' + (keys.length ? plural(keys.length, 'question') + (todo < keys.length ? ' · ' + (keys.length - todo) + ' done today' : '') : 'Nothing here') + '</p></header>';
+      '<p class="rd-meta" style="margin-top:8px">' + (keys.length ? plural(keys.length, 'question') + (todo < keys.length ? ' · ' + (keys.length - todo) + ' done today' : '') : 'Nothing here') + '</p></header>';
     if (!keys.length) {
       h += '<div class="empty-state"><h3>No mistakes saved</h3><p>Questions you get wrong in Practice, in the games or in grammar drills are collected here, so you can try them again.</p>' +
         '<div class="actions" style="justify-content:center"><a class="btn primary" href="#/practice">Open Practice →</a></div></div>';

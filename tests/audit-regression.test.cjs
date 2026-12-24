@@ -983,6 +983,9 @@ async function testAppAndSW() {
     assert(box.includes('colloc-tr" lang="' + k + '"') && /[а-яё]/i.test(box) === (k === 'ru'), l + '/' + k + ' collocations on the card');
   }
 
+  // Every drill shown on a grammar page is registered: otherwise a click on it does nothing and My mistakes loses it
+  for (const l of ['de', 'en', 'ru']) for (const pg of Object.values(GT.packs[l].grammar)) for (const d of pg.drills) assert(GT.packs[l].byId[d.id] === d && d.topic === pg.id, l + ' drill not registered on its page: ' + d.id);
+
   // Every B2–C1 grammar lesson has at least 12 drills, and a reorder drill's other orders use exactly its tokens
   for (const l of ['de', 'en']) {
     await GT.setLanguages('learn', l);
@@ -1024,9 +1027,11 @@ async function testAppAndSW() {
       triggerHash(route);
       assert(elements.main.innerHTML.includes('data-rd="listen-first"'), route + ' offers Listen first');
       const text = x.sentences.map(s => s.t.replace(/\{\{([^|{}]+)\|[^{}]+\}\}/g, '$1'));
+      const names = [...new Set(x.sentences.map(s => s.speaker).filter(Boolean))];
       const hidden = html => !html.includes('rd-sent') && text.every(t => !html.includes(t));
       h = click({ rd: 'listen-first' });
       assert(hidden(h) && h.includes('data-rd="toggle-play"') && !h.includes('data-rd="answer"'), route + ' step 1');
+      if (names.length > 1) assert(h.includes('Speakers: ') && names.every(n => h.includes(n)), route + ': the questions use names the audio does not say');
       if (x.questions) {
         assert(!h.includes('rd-ev'), 'old answers are cleared');
         h = click({ rd: 'to-ask' });
@@ -1301,7 +1306,10 @@ async function testCollocations() {
       if (head.length > 4) words.filter(w => w.startsWith(head)).forEach(w => byWord.get(w).forEach(n => near.add(n)));
       it.collocGaps.forEach((g, i) => {
         const q = GT.collocQuestion(it, i);
-        assert(q && q.answer === g[1] && q.context.replace('________', q.answer) === it.colloc[g[0]].t, it.id + ': gap ' + g[1]);
+        const open = /(^|\s)a\(n\) ________/i.test(q && q.context), vowel = w => /^[aeiou]/i.test(w);
+        assert(q && q.answer === g[1] && q.context.replace('a(n) ________', (vowel(g[1]) ? 'an' : 'a') + ' ________').replace('________', q.answer) === it.colloc[g[0]].t.replace(/\ban (?=u(ni|se))/, 'a '), it.id + ': gap ' + g[1]);
+        if (lang === 'en' && q.options && /(^|\s)an? ________/i.test(q.context)) assert(q.options.every(w => vowel(w) === vowel(q.answer)), it.id + ': the article gives the answer away');
+        assert(!open || lang === 'en', it.id);
         assert.equal(!q.options, /^C/i.test(it.level || ''), it.id + ': C1 is typed, the rest is a choice');
         g[2].forEach(w => {
           if (generic[lang].includes(w)) bad.push(it.id + ': generic ' + w);
@@ -1686,7 +1694,10 @@ async function testToday() {
   assert(main().includes('/ 20'), 'at most 20 cards');
   click({ act: 'reveal' }); click({ act: 'rate', g: '4' }); click({ act: 'r-end' });
   assert(!step('en', 'review').st && main().includes('Continue: Review'), 'ended early');
-  triggerHash('#/start'); triggerHash('#/review/all/go?today=1');
+  // The button leads to the address that is already open: no hashchange, so the click itself has to start the step again
+  const link = h => { let stopped = false; const a = { getAttribute: () => h }; clickFns.forEach(fn => fn({ target: { closest: s => (s === 'a[href*="today="]' && h.includes('today=') ? a : null) }, preventDefault() { stopped = true; } })); if (!stopped) triggerHash(h); };
+  link('#/review/all/go?today=1');
+  assert(main().includes('data-act="reveal"') && !main().includes('Continue: Review'), 'Continue starts the step again');
   for (let n = 0; n < 80 && main().includes('data-act="reveal"'); n++) { click({ act: 'reveal' }); click({ act: 'rate', g: '4' }); }
   assert.equal(step('en', 'review').st, 'done');
   assert(main().includes('Next: New words') && main().includes('#/words/'));
@@ -1746,6 +1757,15 @@ async function testToday() {
   // Without a plan the step addresses still open something useful
   ctx.localStorage.removeItem(KEY); (winListeners.storage || []).forEach(f => f({ key: KEY }));
   triggerHash('#/practice?today=exercise'); assert.equal(ctx.location.hash, '#/today');
+  // Words put off with "Later" and topics with one or two leftovers don't fill the step
+  {
+    await GT.setLanguages('learn', 'de'); triggerHash('#/start');
+    ctx.localStorage.removeItem(KEY); (winListeners.storage || []).forEach(f => f({ key: KEY }));
+    const first = GT.TOPICS.words.find(t => (GT.members['words.' + t.id] || []).length > 5), ids = GT.members['words.' + first.id].map(i => i.id);
+    ids.slice(2).forEach(id => S.addItemToReview(id, GT.now())); ids.slice(0, 2).forEach(id => S.markLater ? S.markLater(id) : (S.data.later[id] = GT.now()));
+    triggerHash('#/today');
+    assert(!main().includes('#/words/' + first.id + '/learn'), 'another topic when only put-off words are left');
+  }
   // Every language pair can build a plan
   for (const l of ['de', 'en', 'ru']) for (const k of ['ru', 'en', 'de'].filter(x => x !== l)) {
     await GT.setLanguages('learn', l); await GT.setLanguages('know', k);

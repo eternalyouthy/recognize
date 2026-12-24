@@ -79,7 +79,7 @@
       } else state.picks = {};
       render(last.id, last.api);
       window.scrollTo(0, y);
-      var f = d.simO != null ? document.querySelector('li[data-sim-q="' + d.simQ + '"]') : d.simLevel ? document.querySelector('[data-sim-level="' + d.simLevel + '"]') : null;
+      var f = d.simO != null ? document.querySelector('li[data-sim-q="' + d.simQ + '"]') : d.simLevel ? document.querySelector('[data-sim-level="' + d.simLevel + '"]') : document.querySelector('li[data-sim-q="0"]');
       if (f && f.focus) f.focus({ preventScroll: true });
     });
   }

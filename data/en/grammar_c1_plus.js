@@ -272,7 +272,7 @@
   function more(id, drills, tables) {
     var g = pack.grammar[id];
     if (!g) return;
-    g.drills = g.drills.concat(drills);
+    drills.forEach(function (d) { GT.registerDrill(d, 'grammar', id); g.drills.push(d); });
     if (tables) g.tables = (g.tables || []).concat(tables);
   }
   more('make-let-get', [

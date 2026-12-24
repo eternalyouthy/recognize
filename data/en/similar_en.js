@@ -18,7 +18,7 @@ GT.registerSimilar([
   ], gaps: [
     {"t":"You've ____ three spelling mistakes in this email.","options":["done","made"],"answer":1,"ru":"Ты сделал три орфографические ошибки в этом письме.","de":"Du hast in dieser E-Mail drei Rechtschreibfehler gemacht."},
     {"t":"Could you ____ me a favour and feed the cat?","options":["do","make"],"answer":0,"ru":"Сделаешь мне одолжение и покормишь кошку?","de":"Könntest du mir einen Gefallen tun und die Katze füttern?"},
-    {"t":"The committee has to ____ a decision by Friday.","options":["do","make"],"answer":1,"ru":"Комитет должен принять решение до пятницы.","de":"Der Ausschuss muss bis Freitag eine Entscheidung treffen."},
+    {"t":"The committee has to ____ a decision by Friday.","options":["do","make"],"answer":1,"ru":"Комитет должен принять решение к пятнице.","de":"Der Ausschuss muss bis Freitag eine Entscheidung treffen."},
     {"t":"My brother is ____ an evening course in Spanish.","options":["doing","making"],"answer":0,"ru":"Мой брат ходит на вечерние курсы испанского.","de":"Mein Bruder macht einen Abendkurs in Spanisch."}
   ] },
   { id: "sim-borrow", level: "B1", words: [
@@ -103,7 +103,7 @@ GT.registerSimilar([
     {"t":"A new problem has ____: nobody has the key.","options":["raised","arisen"],"answer":1,"ru":"Возникла новая проблема: ни у кого нет ключа.","de":"Ein neues Problem ist aufgetaucht: Niemand hat den Schlüssel."}
   ] },
   { id: "sim-lie", level: "B2", words: [
-    {"t":"lie","pat":"lie on the bed, lay, lain, lying","ru":"лежать, ложиться. Без дополнения","de":"liegen, sich hinlegen. Ohne Objekt","ex":{"t":"He lay on the sofa all afternoon.","ru":"Он весь день пролежал на диване.","de":"Er lag den ganzen Nachmittag auf dem Sofa."}},
+    {"t":"lie","pat":"lie on the bed, lay, lain, lying","ru":"лежать, ложиться. Без дополнения","de":"liegen, sich hinlegen. Ohne Objekt","ex":{"t":"He lay on the sofa all afternoon.","ru":"Он всю вторую половину дня пролежал на диване.","de":"Er lag den ganzen Nachmittag auf dem Sofa."}},
     {"t":"lay","id":"en:vf4:lay","pat":"lay something on the table, laid, laid, laying","ru":"класть. Нужно дополнение","de":"etwas hinlegen. Braucht ein Objekt","ex":{"t":"She laid the baby gently in the cot.","ru":"Она бережно положила малыша в кроватку.","de":"Sie legte das Baby behutsam ins Bettchen."}}
   ], gaps: [
     {"t":"The dog was ____ in front of the fire.","options":["lying","laying"],"answer":0,"ru":"Собака лежала у камина.","de":"Der Hund lag vor dem Kamin."},
@@ -257,7 +257,7 @@ GT.registerSimilar([
   ], gaps: [
     {"t":"The horse ____ to jump over the fence.","options":["refused","denied","rejected"],"answer":0,"ru":"Лошадь отказалась прыгать через забор.","de":"Das Pferd weigerte sich, über den Zaun zu springen."},
     {"t":"The minister ____ that he had known about the problem.","options":["refused","denied","rejected"],"answer":1,"ru":"Министр отрицал, что знал о проблеме.","de":"Der Minister bestritt, von dem Problem gewusst zu haben."},
-    {"t":"Members voted 60 to 12 to ____ the plan.","options":["deny","reject"],"answer":1,"ru":"Члены отвергли план 60 голосами против 12.","de":"Die Mitglieder lehnten den Plan mit 60 zu 12 Stimmen ab."}
+    {"t":"Members voted 60 to 12 to ____ the plan.","options":["deny","reject"],"answer":1,"ru":"Участники собрания отвергли план 60 голосами против 12.","de":"Die Mitglieder lehnten den Plan mit 60 zu 12 Stimmen ab."}
   ] },
   { id: "sim-accept", level: "B1", words: [
     {"t":"accept","pat":"accept an offer / an invitation / the fact","ru":"принять: подарок, приглашение, факт","de":"etwas annehmen, akzeptieren","ex":{"t":"I was happy to accept the invitation.","ru":"Я с радостью принял приглашение.","de":"Ich habe die Einladung gern angenommen."}},
@@ -383,7 +383,7 @@ GT.registerSimilar([
   ], gaps: [
     {"t":"After months of searching, he ____ got a job.","options":["currently","eventually"],"answer":1,"ru":"После нескольких месяцев поисков он в конце концов нашёл работу.","de":"Nach monatelanger Suche fand er schließlich eine Stelle."},
     {"t":"The lift is ____ out of order. Please use the stairs today.","options":["currently","eventually"],"answer":0,"ru":"Лифт в данный момент не работает. Пользуйтесь сегодня лестницей.","de":"Der Aufzug ist zurzeit außer Betrieb. Bitte benutzen Sie heute die Treppe."},
-    {"t":"\"How was Paris?\" \"____, we didn't go. Ben was ill.\"","options":["Actually","Currently","Eventually"],"answer":0,"ru":"«Как Париж?» «Вообще-то мы не поехали. Бен заболел».","de":"„Wie war Paris?“ – „Wir sind eigentlich gar nicht gefahren. Ben war krank.“"}
+    {"t":"\"How was Paris?\" \"____, we didn't go. Ben was ill.\"","options":["Actually","Currently","Eventually"],"answer":0,"ru":"«Как Париж?» «Вообще-то мы не поехали. Бен заболел».","de":"„Wie war Paris?“ – „Wir sind dann doch nicht gefahren. Ben war krank.“"}
   ] },
   { id: "sim-alone", level: "B1", words: [
     {"t":"alone","pat":"be / live alone","ru":"один, без других: факт, не чувство","de":"allein: ohne andere, eine Tatsache","ex":{"t":"He lives alone in a small flat.","ru":"Он живёт один в маленькой квартире.","de":"Er wohnt allein in einer kleinen Wohnung."}},
