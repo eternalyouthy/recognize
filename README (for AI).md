@@ -44,6 +44,8 @@ A fifth batch the same day (SW v251) brings every B2–C1 word topic to at least
 
 **Long texts** (SW v253): 30 per language in `data/texts_de.js` and `data/en/texts_en.js`, 200–280 words each, B2–C1, with 4–5 comprehension questions; reports, opinion pieces, interviews, work situations, dialogues and stories, spread over Words, Professional and Expressions. The English ones are written from scratch, not mirrored from the German ones. Written for this project; people and places are invented or generic.
 
+**Second examples and collocations** (SW v254): `data/practice_de.js` (354 cards) and `data/en/practice_en.js` (326 cards) add a second example with another structure, tense or sense and 2–5 collocations to the most useful B2–C1 verbs, nouns and adjectives, through `GT.enrich`. An example that shows another sense carries `sense`; `GT.enrich` then gives the older examples the card's gloss as their sense, so recall and recognition ask for the right meaning. Both files load last in their pack.
+
 German B2 has 112 cards across eight curated topics. Changing World of Work and Media & Digital Life have 16 cards each. Wellbeing, Environment, Economy, Society and Education have 12 each, and Career Paths has 20. The new cards cover common combinations and give Russian and English translations. The seven updated role-plays practise comparing options, weighing evidence and explaining decisions. [CEFR B2 descriptors](https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4) · [Goethe B2 speaking model](https://bfu.goethe.de/b2_mod_2MX6/sprechen.php)
 
 German B1 grammar was first written as five lessons; the Wortstellung and Perfekt lessons cover verb placement, the sentence bracket, auxiliary choice and past-tense usage in conversation and written accounts. They include Russian and English explanations and link to the existing Nebensätze lesson. [Sentence bracket](https://grammis.ids-mannheim.de/systematische-grammatik/1241) · [Auxiliary choice](https://grammis.ids-mannheim.de/progr%40mm/5316) · [Past tenses in context](https://lernplattform.goethe.de/pluginfile.php/1534641/mod_folder/content/0/DTonlineA2_K10_GR-RM_Rueckschau_EN.pdf)
@@ -133,6 +135,8 @@ tests/                node tests (see Checks). Not deployed.
 | `ru` / `en` / `de` | short meaning (gloss) in that known language — `GT.gl(obj)` picks the right one |
 | `note`, `sense`, `explain`, `meaningExplanation`, grammar `explanation` … | a string in the pack's base language (`baseKnown`: `ru` for German/English, `en` for Russian), or `{ en: '…', de: '…' }`; overlays add `obj.i18n[lang][field]` — `GT.lx(obj, field)` |
 | `examples: [{ t, ru/en/de, sense? }]` | `[[target]]` marks the cloze answer |
+| `colloc: [{ t, ru, en\|de }]` | 2–6 typical collocations, shown under the examples; always with both translations (the validator checks) |
+| `GT.enrich({ id: { examples, colloc } })` | practice material for existing cards; examples are **appended**, never inserted, because overlays match them by position |
 | `GT.registerPassages([{ … }])` | reading texts, see **Reading passages** below |
 | `alsoIn: [['it','security']]` | extra topic membership (one card, shared progress) |
 | `rootId`, `prefix`, `prefixDrill`, `core`, `transparency`, `meaningType`, `why` | see **Content rules** below |

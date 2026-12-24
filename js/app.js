@@ -1357,6 +1357,14 @@
     if (!list || !list.length) return '';
     return '<ul class="examples">' + list.map(function (e) { return exampleItemHTML(e, false); }).join('') + '</ul>';
   }
+  /** Typical collocations: the phrase, its translation next to it (below it on a phone). */
+  function collocHTML(it) {
+    if (!it.colloc || !it.colloc.length) return '';
+    return '<hr class="rule"><span class="label">Collocations</span><ul class="colloc">' + it.colloc.map(function (c) {
+      return '<li><span class="colloc-t" lang="' + GT.learn + '">' + esc(c.t) + '</span>' +
+        (trOf(c) ? '<span class="colloc-tr" lang="' + GT.glLang(c) + '">' + esc(trOf(c)) + '</span>' : '') + '</li>';
+    }).join('') + '</ul>';
+  }
   function segClass(p) {
     if (/^-.+-$/.test(p)) return 'link';
     if (/-$/.test(p)) return 'pre';
@@ -1611,6 +1619,7 @@
       main += meanings(it) + parallelLine(it);
       if (it.usage && it.usage.says) main += '<div class="usage"><span class="tag ' + esc(it.usage.says) + '">' + (USAGE_LABEL[it.usage.says] || esc(it.usage.says)) + '</span><p lang="' + GT.lxLang(it.usage, 'note') + '">' + esc(lxText(it.usage, 'note')) + '</p></div>';
       if (it.examples && it.examples.length) main += '<hr class="rule"><span class="label">Examples</span><div style="margin-top:18px">' + examplesHTML(it.examples) + '</div>';
+      main += collocHTML(it);
       if (it.note) main += '<hr class="rule"><span class="label">Note</span><p class="note" style="margin-top:14px" lang="' + GT.lxLang(it, 'note') + '">' + esc(lxText(it, 'note')) + fbTag(GT.lxLang(it, 'note')) + '</p>';
       side += structureBox(it) + familyBox(it) + rootLinkBox(it) + govBox(it) + ruLinkBox(it) + linksBox(it) + levelBox(it) + (actions ? myNoteBox(it) : '');
     }

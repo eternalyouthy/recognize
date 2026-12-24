@@ -903,6 +903,33 @@ async function testAppAndSW() {
     delete GT.packs.xx;
   }
 
+  // GT.enrich appends examples (overlays match them by position) and collocations; the validator checks collocations
+  {
+    const p = GT.packs.xx = { lang: 'xx', config: { baseKnown: 'ru', TOPICS: {} }, byId: { w: { id: 'w', t: 'w', ru: 'ж', examples: [{ t: '[[a]]', ru: 'а' }] } }, passages: {}, duplicates: [], roots: {}, prefixes: {} };
+    GT._target = p;
+    GT.enrich({ w: { examples: [{ t: '[[b]]', ru: 'б', en: 'b' }], colloc: [{ t: 'x y', ru: 'икс', en: 'x', de: 'x' }, { t: 'X y', ru: 'икс', en: 'икс' }] }, gone: { colloc: [] } });
+    GT._target = null;
+    assert.deepEqual(unrealm(p.byId.w.examples.map(x => x.t)), ['[[a]]', '[[b]]'], 'examples are appended');
+    assert.deepEqual(unrealm(p.missingOverlay), ['gone']);
+    const errs = GT.validatePack(p);
+    assert(['colloc 1 repeated', 'colloc 1 without de', 'colloc 1: Russian in the en'].every(m => errs.some(e => e.includes(m))) && !errs.some(e => e.includes('colloc 0')), errs.join('\n'));
+    delete GT.packs.xx;
+  }
+  for (const l of ['de', 'en']) for (const k of ['en', 'de', 'ru'].filter(x => x !== l)) {
+    await GT.setLanguages('learn', l); await GT.setLanguages('know', k);
+    const list = GT.pack.items.filter(i => i.colloc);
+    assert(list.length >= 300, l + ' cards with collocations: ' + list.length);
+    assert(list.every(i => i.examples.length >= 2), l + ': every card with collocations has a second example');
+    // When the new example shows another sense, every example names its sense (the older ones: the card's gloss).
+    const sensed = list.filter(i => i.examples.some(e => e.sense));
+    assert(sensed.length >= 15, l + ' examples in another sense: ' + sensed.length);
+    sensed.forEach(i => i.examples.forEach(e => { const v = GT.lx(e, 'sense'); assert(v && /[а-яё]/i.test(v) === (k === 'ru'), i.id + ' sense for ' + k + ': ' + v); }));
+    assert(sensed.every(i => GT.lx(i.examples[0], 'sense') === GT.gl(i)), l + ': the first example keeps the main meaning');
+    triggerHash('#/item/' + encodeURIComponent(list[0].id));
+    const box = (elements.main.innerHTML.match(/<ul class="colloc">[\s\S]*?<\/ul>/) || [''])[0];
+    assert(box.includes('colloc-tr" lang="' + k + '"') && /[а-яё]/i.test(box) === (k === 'ru'), l + '/' + k + ' collocations on the card');
+  }
+
   // Long text: own page, links from the topic page, questions answered once with the proving sentence, text hidden for listening
   await GT.setLanguages('learn', 'de'); await GT.setLanguages('know', 'en');
   {

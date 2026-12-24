@@ -379,6 +379,27 @@
   };
 
   /**
+   * Practice material for cards that already exist: further examples (always appended, because
+   * GT.localize matches examples by position) and typical collocations.
+   * GT.enrich({ 'w-id': { examples: [{ t: '… [[…]] …', ru: '…', en: '…' }], colloc: [{ t: '…', ru: '…', en: '…' }] } });
+   */
+  GT.enrich = function (map) {
+    var p = target();
+    Object.keys(map || {}).forEach(function (id) {
+      var it = p.byId[id], o = map[id];
+      if (!it) { (p.missingOverlay || (p.missingOverlay = [])).push(id); return; }
+      if (o.examples) {
+        // A new example in another sense: the older ones then need their sense named too, and that is the card's gloss.
+        if (o.examples.some(function (e) { return e.sense; })) (it.examples || []).forEach(function (e) {
+          if (!e.sense) Object.defineProperty(e, 'sense', { configurable: true, enumerable: true, get: function () { var m = {}; m[GT.glLang(it)] = GT.gl(it); return m; } });
+        });
+        it.examples = (it.examples || []).concat(o.examples);
+      }
+      if (o.colloc) it.colloc = (it.colloc || []).concat(o.colloc);
+    });
+  };
+
+  /**
    * Overlay translations for an already registered pack (e.g. English glosses for German words).
    * GT.localize('en', { 'b1-health-praxis': { gloss: 'doctor's practice', examples: ['…', '…'], note: '…' } })
    *   gloss -> item[lang]; examples[i] -> item.examples[i][lang]; any other field -> item.i18n[lang][field].

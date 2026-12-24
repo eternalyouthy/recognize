@@ -22,6 +22,20 @@
         if (!/\[\[.+?\]\]/.test(x.t || '')) e(id, 'example ' + i + ' without [[target]]');
         if (!has(x[base])) e(id, 'example ' + i + ' without ' + base + ' translation');
       });
+      if (it.colloc) {
+        var seenC = {};
+        if (!Array.isArray(it.colloc) || it.colloc.length < 2 || it.colloc.length > 6) e(id, 'colloc needs 2–6 entries');
+        else it.colloc.forEach(function (c, i) {
+          var ct = String(c.t || '');
+          if (!has(ct) || /\[\[|\]\]/.test(ct)) e(id, 'colloc ' + i + ' needs plain target text');
+          if (seenC[ct.toLowerCase()]) e(id, 'colloc ' + i + ' repeated');
+          seenC[ct.toLowerCase()] = 1;
+          Object.keys(GT.LANGS).filter(function (l) { return l !== lang; }).forEach(function (l) {
+            if (!has(c[l])) e(id, 'colloc ' + i + ' without ' + l + ' translation');
+            else if (l !== 'ru' && /[а-яё]/i.test(c[l])) e(id, 'colloc ' + i + ': Russian in the ' + l + ' translation');
+          });
+        });
+      }
       if (it.why && typeof it.why === 'object') {
         if (['high', 'medium'].indexOf(it.why.confidence) < 0 || !has(it.why.source) || !has(it.why.evidence)) e(id, 'WHY? needs confidence + source + evidence');
       }
