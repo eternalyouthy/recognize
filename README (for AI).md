@@ -190,6 +190,9 @@ Expressions = Idioms · Slang · Chunks · Everyday Phrases · Literary Phrases 
   Two right answers without hints on two different days remove an entry; second tries in the same session don't count. A removed entry stays as `{ at, off: true }` so another
   device can't bring it back. Limits: 200 open entries, 100 removal marks, newest kept. Merge = last change wins; files, Progress Keys and older app versions carry the field along.
   Odd one out, Match pairs and Blitz save the words that went wrong as `recognition`; Family builder saves nothing. New question kinds need a branch in `mistakeKey`, `mistakeRef` and `mistakeQuestion`.
+- **Today** (`#/today`, app.js "Today"): one session of about 15 minutes from existing material: due reviews (at most 20 cards, learned language only), 5–8 new words, one text, one collocation or grammar exercise (they alternate), up to 8 mistakes.
+  Steps without material are left out; any step can be skipped and put back. The plan is made on the first visit of the day per learned language and kept in `localStorage` `etrnl.today.v1` on this device: not exported, not synced, cleared by Reset.
+  Steps run on the normal pages with `?today=…`; their end screens call `todayNext(step, finished)`. Ending a step early leaves it open. No streaks, no top-bar chip.
 - **Setup:** 1 Level (A1–A2 / B1 / B2 / C1–C2 from `item.level` or the topic's `level`; untagged items pass every
   level) · Questions · 2 Words from (section) + Topic · 3 What to train. URL params: `kind`, `scope`
   (`words|professional|expressions|literature|roots|root:<id>|topic:<tab>.<id>`), `level`.

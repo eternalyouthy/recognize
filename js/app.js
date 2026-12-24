@@ -514,7 +514,7 @@
     if (p[0] === 'item' && GT.byId[p[1]] && (GT.byId[p[1]].tab === 'it' || proSubFor(GT.byId[p[1]].tab, GT.byId[p[1]].topic))) return 'professional';
     if (tab === 'expressions' || tab === 'chunks' || tab === 'literature') return 'expressions';
     if (tab === 'practice') return 'practice';
-    if (tab === 'start' || tab === 'about') return 'start';
+    if (tab === 'start' || tab === 'about' || tab === 'today') return 'start';
     if (tab === 'review' || tab === 'stats') return 'review';
     if (tab === 'user') return 'user';
     return 'language';
@@ -962,13 +962,14 @@
       '<span class="day-goal-stats">' + parts.join('<span class="day-goal-sep" aria-hidden="true">·</span>') + '</span></div>' +
       '<div class="track-lg" role="progressbar" aria-label="Daily goal" aria-valuemin="0" aria-valuemax="' + goal + '" aria-valuenow="' + Math.min(learned, goal) + '"><i style="width:' + pct.toFixed(1) + '%"></i></div></div>';
   }
-  function startCTA() {
+  function startCTA() { return todayCTA() + learnCTA(); }
+  function learnCTA() {
     var topics = (GT.TOPICS && GT.TOPICS.words) || [];
     var name = esc(langMeta().name), i, c = null;
     for (i = 0; i < topics.length; i++) { c = counts(itemsFor('words', topics[i].id)); if (c.fresh) break; }
-    if (i >= topics.length) return '<a class="bys-wide bys-start" href="#/review" lang="en">Review ' + name + ' <span aria-hidden="true">→</span></a>' + dailyGoalHTML();
+    if (i >= topics.length) return '<a class="bys-wide bys-start bys-alt" href="#/review" lang="en">Review ' + name + ' <span aria-hidden="true">→</span></a>' + dailyGoalHTML();
     var t = topics[i], begun = i > 0 || c.learning + c.known > 0;
-    return '<a class="bys-wide bys-start" href="#/words/' + t.id + '/learn" lang="en" title="' + esc(t.name) + ' · ' + c.fresh + ' new words">' +
+    return '<a class="bys-wide bys-start bys-alt" href="#/words/' + t.id + '/learn" lang="en" title="' + esc(t.name) + ' · ' + c.fresh + ' new words">' +
       (begun ? 'Continue ' : 'Start learning ') + name + ' <span aria-hidden="true">→</span></a>' + dailyGoalHTML();
   }
   function viewStart(requested) {
@@ -1966,14 +1967,14 @@
 
   /* ---------------- learn session ---------------- */
   var learn = null;
-  function viewLearn(tab, id) {
+  function viewLearn(tab, id, today) {
     var t = findTopic(tab, id);
     if (!t) return notFound();
     var later = S.data.later;
     var fresh = itemsFor(tab, id).filter(function (it) { return !S.hasAnyCard(it.id) && it.learnable !== false; });
     fresh = fresh.filter(function (it) { return !later[it.id]; }).concat(
       fresh.filter(function (it) { return later[it.id]; }).sort(function (a, b) { return later[a.id] - later[b.id]; }));
-    learn = { tab: tab, id: id, topic: t, queue: fresh.slice(0, S.settings.newPerSession).map(function (i) { return i.id; }), i: 0, learned: [], known: [], later: [] };
+    learn = { tab: tab, id: id, topic: t, today: !!today, queue: fresh.slice(0, today ? today.n : S.settings.newPerSession).map(function (i) { return i.id; }), i: 0, learned: [], known: [], later: [] };
     if (!learn.queue.length) {
       return page(crumbsHTML(topicCrumb(tab, t)) + '<div class="empty-state"><h3>Nothing new here</h3><p>All entries are in your deck. <a class="link-btn" href="#/' + tab + '/' + id + '">Back to topic</a></p></div>', 'mid');
     }
@@ -2007,9 +2008,12 @@
     h += '<header class="page-head"><h1>Session done</h1><p class="lead">' + L.learned.length + ' added to reviews (recognition + production) · ' + L.known.length + ' marked as known · ' + L.later.length + ' for later.</p></header>';
     var due = dueKeys(reviewFilterFor(L.tab, L.id), 'both').length;
     h += '<div class="actions-row actions-split">';
+    if (L.today) h += todayNext('words', true) + '</div>';
+    else {
     if (due) h += '<a class="btn primary" href="#/review/' + reviewFilterFor(L.tab, L.id) + '/go">Review them now (' + due + ')</a>';
     if (itemsFor(L.tab, L.id).some(function (it) { return !S.hasAnyCard(it.id); })) h += '<button class="btn" data-act="learn-more">Learn more</button>';
     h += '<a class="btn ghost" href="#/' + L.tab + '/' + L.id + '">Back to topic</a></div>';
+    }
     if (studied.length) {
       var o = practiceFromItems(studied, L.id);
       var scenario = (L.tab === 'chunks' || L.tab === 'literature') && GT.lx(L.topic, 'scenario');
@@ -2095,14 +2099,15 @@
     h += '<p class="mono-muted" style="margin-top:18px">Production mode: ' + ({ mix: 'meaning + cloze', meaning: 'meaning → ' + (multi ? 'target' : langMeta().name), cloze: 'cloze only' }[s.reviewModes]) + ' · Typing: ' + (s.typing ? 'on' : 'off') + ' · <button class="link-btn" type="button" data-act="open-settings">Change</button></p>';
     page(h, 'narrow');
   }
-  function viewReviewSession(filter) {
+  /** today = the review step of Today's session: only the learned language, only so many cards. */
+  function viewReviewSession(filter, today) {
     var dir = S.settings.reviewDirection || 'both';
-    var langs = reviewLangs(filter);
+    var langs = today ? [GT.learn] : reviewLangs(filter);
     var unloaded = langs.filter(function (l) { return !(GT.packs[l] && GT.packs[l].loaded); });
     if (unloaded.length) {
       var here = location.hash;
       page('<div class="empty-state"><h3>Loading languages…</h3></div>', 'mid');
-      ensurePacks(unloaded).then(function () { if (location.hash === here) viewReviewSession(filter); });
+      ensurePacks(unloaded).then(function () { if (location.hash === here) viewReviewSession(filter, today); });
       return;
     }
     function collect(d) {
@@ -2112,11 +2117,12 @@
     }
     var entries = collect(dir);
     if (!entries.length && dir !== 'both') entries = collect('both');
-    if (!entries.length) { rev = null; return viewReviewLanding(filter); }
+    if (!entries.length) { rev = null; if (today) { location.replace('#/today'); return; } return viewReviewLanding(filter); }
     entries = shuffle(entries);
     entries.sort(function (a, b) { return (a.st === 'review' ? 1 : 0) - (b.st === 'review' ? 1 : 0); });
+    if (today) entries = entries.slice(0, today.n);
     var home = GT.learn;
-    rev = { filter: filter, home: home, multi: langs.length > 1, i: 0, revealed: false, typed: null, verdict: null, ds: {}, done: 0, counts: { 1: 0, 2: 0, 3: 0, 4: 0 }, seen: [],
+    rev = { today: !!today, filter: filter, home: home, multi: langs.length > 1, i: 0, revealed: false, typed: null, verdict: null, ds: {}, done: 0, counts: { 1: 0, 2: 0, 3: 0, 4: 0 }, seen: [],
       queue: entries.map(function (e) { return withPack(e.lang, function () { var q = makeQ(e.key); q.lang = e.lang; return q; }); }) };
     drawReview();
   }
@@ -2272,7 +2278,8 @@
     var h = '<header class="page-head"><span class="eyebrow">Review · ' + esc(filterLabel(R.filter)) + '</span><h1>' + (R.done ? 'Review done' : 'Session ended') + '</h1><p class="lead">' +
       plural(R.done, 'review') + ' · Again ' + R.counts[1] + ' · Hard ' + R.counts[2] + ' · Good ' + R.counts[3] + ' · Easy ' + R.counts[4] + '</p></header>';
     var left = dueCountAll(R.filter, S.settings.reviewDirection || 'both');
-    h += '<div class="actions-row actions-pair">' + (left ? '<a class="btn primary" href="#/review/' + encodeURIComponent(R.filter) + '">' + left + ' still due</a>' : '') + '<a class="btn" href="#/stats">Stats</a></div>';
+    if (R.today) h += '<div class="actions-row actions-split">' + todayNext('review', !R.ended && R.done > 0) + '</div>';
+    else h += '<div class="actions-row actions-pair">' + (left ? '<a class="btn primary" href="#/review/' + encodeURIComponent(R.filter) + '">' + left + ' still due</a>' : '') + '<a class="btn" href="#/stats">Stats</a></div>';
     var items = R.seen.map(function (id) { return GT.byId[id]; }).filter(function (it) { return it && it.type !== 'drill'; });
     if (items.length >= 3) h += practicePanel(practiceFromItems(items), 'You’ve reviewed these. Now use them in conversation.');
     page(h, 'mid');
@@ -2767,7 +2774,7 @@
         break;
       case 'reveal': if (rev && rev.i < rev.queue.length) reveal(); break;
       case 'rate': if (rev && rev.i < rev.queue.length) rate(Number(el.dataset.g)); break;
-      case 'r-end': if (!rev) break; rev.queue = rev.queue.slice(0, rev.i); drawReviewDone(); break;
+      case 'r-end': if (!rev) break; rev.ended = true; rev.queue = rev.queue.slice(0, rev.i); drawReviewDone(); break;
       case 'practice-topic': {
         var tab = el.dataset.tab, tid = el.dataset.id, items = itemsFor(tab, tid).filter(function (it) { return S.hasAnyCard(it.id); });
         items.sort(function (a, b) { return itemLastActivity(b.id) - itemLastActivity(a.id); });
@@ -2830,7 +2837,7 @@
       }
       case 'reset-all':
         if (confirm('Reset progress in ALL languages on this device? Settings and theme are kept. You can restore your progress with a key saved before resetting. This reset is not sent to other devices.')) {
-          try { S.resetAll(); } catch (e) { GT.toast(e.message); break; }
+          try { S.resetAll(); todayForget(); } catch (e) { GT.toast(e.message); break; }
           learn = null; rev = null; rd = null; sessions = {};
           progressKeyUI = null; if (sheetEl.classList.contains('open')) closeSheet(); applyTheme(); route(); GT.toast('All progress reset');
         }
@@ -2944,11 +2951,14 @@
         if (eq && !studio.checked && eq.kind === 'blitz') blitzFinish();          // count the round played so far
         else if (eq && !studio.checked && eq.kind === 'family') familyFinish();
         stopStudioTimer();
+        studio.ended = true;
         studio.i = studio.questions.length;
         drawPractice();
         break;
       }
       case 'st-again': studio = null; openPractice(ui.lastStudioParams || {}); break;
+      case 'today-skip': { var tk = el.dataset.k, ts = todayStep(tk); if (!ts) { viewToday(); break; } todayMark(tk, ts.st === 'skip' ? '' : 'skip'); viewToday(); var tb = document.querySelector('[data-act="today-skip"][data-k="' + tk + '"]'); if (tb) tb.focus({ preventScroll: true }); break; }
+      case 'today-text': todayMark('text', 'done'); location.hash = '#/today'; break;
       case 'mk-start': startMistakes(); break;
       case 'mk-drop': S.dropMistake(el.dataset.key); viewMistakes(); break;
       case 'mk-clear': if (confirm('Remove all mistakes from this list? Your Review cards are not affected.')) { S.dropMistake(); viewMistakes(); } break;
@@ -5437,7 +5447,8 @@
     var fixed = retries.filter(function (q) { return q.result === 'ok' || q.result === 'almost'; }).length;
     var lead = firsts.length ? okFirst + ' of ' + firsts.length + ' right on the first try' + (retries.length ? ' · ' + fixed + ' of ' + retries.length + ' fixed on the second try' : '') + '.' : 'Session ended.';
     var h = '<div class="st-done"><header class="page-head"><span class="eyebrow">Practice · Done</span><h1>Session complete</h1><p class="lead">' + esc(lead) + '</p></header>';
-    h += '<div class="actions-row actions-split"><button class="btn primary" type="button" data-act="st-again">' + (S2.opts.kind === 'mistakes' ? 'Back to the list' : 'New session') + '</button>' +
+    h += S2.opts.today ? '<div class="actions-row actions-split">' + todayNext(S2.opts.today, !S2.ended) + '</div>' :
+      '<div class="actions-row actions-split"><button class="btn primary" type="button" data-act="st-again">' + (S2.opts.kind === 'mistakes' ? 'Back to the list' : 'New session') + '</button>' +
       (S2.opts.kind !== 'mistakes' && openMistakes().length ? '<a class="btn" href="#/practice/mistakes">My mistakes · ' + openMistakes().length + '</a>' : '<a class="btn" href="#/review">Review due</a>') + '</div>';
     var summaries = S2.questions.filter(function (q) { return q.result && (q.kind === 'family' || q.kind === 'blitz' || q.kind === 'match'); });
     if (summaries.length) {
@@ -5536,6 +5547,138 @@
     window.scrollTo(0, 0);
   }
   function openPractice(params) { if (params.mistakes) viewMistakes(); else viewPractice(params); }
+
+  /* ---------------- Today (#/today) ----------------
+   * One session of about 15 minutes put together from what is there: due reviews, a few new words, one text, one collocation or
+   * grammar exercise, saved mistakes. The plan is made once a day per learned language and kept on this device only
+   * (localStorage etrnl.today.v1); it is a convenience, not progress: nothing in it is exported or synced.
+   * The steps run on the usual pages with ?today=1; those pages call todayNext() when they are finished. */
+  var TODAY_KEY = 'etrnl.today.v1', todayMem = null;
+  var TODAY_STEPS = { review: 'Review', words: 'New words', text: 'Text', exercise: 'Exercise', mistakes: 'My mistakes' };
+  function todayAll() {
+    if (!todayMem) {
+      try { todayMem = JSON.parse(localStorage.getItem(TODAY_KEY)); } catch (e) {}
+      if (!todayMem || typeof todayMem !== 'object' || Array.isArray(todayMem)) todayMem = {};
+    }
+    return todayMem;
+  }
+  function todaySave() { try { localStorage.setItem(TODAY_KEY, JSON.stringify(todayAll())); } catch (e) {} }
+  window.addEventListener('storage', function (e) { if (e.key === TODAY_KEY || e.key === null) todayMem = null; });
+  function todayForget() { todayMem = {}; try { localStorage.removeItem(TODAY_KEY); } catch (e) {} }
+  function todayText(id) {
+    var hit = null;
+    Object.keys(GT.passages || {}).some(function (k) { return (hit = GT.passages[k].find(function (ps) { return k + '/' + ps.id === id && !ps.task; })); });
+    return hit || null;
+  }
+  function todayTopic() { return ((GT.TOPICS && GT.TOPICS.words) || []).filter(function (t) { return counts(itemsFor('words', t.id)).fresh; })[0] || null; }
+  function todayDue() { return dueKeys('all', S.settings.reviewDirection || 'both').length || dueKeys('all', 'both').length; }
+  function todayMistakes() { var m = S.mistakes(), day = S.dayKey(); return openMistakes().filter(function (k) { return m[k].ok !== day; }); }
+  function todayLesson(st) { return st.gid && Object.prototype.hasOwnProperty.call(GT.grammar, st.gid) ? GT.grammar[st.gid] : null; }
+  function todayMinutes(st) {
+    if (st.k === 'text') { var ps = todayText(st.id); return ps && ps.questions && !ps.short ? 5 : 2; }
+    return Math.max(1, Math.round(st.n / { review: 5, words: 1.7, exercise: 3, mistakes: 3 }[st.k]));
+  }
+  /** Can this step (still) be done? Content and cards may have changed since the plan was made. */
+  function todayPossible(st) {
+    if (!st || !Object.prototype.hasOwnProperty.call(TODAY_STEPS, st.k)) return false;
+    if (st.k === 'text') return !!todayText(st.id);
+    if (!(st.n > 0)) return false;
+    return st.k !== 'exercise' || st.kind === 'colloc' || !!todayLesson(st);
+  }
+  /** Today's plan of the learned language, or null when none was made today. */
+  function todayPlan() {
+    var p = todayAll()[GT.learn];
+    if (!p || p.day !== S.dayKey() || !Array.isArray(p.steps)) return null;
+    var steps = p.steps.filter(todayPossible);
+    steps.forEach(function (st) {   // done elsewhere in the meantime
+      if (!st.st && (st.k === 'review' ? !todayDue() : st.k === 'mistakes' ? !todayMistakes().length : st.k === 'words' && !todayTopic())) st.st = 'done';
+    });
+    return steps.length ? { day: p.day, steps: steps, old: p } : null;
+  }
+  function todayMake() {
+    var all = todayAll(), old = all[GT.learn] || {}, due = todayDue(), miss = todayMistakes().length, busy = due + miss >= 10, steps = [];
+    if (due) steps.push({ k: 'review', n: Math.min(20, due) });
+    if (todayTopic()) steps.push({ k: 'words', n: due >= 10 ? 5 : 8 });
+    // A text with questions that was not chosen lately; a short dialogue on days with many reviews.
+    var texts = [], read = Array.isArray(old.read) ? old.read : [];
+    Object.keys(GT.passages || {}).forEach(function (k) { GT.passages[k].forEach(function (ps) { if (!ps.task) texts.push({ id: k + '/' + ps.id, q: !!ps.questions, short: !ps.questions || !!ps.short }); }); });
+    [function (t) { return t.q && t.short === busy; }, function (t) { return t.q; }].forEach(function (f) { if (texts.some(f)) texts = texts.filter(f); });
+    var unread = texts.filter(function (t) { return read.indexOf(t.id) < 0; });
+    var text = shuffle(unread.length ? unread : texts)[0];
+    if (text) { steps.push({ k: 'text', id: text.id }); read = read.filter(function (id) { return id !== text.id; }).concat(text.id).slice(-60); }
+    // Collocations and grammar take turns.
+    var n = busy ? 8 : 12, lessons = Object.keys(GT.grammar).filter(function (g) {
+      var t = GT.topic('grammar', g);
+      return g !== old.gid && GT.grammar[g].drills.length >= 6 && t && !t.hidden && !/^A/.test(t.level || '');
+    });
+    var colloc = GT.pack.items.some(function (it) { return it.collocGaps; }), gid = shuffle(lessons)[0];
+    var ex = colloc && (old.ex !== 'colloc' || !gid) ? 'colloc' : gid ? 'grammar' : '';
+    if (ex === 'colloc') steps.push({ k: 'exercise', kind: ex, n: n });
+    else if (ex) steps.push({ k: 'exercise', kind: ex, gid: gid, n: Math.min(n, GT.grammar[gid].drills.length) });
+    if (miss) steps.push({ k: 'mistakes', n: Math.min(8, miss) });
+    all[GT.learn] = { day: S.dayKey(), steps: steps, read: read, ex: ex, gid: gid && ex === 'grammar' ? gid : old.gid };
+    todaySave();
+    return todayPlan();
+  }
+  function todayStep(k) { var p = todayPlan(); return p ? p.steps.filter(function (st) { return st.k === k; })[0] || null : null; }
+  function todayMark(k, state) { var st = todayStep(k); if (st) { st.st = state; todaySave(); } }
+  function todayOpen(p) { return p.steps.filter(function (st) { return !st.st; }); }
+  function todayHref(st) {
+    if (st.k === 'review') return '#/review/all/go?today=1';
+    if (st.k === 'words') { var t = todayTopic(); return t ? '#/words/' + t.id + '/learn?today=1' : '#/today'; }
+    if (st.k === 'text') { var at = st.id.split('/'), tp = at[0].split('.'); return '#/read/' + tp.concat(at[1]).map(encodeURIComponent).join('/') + '?today=1'; }
+    return '#/practice?today=' + st.k;
+  }
+  function todayWhat(st) {
+    if (st.k === 'review') return plural(st.n, 'card');
+    if (st.k === 'words') { var t = todayTopic(); return plural(st.n, 'word') + (t ? ' · ' + t.name : ''); }
+    if (st.k === 'text') { var ps = todayText(st.id); return ps.questions ? plural(ps.questions.length, 'question') + ' · read it or listen first' : 'Read it or listen first'; }
+    if (st.k === 'mistakes') return plural(st.n, 'question') + ' you got wrong before';
+    return st.kind === 'colloc' ? 'Collocations · ' + plural(st.n, 'question') : 'Grammar · ' + plural(st.n, 'question') + ' · ' + String(GT.topic('grammar', st.gid).name).split(':')[0].trim();
+  }
+  /** Buttons at the end of a step. finished = false: the learner stopped early, the step stays open. */
+  function todayNext(k, finished) {
+    if (finished) todayMark(k, 'done');
+    var p = todayPlan(), next = p && todayOpen(p)[0];
+    if (!next) return '<a class="btn primary" href="#/today">' + (p ? 'Finish today’s session →' : 'Today’s session →') + '</a>';
+    return '<a class="btn primary" href="' + esc(todayHref(next)) + '">' + (next.k === k ? 'Continue: ' : 'Next: ') + TODAY_STEPS[next.k] + ' →</a><a class="btn ghost" href="#/today">All steps</a>';
+  }
+  function todayCTA() {
+    var p = todayPlan(), open = p ? todayOpen(p).length : 0, n = p ? p.steps.length : 0;
+    return '<a class="bys-wide bys-start bys-today" href="#/today" lang="en">' + (!p || open === n ? 'Today’s session <span class="bys-min">about 15 min</span> <span aria-hidden="true">→</span>' :
+      open ? 'Continue today’s session <span class="bys-min">' + (n - open) + ' of ' + n + '</span> <span aria-hidden="true">→</span>' : 'Today’s session: done <span aria-hidden="true">✓</span>') + '</a>';
+  }
+  function viewToday() {
+    var p = todayPlan() || todayMake();
+    var h = crumbsHTML('<a href="#/start">Start</a> · ' + esc(langMeta().name)) + '<header class="page-head"><h1>Today</h1>';
+    if (!p) return page(h + '</header><div class="empty-state"><h3>Nothing to do right now</h3><p>There is nothing new or due in this language. <a class="link-btn" href="#/practice">Open Practice</a></p></div>', 'mid');
+    var open = todayOpen(p), done = p.steps.filter(function (st) { return st.st === 'done'; }).length;
+    var min = open.reduce(function (s, st) { return s + todayMinutes(st); }, 0);
+    h += '<p class="mono-muted" style="margin-top:8px">' + (open.length ? 'about ' + min + ' min' + (open.length < p.steps.length ? ' left' : '') + ' · ' : '') + done + ' of ' + p.steps.length + ' done</p></header>';
+    h += open.length ? '<p class="note" lang="' + GT.know + '">' + esc(GT.hint('studio.today')) + '</p><div class="actions-row"><a class="btn primary" href="' + esc(todayHref(open[0])) + '">' +
+        (open.length < p.steps.length ? 'Continue' : 'Start') + ': ' + TODAY_STEPS[open[0].k] + ' →</a></div>' :
+      '<div class="empty-state"><h3>That’s it for today</h3><p>Anything more is extra.</p><div class="actions" style="justify-content:center"><a class="btn" href="#/practice">Practice</a><a class="btn ghost" href="#/start">Start page</a></div></div>';
+    h += '<ol class="td-list">' + p.steps.map(function (st) {
+      var label = st.st === 'done' ? 'Done ✓' : st.st === 'skip' ? 'Skipped' : 'about ' + todayMinutes(st) + ' min';
+      return '<li class="td-row' + (st.st ? ' ' + st.st : '') + '"><div class="td-main"><b>' + TODAY_STEPS[st.k] + '</b><span>' + esc(todayWhat(st)) + '</span><span class="mono-muted">' + label + '</span></div>' +
+        (st.st === 'done' ? '' : st.st === 'skip' ? '<button class="btn small ghost" type="button" data-act="today-skip" data-k="' + st.k + '" aria-label="Put back: ' + TODAY_STEPS[st.k] + '">Put back</button>' :
+          '<div class="td-btns"><a class="btn small" href="' + esc(todayHref(st)) + '" aria-label="Start: ' + TODAY_STEPS[st.k] + '">Start</a><button class="btn small ghost" type="button" data-act="today-skip" data-k="' + st.k + '" aria-label="Skip: ' + TODAY_STEPS[st.k] + '">Skip</button></div>') + '</li>';
+    }).join('') + '</ol>';
+    page(h, 'mid');
+  }
+  /** The exercise and mistakes steps: a studio session that starts without the setup page. */
+  function startTodayStudio(k) {
+    var st = todayStep(k), qs = [];
+    if (st && k === 'exercise') qs = buildStudioPool(st.kind === 'colloc' ? { kind: 'colloc', level: 'all', scope: 'all', limit: st.n } : { kind: 'grammar', grammar: st.gid, limit: st.n });
+    if (st && k === 'mistakes') todayMistakes().some(function (key) { var q = mistakeQuestion(key); if (q) qs.push(q); return qs.length >= st.n; });
+    if (!qs.length) { if (st) todayMark(k, 'skip'); location.replace('#/today'); return; }   // nothing this browser can ask
+    stopStudioTimer();
+    ui.lastStudioParams = { today: k };
+    studio = { opts: { kind: k === 'mistakes' ? 'mistakes' : st.kind, today: k }, questions: qs, total: qs.length, i: 0, correct: 0, checked: false, isCorrect: false, verdict: null, input: '', seen: [] };
+    drawPractice();
+  }
+  /** Under a text opened from Today. */
+  function todayTextFoot() { return '<div class="actions-row td-foot"><button class="btn primary" type="button" data-act="today-text">Done with the text →</button><a class="btn ghost" href="#/today">All steps</a></div>'; }
   function mistakeRowHTML(key, m) {
     var r = mistakeRef(key), left, right, label, href;
     var L = function (s) { return '<span lang="' + GT.learn + '">' + esc(s) + '</span>'; }, K = function (s) { return '<span lang="' + GT.know + '">' + esc(s) + '</span>'; };
@@ -5649,7 +5792,7 @@
       case 'words': case 'chunks': case 'literature':
         if (!p[1]) viewLanding(p[0]);
         else if (p[2] === 'browse') viewBrowse(p[0], p[1]);
-        else if (p[2] === 'learn') viewLearn(p[0], p[1]);
+        else if (p[2] === 'learn') viewLearn(p[0], p[1], params.today && p[0] === 'words' ? todayStep('words') : null);
         else viewTopic(p[0], p[1]);
         break;
       case 'vocabulary': case 'catalogue': viewBrowse('all', 'all'); break;
@@ -5685,10 +5828,11 @@
         if (GT.compare) GT.compare.renderTenses({ page: page, esc: esc, crumbs: crumbsHTML });
         else location.replace('#/grammar');
         break;
-      case 'practice': if (p[1] === 'mistakes') viewMistakes(); else viewPractice(params); break;
+      case 'practice': if (p[1] === 'mistakes') viewMistakes(); else if (params.today) startTodayStudio(params.today); else viewPractice(params); break;
+      case 'today': viewToday(); break;
       case 'similar': GT.similarWords.render(p[1] || '', { page: page, crumbs: crumbsHTML, speak: speakBtn }); break;
       case 'read':
-        if (GT.reading) GT.reading.renderRead(p[1], p[2], { page: page, esc: esc, crumbs: crumbsHTML }, p[3]);
+        if (GT.reading) GT.reading.renderRead(p[1], p[2], { page: page, esc: esc, crumbs: crumbsHTML, foot: params.today && todayStep('text') ? todayTextFoot() : '' }, p[3]);
         else location.replace('#/words');
         break;
       case 'audio':
@@ -5699,7 +5843,7 @@
       case 'about': location.replace('#/start' + (params.lang ? '?lang=' + encodeURIComponent(params.lang) : '')); return;
       case 'item': viewItem(p[1]); break;
       case 'user': viewUser(); break;
-      case 'review': if (p[2] === 'go') viewReviewSession(p[1] || 'all'); else viewReviewLanding(p[1] || 'all'); break;
+      case 'review': if (p[2] === 'go') viewReviewSession(p[1] || 'all', params.today ? todayStep('review') : null); else viewReviewLanding(p[1] || 'all'); break;
       case 'stats': viewStats(); break;
       case 'settings': viewSettings(); break;
       default:

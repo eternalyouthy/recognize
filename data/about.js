@@ -133,6 +133,7 @@ GT.START_NOTES = {
     newsTitle: 'Последние обновления',
     news: [
       { date: '24.12.2026', items: [
+        { h: 'Сегодня', p: 'На стартовой странице появилась кнопка Today’s session. Она собирает занятие примерно на 15 минут из того, что уже есть: повторения, несколько новых слов, один текст, упражнение на сочетания или грамматику и прошлые ошибки. Видно, что уже сделано, и любой шаг можно пропустить.' },
         { h: 'Сначала слушать', p: 'У каждого текста и диалога появилась кнопка Listen first: сначала звучит аудио, а текст скрыт, потом идут вопросы и только затем открывается текст. Кроме длинных текстов, вопросы теперь есть у 42 немецких и 44 английских диалогов.' },
         { h: 'Похожие слова', p: 'Новый раздел Similar words: 62 группы немецких и 61 группа английских слов, которые легко перепутать, например ändern, verändern и wechseln или say, tell и speak. К каждому слову дано, чем оно отличается, типичная конструкция и пример, а в конце группы предложения с пропуском.' },
         { h: 'Мои ошибки', p: 'Вопросы из Practice и упражнений по грамматике, где был неверный ответ, теперь собираются в списке My mistakes, и их можно пройти отдельно. Запись исчезает после двух правильных ответов в разные дни. Список переносится вместе с прогрессом.' },
@@ -211,6 +212,7 @@ GT.START_NOTES = {
     newsTitle: 'Latest updates',
     news: [
       { date: '24 Dec 2026', items: [
+        { h: 'Today’s session', p: 'A new button on the start page puts together a session of about 15 minutes from what is already there: reviews, a few new words, one text, a collocation or grammar exercise and past mistakes. You see what is done, and you can skip any step.' },
         { h: 'Listen first', p: 'Every text and dialogue now has a Listen first button: you hear the audio with the text hidden, then answer the questions, and only then see the text. Besides the long texts, 42 German and 44 English dialogues now have questions too.' },
         { h: 'Similar words', p: 'A new section, Similar words: 62 groups of German and 61 groups of English words that are easy to mix up, such as ändern, verändern and wechseln or say, tell and speak. Each word comes with what makes it different, a typical pattern and an example, and each group ends with gap sentences.' },
         { h: 'My mistakes', p: 'Questions you get wrong in Practice and in grammar drills are now collected in My mistakes, and you can practise just those. An entry goes away after two correct answers on different days. The list moves with your progress.' },
@@ -289,6 +291,7 @@ GT.START_NOTES = {
     newsTitle: 'Letzte Updates',
     news: [
       { date: '24.12.2026', items: [
+        { h: 'Heute', p: 'Ein neuer Knopf auf der Startseite, Today’s session, stellt eine Einheit von etwa 15 Minuten aus dem zusammen, was schon da ist: Wiederholungen, ein paar neue Wörter, ein Text, eine Übung zu Kollokationen oder Grammatik und frühere Fehler. Du siehst, was erledigt ist, und kannst jeden Schritt überspringen.' },
         { h: 'Erst hören', p: 'Jeder Text und jeder Dialog hat jetzt den Knopf Listen first: Zuerst hörst du den Text, ohne ihn zu sehen, dann kommen die Fragen und erst danach der Text. Außer den langen Texten haben jetzt auch 42 deutsche und 44 englische Dialoge Fragen.' },
         { h: 'Ähnliche Wörter', p: 'Der neue Bereich Similar words zeigt 62 Gruppen deutscher und 61 Gruppen englischer Wörter, die man leicht verwechselt, zum Beispiel ändern, verändern und wechseln oder say, tell und speak. Zu jedem Wort gibt es den Unterschied, ein typisches Muster und ein Beispiel, am Ende jeder Gruppe Lückensätze.' },
         { h: 'Meine Fehler', p: 'Fragen aus Practice und den Grammatikübungen, die du falsch beantwortest, landen jetzt in der Liste My mistakes, und du kannst nur diese üben. Nach zwei richtigen Antworten an verschiedenen Tagen verschwindet ein Eintrag. Die Liste zieht mit deinem Fortschritt um.' },

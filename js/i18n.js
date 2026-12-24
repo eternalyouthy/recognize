@@ -72,6 +72,7 @@
         falsefriends: 'Ложные друзья переводчика: отличите реальное значение слова от привычной ловушки.',
         colloc: 'Устойчивые сочетания: видите перевод и фразу с пропуском, возвращаете недостающее слово. На уровне C1 слово вводится, до C1 — выбирается из четырёх.',
         mistakes: 'Вопросы, на которые вы ответили неверно. Запись исчезает после двух правильных ответов без подсказок в разные дни. На расписание Review это не влияет.',
+        today: 'План на сегодня собран из того, что у вас уже есть. Любой шаг можно пропустить, порядок тоже любой.',
         similar: 'Слова, которые легко перепутать. Выберите то, которое подходит к предложению: верный ответ всегда один.',
         h: {
           collocPick: 'Какое слово здесь принято употреблять?', collocType: 'Впишите недостающее слово. Первая буква: {A}, всего букв: {N}.',
@@ -169,6 +170,7 @@
         falsefriends: 'False friends: pick the real meaning and avoid the look-alike trap.',
         colloc: 'Collocations: you see the translation and the phrase with a gap, and put the missing word back. C1 cards ask you to type it, the others offer four options.',
         mistakes: 'Questions you answered wrong. An entry goes away after two correct answers without hints on two different days. Your Review schedule is not affected.',
+        today: 'Today’s plan is put together from what you already have. You can skip any step and do them in any order.',
         similar: 'Words that are easy to mix up. Choose the one that fits the sentence: there is always exactly one right answer.',
         h: {
           collocPick: 'Which word belongs here?', collocType: 'Type the missing word. First letter: {A}, letters: {N}.',
@@ -266,6 +268,7 @@
         falsefriends: 'Falsche Freunde: Wähle die echte Bedeutung und vermeide die Verwechslungsfalle.',
         colloc: 'Kollokationen: Du siehst die Übersetzung und den Ausdruck mit einer Lücke und ergänzt das fehlende Wort. Bei C1-Karten tippst du es ein, sonst wählst du aus vier Optionen.',
         mistakes: 'Fragen, die du falsch beantwortet hast. Ein Eintrag verschwindet nach zwei richtigen Antworten ohne Hinweise an zwei verschiedenen Tagen. Dein Review-Plan bleibt unverändert.',
+        today: 'Der Plan für heute besteht aus dem, was du schon hast. Du kannst jeden Schritt überspringen und die Reihenfolge selbst wählen.',
         similar: 'Wörter, die man leicht verwechselt. Wähle das, das in den Satz passt: Es ist immer genau eine Antwort richtig.',
         h: {
           collocPick: 'Welches Wort gehört hierher?', collocType: 'Tippe das fehlende Wort ein. Erster Buchstabe: {A}, Buchstaben: {N}.',

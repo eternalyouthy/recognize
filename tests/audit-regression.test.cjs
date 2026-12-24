@@ -1644,6 +1644,118 @@ async function testAuditFixes() {
 
 // All parts run by default; name one or more to run them alone (they are independent, so several processes can share the work):
 //   node tests/audit-regression.test.cjs core studio roulette app collocations mistakes similar fixes
+/* Today (#/today): the plan, its steps, skipping, a new day; nothing of it enters progress. */
+async function testToday() {
+  const KEY = 'etrnl.today.v1';
+  const { ctx, GT, elements, winListeners, triggerHash, clickFns } = await openApp(), S = GT.store;
+  const click = d => clickFns.forEach(fn => fn({ target: { closest: s => (s === '[data-act]' ? { dataset: d, closest: () => null } : null) }, preventDefault() {} }));
+  const main = () => elements.main.innerHTML, saved = () => JSON.parse(ctx.localStorage.getItem(KEY));
+  const steps = l => saved()[l].steps, step = (l, k) => steps(l).find(s => s.k === k);
+  const rewrite = fn => { const v = saved(); fn(v); ctx.localStorage.setItem(KEY, JSON.stringify(v)); (winListeners.storage || []).forEach(f => f({ key: KEY })); };
+  const goStep = k => { const m = main().match(new RegExp('href="([^"]+today=' + (k === 'exercise' || k === 'mistakes' ? k : '1') + ')"')); assert(m, 'link to ' + k); triggerHash(m[1].replace(/&amp;/g, '&')); };
+  const finishStudio = right => { for (let n = 0; n < 60 && GT.studioState() && GT.studioState().i < GT.studioState().questions.length; n++) { const st = GT.studioState(); st.checked = true; st.isCorrect = right; click({ act: 'st-next' }); } };
+
+  await GT.setLanguages('know', 'ru'); await GT.setLanguages('learn', 'de');
+  triggerHash('#/start');
+  assert(main().includes('href="#/today"') && main().includes('about 15 min') && !ctx.localStorage.getItem(KEY), 'the start page has the button and makes no plan');
+  // A new learner: no reviews and no mistakes, so neither step is offered
+  triggerHash('#/today');
+  assert.deepEqual(steps('de').map(s => s.k), ['words', 'text', 'exercise']);
+  assert(!/undefined|NaN|\[object/.test(main()) && !/streak|due today/i.test(main()));
+  const minutes = () => Number(main().match(/about (\d+) min/)[1]);
+  assert(minutes() >= 9 && minutes() <= 18, 'minutes ' + minutes());
+
+  // With reviews and mistakes: all five steps
+  triggerHash('#/start');   // changing the language on #/today would make the plan at once
+  await GT.setLanguages('learn', 'en'); await GT.setLanguages('know', 'de');
+  const words = GT.pack.items.filter(i => i.tab === 'words' && i.type === 'word').slice(0, 30), past = GT.now() - 9 * DAY;
+  words.forEach(i => S.addItemToReview(i.id, past));
+  S.noteAnswer('cloze|' + words[0].id, false); S.noteAnswer('recognition|' + words[1].id, false);
+  triggerHash('#/today');
+  assert.deepEqual(steps('en').map(s => s.k), ['review', 'words', 'text', 'exercise', 'mistakes']);
+  assert.equal(step('en', 'review').n, 20); assert.equal(step('en', 'words').n, 5); assert.equal(step('en', 'mistakes').n, 2);
+  assert(minutes() >= 12 && minutes() <= 18, 'minutes ' + minutes());
+  assert(!/[а-яё]/i.test(main()), 'no Russian for a German speaker');
+  const plan = JSON.stringify(steps('en'));
+  triggerHash('#/start'); triggerHash('#/today');
+  assert.equal(JSON.stringify(steps('en')), plan, 'the plan stays the same all day');
+  assert(saved().de, 'one plan per language');
+
+  // Reviews: 20 cards; stopping early leaves the step open, finishing closes it
+  goStep('review');
+  assert(main().includes('/ 20'), 'at most 20 cards');
+  click({ act: 'reveal' }); click({ act: 'rate', g: '4' }); click({ act: 'r-end' });
+  assert(!step('en', 'review').st && main().includes('Continue: Review'), 'ended early');
+  triggerHash('#/start'); triggerHash('#/review/all/go?today=1');
+  for (let n = 0; n < 80 && main().includes('data-act="reveal"'); n++) { click({ act: 'reveal' }); click({ act: 'rate', g: '4' }); }
+  assert.equal(step('en', 'review').st, 'done');
+  assert(main().includes('Next: New words') && main().includes('#/words/'));
+
+  // New words: five of them, through the usual Learn page
+  triggerHash(main().match(/href="(#\/words\/[^"]+today=1)"/)[1]);
+  assert(main().includes('1 / 5'));
+  for (let n = 0; n < 5; n++) click({ act: 'l-learn' });
+  assert.equal(step('en', 'words').st, 'done');
+
+  // The text has its own button; the plain address of the same text has none
+  goStep('text');
+  const at = ctx.location.hash;
+  assert(at.startsWith('#/read/') && main().includes('data-act="today-text"'));
+  triggerHash(at.split('?')[0]);
+  assert(!main().includes('data-act="today-text"'));
+  triggerHash(at); click({ act: 'today-text' });
+  assert.equal(step('en', 'text').st, 'done');
+
+  // Skip and put back
+  triggerHash('#/today');
+  click({ act: 'today-skip', k: 'exercise' });
+  assert.equal(step('en', 'exercise').st, 'skip'); assert(main().includes('Skipped') && main().includes('Put back'));
+  click({ act: 'today-skip', k: 'exercise' });
+  assert(!step('en', 'exercise').st);
+  triggerHash('#/start'); assert(main().includes('Continue today') && main().includes('3 of 5')); triggerHash('#/today');
+
+  // Exercise and mistakes run in Practice
+  goStep('exercise');
+  assert.equal(GT.studioState().questions.length, step('en', 'exercise').n);
+  click({ act: 'st-end' });
+  assert(!step('en', 'exercise').st && main().includes('Continue: Exercise'));
+  triggerHash('#/today'); goStep('exercise'); finishStudio(true);
+  assert.equal(step('en', 'exercise').st, 'done');
+  assert(main().includes('Next: My mistakes') && !main().includes('data-act="st-again"'));
+  goStep('mistakes');
+  assert.equal(GT.studioState().questions.length, 2); finishStudio(true);
+  assert(main().includes('Finish today'));
+  triggerHash('#/today'); assert(main().includes('5 of 5 done') && main().includes('That’s it for today'));
+  triggerHash('#/start'); assert(main().includes('session: done'));
+
+  // Progress and files know nothing about it
+  assert(!JSON.stringify(S.buildPayload(false)).includes('"steps"') && !JSON.stringify(S.buildKeyProgress()).includes('"steps"'));
+
+  // A new day: a new plan, another kind of exercise, another text; damaged data does no harm
+  const before = step('en', 'text').id, ex = step('en', 'exercise').kind;
+  rewrite(v => { v.en.day = '2020-01-01'; });
+  triggerHash('#/today');
+  assert(steps('en').every(s => !s.st) && step('en', 'text').id !== before && step('en', 'exercise').kind !== ex);
+  rewrite(v => { v.en.steps = [null, { k: 'toString', n: 3 }, { k: 'text', id: 'words.gone/1' }, { k: 'exercise', kind: 'grammar', gid: 'constructor', n: 5 }, { k: 'words', n: 5 }]; });
+  triggerHash('#/today');
+  assert(main().includes('0 of 1 done'));
+  for (const bad of ['{', '[]', '7', '{"en":{"day":"' + S.dayKey() + '","steps":{}}}']) {
+    ctx.localStorage.setItem(KEY, bad); (winListeners.storage || []).forEach(f => f({ key: KEY }));
+    triggerHash('#/start'); triggerHash('#/today'); assert(main().includes('td-list'), bad);
+  }
+  // Without a plan the step addresses still open something useful
+  ctx.localStorage.removeItem(KEY); (winListeners.storage || []).forEach(f => f({ key: KEY }));
+  triggerHash('#/practice?today=exercise'); assert.equal(ctx.location.hash, '#/today');
+  // Every language pair can build a plan
+  for (const l of ['de', 'en', 'ru']) for (const k of ['ru', 'en', 'de'].filter(x => x !== l)) {
+    await GT.setLanguages('learn', l); await GT.setLanguages('know', k);
+    ctx.localStorage.removeItem(KEY); (winListeners.storage || []).forEach(f => f({ key: KEY }));
+    triggerHash('#/start'); triggerHash('#/today');
+    assert(steps(l).length >= 3 && !/undefined|NaN/.test(main()), l + '/' + k);
+    goStep('exercise'); assert(GT.studioState().questions.length >= 6, l + '/' + k + ' exercise');
+  }
+}
+
 const PARTS = {
   core: async () => { await testProgressKey(); testFSRS(); await testStore(); testPacksAndWhichForm(); },
   studio: testStudio,
@@ -1652,6 +1764,7 @@ const PARTS = {
   collocations: testCollocations,
   mistakes: testMistakes,
   similar: testSimilar,
+  today: testToday,
   fixes: testAuditFixes
 };
 if (require.main === module) (async () => {

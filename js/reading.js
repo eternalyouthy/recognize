@@ -416,6 +416,7 @@
       '<p class="rd-meta">' + esc(pageMeta(ps)) + '</p></header>' +
       '<div class="box rd-page" id="rdPageBody">' + passageBodyHTML(ps) + '</div>' +
       (ownPage(ps) ? '' : '<p class="rd-hint">Tap a highlighted word to open its card.</p>');
+    if (api.foot) h += api.foot;
     var more = passagesFor(tab, topic).filter(function (x) { return x !== ps && ownPage(x); });
     if (more.length) h += '<h3 class="section-title">More in this topic</h3>' + longLinksHTML(more);
     api.page(h, 'mid');
