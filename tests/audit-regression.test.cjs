@@ -156,7 +156,7 @@ function createHarness(opts = {}) {
   const run = f => vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), ctx, { filename: f });
   const boot = [
     'js/core.js', 'js/i18n.js', 'js/topics.js', 'data/about.js', 'data/manifest.js',
-    'data/links/cross.js', 'data/links/families.js', 'data/links/forms_cross.js', 'data/links/compare.js', 'data/links/literature.js',
+    'data/links/cross.js', 'data/links/families.js', 'data/links/forms_cross.js', 'data/links/compare.js', 'data/links/false_friends_2.js', 'data/links/literature.js',
     'js/loader.js', 'js/validate.js', 'js/fsrs.js', 'js/store.js',
     'js/progress-key.js', 'js/whichform.js', 'js/roulette.js', 'js/search.js', 'js/reading.js', 'js/compare.js',
     'js/forms/de.js', 'js/forms/en.js', 'js/forms/ru.js'
@@ -645,6 +645,24 @@ async function testAppAndSW() {
     }
   }
 
+  // False friends quiz: four options, no meaning of a linked entry and none that shares a word with the answer
+  for (const know of ['ru', 'en', 'de']) {
+    await GT.setLanguages('know', know); await GT.setLanguages('learn', know === 'de' ? 'en' : 'de');
+    const stems = s => (s.toLowerCase().replace(/\u0301/g, '').match(/[a-zäöüßа-яё]{4,}/g) || []).map(w => w.slice(0, 5));
+    const clean = s => s.replace(/\s*\((?:=\s*|nicht\s)[^)]*\)/g, '').trim();
+    GT.FALSE_FRIENDS.forEach(ff => [0, 1].forEach(side => {
+      const o = GT.ffOptions(ff, side), trap = clean(ff[side ? 'meaning1' : 'meaning2'][know]);
+      assert(o.options.length === 4 && new Set(o.options).size === 4 && o.options.includes(o.answer), `${ff.id} ${know}: bad options ${o.options}`);
+      assert.equal(o.answer, clean(ff[side ? 'meaning2' : 'meaning1'][know]));
+      const linked = GT.FALSE_FRIENDS.filter(x => (ff.like || []).includes(x.id) || (x.like || []).includes(ff.id));
+      o.options.filter(x => x !== o.answer && x !== trap).forEach(x => {
+        assert(!stems(x).some(w => stems(o.answer).includes(w)), `${ff.id} ${know}: "${x}" shares a word with "${o.answer}"`);
+        assert(!linked.some(l => clean(l.meaning1[know]) === x || clean(l.meaning2[know]) === x), `${ff.id} ${know}: option from a linked entry`);
+      });
+    }));
+  }
+  await GT.setLanguages('know', 'ru');
+
   // English verb patterns: a wrong option never shares a preposition or complement type with the right one
   await GT.setLanguages('learn', 'en');
   const govOf = h => GT.items.find(i => i.gov && i.t === h);
@@ -1029,7 +1047,7 @@ async function testAppAndSW() {
     triggerHash(hRoute);
     assert(elements.main.innerHTML.includes('<h1>'), 'Compare route failed: ' + hRoute);
   }
-  assert(Array.isArray(GT.FALSE_FRIENDS) && GT.FALSE_FRIENDS.length >= 40, 'Expected >= 40 false friends');
+  assert(Array.isArray(GT.FALSE_FRIENDS) && GT.FALSE_FRIENDS.length >= 100, 'Expected >= 100 false friends');
 
   // 4) Bookmarks, Personal Notes & Merge + Stats/User + Studio new modes
   GT.store.setNote('b1-health-rezept', 'remember das Rezept');
@@ -1118,7 +1136,19 @@ async function testAppAndSW() {
     if (ff.id1) assert(GT.packs[ff.pair[0]].byId[ff.id1], `FALSE_FRIENDS ${ff.id} missing id1`);
     if (ff.id2) assert(GT.packs[ff.pair[1]].byId[ff.id2], `FALSE_FRIENDS ${ff.id} missing id2`);
     assert(ff.meaning2 && ff.meaning2.en && ff.meaning2.ru && ff.meaning2.de, `FALSE_FRIENDS ${ff.id} missing meaning2`);
+    assert.notEqual(ff.id, 'ff-angina-de-ru', 'die Angina = ангина (tonsillitis) is not a false friend');
+    assert(ff.pair.length === 2 && ff.pair[0] !== ff.pair[1] && ff.w1 && ff.w2, `FALSE_FRIENDS ${ff.id} bad pair`);
+    for (const k of ['meaning1', 'meaning2', 'trap', 'ex1', 'ex2', 'note']) {
+      if (!ff[k]) { assert(k === 'ex2', `FALSE_FRIENDS ${ff.id} missing ${k}`); continue; }
+      for (const l of ['ru', 'en', 'de']) assert(ff[k][l], `FALSE_FRIENDS ${ff.id} missing ${k}.${l}`);
+      if (/^meaning|^ex/.test(k)) for (const l of ['en', 'de']) assert(!/[а-яё]/i.test(ff[k][l]), `FALSE_FRIENDS ${ff.id} Russian in ${k}.${l}`);
+      if (/^ex/.test(k)) { const l = ff.pair[k === 'ex1' ? 0 : 1]; assert.equal(ff[k].t, ff[k][l], `FALSE_FRIENDS ${ff.id} ${k}.t differs from ${k}.${l}`); }
+    }
+    (ff.like || []).forEach(id => assert(GT.FALSE_FRIENDS.some(x => x.id === id), `FALSE_FRIENDS ${ff.id} unknown like ${id}`));
   });
+  assert.equal(new Set(GT.FALSE_FRIENDS.map(f => f.id)).size, GT.FALSE_FRIENDS.length, 'duplicate FALSE_FRIENDS id');
+  const ffPairs = GT.FALSE_FRIENDS.map(f => f.pair.join('-') + ' ' + f.w1 + ' / ' + f.w2);
+  assert.equal(new Set(ffPairs).size, ffPairs.length, 'duplicate FALSE_FRIENDS pair');
   (GT.GRAMMAR_LINKS || []).forEach(gl => {
     for (const l of ['de', 'en', 'ru']) if (gl[l]) assert(GT.packs[l].grammar[gl[l]], `GRAMMAR_LINKS missing ${l}.${gl[l]}`);
   });

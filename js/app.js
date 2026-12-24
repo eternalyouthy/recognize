@@ -4622,6 +4622,30 @@
   function ffMeaning2(ff) {
     return ffCleanMeaning(ff.meaning2 ? lxText(ff, 'meaning2') : lxText(ff, 'trap'));
   }
+  /** Wrong options for a false-friend question: the trap first, then meanings of other entries. Entries linked by `like` and
+   *  meanings that share a word with the answer are left out, so a second option can never be right as well. */
+  function ffStems(s) {
+    return (String(s).toLowerCase().replace(/\u0301/g, '').match(/[a-zäöüßа-яё]{4,}/g) || []).map(function (w) { return w.slice(0, 5); });
+  }
+  function ffLinked(a, b) {
+    var ids = [a.id].concat(a.like || []);
+    return [b.id].concat(b.like || []).some(function (x) { return ids.indexOf(x) >= 0; });
+  }
+  function ffOptions(ff, side) {
+    var m1 = ffCleanMeaning(lxText(ff, 'meaning1')), m2 = ffMeaning2(ff);
+    var real = side === 0 ? m1 : m2, trap = side === 0 ? m2 : m1, stems = ffStems(real);
+    var opts = [real];
+    if (trap && trap !== real) opts.push(trap);
+    shuffle(GT.FALSE_FRIENDS.filter(function (x) { return !ffLinked(ff, x); })).forEach(function (x) {
+      if (opts.length >= 4) return;
+      var m = shuffle([ffCleanMeaning(lxText(x, 'meaning1')), ffMeaning2(x)]).filter(function (y) {
+        return y && opts.indexOf(y) < 0 && !ffStems(y).some(function (w) { return stems.indexOf(w) >= 0; });
+      })[0];
+      if (m) opts.push(m);
+    });
+    return { answer: real, options: shuffle(opts) };
+  }
+  GT.ffOptions = ffOptions;   // for tests
   function buildFalseFriendQuestions() {
     var list = Array.isArray(GT.FALSE_FRIENDS) ? GT.FALSE_FRIENDS : [];
     if (!list.length) return [];
@@ -4633,26 +4657,14 @@
       var word = ffStress(side === 0 ? ff.w1 : ff.w2);
       var otherWord = ffStress(side === 0 ? ff.w2 : ff.w1);
       var otherLang = ff.pair[side === 0 ? 1 : 0];
-      var m1 = ffCleanMeaning(lxText(ff, 'meaning1'));
-      var m2 = ffMeaning2(ff);
-      var realMeaning = side === 0 ? m1 : m2;
-      var trapMeaning = side === 0 ? m2 : m1;
-      var otherMeanings = [];
-      shuffle(list.filter(function (x) { return x.id !== ff.id; })).forEach(function (x) {
-        [ffCleanMeaning(lxText(x, 'meaning1')), ffMeaning2(x)].forEach(function (m) {
-          if (m && m !== realMeaning && m !== trapMeaning && otherMeanings.indexOf(m) < 0) otherMeanings.push(m);
-        });
-      });
-      var opts = [realMeaning];
-      if (trapMeaning && trapMeaning !== realMeaning) opts.push(trapMeaning);
-      otherMeanings.forEach(function (m) { if (opts.length < 4 && opts.indexOf(m) < 0) opts.push(m); });
+      var o = ffOptions(ff, side);
       return {
         id: 'ff:' + ff.id, entry: null, kind: 'falsefriends', hints: 0,
         ffRef: { id: ff.id, side: side },
         badge: 'False friend · ' + ff.pair[0].toUpperCase() + ' vs ' + ff.pair[1].toUpperCase(),
         task: 'False friend alert! What does this word ACTUALLY mean?',
         word: word, otherWord: otherWord, otherLang: otherLang,
-        answer: realMeaning, options: shuffle(opts), optLang: GT.know,
+        answer: o.answer, options: o.options, optLang: GT.know,
         explain: ffStress(lxText(ff, 'trap')) + (ff.note ? ' — ' + ffStress(lxText(ff, 'note')) : ''),
         linkHref: '#/false-friends', linkLabel: 'Open False Friends'
       };
@@ -5669,17 +5681,9 @@
             q.explain = ffStress(lxText(ff, 'trap')) + (ff.note ? ' — ' + ffStress(lxText(ff, 'note')) : '');
             q.optLang = GT.know;
             if (!isChecked) {
-              var fm1 = ffCleanMeaning(lxText(ff, 'meaning1')), fm2 = ffMeaning2(ff);
-              var fReal = q.ffRef.side === 0 ? fm1 : fm2, fTrap = q.ffRef.side === 0 ? fm2 : fm1;
-              var fOpts = [fReal];
-              if (fTrap && fTrap !== fReal) fOpts.push(fTrap);
-              shuffle(GT.FALSE_FRIENDS.filter(function (x) { return x.id !== ff.id; })).forEach(function (x) {
-                [ffCleanMeaning(lxText(x, 'meaning1')), ffMeaning2(x)].forEach(function (m) {
-                  if (fOpts.length < 4 && m && fOpts.indexOf(m) < 0) fOpts.push(m);
-                });
-              });
-              q.answer = fReal;
-              q.options = shuffle(fOpts);
+              var fo = ffOptions(ff, q.ffRef.side);
+              q.answer = fo.answer;
+              q.options = fo.options;
             }
           }
         }

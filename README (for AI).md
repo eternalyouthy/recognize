@@ -52,6 +52,8 @@ A fifth batch the same day (SW v251) brings every B2–C1 word topic to at least
 
 **Model texts for writing** (SW v257): `data/models_de.js` and `data/en/models_en.js`, 12 per language, attached to the Chunks topics (emails, complaints, applications, an apology, a refusal, essays, a summary, charts). Page order: task, chart or source text, useful phrases, then the answer and the notes behind "Show model answer". List: `#/read/models`.
 
+**False friends** (SW v258): 100 pairs, 39 in `data/links/compare.js` and 61 in `data/links/false_friends_2.js`. New entries write stress as U+0301, give `meaning2` and `ex2` (example for w2) themselves, and list related entries in `like: [ids]`. `ffOptions` in `js/app.js` picks the wrong options for the quiz: never from a linked entry and never a meaning that shares a word with the answer. If one word has both meanings, narrow the headword (`to have an argument`, `main character`) or drop the pair (die Angina = анги́на is not a trap).
+
 German B2 has 112 cards across eight curated topics. Changing World of Work and Media & Digital Life have 16 cards each. Wellbeing, Environment, Economy, Society and Education have 12 each, and Career Paths has 20. The new cards cover common combinations and give Russian and English translations. The seven updated role-plays practise comparing options, weighing evidence and explaining decisions. [CEFR B2 descriptors](https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4) · [Goethe B2 speaking model](https://bfu.goethe.de/b2_mod_2MX6/sprechen.php)
 
 German B1 grammar was first written as five lessons; the Wortstellung and Perfekt lessons cover verb placement, the sentence bracket, auxiliary choice and past-tense usage in conversation and written accounts. They include Russian and English explanations and link to the existing Nebensätze lesson. [Sentence bracket](https://grammis.ids-mannheim.de/systematische-grammatik/1241) · [Auxiliary choice](https://grammis.ids-mannheim.de/progr%40mm/5316) · [Past tenses in context](https://lernplattform.goethe.de/pluginfile.php/1534641/mod_folder/content/0/DTonlineA2_K10_GR-RM_Rueckschau_EN.pdf)
@@ -86,7 +88,7 @@ js/app.js             all views (language-neutral), router, language switching, 
 js/search.js          global Search / command palette (Ctrl+K, Cmd+K, /) across all sections, optionally all 3 packs
 js/reading.js         reading passages (#/read/<tab>/<topic>[/<passage id>]), long texts with questions (index: #/read) + hands-free audio / shadowing player (#/audio[/<scope>])
 js/compare.js         Compare hubs: #/compare, #/roots/compare, #/compare/prefixes, #/false-friends, #/tenses
-                      (data in data/links/compare.js, data/links/families.js)
+                      (data in data/links/compare.js, data/links/false_friends_2.js, data/links/families.js)
 js/roulette.js        Root Roulette (#/roots/roulette): pick the right prefix/particle for a root; sandbox, no FSRS
 js/progress-key.js    Progress Key codec (V1/V2 wire formats are permanent: keep old decoders when adding versions)
 js/whichform.js       shared "Which form?" engine: route #/<route> (reference page, sidebar = jump links via ?s=<id>) and

@@ -59,7 +59,7 @@
     var cards = [
       { href: '#/roots/compare', tag: 'Roots', title: 'Parallel root families', desc: 'Compare nehmen ↔ take ↔ брать, legen/stellen ↔ put ↔ класть/ставить, schreiben ↔ писать side by side.' },
       { href: '#/compare/prefixes', tag: 'Prefixes', title: 'Prefix & particle matrix', desc: 'See how aus- / out / вы-, über- / over / пере-, ein- / in / в- map across all three languages.' },
-      { href: '#/false-friends', tag: 'Traps', title: 'False friends reference', desc: '40+ deceptive cognates (bekommen ≠ become, фамилия ≠ Familie, актуальный ≠ actual) with examples & trainer.' },
+      { href: '#/false-friends', tag: 'Traps', title: 'False friends reference', desc: '100 deceptive look-alikes (bekommen ≠ become, фамилия ≠ Familie, актуальный ≠ actual) with examples & trainer.' },
       { href: '#/tenses', tag: 'Grammar', title: 'Tenses & aspect across 3 languages', desc: 'How German Perfekt/Präteritum, English Past/Present Perfect and Russian НСВ/СВ divide past & duration.' },
       { href: '#/cases', tag: 'Cases', title: 'Cases across your languages', desc: 'Nominative, Accusative, Dative, Genitive, Instrumental & Prepositional compared.' }
     ];
@@ -155,14 +155,19 @@
           var href = '#/item/' + encodeURIComponent(id);
           return '<a class="ff-side" href="' + esc(href) + '" data-cmp-lang="' + esc(lang) + '" data-cmp-href="' + esc(href) + '" title="Open in ' + esc(L.name || lang) + '">' + inner + '</a>';
         };
+        var exHTML = function (ex, lang) {   // no translation line when the example is already in the known language
+          if (!ex) return '';
+          var tr = lang === GT.know ? '' : lx(ex);
+          return '<div class="ff-ex"><p class="ex-de" lang="' + esc(lang) + '">' + esc(stress(ex.t)) + '</p>' +
+            (tr ? '<p class="ex-tr" lang="' + esc(GT.know) + '">' + esc(tr) + '</p>' : '') + '</div>';
+        };
         return '<article class="box ff-card">' +
           '<div class="ff-vs">' + side(l1, f.id1, f.w1) + side(l2, f.id2, f.w2) + '<span class="ff-neq" aria-label="not equal to">≠</span></div>' +
           '<dl class="ff-rows">' +
             '<dt class="ff-k ok">Means</dt><dd lang="' + esc(GT.know) + '">' + esc(lx(f.meaning1)) + '</dd>' +
             '<dt class="ff-k bad">Trap</dt><dd lang="' + esc(GT.know) + '">' + esc(lx(f.trap)) + '</dd>' +
           '</dl>' +
-          (f.ex1 ? '<div class="ff-ex"><p class="ex-de" lang="' + esc(l1) + '">' + esc(stress(f.ex1.t)) + '</p>' +
-            (lx(f.ex1) ? '<p class="ex-tr" lang="' + esc(GT.know) + '">' + esc(lx(f.ex1)) + '</p>' : '') + '</div>' : '') +
+          exHTML(f.ex1, l1) + exHTML(f.ex2, l2) +
           (f.note ? '<p class="ff-note" lang="' + esc(GT.know) + '">' + esc(lx(f.note)) + '</p>' : '') +
         '</article>';
       }).join('') +
