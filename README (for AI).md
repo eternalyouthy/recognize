@@ -50,6 +50,8 @@ A fifth batch the same day (SW v251) brings every B2–C1 word topic to at least
 
 **English verb patterns** (SW v256): `data/en/gov_verbs.js` adds `gov` to the verb cards that had none (251 English cards in all). Format: the headword once, alternatives separated by ` / `, `sb` / `sth` for people and things, `+ noun`, `+ -ing`, `to + inf.`, `+ inf.` (bare), `that`; short usage notes in brackets. The "Verb government & prepositions" game compares English patterns by preposition and complement type (`govPartsEn` in `js/app.js`), so a wrong option never shares one with the answer.
 
+**Model texts for writing** (SW v257): `data/models_de.js` and `data/en/models_en.js`, 12 per language, attached to the Chunks topics (emails, complaints, applications, an apology, a refusal, essays, a summary, charts). Page order: task, chart or source text, useful phrases, then the answer and the notes behind "Show model answer". List: `#/read/models`.
+
 German B2 has 112 cards across eight curated topics. Changing World of Work and Media & Digital Life have 16 cards each. Wellbeing, Environment, Economy, Society and Education have 12 each, and Career Paths has 20. The new cards cover common combinations and give Russian and English translations. The seven updated role-plays practise comparing options, weighing evidence and explaining decisions. [CEFR B2 descriptors](https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4) · [Goethe B2 speaking model](https://bfu.goethe.de/b2_mod_2MX6/sprechen.php)
 
 German B1 grammar was first written as five lessons; the Wortstellung and Perfekt lessons cover verb placement, the sentence bracket, auxiliary choice and past-tense usage in conversation and written accounts. They include Russian and English explanations and link to the existing Nebensätze lesson. [Sentence bracket](https://grammis.ids-mannheim.de/systematische-grammatik/1241) · [Auxiliary choice](https://grammis.ids-mannheim.de/progr%40mm/5316) · [Past tenses in context](https://lernplattform.goethe.de/pluginfile.php/1534641/mod_folder/content/0/DTonlineA2_K10_GR-RM_Rueckschau_EN.pdf)
@@ -151,6 +153,8 @@ tests/                node tests (see Checks). Not deployed.
 position is used: `#/read/words/health/1`). `kind`: dialogue · report · opinion · interview · work · story · text. `{{surface|item-id}}` links a word to its card, `para: true` starts a new paragraph.
 `questions: [{ q, options: [3+], answer: <index>, ref: <sentence index> | [indexes] }]` are in the learned language; `ref` is the sentence shown as evidence after an answer. The validator checks ids, tokens,
 translations, options, answers and refs. A passage with questions counts as a long text: own page, translation hidden at first, "Listen without text". Page head: one small line above the title, one meta line below it.
+A passage with `task` is a **model text for writing**: `task: { <learn>, ru, en|de }`, `phrases: [card ids]`, `notes: [{ ru, en|de }]` (how it is built), optional `source: '<passage id>'` (text to summarise) and
+`figures: { title, unit?, series: [..], rows: [[label, n, …]] }` in the learned language, drawn as bars. `kind`: email · letter · complaint · application · essay · summary · chart. Ids `de-mt-…` / `en-mt-…`.
 
 Entry ids are permanent. Progress keys are `<id>#rec` / `<id>#prod` (drills: `<id>`).
 

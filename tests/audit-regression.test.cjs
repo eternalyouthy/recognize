@@ -878,7 +878,7 @@ async function testAppAndSW() {
 
   // 2) Reading & Audio passages (#/read, #/audio)
   const passages = l => Object.values(GT.packs[l].passages).flat();
-  const short = l => passages(l).filter(ps => !ps.questions).length, long = l => passages(l).filter(ps => ps.questions).length;
+  const short = l => passages(l).filter(ps => !ps.questions && !ps.task).length, long = l => passages(l).filter(ps => ps.questions).length;
   assert.deepEqual(['de', 'en', 'ru'].map(short), [119, 118, 16], 'short passages de / en / ru');
   assert.deepEqual(['de', 'en', 'ru'].map(long), [30, 30, 0], 'long texts de / en / ru');
   const cyrText = /[а-яё]/i;
@@ -991,6 +991,30 @@ async function testAppAndSW() {
     assert(!elements.main.innerHTML.includes('data-rd="answer"') && elements.main.innerHTML.includes('de-lt-werkstatt'), 'old address still opens the short passage');
     triggerHash('#/read/words/b2_umwelt/toString');
     assert(elements.main.innerHTML.includes('id="rdPageBody"'));
+  }
+  // Model text for writing: task and phrases first, the answer and the notes only after "Show model answer"
+  {
+    const click = d => { elements.rdPageBody = elements.rdPageBody || { innerHTML: '' }; (winListeners['doc:click'] || []).forEach(fn => fn({ target: { closest: s => (s === '[data-rd]' ? { dataset: d } : null) }, preventDefault() {} })); return elements.rdPageBody.innerHTML; };
+    for (const l of ['de', 'en']) {
+      await GT.setLanguages('learn', l); if (l === 'en') await GT.setLanguages('know', 'de');
+      const models = passages(l).filter(x => x.task);
+      assert(models.length >= 12 && models.every(m => m.tab === 'chunks' && m.notes.length >= 3), l + ' model texts');
+      assert.equal(GT.reading.modelTexts().length, models.length);
+      assert(!GT.reading.longTexts().some(x => x.task), 'model texts are not in the list of long texts');
+      triggerHash('#/chunks/trends');
+      const id = l + '-mt-' + (l === 'de' ? 'arbeitsweg' : 'leisure');
+      assert(elements.main.innerHTML.includes('Model texts for writing') && elements.main.innerHTML.includes('#/read/chunks/trends/' + id), 'topic page links its model texts');
+      assert(elements.main.innerHTML.includes('id="rdBox"'), 'the short passage stays on the topic page');
+      triggerHash('#/read/models');
+      assert(models.every(m => elements.main.innerHTML.includes('/' + m.id + '"')), 'list of model texts');
+      triggerHash('#/read/chunks/trends/' + id);
+      let h = elements.main.innerHTML;
+      assert(h.includes('rd-task') && h.includes('rd-fig') && h.includes('rd-phr') && h.includes('data-rd="show-model"') && !h.includes('rd-sent') && !h.includes('rd-notes'), 'the answer is hidden at first');
+      h = click({ rd: 'show-model' });
+      assert(h.includes('rd-sent') && h.includes('rd-notes') && !h.includes('data-rd="show-model"') && !h.includes('rd-str" lang="' + GT.know + '">' + models[0].sentences[0][GT.know]), 'answer and notes after the button');
+      assert(!/[а-яё]{3}/i.test(h), 'nothing in Russian for know = ' + GT.know);
+      delete elements.rdPageBody;
+    }
   }
   await GT.setLanguages('know', 'ru');
   await GT.setLanguages('learn', 'de');

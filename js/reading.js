@@ -1,6 +1,7 @@
 /* Reading & Listening Passages + Hands-Free Audio / Shadowing Mode (js/reading.js).
  * Routes:
  *   #/read                 list of all long texts (passages with comprehension questions)
+ *   #/read/models          list of the model texts for writing (passages with a task)
  *   #/read/<tab>/<topic>   dedicated topic passage reader (or example sentences fallback)
  *   #/read/<tab>/<topic>/<id>  one passage of a topic that has several
  *   #/audio                hands-free shadowing player (default: due cards or deck)
@@ -47,6 +48,7 @@
     showTr: true,
     showTrLong: false,   // long texts start without the translation: read first, then check
     hideText: false,     // long texts: listen without reading
+    showModel: false,    // model texts: the answer stays folded until asked for
     answers: {},         // question index -> chosen option (this visit only, nothing is saved)
     rate: 0.9,
     playing: false,
@@ -65,18 +67,23 @@
     return (id && list.find(function (ps) { return ps.id === id; })) || list[0] || null;
   }
   function isLong(ps) { return !!(ps && ps.questions && ps.questions.length); }
-  function trOn(ps) { return isLong(ps) ? rd.showTrLong : rd.showTr; }
-  var KINDS = { dialogue: 'Dialogue', report: 'Report', opinion: 'Opinion', interview: 'Interview', work: 'At work', story: 'Story' };
+  function isModel(ps) { return !!(ps && ps.task); }   // model text for writing: task, phrases, model answer, notes
+  function ownPage(ps) { return isLong(ps) || isModel(ps); }
+  function trOn(ps) { return ownPage(ps) ? rd.showTrLong : rd.showTr; }
+  var KINDS = { dialogue: 'Dialogue', report: 'Report', opinion: 'Opinion', interview: 'Interview', work: 'At work', story: 'Story',
+    email: 'Email', letter: 'Letter', complaint: 'Complaint', application: 'Application', essay: 'Essay', summary: 'Summary', chart: 'Chart' };
   function kindName(ps) { return KINDS[ps.kind] || 'Text'; }
   function wordCount(ps) {
     return ps.sentences.reduce(function (n, s) { return n + (stripTokens(s.t).match(/[\p{L}\p{N}][\p{L}\p{N}’'.,:-]*/gu) || []).length; }, 0);
   }
   function readHref(ps) { return '#/read/' + encodeURIComponent(ps.tab) + '/' + encodeURIComponent(ps.topic) + '/' + encodeURIComponent(ps.id); }
-  /** All texts with questions of the active pack, in the order of the menu. */
-  function longTexts() {
+  /** All texts with questions (or, for `modelTexts`, all model texts) of the active pack, in the order of the menu. */
+  function longTexts() { return collect(isLong); }
+  function modelTexts() { return collect(isModel); }
+  function collect(want) {
     var out = [], T = GT.TOPICS || {};
     ['words', 'it', 'expressions', 'chunks', 'literature'].forEach(function (tab) {
-      (T[tab] || []).forEach(function (t) { if (!t.hidden) passagesFor(tab, t.id).forEach(function (ps) { if (isLong(ps)) out.push(ps); }); });
+      (T[tab] || []).forEach(function (t) { if (!t.hidden) passagesFor(tab, t.id).forEach(function (ps) { if (want(ps)) out.push(ps); }); });
     });
     return out;
   }
@@ -97,6 +104,7 @@
     rd.selectedItemId = null;
     rd.answers = {};
     rd.hideText = false;
+    rd.showModel = false;
   }
 
   function fallbackPassage(tab, topic) {
@@ -131,8 +139,9 @@
       var surf = m[1], id = m[2], exists = GT.byId && GT.byId[id];
       if (exists) {
         var inDeck = GT.store && GT.store.hasAnyCard && GT.store.hasAnyCard(id);
-        out += '<button type="button" class="rd-tok' + (inDeck ? ' in-deck' : '') + (rd.selectedItemId === id && rd.selectedSent === idx ? ' active' : '') +
-          '" data-rd="tok" data-id="' + esc(id) + '" data-idx="' + idx + '">' + esc(surf) + '</button>';
+        // A link, not a button: a phrase of several words has to wrap like the text around it.
+        out += '<a href="#/item/' + encodeURIComponent(id) + '" class="rd-tok' + (inDeck ? ' in-deck' : '') + (rd.selectedItemId === id && rd.selectedSent === idx ? ' active' : '') +
+          '" data-rd="tok" data-id="' + esc(id) + '" data-idx="' + idx + '">' + esc(surf) + '</a>';
       } else {
         out += '<mark class="hl">' + esc(surf) + '</mark>';
       }
@@ -149,7 +158,7 @@
     var pair = S && S.cardsForItem ? S.cardsForItem(it.id) : {};
     var isKnown = pair.rec && pair.prod && pair.rec.state === 'known' && pair.prod.state === 'known';
     var inDeck = !!(pair.rec || pair.prod);
-    var head = (it.article ? '<span class="a-' + esc(it.article) + '">' + esc(it.article) + '</span> ' : '') + esc(plain(it.t));
+    var head = (it.article ? '<span class="a-' + esc(it.article) + '">' + esc(it.article) + '</span> ' : '') + esc(frame(it.t));
     var stateBadge = isKnown ? '<span class="tag ok">Known</span>' : inDeck ? '<span class="tag outline">In deck</span>' : '<span class="tag dim">New</span>';
     return '<div class="rd-pop" id="rdPopover" role="dialog" aria-label="Word card">' +
       '<div class="rd-pop-head">' +
@@ -160,7 +169,7 @@
           '<button type="button" class="icon-btn rd-pop-x" data-rd="close-pop" aria-label="Close">✕</button>' +
         '</div>' +
       '</div>' +
-      '<p class="rd-pop-mean" lang="' + esc(GT.know) + '">' + esc(gl(it)) + '</p>' +
+      '<p class="rd-pop-mean" lang="' + esc(GT.know) + '">' + esc(frame(gl(it))) + '</p>' +
       '<div class="rd-pop-acts">' +
         (!inDeck ? '<button type="button" class="btn primary small" data-rd="add-item" data-id="' + esc(it.id) + '">+ Review</button>' : '') +
         (!isKnown ? '<button type="button" class="btn small" data-rd="know-item" data-id="' + esc(it.id) + '">Know it</button>' : '') +
@@ -171,7 +180,8 @@
 
   function passageBodyHTML(ps) {
     if (!ps) return '';
-    var long = isLong(ps), showTr = trOn(ps);
+    if (isModel(ps) && !rd.showModel) return taskHTML(ps) + '<div class="rd-reveal"><button type="button" class="btn primary" data-rd="show-model">Show model answer</button><p class="rd-hint">Write your own version first, then compare.</p></div>';
+    var model = isModel(ps), long = ownPage(ps), showTr = trOn(ps);
     var sents = long && rd.hideText ? '' : ps.sentences.map(function (s, i) {
       var tr = gl(s);
       var playCls = rd.playing && rd.sentIdx === i ? ' playing' : '';
@@ -192,17 +202,52 @@
     }).join('');
 
     var playLabel = rd.playing ? (rd.paused ? 'Resume' : 'Pause') : 'Listen all';
-    return '<div class="rd-controls">' +
+    return (model ? taskHTML(ps) + '<h3 class="section-title" id="rdModel" tabindex="-1">Model answer</h3>' : '') + '<div class="rd-controls">' +
       '<button type="button" class="btn primary small" data-rd="toggle-play">' + esc(playLabel) + '</button>' +
       (rd.playing ? '<button type="button" class="btn ghost small" data-rd="stop-play">Stop</button>' : '') +
       '<button type="button" class="btn small" data-rd="toggle-tr">' + (showTr ? 'Hide translation' : 'Show translation') + '</button>' +
-      (long ? '<button type="button" class="btn small" data-rd="toggle-text" aria-pressed="' + rd.hideText + '">' + (rd.hideText ? 'Show text' : 'Listen without text') + '</button>' : '') +
+      (long && !model ? '<button type="button" class="btn small" data-rd="toggle-text" aria-pressed="' + rd.hideText + '">' + (rd.hideText ? 'Show text' : 'Listen without text') + '</button>' : '') +
       '<label class="rd-rate">Speed <select data-rd-rate aria-label="Reading speed">' + rates + '</select></label>' +
       (long ? '' : '<a class="btn ghost small" href="#/audio/topic:' + encodeURIComponent(ps.tab + '.' + ps.topic) + '">Shadowing audio →</a>') +
     '</div>' +
     (long && rd.hideText ? '<p class="notice rd-hidden">The text is hidden. Press <b>Listen all</b>, answer the questions, then show the text to check.</p>'
       : '<div class="rd-sents' + (long ? ' rd-long' : '') + '">' + sents + '</div>') +
-    (long ? questionsHTML(ps) : '');
+    (model ? notesHTML(ps) : long ? questionsHTML(ps) : '');
+  }
+
+  /* Model texts: the task (with its figures or source text) and phrases that help to write; the notes follow the answer. */
+  function taskHTML(ps) {
+    var tr = gl(ps.task), src = ps.source && findPassage(ps.source);
+    return '<section class="rd-task"><span class="label ice">Task</span><p class="rd-st" lang="' + esc(GT.learn) + '">' + esc(ps.task[GT.learn]) + '</p>' +
+      (tr ? '<p class="rd-str" lang="' + esc(GT.know) + '">' + esc(tr) + '</p>' : '') +
+      (src ? '<div class="rd-links"><a class="rd-link" href="' + readHref(src) + '"><span class="rd-meta">Source text · ' + wordCount(src) + ' words</span><b lang="' + esc(GT.learn) + '">' + esc(passageTitle(src)) + '</b></a></div>' : '') +
+      (ps.figures ? figuresHTML(ps.figures) : '') + '</section>' +
+      '<section class="rd-phr"><span class="label ice">Useful phrases</span><ul>' + (ps.phrases || []).map(function (id) {
+        var it = GT.byId && GT.byId[id];
+        return it ? '<li><a href="#/item/' + encodeURIComponent(id) + '" lang="' + esc(GT.learn) + '">' + esc(frame(it.t)) + '</a><span lang="' + esc(GT.know) + '">' + esc(frame(gl(it))) + '</span></li>' : '';
+      }).join('') + '</ul></section>';
+  }
+  /** "Ein Grund dafür dürfte [X] sein." → "Ein Grund dafür dürfte … sein."; neighbouring gaps and a full stop after a gap merge. */
+  function frame(s) { return plain(s).replace(/…(\s*…)+/g, '…').replace(/…\.(?=\s|$)/g, '…'); }
+  /** Bars drawn from the figures of a chart task: { title, unit?, series: ['2015', '2025'], rows: [[label, n, n]] }, all in the learned language. */
+  function figuresHTML(f) {
+    var max = Math.max.apply(null, f.rows.map(function (r) { return Math.max.apply(null, r.slice(1)); })) || 1;
+    var num = function (n) { return GT.learn === 'de' ? String(n).replace('.', ',') : String(n); };
+    return '<figure class="rd-fig" lang="' + esc(GT.learn) + '"><figcaption>' + esc(f.title) + '</figcaption>' +
+      (f.series.length > 1 ? '<p class="rd-legend">' + f.series.map(function (s, i) { return '<span><i class="s' + i + '"></i>' + esc(s) + '</span>'; }).join('') + '</p>' : '') +
+      f.rows.map(function (r) {
+        return '<div class="rd-row"><span class="rd-rl">' + esc(r[0]) + '</span><div class="rd-bars">' + r.slice(1).map(function (n, i) {
+          return '<div class="rd-bar"><i class="s' + i + '" style="width:' + Math.round(n / max * 1000) / 10 + '%"></i><b' + (f.series.length > 1 ? ' aria-label="' + esc(f.series[i] + ': ' + num(n)) + '"' : '') + '>' + num(n) + (f.unit ? '&nbsp;' + esc(f.unit) : '') + '</b></div>';
+        }).join('') + '</div></div>';
+      }).join('') + '</figure>';
+  }
+  function notesHTML(ps) {
+    return '<section class="rd-notes"><h3 class="section-title">How it is built</h3><ol lang="' + esc(GT.know) + '">' + ps.notes.map(function (n) { return '<li>' + esc(gl(n)) + '</li>'; }).join('') + '</ol></section>';
+  }
+  function findPassage(id) {
+    var P = GT.passages || {}, hit = null;
+    Object.keys(P).some(function (k) { return (hit = P[k].find(function (ps) { return ps.id === id; })); });
+    return hit;
   }
 
   /* Comprehension questions: one try each; afterwards the sentence that proves the answer is quoted. */
@@ -235,8 +280,10 @@
 
   function topicBoxHTML(tab, topic) {
     // The short passage opens on the topic page; long texts are linked, each has its own page.
-    var list = passagesFor(tab, topic), ps = list.find(function (x) { return !isLong(x); }), long = list.filter(isLong);
-    if (!ps) return long.length ? '<section class="box navy rd-box"><span class="label ice" style="margin:0">Read &amp; Listen</span>' + longLinksHTML(long) + '</section>' : '';
+    var list = passagesFor(tab, topic), ps = list.find(function (x) { return !ownPage(x); }), long = list.filter(isLong), models = list.filter(isModel);
+    function links(label, l) { return l.length ? '<section class="box navy rd-box"><span class="label ice" style="margin:0">' + label + '</span>' + longLinksHTML(l) + '</section>' : ''; }
+    var modelBox = links('Model texts for writing', models);
+    if (!ps) return links('Read &amp; Listen', long) + modelBox;
     activate(ps);
     var sub = passageSubTitle(ps);
     return '<section class="box navy rd-box" id="rdBox">' +
@@ -249,7 +296,7 @@
         '</div>' +
       '</div>' +
       (rd.open ? '<div class="rd-inner">' + passageBodyHTML(ps) + '</div>' : '') +
-    '</section>' + (long.length ? '<section class="box navy rd-box"><span class="label ice" style="margin:0">Long texts with questions</span>' + longLinksHTML(long) + '</section>' : '');
+    '</section>' + links('Long texts with questions', long) + modelBox;
   }
 
   function refreshReader() {
@@ -300,18 +347,19 @@
     if (typeof speechSynthesis !== 'undefined') { try { speechSynthesis.cancel(); } catch (e) {} }
   }
 
-  /** #/read — every long text of the learned language, by section. */
-  function renderReadIndex(api) {
-    var groups = { words: 'Words', it: 'Professional', expressions: 'Expressions', chunks: 'Expressions', literature: 'Expressions' }, out = {}, all = longTexts();
-    all.forEach(function (ps) { var g = groups[ps.tab]; (out[g] || (out[g] = [])).push(ps); });
+  /** #/read — every long text of the learned language, by section; #/read/models — the model texts for writing. */
+  function renderReadIndex(api, models) {
+    var groups = { words: 'Words', it: 'Professional', expressions: 'Expressions', chunks: 'Expressions', literature: 'Expressions' }, out = {}, all = models ? modelTexts() : longTexts();
+    all.forEach(function (ps) { var g = models ? kindName(ps) : groups[ps.tab]; (out[g] || (out[g] = [])).push(ps); });
     var h = api.crumbs('<a href="#/practice">Practice</a>') + '<header class="page-head rd-ph">' +
-      '<h1>Long texts</h1><p class="lead">Read or listen, then answer the questions. Every highlighted word opens its card.</p></header>';
+      (models ? '<h1>Model texts</h1><p class="lead">A writing task, phrases that help, a model answer and notes on how it is built.</p></header>'
+        : '<h1>Long texts</h1><p class="lead">Read or listen, then answer the questions. Every highlighted word opens its card.</p></header>');
     if (!all.length) h += '<div class="empty-state"><h3>No long texts yet</h3><p>Every topic page has a short passage or example sentences to read.</p></div>';
     Object.keys(out).forEach(function (g) {
       h += '<h3 class="section-title">' + g + '</h3><div class="grid">' + out[g].map(function (ps) {
         var tp = GT.topic && GT.topic(ps.tab, ps.topic);
         return '<a class="tile" href="' + readHref(ps) + '"><div class="tile-top"><span>' + esc(ps.level || '') + '</span><span class="ct">' + esc(kindName(ps)) + '</span></div>' +
-          '<h4 lang="' + esc(GT.learn) + '">' + esc(passageTitle(ps)) + '</h4>' + (tp ? '<p>' + esc(tp.name) + '</p>' : '') + '<p class="rd-meta">' + esc(longMeta(ps, true)) + '</p></a>';
+          '<h4 lang="' + esc(GT.learn) + '">' + esc(passageTitle(ps)) + '</h4>' + (tp ? '<p>' + esc(tp.name) + '</p>' : '') + '<p class="rd-meta">' + esc(models ? wordCount(ps) + ' words' : longMeta(ps, true)) + '</p></a>';
       }).join('') + '</div>';
     });
     api.page(h, 'mid');
@@ -319,7 +367,7 @@
 
   function renderRead(tab, topic, api, id) {
     stopAudioPlayer();
-    if (!tab || !topic) { stopPassagePlay(); renderReadIndex(api); return; }
+    if (!tab || !topic) { stopPassagePlay(); renderReadIndex(api, tab === 'models'); return; }
     var ps = passageFor(tab, topic, id) || fallbackPassage(tab, topic);
     activate(ps);
     rd.open = true;
@@ -333,9 +381,9 @@
       '<h1 lang="' + esc(GT.learn) + '">' + esc(passageTitle(ps)) + '</h1>' +
       '<p class="rd-meta">' + esc(pageMeta(ps)) + '</p></header>' +
       '<div class="box rd-page" id="rdPageBody">' + passageBodyHTML(ps) + '</div>' +
-      (isLong(ps) ? '' : '<p class="rd-hint">Tap a highlighted word to open its card.</p>');
-    var more = passagesFor(tab, topic).filter(function (x) { return x !== ps && isLong(x); });
-    if (more.length) h += '<h3 class="section-title">More to read in this topic</h3>' + longLinksHTML(more);
+      (ownPage(ps) ? '' : '<p class="rd-hint">Tap a highlighted word to open its card.</p>');
+    var more = passagesFor(tab, topic).filter(function (x) { return x !== ps && ownPage(x); });
+    if (more.length) h += '<h3 class="section-title">More in this topic</h3>' + longLinksHTML(more);
     api.page(h, 'mid');
   }
 
@@ -563,7 +611,7 @@
       if (rBtn) {
         var act = rBtn.dataset.rd;
         if (act === 'toggle-box') { rd.open = !rd.open; if (!rd.open) stopPassagePlay(); refreshReader(); }
-        else if (act === 'toggle-tr') { if (isLong(rd.activePassage)) rd.showTrLong = !rd.showTrLong; else rd.showTr = !rd.showTr; refreshReader(); }
+        else if (act === 'toggle-tr') { if (ownPage(rd.activePassage)) rd.showTrLong = !rd.showTrLong; else rd.showTr = !rd.showTr; refreshReader(); }
         else if (act === 'toggle-text') { rd.hideText = !rd.hideText; rd.selectedItemId = null; refreshReader(); }
         else if (act === 'answer') {
           var qi = Number(rBtn.dataset.q);
@@ -571,6 +619,10 @@
           refreshReader();
           var ev = document.querySelector('.rd-q[data-rd-q="' + qi + '"] .rd-ev');
           if (ev && ev.focus) ev.focus({ preventScroll: true });   // the clicked button is disabled now
+        }
+        else if (act === 'show-model') {
+          rd.showModel = true; refreshReader();
+          var mh = document.getElementById('rdModel'); if (mh && mh.focus) mh.focus();
         }
         else if (act === 'reset-q') { rd.answers = {}; refreshReader(); }
         else if (act === 'toggle-play') {
@@ -581,6 +633,8 @@
         else if (act === 'stop-play') { stopPassagePlay(); refreshReader(); }
         else if (act === 'play-from') { playSentenceAt(Number(rBtn.dataset.idx) || 0); }
         else if (act === 'tok') {
+          if (e.ctrlKey || e.metaKey || e.shiftKey) return;   // new tab: the full card
+          e.preventDefault();
           var id = rBtn.dataset.id;
           var si = Number(rBtn.dataset.idx) || 0;
           rd.selectedItemId = rd.selectedItemId === id && rd.selectedSent === si ? null : id;
@@ -668,6 +722,7 @@
     passageFor: passageFor,
     passagesFor: passagesFor,
     longTexts: longTexts,
+    modelTexts: modelTexts,
     stop: function () { stopPassagePlay(); stopAudioPlayer(); rd.selectedItemId = null; }
   };
 })();

@@ -74,8 +74,8 @@
       (p.passages[pk] || []).forEach(function (ps) {
         var at = 'passage ' + pk + '/' + ps.id;
         if (!Array.isArray(ps.sentences) || !ps.sentences.length) { errs.push(at + ': empty sentences'); return; }
-        // Texts with questions need the translation in every known language; short passages only in the base one.
-        var need = ps.questions ? Object.keys(GT.LANGS).filter(function (l) { return l !== lang; }) : [base];
+        // Texts with questions and model texts need the translation in every known language; short passages only in the base one.
+        var need = ps.questions || ps.task ? Object.keys(GT.LANGS).filter(function (l) { return l !== lang; }) : [base];
         ps.sentences.forEach(function (s, idx) {
           if (!has(s.t)) errs.push(at + '[' + idx + ']: missing t');
           need.forEach(function (l) { if (!has(s[l])) errs.push(at + '[' + idx + ']: missing ' + l + ' translation'); });
@@ -85,6 +85,18 @@
           }
           if (/\{\{|\}\}/.test(String(s.t || '').replace(re, ''))) errs.push(at + '[' + idx + ']: broken {{…|id}} token');
         });
+        if (ps.task) {
+          if (!has(ps.task[lang])) errs.push(at + ': task missing in the learned language');
+          need.forEach(function (l) {
+            if (!has(ps.task[l]) || !has(ps.title && ps.title[l])) errs.push(at + ': task or title missing ' + l);
+            if (!(ps.notes || []).length || ps.notes.some(function (n) { return !has(n[l]); })) errs.push(at + ': notes missing ' + l);
+          });
+          if (!(ps.phrases || []).length) errs.push(at + ': no useful phrases');
+          (ps.phrases || []).forEach(function (id, i) { if (!p.byId[id] || p.byId[id].type === 'drill' || ps.phrases.indexOf(id) !== i) errs.push(at + ': bad phrase id "' + id + '"'); });
+          if (ps.source && !p.passageIds[ps.source]) errs.push(at + ': unknown source text "' + ps.source + '"');
+          var fg = ps.figures;
+          if (fg && (!has(fg.title) || !(fg.series || []).length || !(fg.rows || []).length || fg.rows.some(function (r) { return !has(r[0]) || r.length !== fg.series.length + 1 || r.slice(1).some(function (n) { return typeof n !== 'number'; }); }))) errs.push(at + ': figures need a title, series and rows of [label, numbers]');
+        }
         if (!ps.questions) return;
         if (!Array.isArray(ps.questions) || !ps.questions.length) errs.push(at + ': empty questions');
         else ps.questions.forEach(function (q, qi) {

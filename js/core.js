@@ -338,6 +338,8 @@
    * para      true on a sentence that starts a new paragraph.
    * questions [{ q, options: [..], answer: <index>, ref: <sentence index> | [indices] }] in the learned language;
    *           ref = the sentence(s) that prove the answer, shown after answering.
+   * A passage with `task` is a model text for writing: task {learned + known languages}, phrases [card ids], notes [{ru, en, de}],
+   *           optional source (id of the text to summarise) and figures { title, unit?, series, rows: [[label, n…]] } for a chart.
    */
   GT.registerPassages = function (list) {
     var p = target();
