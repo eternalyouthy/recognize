@@ -944,7 +944,7 @@
   }
   /* Author links: under the Start button, followed by the Latest updates board. */
   function authorLinks(cls) {
-    return '<div class="bys-author ' + cls + '" lang="en"><a class="btn" href="https://etrnl.world/">About the author →</a>' +
+    return '<div class="bys-author ' + cls + '" lang="en"><a class="btn" href="/">About the author →</a>' +
       '<a class="btn" href="https://github.com/eternalyouthy/recognize" target="_blank" rel="noopener">Project on GitHub ↗</a></div>';
   }
   /* Wide "Start" button under the article: the first Words topic of the learned language that still has new cards. */
