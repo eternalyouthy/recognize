@@ -135,6 +135,7 @@ GT.START_NOTES = {
       { date: '24.12.2026', items: [
         { h: 'Длинные тексты с вопросами', p: 'По 30 текстов для немецкого и английского, уровни B2–C1: репортажи, колонки, интервью, рабочие ситуации и рассказы. Читай или слушай без текста, потом отвечай на вопросы: сайт покажет место, где был ответ. Искать в Practice, плитка Long texts, или на страницах тем.' },
         { h: 'Сочетания слов', p: 'У 680 важных слов B2–C1 (354 немецких и 326 английских) появился второй пример и список типичных сочетаний с переводом. Ищи их на карточке под примерами.' },
+        { h: 'Больше практики в грамматике', p: '348 новых упражнений (145 немецких и 203 английских): впиши форму или собери предложение. Теперь в каждом уроке B2–C1 не меньше 12 заданий.' },
         { h: 'Мелочи', p: 'Шапка у страниц чтения стала короче, а звёздочка закладки теперь закрашивается, когда карточка сохранена.' }
       ] },
       { date: '23.12.2026', items: [
@@ -205,6 +206,7 @@ GT.START_NOTES = {
       { date: '24 Dec 2026', items: [
         { h: 'Long texts with questions', p: '30 texts each for German and English at B2–C1: reports, opinion pieces, interviews, situations at work and stories. Read them or listen with the text hidden, then answer the questions, and the site shows you where the answer was. You’ll find them in Practice under Long texts, and on the topic pages.' },
         { h: 'Collocations', p: '680 key words at B2–C1 (354 German, 326 English) now have a second example and a list of typical collocations with translations. You’ll find them on the card, below the examples.' },
+        { h: 'More grammar practice', p: '348 new drills (145 German, 203 English): type the form or build the sentence. Every B2–C1 lesson now has at least 12.' },
         { h: 'Small things', p: 'Reading pages have a shorter header, and the bookmark star is now filled in when a card is saved.' }
       ] },
       { date: '23 Dec 2026', items: [
@@ -275,6 +277,7 @@ GT.START_NOTES = {
       { date: '24.12.2026', items: [
         { h: 'Lange Texte mit Fragen', p: 'Je 30 Texte für Deutsch und Englisch auf B2–C1: Berichte, Kommentare, Interviews, Situationen aus dem Beruf und Geschichten. Lies sie oder hör sie mit ausgeblendetem Text, beantworte dann die Fragen, und die Seite zeigt dir die Stelle mit der Antwort. Zu finden in Practice unter Long texts und auf den Themenseiten.' },
         { h: 'Feste Verbindungen', p: '680 wichtige Wörter auf B2–C1 (354 deutsche und 326 englische) haben jetzt ein zweites Beispiel und eine Liste typischer Wortverbindungen mit Übersetzung. Sie stehen auf der Karte unter den Beispielen.' },
+        { h: 'Mehr Grammatikübungen', p: '348 neue Übungen (145 deutsche und 203 englische): Form eintippen oder Satz bauen. Jede Lektion auf B2–C1 hat jetzt mindestens 12.' },
         { h: 'Kleinigkeiten', p: 'Die Leseseiten haben einen kürzeren Kopf, und der Lesezeichen-Stern ist jetzt ausgefüllt, wenn eine Karte gespeichert ist.' }
       ] },
       { date: '23.12.2026', items: [

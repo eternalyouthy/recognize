@@ -930,6 +930,16 @@ async function testAppAndSW() {
     assert(box.includes('colloc-tr" lang="' + k + '"') && /[а-яё]/i.test(box) === (k === 'ru'), l + '/' + k + ' collocations on the card');
   }
 
+  // Every B2–C1 grammar lesson has at least 12 drills, and a reorder drill's other orders use exactly its tokens
+  for (const l of ['de', 'en']) {
+    await GT.setLanguages('learn', l);
+    const words = t => t.toLowerCase().replace(/[.,!?;:„“”"'’()…–—]/g, ' ').trim().split(/\s+/).sort().join(' ');
+    for (const pg of Object.values(GT.pack.grammar)) {
+      if (/^(B2|C1)/.test(pg.level || '')) assert(pg.drills.length >= 12, l + ' grammar ' + pg.id + ': ' + pg.drills.length + ' drills');
+      for (const d of pg.drills) if (d.kind === 'reorder') for (const x of [d.answer].concat(d.accepted || [])) assert.equal(words(x), words(d.tokens.join(' ')), d.id + ': ' + x);
+    }
+  }
+
   // Long text: own page, links from the topic page, questions answered once with the proving sentence, text hidden for listening
   await GT.setLanguages('learn', 'de'); await GT.setLanguages('know', 'en');
   {
