@@ -134,7 +134,7 @@ GT.START_NOTES = {
     news: [
       { date: '24.12.2026', items: [
         { h: 'Длинные тексты с вопросами', p: 'По 30 текстов для немецкого и английского, уровни B2–C1: репортажи, колонки, интервью, рабочие ситуации и рассказы. Читай или слушай без текста, потом отвечай на вопросы: сайт покажет место, где был ответ. Искать в Practice, плитка Long texts, или на страницах тем.' },
-        { h: 'Сочетания слов', p: 'У 680 важных слов B2–C1 (354 немецких и 326 английских) появился второй пример и список типичных сочетаний с переводом. Ищи их на карточке под примерами.' },
+        { h: 'Сочетания слов', p: 'Больше чем у 1000 важных слов B2–C1 (507 немецких и 515 английских) появился второй пример и список типичных сочетаний с переводом. Ищи их на карточке под примерами.' },
         { h: 'Больше практики в грамматике', p: '348 новых упражнений (145 немецких и 203 английских): впиши форму или собери предложение. Теперь в каждом уроке B2–C1 не меньше 12 заданий.' },
         { h: 'Ложные друзья: теперь 100', p: 'Добавлена 61 пара, в основном немецкий и английский: spenden и spend, nicht müssen и must not, Handy и handy. У новых карточек пример есть для обоих слов.' },
         { h: 'Образцы текстов', p: 'По 12 для немецкого и английского: письма, жалобы, отклик на вакансию, эссе, описание графика. Сначала задание и полезные фразы, образец открывается по кнопке. Ищи их в темах Chunks или в Practice.' },
@@ -208,7 +208,7 @@ GT.START_NOTES = {
     news: [
       { date: '24 Dec 2026', items: [
         { h: 'Long texts with questions', p: '30 texts each for German and English at B2–C1: reports, opinion pieces, interviews, situations at work and stories. Read them or listen with the text hidden, then answer the questions, and the site shows you where the answer was. You’ll find them in Practice under Long texts, and on the topic pages.' },
-        { h: 'Collocations', p: '680 key words at B2–C1 (354 German, 326 English) now have a second example and a list of typical collocations with translations. You’ll find them on the card, below the examples.' },
+        { h: 'Collocations', p: 'More than 1,000 key words at B2–C1 (507 German, 515 English) now have a second example and a list of typical collocations with translations. You’ll find them on the card, below the examples.' },
         { h: 'More grammar practice', p: '348 new drills (145 German, 203 English): type the form or build the sentence. Every B2–C1 lesson now has at least 12.' },
         { h: 'False friends: now 100', p: '61 new pairs, mostly German and English: spenden and spend, nicht müssen and must not, Handy and handy. The new cards have an example for both words.' },
         { h: 'Model texts for writing', p: '12 each for German and English: emails, complaints, applications, essays, charts. You see the task and useful phrases first; the model answer opens with a button. Find them in the Chunks topics or in Practice.' },
@@ -282,7 +282,7 @@ GT.START_NOTES = {
     news: [
       { date: '24.12.2026', items: [
         { h: 'Lange Texte mit Fragen', p: 'Je 30 Texte für Deutsch und Englisch auf B2–C1: Berichte, Kommentare, Interviews, Situationen aus dem Beruf und Geschichten. Lies sie oder hör sie mit ausgeblendetem Text, beantworte dann die Fragen, und die Seite zeigt dir die Stelle mit der Antwort. Zu finden in Practice unter Long texts und auf den Themenseiten.' },
-        { h: 'Feste Verbindungen', p: '680 wichtige Wörter auf B2–C1 (354 deutsche und 326 englische) haben jetzt ein zweites Beispiel und eine Liste typischer Wortverbindungen mit Übersetzung. Sie stehen auf der Karte unter den Beispielen.' },
+        { h: 'Feste Verbindungen', p: 'Über 1000 wichtige Wörter auf B2–C1 (507 deutsche und 515 englische) haben jetzt ein zweites Beispiel und eine Liste typischer Wortverbindungen mit Übersetzung. Sie stehen auf der Karte unter den Beispielen.' },
         { h: 'Mehr Grammatikübungen', p: '348 neue Übungen (145 deutsche und 203 englische): Form eintippen oder Satz bauen. Jede Lektion auf B2–C1 hat jetzt mindestens 12.' },
         { h: 'Falsche Freunde: jetzt 100', p: '61 neue Paare, vor allem Deutsch und Englisch: spenden und spend, nicht müssen und must not, Handy und handy. Die neuen Karten haben für beide Wörter ein Beispiel.' },
         { h: 'Mustertexte zum Schreiben', p: 'Je 12 für Deutsch und Englisch: E-Mails, Beschwerden, Bewerbungen, Aufsätze, Grafiken. Zuerst siehst du die Aufgabe und nützliche Wendungen, der Mustertext öffnet sich per Knopf. Du findest sie in den Chunks-Themen oder in Practice.' },

@@ -958,7 +958,7 @@ async function testAppAndSW() {
   for (const l of ['de', 'en']) for (const k of ['en', 'de', 'ru'].filter(x => x !== l)) {
     await GT.setLanguages('learn', l); await GT.setLanguages('know', k);
     const list = GT.pack.items.filter(i => i.colloc);
-    assert(list.length >= 300, l + ' cards with collocations: ' + list.length);
+    assert(list.length >= 500, l + ' cards with collocations: ' + list.length);
     assert(list.every(i => i.examples.length >= 2), l + ': every card with collocations has a second example');
     // When the new example shows another sense, every example names its sense (the older ones: the card's gloss).
     const sensed = list.filter(i => i.examples.some(e => e.sense));
