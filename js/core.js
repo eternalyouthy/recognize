@@ -30,7 +30,7 @@
     return {
       lang: lang, loaded: false, loading: null,
       items: [], byId: Object.create(null), grammar: Object.create(null), roots: Object.create(null), prefixes: Object.create(null), suffixes: Object.create(null), classical: Object.create(null),
-      passages: Object.create(null), passageIds: Object.create(null),
+      passages: Object.create(null), passageIds: Object.create(null), similar: [],
       suffixOrder: [], classicalOrder: [], duplicates: [], loadErrors: [], members: Object.create(null),
       config: { TOPICS: {}, NAV: [], PRO_SUBS: [], ROOT_PLAN: [], PREFIX_PLAN: [], baseKnown: 'ru', features: {}, intro: {} }
     };
@@ -57,7 +57,7 @@
   }
 
   /* Active-pack getters: existing view code keeps using GT.items, GT.roots, GT.TOPICS ... */
-  ['items', 'byId', 'grammar', 'roots', 'prefixes', 'suffixes', 'classical', 'passages', 'suffixOrder', 'classicalOrder', 'duplicates', 'members'].forEach(function (k) {
+  ['items', 'byId', 'grammar', 'roots', 'prefixes', 'suffixes', 'classical', 'passages', 'similar', 'suffixOrder', 'classicalOrder', 'duplicates', 'members'].forEach(function (k) {
     Object.defineProperty(GT, k, { configurable: true, get: function () { return (GT.pack || target())[k]; } });
   });
   ['TOPICS', 'NAV', 'PRO_SUBS', 'ROOT_PLAN', 'PREFIX_PLAN', 'B1_TOTAL'].forEach(function (k) {
@@ -352,6 +352,19 @@
       } else ps.id = String(arr.length + 1);
       normalize(p, ps);
       arr.push(ps);
+    });
+  };
+
+  /**
+   * Similar words (js/similar.js). GT.registerSimilar([{ id, level, words: [{ t, id?, pat, <known>, ex: { t, <known> } }],
+   *   gaps: [{ t: 'sentence with ____', options: [..], answer: <index>, <known> }] }])
+   * words[].id links to an existing card; the text of the word itself says how it differs from the others. Ids are permanent.
+   */
+  GT.registerSimilar = function (list) {
+    var p = target();
+    (list || []).forEach(function (g) {
+      if (p.similar.some(function (x) { return x.id === g.id; })) { p.duplicates.push('similar:' + g.id); return; }
+      p.similar.push(g);
     });
   };
 

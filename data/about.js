@@ -133,6 +133,7 @@ GT.START_NOTES = {
     newsTitle: 'Последние обновления',
     news: [
       { date: '24.12.2026', items: [
+        { h: 'Похожие слова', p: 'Новый раздел Similar words: 62 группы немецких и 61 группа английских слов, которые легко перепутать, например ändern, verändern и wechseln или say, tell и speak. К каждому слову дано, чем оно отличается, типичная конструкция и пример, а в конце группы предложения с пропуском.' },
         { h: 'Мои ошибки', p: 'Вопросы из Practice и упражнений по грамматике, где был неверный ответ, теперь собираются в списке My mistakes, и их можно пройти отдельно. Запись исчезает после двух правильных ответов в разные дни. Список переносится вместе с прогрессом.' },
         { h: 'Игра на сочетания слов', p: 'В Practice появилась игра Collocations: видишь перевод и фразу с пропуском (eine Diagnose ___) и возвращаешь слово. Больше 1000 карточек, немецкий и английский. На C1 слово нужно вписать самому, на остальных уровнях выбрать из четырёх.' },
         { h: 'Длинные тексты с вопросами', p: 'По 30 текстов для немецкого и английского, уровни B2–C1: репортажи, колонки, интервью, рабочие ситуации и рассказы. Читай или слушай без текста, потом отвечай на вопросы: сайт покажет место, где был ответ. Искать в Practice, плитка Long texts, или на страницах тем.' },
@@ -209,6 +210,7 @@ GT.START_NOTES = {
     newsTitle: 'Latest updates',
     news: [
       { date: '24 Dec 2026', items: [
+        { h: 'Similar words', p: 'A new section, Similar words: 62 groups of German and 61 groups of English words that are easy to mix up, such as ändern, verändern and wechseln or say, tell and speak. Each word comes with what makes it different, a typical pattern and an example, and each group ends with gap sentences.' },
         { h: 'My mistakes', p: 'Questions you get wrong in Practice and in grammar drills are now collected in My mistakes, and you can practise just those. An entry goes away after two correct answers on different days. The list moves with your progress.' },
         { h: 'Collocations game', p: 'New in Practice: you see the translation and a phrase with a gap (___ an exception) and put the missing word back. It covers more than 1,000 cards, German and English. At C1 you type the word; at the other levels you choose from four.' },
         { h: 'Long texts with questions', p: '30 texts each for German and English at B2–C1: reports, opinion pieces, interviews, situations at work and stories. Read them or listen with the text hidden, then answer the questions, and the site shows you where the answer was. You’ll find them in Practice under Long texts, and on the topic pages.' },
@@ -285,6 +287,7 @@ GT.START_NOTES = {
     newsTitle: 'Letzte Updates',
     news: [
       { date: '24.12.2026', items: [
+        { h: 'Ähnliche Wörter', p: 'Der neue Bereich Similar words zeigt 62 Gruppen deutscher und 61 Gruppen englischer Wörter, die man leicht verwechselt, zum Beispiel ändern, verändern und wechseln oder say, tell und speak. Zu jedem Wort gibt es den Unterschied, ein typisches Muster und ein Beispiel, am Ende jeder Gruppe Lückensätze.' },
         { h: 'Meine Fehler', p: 'Fragen aus Practice und den Grammatikübungen, die du falsch beantwortest, landen jetzt in der Liste My mistakes, und du kannst nur diese üben. Nach zwei richtigen Antworten an verschiedenen Tagen verschwindet ein Eintrag. Die Liste zieht mit deinem Fortschritt um.' },
         { h: 'Spiel mit Wortverbindungen', p: 'Neu in Practice: Bei „Collocations“ siehst du die Übersetzung und einen Ausdruck mit Lücke (eine Diagnose ___) und ergänzt das fehlende Wort. Über 1000 Karten für Deutsch und Englisch. Auf C1 tippst du das Wort, sonst wählst du aus vier.' },
         { h: 'Lange Texte mit Fragen', p: 'Je 30 Texte für Deutsch und Englisch auf B2–C1: Berichte, Kommentare, Interviews, Situationen aus dem Beruf und Geschichten. Lies sie oder hör sie mit ausgeblendetem Text, beantworte dann die Fragen, und die Seite zeigt dir die Stelle mit der Antwort. Zu finden in Practice unter Long texts und auf den Themenseiten.' },

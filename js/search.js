@@ -66,6 +66,7 @@
     { id: 'audio', title: 'Hands-free audio / Shadowing mode', sub: 'Listen and repeat out loud without looking at the screen', keys: 'audio listening shadowing hands-free аудирование слушать', href: '#/audio', badge: 'Audio' },
     { id: 'read', title: 'Long texts with questions', sub: 'Reports, opinions, interviews and stories for reading and listening', keys: 'reading texts listening comprehension passages чтение тексты вопросы lesen texte', href: '#/read', badge: 'Reading' },
     { id: 'models', title: 'Model texts for writing', sub: 'Emails, complaints, applications, essays, summaries, charts', keys: 'writing model texts email letter essay complaint application summary письмо эссе жалоба заявление schreiben brief', href: '#/read/models', badge: 'Writing' },
+    { id: 'similar', title: 'Similar words', sub: 'Words that are easy to mix up: the difference, a pattern, an example', keys: 'similar words confused synonyms difference похожие слова разница путать синонимы ähnliche wörter unterschied', href: '#/similar', badge: 'Practice' },
     { id: 'practice', title: 'Practice Studio', sub: 'Quizzes, Sentence builder, Government, Stress, Blitz, Dictation', keys: 'practice studio games тренировка игры', href: '#/practice', badge: 'Practice' }
   ];
 

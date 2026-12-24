@@ -145,6 +145,7 @@ tests/                node tests (see Checks). Not deployed.
 | `examples: [{ t, ru/en/de, sense? }]` | `[[target]]` marks the cloze answer |
 | `colloc: [{ t, ru, en\|de }]` | 2–6 typical collocations, shown under the examples; always with both translations (the validator checks) |
 | `GT.registerCollocGaps({ id: [[collocIndex, 'missing word', [3 wrong]]] })` | gaps for the Collocations game (`data/colloc_de.js`, `data/en/colloc_en.js`): the word stands exactly once in that collocation; the wrong options are written by hand, none may fit, be a generic verb (machen, get …) or occur with the headword anywhere in the pack (the regression test checks the last two) |
+| `GT.registerSimilar([{ id, level, words, gaps }])` | groups of similar words (`data/similar_de.js`, `data/en/similar_en.js`, German and English chosen separately): per word `t`, optional card `id`, pattern `pat`, the difference and an example `ex`; 3–4 gap sentences with exactly one right option. Group ids are permanent and gaps are only appended, because My mistakes stores their number |
 | `GT.enrich({ id: { examples, colloc } })` | practice material for existing cards; examples are **appended**, never inserted, because overlays match them by position |
 | `GT.registerPassages([{ … }])` | reading texts, see **Reading passages** below |
 | `alsoIn: [['it','security']]` | extra topic membership (one card, shared progress) |
@@ -193,6 +194,7 @@ Expressions = Idioms · Slang · Chunks · Everyday Phrases · Literary Phrases 
   `reorder` drills too) · Family duel (cloze + siblings from the same root) · Family builder (90 s, type relatives) ·
   Match pairs · Odd one out (by root, else by topic) · Dictation (TTS + cloze) · Blitz (60 s true/false) · Gender
   (`article` der/die/das, Russian `gender`; hidden when a pack has neither) · Prefixes & suffixes · Grammar.
+- **Similar words** (`#/similar`, `#/similar/<id>`, js/similar.js): the list, a page per group (difference, pattern, example, gap sentences with one try each) and the Practice kind `similar` (one gap per group, level respected). Cards that belong to a group link to it ("Easy to mix up").
 - **Typed answers:** `ae/oe/ue/ss` = umlauts, `ё` = `е`, stress marks ignored (typing in Review too, which allows no typos);
   1 typo (2 in words ≥ 9 letters) = "Almost" (counted), but never in grammar drills (exact match) nor in the last two
   letters of a cloze / dictation form. The dictionary form where the sentence needs another one = "form is different" (wrong).

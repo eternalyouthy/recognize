@@ -1357,6 +1357,11 @@
     if (!list || !list.length) return '';
     return '<ul class="examples">' + list.map(function (e) { return exampleItemHTML(e, false); }).join('') + '</ul>';
   }
+  /** Links to the groups of similar words this card belongs to (js/similar.js). */
+  function similarHTML(it) {
+    var gs = GT.similarWords ? GT.similarWords.forItem(it.id) : [];
+    return gs.length ? '<hr class="rule"><span class="label">Easy to mix up</span><p class="sim-links">' + gs.map(function (g) { return '<a class="link-btn" href="' + GT.similarWords.href(g) + '" lang="' + GT.learn + '">' + esc(GT.similarWords.name(g)) + '</a>'; }).join('<br>') + '</p>' : '';
+  }
   /** Typical collocations: the phrase, its translation next to it (below it on a phone). */
   function collocHTML(it) {
     if (!it.colloc || !it.colloc.length) return '';
@@ -1619,7 +1624,7 @@
       main += meanings(it) + parallelLine(it);
       if (it.usage && it.usage.says) main += '<div class="usage"><span class="tag ' + esc(it.usage.says) + '">' + (USAGE_LABEL[it.usage.says] || esc(it.usage.says)) + '</span><p lang="' + GT.lxLang(it.usage, 'note') + '">' + esc(lxText(it.usage, 'note')) + '</p></div>';
       if (it.examples && it.examples.length) main += '<hr class="rule"><span class="label">Examples</span><div style="margin-top:18px">' + examplesHTML(it.examples) + '</div>';
-      main += collocHTML(it);
+      main += collocHTML(it) + similarHTML(it);
       if (it.note) main += '<hr class="rule"><span class="label">Note</span><p class="note" style="margin-top:14px" lang="' + GT.lxLang(it, 'note') + '">' + esc(lxText(it, 'note')) + fbTag(GT.lxLang(it, 'note')) + '</p>';
       side += structureBox(it) + familyBox(it) + rootLinkBox(it) + govBox(it) + ruLinkBox(it) + linksBox(it) + levelBox(it) + (actions ? myNoteBox(it) : '');
     }
@@ -4064,14 +4069,14 @@
   var STUDIO_GROUPS = [
     { label: 'Classic', modes: ['mixed', 'cloze', 'translation', 'recognition', 'derivative'] },
     { label: 'Games', modes: ['colloc', 'builder', 'duel', 'family', 'match', 'odd', 'dictation', 'blitz', 'gender', 'stress'] },
-    { label: 'Rules', modes: ['affix', 'grammar', 'gov', 'falsefriends', 'articles'] }
+    { label: 'Rules', modes: ['affix', 'grammar', 'gov', 'similar', 'falsefriends', 'articles'] }
   ];
   var STUDIO_MODES = {
     mixed: 'Mixed practice', cloze: 'Cloze in context', translation: 'Meaning → word', recognition: 'Meaning in context',
     derivative: 'Root base → derivative', builder: 'Sentence builder', duel: 'Family duel', family: 'Family builder · 90 s',
     match: 'Match pairs', odd: 'Odd one out', dictation: 'Dictation', blitz: 'Blitz · 60 s', gender: 'Gender of nouns',
     stress: 'Word stress', affix: 'Prefixes & Suffixes', grammar: 'Grammar in context',
-    colloc: 'Collocations', gov: 'Verb government & prepositions', falsefriends: 'False friends', articles: 'Articles · Which form? ↗'
+    colloc: 'Collocations', gov: 'Verb government & prepositions', similar: 'Similar words', falsefriends: 'False friends', articles: 'Articles · Which form? ↗'
   };
   var STUDIO_CLASSIC = ['recognition', 'translation', 'derivative', 'cloze', 'dictation'];
   var LEVEL_BANDS = { all: null, a: ['A1', 'A2'], b1: ['B1'], b2: ['B2'], c: ['C1', 'C2'] };
@@ -4089,6 +4094,7 @@
     if (k === 'stress') return GT.items.some(function (it) { return it.type === 'word' && String(it.t || '').indexOf('\u0301') >= 0; });
     if (k === 'gov') return GT.items.some(function (it) { return !!it.gov; });
     if (k === 'colloc') return GT.items.some(function (it) { return !!it.collocGaps; });
+    if (k === 'similar') return GT.similar.length > 0;
     if (k === 'falsefriends') return Array.isArray(GT.FALSE_FRIENDS) && GT.FALSE_FRIENDS.length >= 4;
     if (k === 'dictation') return tts.ok;
     if (k === 'duel' || k === 'family' || k === 'odd' || k === 'derivative') return Object.keys(GT.roots).length > 0;
@@ -4707,11 +4713,30 @@
       };
     }).filter(function (q) { return q.answer && q.options.length >= 2; });
   }
+  function similarQuestion(g, i) {
+    var gap = g.gaps[i];
+    return {
+      id: 'sim:' + g.id + ':' + i, entry: null, kind: 'similar', hints: 0, simKey: GT.similarWords.key(g, i),
+      badge: 'Similar words', task: SH('collocPick'), context: gap.t.replace('____', '________'), translation: GT.gl(gap),
+      answer: gap.options[gap.answer], options: shuffle(gap.options.slice()), optLang: GT.learn, group: g, say: gap.t.replace('____', gap.options[gap.answer]),
+      explain: '', linkHref: GT.similarWords.href(g), linkLabel: 'Compare the words'
+    };
+  }
+  /** One gap per group first; a second one from the same group only when the session is longer than the list. */
+  function buildSimilarQuestions(level, limit) {
+    var band = LEVEL_BANDS[level] || null, rounds = [];
+    GT.similar.forEach(function (g) {
+      if (band && band.indexOf(g.level) < 0) return;
+      shuffle(g.gaps.map(function (x, i) { return i; })).forEach(function (i, n) { (rounds[n] = rounds[n] || []).push(similarQuestion(g, i)); });
+    });
+    return rounds.reduce(function (out, r) { return out.concat(shuffle(r)); }, []).slice(0, limit);
+  }
   function studioLimit(opts) { return Math.max(4, Math.min(25, Number(opts.limit) || 12)); }
   function buildStudioPool(opts) {
     var kind = opts.kind || 'mixed', limit = studioLimit(opts), out = [];
     if (kind === 'affix') return shuffle(buildAffixQuestions()).slice(0, limit);
     if (kind === 'grammar') return shuffle(buildGrammarQuestions(opts.grammar || '')).slice(0, limit);
+    if (kind === 'similar') return buildSimilarQuestions(opts.level, limit);
     if (kind === 'falsefriends') return shuffle(buildFalseFriendQuestions()).slice(0, limit);
     var items = shuffle(studioItems(opts));
     function fill(make) { items.forEach(function (it) { if (out.length < limit) { var q = make(it); if (q) out.push(q); } }); return out; }
@@ -4946,6 +4971,14 @@
         tag: 'Writing',
         title: 'Model texts',
         desc: 'Emails, complaints, applications, essays, summaries and charts: a task, useful phrases and a model answer.'
+      });
+    }
+    if (GT.similar.length) {
+      games.push({
+        href: '#/similar',
+        tag: 'Compare',
+        title: 'Similar words',
+        desc: 'Words that are easy to mix up: what makes them different, with a pattern, an example and gap sentences.'
       });
     }
     games.push({
@@ -5228,6 +5261,7 @@
         }
         return h;
       case 'colloc':
+      case 'similar':
       case 'duel':
         h += '<p class="prompt-de" lang="' + GT.learn + '">' + esc(q.context).replace(/________/g, '<span class="blank">____</span>') + '</p>';
         if (q.translation) h += '<p class="ex-tr" lang="' + GT.know + '" style="margin-top:8px">' + esc(q.translation) + '</p>';
@@ -5355,6 +5389,11 @@
     } else if (q.kind === 'odd') {
       h += '<div class="drill-answer"><div class="a" lang="' + GT.learn + '">' + esc(q.answer) + '</div></div>';
       h += '<p class="note muted" lang="' + GT.know + '" style="margin-top:14px">' + esc(q.explain) + '</p>';
+    } else if (q.kind === 'similar') {
+      h += '<div class="ex"><div class="grow"><p class="ex-de" lang="' + GT.learn + '">' + esc(q.say) + '</p></div>' + speakBtn(q.say) + '</div>';
+      h += '<div class="st-pairs" style="margin-top:16px">' + q.group.words.map(function (w) {
+        return '<div class="st-pair"><span lang="' + GT.learn + '">' + esc(w.t) + '</span><span class="muted" lang="' + GT.know + '">' + esc(GT.gl(w)) + '</span></div>';
+      }).join('') + '</div>';
     } else if (q.entry && q.entry.type !== 'drill') {
       if (q.kind === 'colloc') h += '<div class="ex" style="margin-bottom:18px"><div class="grow"><p class="ex-de" lang="' + GT.learn + '">' + esc(q.colloc.t) + '</p><p class="ex-tr" lang="' + GT.know + '">' + esc(q.translation) + '</p></div>' + speakBtn(q.colloc.t) + '</div>';
       h += entryCardHTML(q.entry);
@@ -5378,6 +5417,7 @@
     return h;
   }
   function mistakeLine(q) {
+    if (q.kind === 'similar') return '<div class="st-pair"><span lang="' + GT.learn + '">' + esc(q.say) + '</span><span class="muted">' + (q.yours ? 'yours: <s>' + esc(q.yours) + '</s>' : '') + '</span></div>';
     if (q.kind === 'colloc') return '<div class="st-pair"><span lang="' + GT.learn + '">' + esc(q.colloc.t) + '</span><span class="muted"><span lang="' + GT.know + '">' + esc(q.translation) + '</span>' + (q.yours ? ' · yours: <s>' + esc(q.yours) + '</s>' : '') + '</span></div>';
     if (q.kind === 'recognition') {
       var word = q.entry ? plainHead(q.entry) : (q.word || '');
@@ -5417,13 +5457,14 @@
   /* ---------------- My mistakes (#/practice/mistakes) ----------------
    * The list lives in store.js (S.mistakes / S.noteAnswer). A key names the question, so it can be asked again:
    *   <studio kind>|<card id> · colloc|<card id>|<missing word> · builder|<card id>|<example no.> · drill|<drill id> ·
-   *   ff|<false friend id> · affix|<question id>
+   *   ff|<false friend id> · similar|<group id>|<gap no.> · affix|<question id>
    * Odd one out, Match pairs and Blitz save the words that went wrong as "recognition". Family builder saves nothing. */
   function mistakeKey(q) {
     if (q.mkey) return q.mkey;
     var it = q.entry;
     if (it && it.type === 'drill') return 'drill|' + it.id;
     if (q.kind === 'falsefriends') return 'ff|' + q.ffRef.id;
+    if (q.kind === 'similar') return q.simKey;
     if (q.kind === 'affix') return 'affix|' + q.id;
     if (!it) return '';
     if (q.kind === 'colloc') return 'colloc|' + it.id + '|' + q.answer;
@@ -5444,6 +5485,7 @@
     var p = key.split('|'), r = { kind: p[0], id: p[1], more: p.slice(2).join('|') };
     if (r.kind === 'ff') { r.ff = (GT.FALSE_FRIENDS || []).filter(function (x) { return x.id === r.id && x.pair.indexOf(GT.learn) >= 0; })[0]; return r.ff ? r : null; }
     if (r.kind === 'affix') return r;
+    if (r.kind === 'similar') { r.g = GT.similarWords.find(r.id); r.gap = r.g && r.g.gaps[Number(r.more)]; return r.gap ? r : null; }
     r.it = Object.prototype.hasOwnProperty.call(GT.byId, r.id) ? GT.byId[r.id] : null;
     if (!r.it) return null;
     if (r.kind === 'drill') return r.it.type === 'drill' && GT.grammar[r.it.topic] ? r : null;
@@ -5458,6 +5500,7 @@
     if (!r) return null;
     switch (r.kind) {
       case 'ff': q = falseFriendQuestions([r.ff])[0]; break;
+      case 'similar': q = similarQuestion(r.g, Number(r.more)); break;
       case 'affix': q = buildAffixQuestions().filter(function (x) { return x.id === r.id; })[0]; break;
       case 'drill': q = grammarQuestions(r.it.topic, [r.it])[0]; break;
       case 'colloc': q = makeCollocQuestion(r.it, r.it.collocGaps.indexOf(r.gap)); break;
@@ -5498,6 +5541,8 @@
     var L = function (s) { return '<span lang="' + GT.learn + '">' + esc(s) + '</span>'; }, K = function (s) { return '<span lang="' + GT.know + '">' + esc(s) + '</span>'; };
     if (r.kind === 'ff') {
       left = L(ffStress(r.ff.pair[1] === GT.learn ? r.ff.w2 : r.ff.w1)); right = ''; label = 'False friends'; href = '#/false-friends';
+    } else if (r.kind === 'similar') {
+      left = L(r.gap.t); right = L(r.gap.options[r.gap.answer]); label = 'Similar words'; href = GT.similarWords.href(r.g);
     } else if (r.kind === 'affix') {
       var bits = r.id.split(':'), w = bits[0] === 'pf' && GT.byId[bits[1]], a = bits[0] === 'sf' ? GT.suffixes[bits[1]] : GT.prefixes[bits[1]];
       left = L(w ? plainHead(w) : a ? a.label : bits[1]); right = w ? K(meaningOf(w)) : ''; label = STUDIO_MODES.affix; href = '#/roots/' + (w ? 'p-' + w.prefix : (bits[0] === 'sf' ? 's-' : 'p-') + bits[1]);
@@ -5641,6 +5686,7 @@
         else location.replace('#/grammar');
         break;
       case 'practice': if (p[1] === 'mistakes') viewMistakes(); else viewPractice(params); break;
+      case 'similar': GT.similarWords.render(p[1] || '', { page: page, crumbs: crumbsHTML, speak: speakBtn }); break;
       case 'read':
         if (GT.reading) GT.reading.renderRead(p[1], p[2], { page: page, esc: esc, crumbs: crumbsHTML }, p[3]);
         else location.replace('#/words');

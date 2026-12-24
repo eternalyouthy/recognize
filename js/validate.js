@@ -80,6 +80,23 @@
       });
     });
     (cfg.ROOT_PLAN || []).forEach(function (r) { if (!p.roots[r]) errs.push('root plan: ' + r + ' not loaded (shown as "soon")'); });
+    (p.similar || []).forEach(function (g) {
+      var know = Object.keys(GT.LANGS).filter(function (l) { return l !== lang; });
+      var glossed = function (o, at) { know.forEach(function (l) { if (!has(o[l])) errs.push(at + ': missing ' + l); else if (l !== 'ru' && /[а-яё]/i.test(o[l])) errs.push(at + ': Russian in ' + l); }); };
+      if (['B1', 'B2', 'C1'].indexOf(g.level) < 0 || (g.words || []).length < 2 || (g.gaps || []).length < 3) errs.push(g.id + ': needs a level, 2+ words and 3+ gaps');
+      (g.words || []).forEach(function (w) {
+        var at = g.id + ' "' + w.t + '"';
+        if (!has(w.t) || !has(w.pat) || !w.ex || !has(w.ex.t)) errs.push(at + ': word, pattern or example missing');
+        if (w.id && (!p.byId[w.id] || p.byId[w.id].type === 'drill')) errs.push(at + ': unknown item id ' + w.id);
+        glossed(w, at); glossed(w.ex || {}, at + ' example');
+      });
+      (g.gaps || []).forEach(function (q, i) {
+        var o = q.options || [], at = g.id + ' gap ' + (i + 1);
+        if (String(q.t || '').split('____').length !== 2) errs.push(at + ': exactly one ____');
+        if (o.length < 2 || o.some(function (x, k) { return !has(x) || o.indexOf(x) !== k; }) || o[q.answer] == null) errs.push(at + ': options or answer');
+        glossed(q, at);
+      });
+    });
     Object.keys(p.passages || {}).forEach(function (pk) {
       (p.passages[pk] || []).forEach(function (ps) {
         var at = 'passage ' + pk + '/' + ps.id;

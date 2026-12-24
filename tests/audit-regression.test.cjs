@@ -158,7 +158,7 @@ function createHarness(opts = {}) {
     'js/core.js', 'js/i18n.js', 'js/topics.js', 'data/about.js', 'data/manifest.js',
     'data/links/cross.js', 'data/links/families.js', 'data/links/forms_cross.js', 'data/links/compare.js', 'data/links/false_friends_2.js', 'data/links/literature.js',
     'js/loader.js', 'js/validate.js', 'js/fsrs.js', 'js/store.js',
-    'js/progress-key.js', 'js/whichform.js', 'js/roulette.js', 'js/search.js', 'js/reading.js', 'js/compare.js',
+    'js/progress-key.js', 'js/whichform.js', 'js/roulette.js', 'js/search.js', 'js/reading.js', 'js/compare.js', 'js/similar.js',
     'js/forms/de.js', 'js/forms/en.js', 'js/forms/ru.js'
   ];
   boot.forEach(run);
@@ -1408,6 +1408,69 @@ async function testMistakes() {
   }
 }
 
+/** Similar words: data, the pages, the Practice game and saved mistakes. */
+async function testSimilar() {
+  const { ctx, GT, elements, triggerHash, clickFns, submitFns } = await openApp(), S = GT.store;
+  for (const lang of ['de', 'en']) {
+    const p = GT.packs[lang], ids = new Set(), seen = new Set(), taken = new Map();
+    assert(p.similar.length >= 45, lang + ': about 50 groups');
+    const pool = new Set();   // every example sentence of the pack
+    p.items.forEach(it => (it.examples || []).forEach(e => pool.add(String(e.t).replace(/\[\[|\]\]/g, '').trim())));
+    p.similar.forEach(g => {
+      assert(!ids.has(g.id)); ids.add(g.id);
+      assert(g.gaps.length >= 3 && g.gaps.length <= 4, g.id);
+      const answers = new Set(g.gaps.map(q => q.options[q.answer]));
+      assert(answers.size > 1, g.id + ': not always the same answer');
+      g.gaps.forEach(q => {
+        assert(!seen.has(q.t), 'sentence repeated: ' + q.t); seen.add(q.t);
+        q.options.forEach((o, i) => { if (i !== q.answer) assert(!pool.has(q.t.replace('____', o)), 'a wrong option gives a sentence of the pack: ' + q.t); });
+        g.words.forEach(w => assert(w.ex.t !== q.t.replace('____', q.options[q.answer]), 'the example gives the answer away: ' + q.t));
+      });
+      g.words.forEach(w => { assert(!taken.has(w.t + '|' + g.id)); taken.set(w.t + '|' + g.id, 1); });
+    });
+  }
+  assert.equal(GT.packs.ru.similar.length, 0, 'the Russian pack is not touched');
+  const click = dataset => { const el = makeEl('button'); el.dataset = dataset; clickFns.forEach(fn => fn({ target: { closest: s => ((dataset.act ? s === '[data-act]' : s.indexOf('data-sim-o') >= 0) ? el : null) }, preventDefault() {} })); };
+  for (const [know, lang] of [['ru', 'de'], ['en', 'de'], ['ru', 'en'], ['de', 'en']]) {
+    await GT.setLanguages('know', know); await GT.setLanguages('learn', lang);
+    S.dropMistake();
+    triggerHash('#/similar');
+    const all = GT.similar;
+    all.forEach(g => assert(elements.main.innerHTML.includes('#/similar/' + g.id + '"'), g.id));
+    for (const g of all) {
+      triggerHash('#/similar/' + g.id);
+      if (know !== 'ru') assert(!/[а-яё]/i.test(elements.main.innerHTML), g.id + ': no Russian for people who do not know it');
+      assert(!/undefined|>null</.test(elements.main.innerHTML), g.id);
+    }
+    // On the group page an answer is final and a wrong one is saved
+    const g = all[0];
+    triggerHash('#/similar/' + g.id);
+    const q = g.gaps[0], wrong = q.answer ? 0 : 1;
+    click({ simQ: '0', simO: String(wrong) });
+    assert(elements.main.innerHTML.includes('0 of ' + g.gaps.length + ' correct so far'));
+    assert.deepEqual(JSON.parse(JSON.stringify(GT.mistakesApi.open())), ['similar|' + g.id + '|0']);
+    click({ simQ: '0', simO: String(q.answer) });
+    assert(elements.main.innerHTML.includes('0 of ' + g.gaps.length), 'one try each');
+    assert.equal(GT.mistakesApi.question('similar|' + g.id + '|0').answer, q.options[q.answer]);
+    triggerHash('#/practice/mistakes');
+    assert(elements.main.innerHTML.includes('#/similar/' + g.id));
+    // Practice: one gap per group, the level is respected
+    for (const level of ['all', 'b1', 'c']) {
+      triggerHash('#/practice');
+      submitFns.forEach(fn => fn({ target: { dataset: { act: 'studio-start' }, elements: { kind: { value: 'similar' }, level: { value: level }, section: { value: 'all' }, topic: { value: '', disabled: true }, limit: { value: '8' }, studied: { checked: false }, grammar: { value: '' } } }, preventDefault() {} }));
+      const qs = GT.studioState().questions;
+      assert(qs.length > 0);
+      if (level === 'all') assert.equal(new Set(qs.map(x => x.group.id)).size, qs.length);
+      if (level === 'b1') assert(qs.every(x => x.group.level === 'B1'));
+      if (level === 'c') assert(qs.every(x => x.group.level === 'C1'));
+    }
+    // A card shows its group
+    const w = all.flatMap(x => x.words.map(y => [x, y])).find(x => x[1].id);
+    triggerHash('#/item/' + w[1].id);
+    assert(elements.main.innerHTML.includes('#/similar/' + w[0].id));
+  }
+}
+
 async function testAuditFixes() {
   // Storage: another tab's change is taken over, and merged when this tab saves before noticing it
   {
@@ -1542,7 +1605,7 @@ async function testAuditFixes() {
 }
 
 // All parts run by default; name one or more to run them alone (they are independent, so several processes can share the work):
-//   node tests/audit-regression.test.cjs core studio roulette app collocations mistakes fixes
+//   node tests/audit-regression.test.cjs core studio roulette app collocations mistakes similar fixes
 const PARTS = {
   core: async () => { await testProgressKey(); testFSRS(); await testStore(); testPacksAndWhichForm(); },
   studio: testStudio,
@@ -1550,6 +1613,7 @@ const PARTS = {
   app: testAppAndSW,
   collocations: testCollocations,
   mistakes: testMistakes,
+  similar: testSimilar,
   fixes: testAuditFixes
 };
 if (require.main === module) (async () => {

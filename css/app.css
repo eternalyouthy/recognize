@@ -1080,6 +1080,18 @@ a.chip:hover { border-color: var(--ice); }
 .st-pair > span:first-child { font-family: var(--font-display); font-size: 17px; }
 .st-pair > span:last-child { text-align: right; }
 .st-pair.got > span:first-child { color: var(--ok); }
+/* Similar words (js/similar.js) */
+.sim-words { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid var(--line); }
+.sim-word { padding: 18px 0; border-bottom: 1px solid var(--line); }
+.sim-word h2 { margin: 0; font-size: 22px; }
+.sim-word h2 a { color: inherit; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 4px; }
+.sim-word .gov { display: block; margin: 4px 0 8px; overflow-wrap: anywhere; }
+.sim-d { margin: 0 0 10px; }
+.sim-list { margin-top: 24px; }
+.rd-q[data-sim-q] { outline: none; }
+.rd-q[data-sim-q] .options { display: flex; flex-wrap: wrap; margin-top: 10px; }
+.sim-links { margin: 8px 0 0; }
+
 /* My mistakes */
 .mk-list { list-style: none; margin: 24px 0 0; padding: 0; border-top: 1px solid var(--line); }
 .mk-row { display: flex; align-items: flex-start; gap: 8px; border-bottom: 1px solid var(--line); }
