@@ -402,6 +402,19 @@
   };
 
   /**
+   * Gaps for the Collocations game. GT.registerCollocGaps({ 'item-id': [[<colloc index>, 'missing word', ['wrong', 'wrong', 'wrong']], …] })
+   * The wrong options are curated: none of them may fit the collocation (tests/audit-regression.test.cjs checks the pack).
+   */
+  GT.registerCollocGaps = function (map) {
+    var p = target();
+    Object.keys(map || {}).forEach(function (id) {
+      var it = p.byId[id];
+      if (!it || !it.colloc) { (p.missingOverlay || (p.missingOverlay = [])).push(id); return; }
+      it.collocGaps = (it.collocGaps || []).concat(map[id]);
+    });
+  };
+
+  /**
    * Overlay translations for an already registered pack (e.g. English glosses for German words).
    * GT.localize('en', { 'b1-health-praxis': { gloss: 'doctor's practice', examples: ['…', '…'], note: '…' } })
    *   gloss -> item[lang]; examples[i] -> item.examples[i][lang]; any other field -> item.i18n[lang][field].

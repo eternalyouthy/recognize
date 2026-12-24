@@ -4058,7 +4058,7 @@
   var studio = null, stTimer = null;
   var STUDIO_GROUPS = [
     { label: 'Classic', modes: ['mixed', 'cloze', 'translation', 'recognition', 'derivative'] },
-    { label: 'Games', modes: ['builder', 'duel', 'family', 'match', 'odd', 'dictation', 'blitz', 'gender', 'stress'] },
+    { label: 'Games', modes: ['colloc', 'builder', 'duel', 'family', 'match', 'odd', 'dictation', 'blitz', 'gender', 'stress'] },
     { label: 'Rules', modes: ['affix', 'grammar', 'gov', 'falsefriends', 'articles'] }
   ];
   var STUDIO_MODES = {
@@ -4066,7 +4066,7 @@
     derivative: 'Root base → derivative', builder: 'Sentence builder', duel: 'Family duel', family: 'Family builder · 90 s',
     match: 'Match pairs', odd: 'Odd one out', dictation: 'Dictation', blitz: 'Blitz · 60 s', gender: 'Gender of nouns',
     stress: 'Word stress', affix: 'Prefixes & Suffixes', grammar: 'Grammar in context',
-    gov: 'Verb government & prepositions', falsefriends: 'False friends', articles: 'Articles · Which form? ↗'
+    colloc: 'Collocations', gov: 'Verb government & prepositions', falsefriends: 'False friends', articles: 'Articles · Which form? ↗'
   };
   var STUDIO_CLASSIC = ['recognition', 'translation', 'derivative', 'cloze', 'dictation'];
   var LEVEL_BANDS = { all: null, a: ['A1', 'A2'], b1: ['B1'], b2: ['B2'], c: ['C1', 'C2'] };
@@ -4083,6 +4083,7 @@
     if (k === 'gender') return GT.items.some(function (it) { return it.article || it.gender; });
     if (k === 'stress') return GT.items.some(function (it) { return it.type === 'word' && String(it.t || '').indexOf('\u0301') >= 0; });
     if (k === 'gov') return GT.items.some(function (it) { return !!it.gov; });
+    if (k === 'colloc') return GT.items.some(function (it) { return !!it.collocGaps; });
     if (k === 'falsefriends') return Array.isArray(GT.FALSE_FRIENDS) && GT.FALSE_FRIENDS.length >= 4;
     if (k === 'dictation') return tts.ok;
     if (k === 'duel' || k === 'family' || k === 'odd' || k === 'derivative') return Object.keys(GT.roots).length > 0;
@@ -4231,6 +4232,9 @@
       add(SH('lStart'), maskAnswer(q.answer, 3));
     } else if (q.kind === 'derivative') {
       add(SH('lStart'), maskAnswer(q.answer, 1));
+      add(SH('lStart'), maskAnswer(q.answer, 3));
+    } else if (q.kind === 'colloc' && !q.options) {
+      add(SH('lMeaning') + ' · ' + plainHead(it), meaningOf(it));
       add(SH('lStart'), maskAnswer(q.answer, 3));
     } else if (q.kind === 'grammar' && !q.options) {
       add(SH('lStart'), maskAnswer(q.answer, 1));
@@ -4588,6 +4592,26 @@
       explain: lxText(it, 'note') || '', ex: ex
     };
   }
+  /** Collocation with one word missing; the headword of the card stays visible. C1–C2 cards are typed, all others offer
+   *  four options (difficulty follows the card's level). The wrong options are curated in data/colloc_de.js and data/en/colloc_en.js. */
+  function makeCollocQuestion(it, idx) {
+    var gaps = it && it.collocGaps;
+    if (!gaps || !gaps.length) return null;
+    var g = gaps[idx != null && gaps[idx] ? idx : Math.floor(Math.random() * gaps.length)], c = it.colloc[g[0]];
+    var parts = c && trOf(c) ? GT.collocSplit(c.t, g[1]) : [];
+    if (parts.length !== 2) return null;
+    var typed = /^C/.test(levelOf(it));
+    var q = {
+      id: 'co:' + it.id + ':' + gaps.indexOf(g), entry: it, kind: 'colloc', hints: 0, colloc: c, gapNo: gaps.indexOf(g),
+      context: (parts[0] + ' ________ ' + parts[1]).replace(/\s+([,.;:!?])/g, '$1').trim(), translation: trOf(c),
+      answer: g[1], accepted: [g[1]], options: typed ? null : shuffle([g[1]].concat(g[2])), optLang: GT.learn,
+      inflected: true, say: c.t, explain: ''
+    };
+    collocTask(q);
+    return q;
+  }
+  function collocTask(q) { q.task = q.options ? SH('collocPick') : SH('collocType', { A: q.answer.charAt(0), N: letterCount(q.answer) }); }
+  GT.collocQuestion = makeCollocQuestion;   // for tests
   var STRESS_VOWEL_RE = /[аеёиоуыэюяАЕЁИОУЫЭЮЯaeiouyAEIOUY]/;
   function makeStressQuestion(it) {
     if (!it || it.type !== 'word') return null;
@@ -4679,6 +4703,7 @@
     var items = shuffle(studioItems(opts));
     function fill(make) { items.forEach(function (it) { if (out.length < limit) { var q = make(it); if (q) out.push(q); } }); return out; }
     switch (kind) {
+      case 'colloc': return fill(function (it) { return makeCollocQuestion(it); });
       case 'gov': return fill(makeGovQuestion);
       case 'stress': return fill(makeStressQuestion);
       case 'builder':
@@ -5180,6 +5205,7 @@
           }).join('') + '</div>';
         }
         return h;
+      case 'colloc':
       case 'duel':
         h += '<p class="prompt-de" lang="' + GT.learn + '">' + esc(q.context).replace(/________/g, '<span class="blank">____</span>') + '</p>';
         if (q.translation) h += '<p class="ex-tr" lang="' + GT.know + '" style="margin-top:8px">' + esc(q.translation) + '</p>';
@@ -5308,6 +5334,7 @@
       h += '<div class="drill-answer"><div class="a" lang="' + GT.learn + '">' + esc(q.answer) + '</div></div>';
       h += '<p class="note muted" lang="' + GT.know + '" style="margin-top:14px">' + esc(q.explain) + '</p>';
     } else if (q.entry && q.entry.type !== 'drill') {
+      if (q.kind === 'colloc') h += '<div class="ex" style="margin-bottom:18px"><div class="grow"><p class="ex-de" lang="' + GT.learn + '">' + esc(q.colloc.t) + '</p><p class="ex-tr" lang="' + GT.know + '">' + esc(q.translation) + '</p></div>' + speakBtn(q.colloc.t) + '</div>';
       h += entryCardHTML(q.entry);
       if (q.kind === 'gov' && q.entry.gov) h += '<p class="note" style="margin-top:8px"><span class="label">Government</span> <span class="gov-val" lang="' + GT.learn + '">' + esc(lxText(q.entry, 'gov')) + '</span></p>';
       if (q.kind === 'gender' && q.entry.plural) h += '<p class="note muted" lang="' + GT.learn + '" style="margin-top:8px">Plural: ' + esc(q.entry.plural) + '</p>';
@@ -5329,6 +5356,7 @@
     return h;
   }
   function mistakeLine(q) {
+    if (q.kind === 'colloc') return '<div class="st-pair"><span lang="' + GT.learn + '">' + esc(q.colloc.t) + '</span><span class="muted"><span lang="' + GT.know + '">' + esc(q.translation) + '</span>' + (q.yours ? ' · yours: <s>' + esc(q.yours) + '</s>' : '') + '</span></div>';
     if (q.kind === 'recognition') {
       var word = q.entry ? plainHead(q.entry) : (q.word || '');
       return '<div class="st-pair"><span lang="' + GT.learn + '">' + esc(plain(word)) + '</span><span class="muted" lang="' + GT.know + '">' + esc(plain(q.answer || '')) + (q.yours ? ' · yours: <s>' + esc(q.yours) + '</s>' : '') + '</span></div>';
@@ -5582,6 +5610,10 @@
         q.task = SH('duel');
         if (q.ex) q.translation = trOf(q.ex);
         if (q.allIds) q.explainList = q.allIds.map(function (id) { var w = GT.byId[id]; return w ? [baseFormOf(w), meaningOf(w)] : null; }).filter(Boolean);
+        break;
+      case 'colloc':
+        q.translation = trOf(q.colloc);
+        collocTask(q);
         break;
       case 'gender':
         q.task = SH(GT.learn === 'de' ? 'genderDe' : 'gender');

@@ -144,6 +144,7 @@ tests/                node tests (see Checks). Not deployed.
 | `note`, `sense`, `explain`, `meaningExplanation`, grammar `explanation` … | a string in the pack's base language (`baseKnown`: `ru` for German/English, `en` for Russian), or `{ en: '…', de: '…' }`; overlays add `obj.i18n[lang][field]` — `GT.lx(obj, field)` |
 | `examples: [{ t, ru/en/de, sense? }]` | `[[target]]` marks the cloze answer |
 | `colloc: [{ t, ru, en\|de }]` | 2–6 typical collocations, shown under the examples; always with both translations (the validator checks) |
+| `GT.registerCollocGaps({ id: [[collocIndex, 'missing word', [3 wrong]]] })` | gaps for the Collocations game (`data/colloc_de.js`, `data/en/colloc_en.js`): the word stands exactly once in that collocation; the wrong options are written by hand, none may fit, be a generic verb (machen, get …) or occur with the headword anywhere in the pack (the regression test checks the last two) |
 | `GT.enrich({ id: { examples, colloc } })` | practice material for existing cards; examples are **appended**, never inserted, because overlays match them by position |
 | `GT.registerPassages([{ … }])` | reading texts, see **Reading passages** below |
 | `alsoIn: [['it','security']]` | extra topic membership (one card, shared progress) |
@@ -183,7 +184,7 @@ Expressions = Idioms · Slang · Chunks · Everyday Phrases · Literary Phrases 
 - **Setup:** 1 Level (A1–A2 / B1 / B2 / C1–C2 from `item.level` or the topic's `level`; untagged items pass every
   level) · Questions · 2 Words from (section) + Topic · 3 What to train. URL params: `kind`, `scope`
   (`words|professional|expressions|literature|roots|root:<id>|topic:<tab>.<id>`), `level`.
-- **Games:** Classic (mixed, cloze, translation, recognition, derivative) · Sentence builder (example tokens; grammar
+- **Games:** Classic (mixed, cloze, translation, recognition, derivative) · Collocations (`collocGaps`; German and English only; C1 cards are typed with first letter and length given, the others offer four options) · Sentence builder (example tokens; grammar
   `reorder` drills too) · Family duel (cloze + siblings from the same root) · Family builder (90 s, type relatives) ·
   Match pairs · Odd one out (by root, else by topic) · Dictation (TTS + cloze) · Blitz (60 s true/false) · Gender
   (`article` der/die/das, Russian `gender`; hidden when a pack has neither) · Prefixes & suffixes · Grammar.
@@ -219,7 +220,7 @@ and push this repo, then run `deploy.cmd` (wrapper for the git-ignored `deploy.p
 4. List them in `GT_PACKS.fr` in `data/manifest.js`; bump `sw.js`.
 
 ## Checks
-- `node tests/audit-regression.test.cjs` — no dependencies; Progress Key, FSRS, store, all 3 packs, WhichForm in all 6 pairs, routes, SW manifest completeness. Run it after every change.
+- `node tests/audit-regression.test.cjs [part …]` — without arguments all parts run; the parts (core, studio, roulette, app, collocations, fixes …, see `PARTS`) are independent, so they can run in parallel processes. No dependencies; Progress Key, FSRS, store, all 3 packs, WhichForm in all 6 pairs, routes, SW manifest completeness. Run it after every change.
 - `node tests/progress-key.test.cjs` — browser test, needs Playwright + Chrome (`npm i -g playwright` is enough; the test finds the global install).
 
 Serve the workspace root with a local static server such as `py -m http.server 8765` if Python is installed. Open `http://localhost:8765/`. Check **Settings → Data** or inspect `GT.pack.validation`, `GT.loadErrors`, and `GT.pack.duplicates` in the console. `GT.setLanguages('learn', 'ru')` switches to Russian.

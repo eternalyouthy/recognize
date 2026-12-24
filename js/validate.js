@@ -3,6 +3,11 @@
 (function () {
   'use strict';
   function has(v) { return v != null && v !== '' && !(typeof v === 'object' && !Array.isArray(v) && !Object.keys(v).length); }
+  /** Text of a collocation around its missing word: [before, after]; any other length = the word is not there exactly once. */
+  GT.collocSplit = function (text, gap) {
+    var L = 'A-Za-zÄÖÜäöüßéèêàçñ-', esc = String(gap).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return (' ' + text + ' ').split(new RegExp('(?:^|[^' + L + '])' + esc + '(?![' + L + '])')).map(function (s) { return s.trim(); });
+  };
   GT.validatePack = function (p) {
     var errs = [], cfg = p.config, base = cfg.baseKnown || 'ru', lang = p.lang;
     function e(id, msg) { errs.push(id + ': ' + msg); }
@@ -36,6 +41,11 @@
           });
         });
       }
+      (it.collocGaps || []).forEach(function (g) {
+        var c = (it.colloc || [])[g[0]], opts = [g[1]].concat(g[2] || []);
+        if (!c || GT.collocSplit(c.t, g[1]).length !== 2) e(id, 'collocation gap "' + g[1] + '" must occur exactly once in its collocation');
+        if (opts.length !== 4 || opts.some(function (x, i) { return !has(x) || opts.indexOf(x) !== i; })) e(id, 'collocation gap "' + g[1] + '" needs three different wrong options');
+      });
       if (it.why && typeof it.why === 'object') {
         if (['high', 'medium'].indexOf(it.why.confidence) < 0 || !has(it.why.source) || !has(it.why.evidence)) e(id, 'WHY? needs confidence + source + evidence');
       }

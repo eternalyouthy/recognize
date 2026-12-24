@@ -595,14 +595,20 @@ function testPacksAndWhichForm() {
   }
 }
 
-async function testAppAndSW() {
-  const { ctx, GT, elements, winListeners } = createHarness({ loadPacks: true, loadApp: true });
+/** The whole app with all packs: a route is opened with triggerHash(hash). */
+async function openApp() {
+  const h = createHarness({ loadPacks: true, loadApp: true }), { ctx, winListeners } = h;
   await new Promise(r => setImmediate(r));
-  const triggerHash = h => {
+  const triggerHash = hash => {
     ctx.history.state = null;
-    ctx.location.hash = h;
+    ctx.location.hash = hash;
     (winListeners.hashchange || []).forEach(fn => fn());
   };
+  return Object.assign({ triggerHash, clickFns: winListeners['doc:click'] || [], submitFns: winListeners['doc:submit'] || [] }, h);
+}
+
+async function testStudio() {
+  const { ctx, GT, elements, winListeners, triggerHash, clickFns, submitFns } = await openApp();
 
   // Adversarial routes: no crashes, no raw HTML injection
   const xssHash = '#/roots/drill/%22%3E%3Cimg%20src=x%20onerror=alert(1)%3E';
@@ -617,12 +623,12 @@ async function testAppAndSW() {
   }
 
   // Verify Practice Studio modes across all 3 languages (including gov, falsefriends, stress)
-  const modes = ['mixed', 'cloze', 'translation', 'recognition', 'derivative', 'builder', 'duel', 'family', 'match', 'odd', 'blitz', 'gender', 'affix', 'grammar', 'gov', 'falsefriends', 'stress'];
-  const submitFns = winListeners['doc:submit'] || [];
+  const modes = ['colloc', 'mixed', 'cloze', 'translation', 'recognition', 'derivative', 'builder', 'duel', 'family', 'match', 'odd', 'blitz', 'gender', 'affix', 'grammar', 'gov', 'falsefriends', 'stress'];
   for (const lang of ['de', 'en', 'ru']) {
     await GT.setLanguages('learn', lang);
     for (const kind of modes) {
       if (lang === 'en' && kind === 'gender') continue;
+      if (lang === 'ru' && kind === 'colloc') continue;
       if (lang !== 'ru' && kind === 'stress') continue;
       const fakeForm = {
         dataset: { act: 'studio-start' },
@@ -711,9 +717,12 @@ async function testAppAndSW() {
       }
     }
   }
+}
+
+async function testRoulette() {
+  const { ctx, GT, elements, winListeners, triggerHash, clickFns, submitFns } = await openApp();
 
   // Root roulette renders build & same modes across all 6 language pairs without leaks or Review store mutation
-  const clickFns = winListeners['doc:click'] || [];
   const forbiddenByLang = {
     de: ['vorstellen', 'besetzt', 'abgesehen', 'gefällt', 'fällt etw. auf', 'kommt an auf'],
     en: ['look out', 'carried away', 'call in'],
@@ -885,6 +894,10 @@ async function testAppAndSW() {
   } finally {
     delete elements.rdetail;
   }
+}
+
+async function testAppAndSW() {
+  const { ctx, GT, elements, winListeners, triggerHash, clickFns, submitFns } = await openApp();
 
   // Phases 1-6 feature & content parity checks
   // 1) Global search (GT.search.query)
@@ -1219,6 +1232,52 @@ async function testAppAndSW() {
 }
 
 /* Audit of 2026-12: answer checking, several tabs, damaged storage, language leaks, duplicate cards. */
+/** Collocations game: a wrong option never occurs together with the headword anywhere in the pack, and is never a verb that fits almost anything. */
+async function testCollocations() {
+  const { GT } = createHarness({ loadPacks: true, loadApp: true });
+  await new Promise(r => setImmediate(r));
+  const generic = {
+    de: 'machen haben geben nehmen sein tun werden bekommen kriegen bringen lassen gehen stehen halten finden'.split(' '),
+    en: 'make do have get take give be go put keep'.split(' ')
+  };
+  for (const lang of ['de', 'en']) {
+    await GT.setLanguages('learn', lang);
+    const pack = GT.packs[lang], cards = pack.items.filter(i => i.collocGaps);
+    assert(cards.length >= 480, lang + ' cards with collocation gaps: ' + cards.length);
+    const stem = w => lang === 'de' ? w.toLowerCase().replace(/(en|er|es|em|e|n|t|s)$/, '') : w.toLowerCase().replace(/(ing|ed|es|s|e|ly)$/, '');
+    const plain = s => String(s || '').replace(/\{\{([^|{}]+)\|[^{}]+\}\}/g, '$1').replace(/\[\[|\]\]/g, '').toLowerCase();
+    const texts = [];
+    pack.items.forEach(i => { texts.push(i.t); [i.examples, i.colloc, i.meaningExamples].forEach(l => (l || []).forEach(e => texts.push(e.t || e))); });
+    Object.values(pack.passages).forEach(l => l.forEach(p => p.sentences.forEach(s => texts.push(s.t))));
+    const byStem = new Map(), byWord = new Map();
+    texts.forEach((t, n) => new Set(plain(t).match(/[\p{L}-]+/gu) || []).forEach(w => {
+      const s = stem(w);
+      if (!byStem.has(s)) byStem.set(s, new Set());
+      byStem.get(s).add(n);
+      if (!byWord.has(w)) byWord.set(w, []);
+      byWord.get(w).push(n);
+    }));
+    const words = [...byWord.keys()], bad = [];
+    for (const it of cards) {
+      const head = stem(it.t.replace(/^sich /, '').split(' ')[0]), near = new Set(byStem.get(head) || []);
+      if (head.length > 4) words.filter(w => w.startsWith(head)).forEach(w => byWord.get(w).forEach(n => near.add(n)));
+      it.collocGaps.forEach((g, i) => {
+        const q = GT.collocQuestion(it, i);
+        assert(q && q.answer === g[1] && q.context.replace('________', q.answer) === it.colloc[g[0]].t, it.id + ': gap ' + g[1]);
+        assert.equal(!q.options, /^C/i.test(it.level || ''), it.id + ': C1 is typed, the rest is a choice');
+        g[2].forEach(w => {
+          if (generic[lang].includes(w)) bad.push(it.id + ': generic ' + w);
+          // another form of the answer itself (criticism / critical): only that very form must not occur
+          const x = stem(w), y = stem(g[1]), sameWord = x.startsWith(y) || (x.length > 3 && y.startsWith(x));
+          for (const n of (sameWord ? byWord.get(w.toLowerCase()) : byStem.get(x)) || []) if (near.has(n)) { bad.push(it.id + ': ' + w + ' in "' + texts[n] + '"'); break; }
+        });
+        for (const l of ['ru', 'en', 'de']) if (l !== 'ru' && l !== lang) assert(!/[а-яё]/i.test(it.colloc[g[0]][l]), it.id + ' Russian in ' + l);
+      });
+    }
+    assert.deepEqual(bad, [], lang + ': wrong options that may fit');
+  }
+}
+
 async function testAuditFixes() {
   // Storage: another tab's change is taken over, and merged when this tab saves before noticing it
   {
@@ -1352,12 +1411,20 @@ async function testAuditFixes() {
   }
 }
 
-(async () => {
-  await testProgressKey();
-  testFSRS();
-  await testStore();
-  testPacksAndWhichForm();
-  await testAppAndSW();
-  await testAuditFixes();
-  console.log('PASS — audit-regression suite (Progress Key, FSRS, Store, 3 Packs, WhichForm, App, SW)');
+// All parts run by default; name one or more to run them alone (they are independent, so several processes can share the work):
+//   node tests/audit-regression.test.cjs core studio roulette app collocations fixes
+const PARTS = {
+  core: async () => { await testProgressKey(); testFSRS(); await testStore(); testPacksAndWhichForm(); },
+  studio: testStudio,
+  roulette: testRoulette,
+  app: testAppAndSW,
+  collocations: testCollocations,
+  fixes: testAuditFixes
+};
+if (require.main === module) (async () => {
+  const asked = process.argv.slice(2), unknown = asked.filter(a => !PARTS[a]);
+  if (unknown.length) throw new Error('Unknown part: ' + unknown.join(', ') + ' — use ' + Object.keys(PARTS).join(', '));
+  const names = asked.length ? asked : Object.keys(PARTS);
+  for (const n of names) await PARTS[n]();
+  console.log('PASS — audit-regression ' + (asked.length ? names.join(' + ') : 'suite (Progress Key, FSRS, Store, 3 Packs, WhichForm, Collocations, App, SW)'));
 })();

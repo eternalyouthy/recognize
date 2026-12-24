@@ -70,7 +70,9 @@
         gov: 'Управление: выберите правильный предлог и/или падеж для глагола или прилагательного.',
         stress: 'Русское ударение: нажмите на ударную гласную в слове (без подсказок!).',
         falsefriends: 'Ложные друзья переводчика: отличите реальное значение слова от привычной ловушки.',
+        colloc: 'Устойчивые сочетания: видите перевод и фразу с пропуском, возвращаете недостающее слово. На уровне C1 слово вводится, до C1 — выбирается из четырёх.',
         h: {
+          collocPick: 'Какое слово здесь принято употреблять?', collocType: 'Впишите недостающее слово. Первая буква: {A}, всего букв: {N}.',
           asIs: 'Вставьте слово в словарной форме — менять ничего не нужно.',
           verb: 'Нужен глагол в правильной форме: проспрягайте его (лицо, число, время).',
           noun: 'Нужно существительное в правильной форме: число или падеж.',
@@ -163,7 +165,9 @@
         gov: 'Government: pick the right preposition and/or case required by the verb or adjective.',
         stress: 'Russian stress: click the stressed vowel in each word.',
         falsefriends: 'False friends: pick the real meaning and avoid the look-alike trap.',
+        colloc: 'Collocations: you see the translation and the phrase with a gap, and put the missing word back. C1 cards ask you to type it, the others offer four options.',
         h: {
+          collocPick: 'Which word belongs here?', collocType: 'Type the missing word. First letter: {A}, letters: {N}.',
           asIs: 'Use the word in its dictionary form — no change needed.',
           verb: 'A verb in the right form is needed: conjugate it (person, number, tense).',
           noun: 'A noun in the right form is needed: number or case.',
@@ -256,7 +260,9 @@
         gov: 'Rektion: Wähle die richtige Präposition und den passenden Kasus zum Verb oder Adjektiv.',
         stress: 'Russische Betonung: Klicke auf den betonten Vokal im Wort.',
         falsefriends: 'Falsche Freunde: Wähle die echte Bedeutung und vermeide die Verwechslungsfalle.',
+        colloc: 'Kollokationen: Du siehst die Übersetzung und den Ausdruck mit einer Lücke und ergänzt das fehlende Wort. Bei C1-Karten tippst du es ein, sonst wählst du aus vier Optionen.',
         h: {
+          collocPick: 'Welches Wort gehört hierher?', collocType: 'Tippe das fehlende Wort ein. Erster Buchstabe: {A}, Buchstaben: {N}.',
           asIs: 'Setze das Wort in der Grundform ein — nichts ändern.',
           verb: 'Gesucht ist ein Verb in der richtigen Form: konjugiere es (Person, Zahl, Zeit).',
           noun: 'Gesucht ist ein Nomen in der richtigen Form: Zahl oder Kasus.',
