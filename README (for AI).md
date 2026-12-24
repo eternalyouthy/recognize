@@ -44,6 +44,8 @@ A fifth batch the same day (SW v251) brings every B2–C1 word topic to at least
 
 **Long texts** (SW v253): 30 per language in `data/texts_de.js` and `data/en/texts_en.js`, 200–280 words each, B2–C1, with 4–5 comprehension questions; reports, opinion pieces, interviews, work situations, dialogues and stories, spread over Words, Professional and Expressions. The English ones are written from scratch, not mirrored from the German ones. Written for this project; people and places are invented or generic.
 
+**Listen first** (SW v264): a button on every text and dialogue except model texts, hidden when the browser has no speech synthesis. Three stages in js/reading.js (`rd.stage`): `listen` (audio, text and title hidden) → `ask` (questions, still without the text or quotes from it) → `text`. A text without questions goes straight from `listen` to `text`.
+
 **Second examples and collocations** (SW v254, extended in v260): `data/practice_de.js` (507 cards) and `data/en/practice_en.js` (515 cards) add a second example with another structure, tense or sense and 2–5 collocations to the most useful B2–C1 verbs, nouns and adjectives, through `GT.enrich`. An example that shows another sense carries `sense`; `GT.enrich` then gives the older examples the card's gloss as their sense, so recall and recognition ask for the right meaning. Both files load last in their pack. The collocations were compared with Wiktionary and doubtful ones with Wikipedia; DWDS and Google Books do not allow AI crawlers, so do not query them.
 
 **Productive grammar** (SW v255): `data/grammar_practice_2.js` (145 drills, 45 lessons) and `data/en/grammar_practice_2.js` (203 drills, 59 lessons) bring every B2–C1 lesson to at least 12 drills (the audit test checks this). All new ones are `gap` or `reorder`; ids `de-g2-<lesson>-<n>` / `en-g2-<lesson>-<n>`. `accepted` lists every other correct answer or word order.
@@ -148,6 +150,7 @@ tests/                node tests (see Checks). Not deployed.
 | `GT.registerSimilar([{ id, level, words, gaps }])` | groups of similar words (`data/similar_de.js`, `data/en/similar_en.js`, German and English chosen separately): per word `t`, optional card `id`, pattern `pat`, the difference and an example `ex`; 3–4 gap sentences with exactly one right option. Group ids are permanent and gaps are only appended, because My mistakes stores their number |
 | `GT.enrich({ id: { examples, colloc } })` | practice material for existing cards; examples are **appended**, never inserted, because overlays match them by position |
 | `GT.registerPassages([{ … }])` | reading texts, see **Reading passages** below |
+| `GT.registerQuestions({ 'tab.topic/<passage id>': [{ q, options, answer, ref }] })` | questions for passages that already exist: 42 German and 44 English short dialogues (`data/questions_de.js`, `data/en/questions_en.js`). Marks the passage `short`: it stays on the topic page with its questions folded and is listed under "Short dialogues" on `#/read` |
 | `alsoIn: [['it','security']]` | extra topic membership (one card, shared progress) |
 | `rootId`, `prefix`, `prefixDrill`, `core`, `transparency`, `meaningType`, `why` | see **Content rules** below |
 | Russian extras | `gender: 'm'|'f'|'n'|'pl'`, `aspect: 'impf'|'pf'`, stress written with `+` before the vowel (`говор+ить`) |

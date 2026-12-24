@@ -356,6 +356,20 @@
   };
 
   /**
+   * Comprehension questions for passages that are already registered (short dialogues).
+   * GT.registerQuestions({ '<tab>.<topic>/<passage id>': [{ q, options, answer, ref }] }): same shape as `questions` above.
+   * The passage keeps its short layout (ps.short): it stays on the topic page.
+   */
+  GT.registerQuestions = function (map) {
+    var p = target();
+    Object.keys(map || {}).forEach(function (k) {
+      var at = k.split('/'), ps = (p.passages[at[0]] || []).filter(function (x) { return x.id === at[1]; })[0];
+      if (!ps || ps.questions) { (p.missingOverlay || (p.missingOverlay = [])).push('questions:' + k); return; }
+      ps.questions = map[k]; ps.short = true;
+    });
+  };
+
+  /**
    * Similar words (js/similar.js). GT.registerSimilar([{ id, level, words: [{ t, id?, pat, <known>, ex: { t, <known> } }],
    *   gaps: [{ t: 'sentence with ____', options: [..], answer: <index>, <known> }] }])
    * words[].id links to an existing card; the text of the word itself says how it differs from the others. Ids are permanent.

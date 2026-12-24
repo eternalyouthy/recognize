@@ -909,7 +909,7 @@ async function testAppAndSW() {
 
   // 2) Reading & Audio passages (#/read, #/audio)
   const passages = l => Object.values(GT.packs[l].passages).flat();
-  const short = l => passages(l).filter(ps => !ps.questions && !ps.task).length, long = l => passages(l).filter(ps => ps.questions).length;
+  const short = l => passages(l).filter(ps => (!ps.questions || ps.short) && !ps.task).length, long = l => passages(l).filter(ps => ps.questions && !ps.short).length;
   assert.deepEqual(['de', 'en', 'ru'].map(short), [119, 118, 16], 'short passages de / en / ru');
   assert.deepEqual(['de', 'en', 'ru'].map(long), [30, 30, 0], 'long texts de / en / ru');
   const cyrText = /[а-яё]/i;
@@ -920,9 +920,9 @@ async function testAppAndSW() {
       if (!ps.questions) continue;
       const other = l === 'de' ? 'en' : 'de', at = l + ' ' + ps.id;
       const words = ps.sentences.map(s => s.t.replace(/\{\{([^|}]+)\|[^}]+\}\}/g, '$1')).join(' ').split(/\s+/).length;
-      assert(words >= 190 && words <= 360, `${at}: ${words} words`);
-      assert(ps.questions.length >= 4, at + ': 4+ questions');
-      assert(ps.title.ru && ps.title[other] && ps.title[l] && /^(B2|C1)$/.test(ps.level), at + ': title in three languages, level');
+      if (!ps.short) assert(words >= 190 && words <= 360, `${at}: ${words} words`);
+      assert(ps.questions.length >= (ps.short ? 3 : 4), at + ': enough questions');
+      if (!ps.short) assert(ps.title.ru && ps.title[other] && ps.title[l] && /^(B2|C1)$/.test(ps.level), at + ': title in three languages, level');
       assert(ps.sentences.every(s => cyrText.test(s.ru) && !cyrText.test(s.t + s[other])), at + ': Russian leaked or missing');
       assert(ps.questions.every(q => !cyrText.test(q.q + q.options.join(''))), at + ': questions must be in the learned language');
     }
@@ -1014,9 +1014,47 @@ async function testAppAndSW() {
     assert(!h.includes('rd-ev'));
     h = click({ rd: 'answer', q: '0', o: String(q.answer) });
     assert(h.includes('Correct') && !/[а-яё]{3}/i.test(h), 'right answer, nothing in Russian for know = en');
-    h = click({ rd: 'toggle-text' });
-    assert(!h.includes('rd-sent') && h.includes('data-rd="answer"'), 'listening mode hides the text but not the questions');
-    click({ rd: 'toggle-text' });
+    delete ctx.speechSynthesis; delete ctx.SpeechSynthesisUtterance;
+    triggerHash('#/words/b2_umwelt'); triggerHash('#/read/words/b2_umwelt/de-lt-werkstatt');
+    assert(!elements.main.innerHTML.includes('data-rd="listen-first"'), 'no Listen first without speech synthesis');
+    ctx.speechSynthesis = { cancel() {}, speak() {}, getVoices: () => [] }; ctx.SpeechSynthesisUtterance = function () {};
+    // Listen first: audio with the text hidden, then the questions without quotes from the text, then the text
+    for (const [route, x] of [['#/read/words/b2_umwelt/de-lt-werkstatt', ps], ['#/words/home', passages('de').find(y => y.tab === 'words' && y.topic === 'home')], ['#/read/chunks/essay', passages('de').find(y => y.tab === 'chunks' && y.topic === 'essay')]]) {
+      delete elements.rdPageBody; delete elements.rdBox;
+      triggerHash(route);
+      assert(elements.main.innerHTML.includes('data-rd="listen-first"'), route + ' offers Listen first');
+      const text = x.sentences.map(s => s.t.replace(/\{\{([^|{}]+)\|[^{}]+\}\}/g, '$1'));
+      const hidden = html => !html.includes('rd-sent') && text.every(t => !html.includes(t));
+      h = click({ rd: 'listen-first' });
+      assert(hidden(h) && h.includes('data-rd="toggle-play"') && !h.includes('data-rd="answer"'), route + ' step 1');
+      if (x.questions) {
+        assert(!h.includes('rd-ev'), 'old answers are cleared');
+        h = click({ rd: 'to-ask' });
+        assert(hidden(h) && h.includes('data-rd="answer"'), route + ' step 2');
+        h = click({ rd: 'answer', q: '0', o: String(x.questions[0].answer) });
+        assert(hidden(h) && h.includes('Correct') && h.includes('1 of '), 'the proof is not quoted while the text is hidden');
+      } else assert(!h.includes('data-rd="to-ask"'));
+      h = click({ rd: 'to-text' });
+      assert(h.includes('rd-sent') && (!x.questions || (h.includes('in the text') && h.includes('Correct'))), route + ' step 3 keeps the answers');
+      triggerHash('#/words/everyday'); triggerHash(route);
+      assert(elements.main.innerHTML.includes('rd-sent'), 'another visit starts with the text');
+    }
+    // About 40 short dialogues per language have questions; each shows them on demand and stays on its topic page
+    for (const l of ['de', 'en']) {
+      const list = passages(l).filter(y => y.short);
+      assert(list.length >= 40 && list.every(y => y.kind === 'dialogue' && y.questions.length >= 3 && y.questions.length <= 4), l + ' dialogues with questions: ' + list.length);
+      assert(!(GT.packs[l].missingOverlay || []).some(k => /^questions:/.test(k)));
+      const at = [0, 0, 0];
+      list.forEach(y => y.questions.forEach(z => { at[z.answer]++; assert.equal(z.options.length, 3); assert(![].concat(z.ref).some(r => !y.sentences[r]), z.q); }));
+      assert(at.every(n => n > list.length * 0.8), l + ': right answers are spread over the options');
+    }
+    delete elements.rdPageBody;
+    triggerHash('#/words/home');
+    assert(elements.main.innerHTML.includes('id="rdBox"') && elements.main.innerHTML.includes('data-rd="show-q"') && !elements.main.innerHTML.includes('data-rd="answer"'));
+    assert(click({ rd: 'show-q' }).includes('data-rd="answer"'));
+    triggerHash('#/read');
+    assert(elements.main.innerHTML.includes('Short dialogues') && elements.main.innerHTML.includes('#/read/words/home/1"'));
+    triggerHash('#/read/words/b2_umwelt/de-lt-werkstatt');
     delete elements.rdPageBody;
     triggerHash('#/read/words/b2_umwelt');
     assert(!elements.main.innerHTML.includes('data-rd="answer"') && elements.main.innerHTML.includes('de-lt-werkstatt'), 'old address still opens the short passage');

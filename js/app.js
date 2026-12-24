@@ -4961,8 +4961,8 @@
       games.push({
         href: '#/read',
         tag: 'Reading',
-        title: 'Long texts',
-        desc: 'Reports, opinions, interviews and stories to read or listen to, with comprehension questions.'
+        title: 'Texts & dialogues',
+        desc: 'Reports, interviews, stories and short dialogues to read, or to listen to first with the text hidden, with comprehension questions.'
       });
     }
     if (GT.reading && GT.reading.modelTexts && GT.reading.modelTexts().length) {

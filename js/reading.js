@@ -47,7 +47,8 @@
     open: true,
     showTr: true,
     showTrLong: false,   // long texts start without the translation: read first, then check
-    hideText: false,     // long texts: listen without reading
+    stage: 'text',       // 'listen' (audio, text hidden) → 'ask' (questions, text still hidden) → 'text'
+    askOpen: false,      // short dialogue on the topic page: its questions stay folded until asked for
     showModel: false,    // model texts: the answer stays folded until asked for
     answers: {},         // question index -> chosen option (this visit only, nothing is saved)
     rate: 0.9,
@@ -66,7 +67,11 @@
     var list = passagesFor(tab, topic);
     return (id && list.find(function (ps) { return ps.id === id; })) || list[0] || null;
   }
-  function isLong(ps) { return !!(ps && ps.questions && ps.questions.length); }
+  function hasQuestions(ps) { return !!(ps && ps.questions && ps.questions.length); }
+  function isLong(ps) { return hasQuestions(ps) && !ps.short; }
+  function canListen() { return typeof speechSynthesis !== 'undefined' && typeof SpeechSynthesisUtterance !== 'undefined'; }
+  /** The title often gives the content away: hidden while the text is. */
+  function shownTitle(ps) { return rd.stage === 'text' ? passageTitle(ps) : 'Listen first'; }
   function isModel(ps) { return !!(ps && ps.task); }   // model text for writing: task, phrases, model answer, notes
   function ownPage(ps) { return isLong(ps) || isModel(ps); }
   function trOn(ps) { return ownPage(ps) ? rd.showTrLong : rd.showTr; }
@@ -80,6 +85,7 @@
   /** All texts with questions (or, for `modelTexts`, all model texts) of the active pack, in the order of the menu. */
   function longTexts() { return collect(isLong); }
   function modelTexts() { return collect(isModel); }
+  function shortWithQuestions() { return collect(function (ps) { return hasQuestions(ps) && ps.short; }); }
   function collect(want) {
     var out = [], T = GT.TOPICS || {};
     ['words', 'it', 'expressions', 'chunks', 'literature'].forEach(function (tab) {
@@ -94,7 +100,7 @@
   /** The one line under the title of a reading page: level, kind, length, questions. */
   function pageMeta(ps) {
     if (ps.isFallback) return 'Example sentences from this topic';
-    return (ps.level ? ps.level + ' · ' : '') + (isLong(ps) ? longMeta(ps) : (KINDS[ps.kind] ? kindName(ps) + ' · ' : '') + wordCount(ps) + ' words');
+    return (ps.level ? ps.level + ' · ' : '') + (isLong(ps) ? longMeta(ps) : (KINDS[ps.kind] ? kindName(ps) + ' · ' : '') + wordCount(ps) + ' words' + (hasQuestions(ps) ? ' · ' + ps.questions.length + ' questions' : ''));
   }
   /** Open another passage: playback, card popover and answers belong to the previous one. */
   function activate(ps) {
@@ -103,7 +109,8 @@
     rd.activePassage = ps;
     rd.selectedItemId = null;
     rd.answers = {};
-    rd.hideText = false;
+    rd.stage = 'text';
+    rd.askOpen = false;
     rd.showModel = false;
   }
 
@@ -181,8 +188,9 @@
   function passageBodyHTML(ps) {
     if (!ps) return '';
     if (isModel(ps) && !rd.showModel) return taskHTML(ps) + '<div class="rd-reveal"><button type="button" class="btn primary" data-rd="show-model">Show model answer</button><p class="rd-hint">Write your own version first, then compare.</p></div>';
+    if (rd.stage !== 'text' && !isModel(ps)) return listenHTML(ps);
     var model = isModel(ps), long = ownPage(ps), showTr = trOn(ps);
-    var sents = long && rd.hideText ? '' : ps.sentences.map(function (s, i) {
+    var sents = ps.sentences.map(function (s, i) {
       var tr = gl(s);
       var playCls = rd.playing && rd.sentIdx === i ? ' playing' : '';
       return '<div class="rd-sent' + playCls + (long && s.para && i ? ' rd-para' : '') + '" data-rd-idx="' + i + '">' +
@@ -197,22 +205,33 @@
       '</div>' + (rd.selectedItemId && rd.selectedSent === i ? popoverHTML() : '');
     }).join('');
 
-    var rates = [0.75, 0.9, 1.0, 1.15].map(function (r) {
-      return '<option value="' + r + '"' + (Math.abs(rd.rate - r) < 0.01 ? ' selected' : '') + '>' + r + '×</option>';
-    }).join('');
-
     var playLabel = rd.playing ? (rd.paused ? 'Resume' : 'Pause') : 'Listen all';
     return (model ? taskHTML(ps) + '<h3 class="section-title" id="rdModel" tabindex="-1">Model answer</h3>' : '') + '<div class="rd-controls">' +
       '<button type="button" class="btn primary small" data-rd="toggle-play">' + esc(playLabel) + '</button>' +
       (rd.playing ? '<button type="button" class="btn ghost small" data-rd="stop-play">Stop</button>' : '') +
       '<button type="button" class="btn small" data-rd="toggle-tr">' + (showTr ? 'Hide translation' : 'Show translation') + '</button>' +
-      (long && !model ? '<button type="button" class="btn small" data-rd="toggle-text" aria-pressed="' + rd.hideText + '">' + (rd.hideText ? 'Show text' : 'Listen without text') + '</button>' : '') +
-      '<label class="rd-rate">Speed <select data-rd-rate aria-label="Reading speed">' + rates + '</select></label>' +
+      (!model && canListen() ? '<button type="button" class="btn small" data-rd="listen-first">Listen first</button>' : '') + rateHTML() +
       (long ? '' : '<a class="btn ghost small" href="#/audio/topic:' + encodeURIComponent(ps.tab + '.' + ps.topic) + '">Shadowing audio →</a>') +
     '</div>' +
-    (long && rd.hideText ? '<p class="notice rd-hidden">The text is hidden. Press <b>Listen all</b>, answer the questions, then show the text to check.</p>'
-      : '<div class="rd-sents' + (long ? ' rd-long' : '') + '">' + sents + '</div>') +
-    (model ? notesHTML(ps) : long ? questionsHTML(ps) : '');
+    '<div class="rd-sents' + (long ? ' rd-long' : '') + '">' + sents + '</div>' +
+    (model ? notesHTML(ps) : !hasQuestions(ps) ? '' : long || rd.askOpen || rd.fullPage ? questionsHTML(ps)
+      : '<div class="actions-row" style="margin-top:16px"><button type="button" class="btn small" data-rd="show-q">Answer ' + ps.questions.length + ' questions</button></div>');
+  }
+  function rateHTML() {
+    return '<label class="rd-rate">Speed <select data-rd-rate aria-label="Reading speed">' + [0.75, 0.9, 1.0, 1.15].map(function (r) {
+      return '<option value="' + r + '"' + (Math.abs(rd.rate - r) < 0.01 ? ' selected' : '') + '>' + r + '×</option>';
+    }).join('') + '</select></label>';
+  }
+  /** Listen first: 1 the audio with the text hidden, 2 the questions (if the text has any), 3 the text. */
+  function listenHTML(ps) {
+    var ask = rd.stage === 'ask', qs = hasQuestions(ps), steps = qs ? ['Listen', 'Questions', 'Text'] : ['Listen', 'Text'], n = ps.sentences.length;
+    return '<p class="rd-steps">' + steps.map(function (s, i) { var on = i === (ask ? 1 : 0); return '<span' + (on ? ' class="on" aria-current="step"' : '') + '>' + (i + 1) + ' ' + s + '</span>'; }).join('') + '</p>' +
+      '<div class="rd-controls"><button type="button" class="btn ' + (ask ? '' : 'primary ') + 'small" data-rd="toggle-play">' + (rd.playing ? (rd.paused ? 'Resume' : 'Pause') : ask ? 'Listen again' : 'Play') + '</button>' +
+        (rd.playing ? '<button type="button" class="btn ghost small" data-rd="stop-play">Stop</button>' : '') + rateHTML() +
+        '<span class="mono-muted">' + (rd.playing ? (rd.sentIdx + 1) + ' / ' + n : n + ' sentences') + '</span></div>' +
+      (ask ? questionsHTML(ps, true) : '<p class="notice rd-hidden">The text is hidden. Listen once or twice' + (qs ? ', then answer the questions.' : ', then read it to check.') + '</p>') +
+      '<div class="actions-row rd-next">' + (qs && !ask ? '<button type="button" class="btn primary" data-rd="to-ask">Questions →</button>' : '<button type="button" class="btn primary" data-rd="to-text">Show the text →</button>') +
+        (ask ? '' : '<button type="button" class="btn ghost" data-rd="to-text">' + (qs ? 'Skip to the text' : 'Cancel') + '</button>') + '</div>';
   }
 
   /* Model texts: the task (with its figures or source text) and phrases that help to write; the notes follow the answer. */
@@ -251,7 +270,7 @@
   }
 
   /* Comprehension questions: one try each; afterwards the sentence that proves the answer is quoted. */
-  function questionsHTML(ps) {
+  function questionsHTML(ps, textHidden) {
     var done = Object.keys(rd.answers).length, right = 0;
     var h = ps.questions.map(function (q, qi) {
       var pick = rd.answers[qi], answered = pick != null;
@@ -262,8 +281,8 @@
           return '<button type="button" class="opt wide' + cls + '" data-rd="answer" data-q="' + qi + '" data-o="' + oi + '"' + (answered ? ' disabled' : '') +
             ' lang="' + esc(GT.learn) + '">' + esc(o) + '</button>';
         }).join('') + '</div>' +
-        (answered ? '<div class="rd-ev" tabindex="-1"><span class="label' + (pick === q.answer ? ' ice' : '') + '">' + (pick === q.answer ? 'Correct' : 'Not quite') + ' · in the text</span>' +
-          [].concat(q.ref).map(function (r) {
+        (answered ? '<div class="rd-ev" tabindex="-1"><span class="label' + (pick === q.answer ? ' ice' : '') + '">' + (pick === q.answer ? 'Correct' : 'Not quite') + (textHidden ? '' : ' · in the text') + '</span>' +
+          (textHidden ? [] : [].concat(q.ref)).map(function (r) {
             var s = ps.sentences[r], tr = gl(s);
             return '<p class="rd-st" lang="' + esc(GT.learn) + '">' + esc(stripTokens(s.t)) + '</p>' + (tr ? '<p class="rd-str" lang="' + esc(GT.know) + '">' + esc(tr) + '</p>' : '');
           }).join('') + '</div>' : '') + '</li>';
@@ -285,11 +304,12 @@
     var modelBox = links('Model texts for writing', models);
     if (!ps) return links('Read &amp; Listen', long) + modelBox;
     activate(ps);
+    rd.fullPage = false;
     var sub = passageSubTitle(ps);
     return '<section class="box navy rd-box" id="rdBox">' +
       '<div class="box-head rd-head">' +
         '<div><span class="label ice" style="margin:0">Read &amp; Listen · ' + esc(kindName(ps)) + '</span>' +
-        '<h3 class="rd-title" lang="' + esc(GT.learn) + '">' + esc(passageTitle(ps)) + (sub ? ' <span class="mono-muted">· ' + esc(sub) + '</span>' : '') + '</h3></div>' +
+        '<h3 class="rd-title"><span data-rd-title lang="' + esc(GT.learn) + '">' + esc(shownTitle(ps)) + '</span>' + (sub ? ' <span class="mono-muted" data-rd-sub' + (rd.stage === 'text' ? '' : ' hidden') + '>· ' + esc(sub) + '</span>' : '') + '</h3></div>' +
         '<div class="rd-head-acts">' +
           '<a class="btn ghost small" href="' + readHref(ps) + '">Full view</a>' +
           '<button type="button" class="btn small" data-rd="toggle-box" aria-expanded="' + rd.open + '">' + (rd.open ? 'Collapse' : 'Read passage') + '</button>' +
@@ -300,6 +320,17 @@
   }
 
   function refreshReader() {
+    var ps = rd.activePassage, act = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.rd;
+    if (ps && document.querySelectorAll) {
+      document.querySelectorAll('[data-rd-title]').forEach(function (el) { el.textContent = shownTitle(ps); });
+      document.querySelectorAll('[data-rd-sub]').forEach(function (el) { el.hidden = rd.stage !== 'text'; });
+    }
+    drawReader();
+    // Playing redraws the controls: keep the keyboard focus on the same button.
+    var again = /^(toggle-play|stop-play|toggle-tr)$/.test(act || '') && document.querySelector('.rd-controls [data-rd="' + act + '"]');
+    if (again && again.focus) again.focus({ preventScroll: true });
+  }
+  function drawReader() {
     var box = document.getElementById('rdBox');
     if (box && rd.activePassage) {
       var inner = box.querySelector('.rd-inner');
@@ -350,10 +381,12 @@
   /** #/read — every long text of the learned language, by section; #/read/models — the model texts for writing. */
   function renderReadIndex(api, models) {
     var groups = { words: 'Words', it: 'Professional', expressions: 'Expressions', chunks: 'Expressions', literature: 'Expressions' }, out = {}, all = models ? modelTexts() : longTexts();
-    all.forEach(function (ps) { var g = models ? kindName(ps) : groups[ps.tab]; (out[g] || (out[g] = [])).push(ps); });
+    all.forEach(function (ps) { var g = models ? kindName(ps) : 'Long texts · ' + groups[ps.tab]; (out[g] || (out[g] = [])).push(ps); });
+    var dialogues = models ? [] : shortWithQuestions();
+    if (dialogues.length) { out['Short dialogues'] = dialogues; all = all.concat(dialogues); }
     var h = api.crumbs('<a href="#/practice">Practice</a>') + '<header class="page-head rd-ph">' +
       (models ? '<h1>Model texts</h1><p class="lead">A writing task, phrases that help, a model answer and notes on how it is built.</p></header>'
-        : '<h1>Long texts</h1><p class="lead">Read or listen, then answer the questions. Every highlighted word opens its card.</p></header>');
+        : '<h1>Texts &amp; dialogues</h1><p class="lead">Read or listen first, then answer the questions. Every highlighted word opens its card.</p></header>');
     if (!all.length) h += '<div class="empty-state"><h3>No long texts yet</h3><p>Every topic page has a short passage or example sentences to read.</p></div>';
     Object.keys(out).forEach(function (g) {
       h += '<h3 class="section-title">' + g + '</h3><div class="grid">' + out[g].map(function (ps) {
@@ -371,6 +404,7 @@
     var ps = passageFor(tab, topic, id) || fallbackPassage(tab, topic);
     activate(ps);
     rd.open = true;
+    rd.fullPage = true;
     var tp = GT.topic && GT.topic(tab, topic);
     var crumb = api.crumbs('<a href="#/' + encodeURIComponent(tab) + '/' + encodeURIComponent(topic) + '">' + esc(tp ? tp.name : topic) + '</a>');
     if (!ps) {
@@ -378,7 +412,7 @@
       return;
     }
     var h = crumb + '<header class="page-head rd-ph">' +
-      '<h1 lang="' + esc(GT.learn) + '">' + esc(passageTitle(ps)) + '</h1>' +
+      '<h1 data-rd-title lang="' + esc(GT.learn) + '">' + esc(shownTitle(ps)) + '</h1>' +
       '<p class="rd-meta">' + esc(pageMeta(ps)) + '</p></header>' +
       '<div class="box rd-page" id="rdPageBody">' + passageBodyHTML(ps) + '</div>' +
       (ownPage(ps) ? '' : '<p class="rd-hint">Tap a highlighted word to open its card.</p>');
@@ -612,7 +646,17 @@
         var act = rBtn.dataset.rd;
         if (act === 'toggle-box') { rd.open = !rd.open; if (!rd.open) stopPassagePlay(); refreshReader(); }
         else if (act === 'toggle-tr') { if (ownPage(rd.activePassage)) rd.showTrLong = !rd.showTrLong; else rd.showTr = !rd.showTr; refreshReader(); }
-        else if (act === 'toggle-text') { rd.hideText = !rd.hideText; rd.selectedItemId = null; refreshReader(); }
+        else if (act === 'listen-first' || act === 'to-ask' || act === 'to-text') {
+          if (act !== 'to-ask') stopPassagePlay();
+          if (act === 'listen-first') { rd.answers = {}; rd.selectedItemId = null; }
+          if (act === 'to-text' && rd.stage === 'ask') rd.askOpen = true;
+          rd.stage = act === 'listen-first' ? 'listen' : act === 'to-ask' ? 'ask' : 'text';
+          refreshReader();
+          var top = document.querySelector('.rd-steps, .rd-controls'), foc = act === 'to-ask' ? document.querySelector('.rd-q .opt') : document.querySelector('.rd-controls [data-rd="toggle-play"]');
+          if (top && top.scrollIntoView) top.scrollIntoView({ block: 'nearest' });
+          if (foc && foc.focus) foc.focus({ preventScroll: true });
+        }
+        else if (act === 'show-q') { rd.askOpen = true; refreshReader(); var fq = document.querySelector('.rd-q .opt'); if (fq && fq.focus) fq.focus({ preventScroll: true }); }
         else if (act === 'answer') {
           var qi = Number(rBtn.dataset.q);
           if (rd.answers[qi] == null) rd.answers[qi] = Number(rBtn.dataset.o);

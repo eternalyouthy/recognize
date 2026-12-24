@@ -183,7 +183,7 @@ self.GT_DATA_FILES = [
   'words_c1_more_4.js',
   'pro_c1_4.js',
   'texts_de.js', 'models_de.js',
-  'practice_de.js', 'colloc_de.js', 'similar_de.js',
+  'practice_de.js', 'colloc_de.js', 'similar_de.js', 'questions_de.js',
   'grammar_practice_2.js'
 ];
 
@@ -259,7 +259,7 @@ self.GT_PACKS = {
       'data/en/literature_3.js', 'data/en/verbs_families_6.js', 'data/en/grammar_c1_plus_3.js', 'data/en/passages_en_5.js',
       'data/en/words_c1_more_3.js', 'data/en/words_c1_more_4.js', 'data/en/pro_c1_4.js',
       'data/en/texts_en.js', 'data/en/models_en.js',
-      'data/en/practice_en.js', 'data/en/colloc_en.js', 'data/en/similar_en.js', 'data/en/gov_verbs.js',
+      'data/en/practice_en.js', 'data/en/colloc_en.js', 'data/en/similar_en.js', 'data/en/questions_en.js', 'data/en/gov_verbs.js',
       'data/en/grammar_practice_2.js'
     ]
   },

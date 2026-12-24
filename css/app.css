@@ -2380,6 +2380,9 @@ body.pack-loading .main { opacity: 0.55; transition: opacity 0.15s; }
 .rd-long .rd-sent { border-color: transparent; background: none; padding: 5px 8px; }
 .rd-long .rd-sent.playing { border-color: var(--ice); background: var(--ice-soft); }
 .rd-hidden { display: block; margin: 0; }
+.rd-steps { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 16px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.rd-steps .on { color: var(--ice); border-bottom: 1px solid var(--ice); }
+.rd-next { margin-top: 20px; }
 .rd-qs { margin-top: 28px; padding-top: 8px; border-top: 1px solid var(--line); }
 .rd-qlist { margin: 0; padding-left: 1.4em; display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
 .rd-qt { margin: 0 0 10px; font-size: 17px; line-height: 1.5; }
