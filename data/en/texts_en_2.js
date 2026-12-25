@@ -673,5 +673,109 @@ GT.registerPassages([
       { q: 'What should people insure, according to the author?', options: ['only things that could cause financial disaster', 'everything they have bought in the last year', 'mainly expensive phones and cameras'], answer: 0, ref: 8 },
       { q: 'What did the woman in the last call need?', options: ['a higher payment for her photographs', 'a person who would listen to her', 'advice on how to repair the pipe'], answer: 1, ref: 14 }
     ]
+  },
+  {
+    tab: 'words', topic: 'b1_core_nouns', id: 'en-lt-valley-walk', level: 'B1', kind: 'story',
+    title: { en: 'Twelve kilometres, mostly wrong', ru: 'Двенадцать километров, в основном не туда', de: 'Zwölf Kilometer, größtenteils in die falsche Richtung' },
+    sentences: [
+      { t: 'My brother-in-law had bought new {{equipment|en:w11:equipment}} and wanted to try it out.', ru: 'Мой шурин купил новое снаряжение и хотел его опробовать.', de: 'Mein Schwager hatte sich eine neue Ausrüstung gekauft und wollte sie ausprobieren.' },
+      { t: '“It’s an easy {{path|en:w11:path}} through the {{valley|en:w11:valley}},” he said, “and there’s a pub at the end.”', ru: '«Это лёгкая тропа через долину, — сказал он, — а в конце паб».', de: '„Es ist ein leichter Weg durchs Tal“, sagte er, „und am Ende gibt es ein Pub.“' },
+      { para: true, t: 'He had a compass, two torches and a rope, but he had left the map on the kitchen table.', ru: 'У него были компас, два фонарика и верёвка, а карту он забыл на кухонном столе.', de: 'Er hatte einen Kompass, zwei Taschenlampen und ein Seil, aber die Karte lag zu Hause auf dem Küchentisch.' },
+      { t: 'After an hour we came to a {{gate|en:w11:gate}} with a sign on it: “Beware of the bull.”', ru: 'Через час мы вышли к воротам с табличкой: «Осторожно, бык».', de: 'Nach einer Stunde kamen wir an ein Tor mit einem Schild: „Vorsicht, Bulle.“' },
+      { t: '“There’s no bull,” he said and climbed over the {{fence|en:w11:fence}}.', ru: '«Нет там никакого быка», — сказал он и перелез через забор.', de: '„Da ist kein Bulle“, sagte er und kletterte über den Zaun.' },
+      { para: true, t: 'There was a bull.', ru: 'Бык там был.', de: 'Da war ein Bulle.' },
+      { t: 'I said so at once.', ru: 'Я сразу так и сказал.', de: 'Das habe ich auch sofort gesagt.' },
+      { t: 'It stood at the {{edge|en:w11:edge}} of the field and looked at his bright red jacket with great interest.', ru: 'Он стоял на краю поля и с большим интересом смотрел на ярко-красную куртку моего шурина.', de: 'Er stand am Rand der Wiese und betrachtete die knallrote Jacke mit großem Interesse.' },
+      { t: 'I had never seen my brother-in-law run before; the rope, the torches and half of the sandwiches stayed behind.', ru: 'Я никогда раньше не видел, как шурин бегает; верёвка, фонарики и половина бутербродов остались на поле.', de: 'Ich hatte meinen Schwager noch nie rennen sehen; das Seil, die Taschenlampen und die Hälfte der Brote blieben zurück.' },
+      { para: true, t: 'We found the {{owner|en:w11:owner}} of the field sitting on a wall, eating an apple.', ru: 'Хозяина поля мы нашли на каменной ограде, он ел яблоко.', de: 'Den Besitzer der Wiese fanden wir auf einer Mauer, wo er einen Apfel aß.' },
+      { t: '“That’s Daisy,” he said, “she’s sixteen and only wants company.”', ru: '«Это Дейзи, — сказал он, — ей шестнадцать, и ей просто нужна компания».', de: '„Das ist Daisy“, sagte er, „sie ist sechzehn und will nur Gesellschaft.“' },
+      { t: 'So the bull was a cow, the sign was from his grandfather, and the pub had closed in 1987.', ru: 'Так что бык оказался коровой, табличка осталась от деда, а паб закрылся в 1987 году.', de: 'Der Bulle war also eine Kuh, das Schild war noch vom Großvater, und das Pub hatte 1987 zugemacht.' },
+      { para: true, t: 'He drove us home on his tractor, and when we passed the gate, Daisy was eating the last of our sandwiches.', ru: 'Он отвёз нас домой на тракторе, и когда мы проезжали ворота, Дейзи доедала последний из наших бутербродов.', de: 'Er fuhr uns mit dem Traktor nach Hause, und als wir am Tor vorbeikamen, fraß Daisy gerade unser letztes Brot.' },
+      { t: 'My brother-in-law says it was the best walk of his life.', ru: 'Шурин говорит, что это была лучшая прогулка в его жизни.', de: 'Mein Schwager sagt, es sei die beste Wanderung seines Lebens gewesen.' }
+    ],
+    questions: [
+      { q: 'What was missing from the brother-in-law’s things?', options: ['something to show them the way', 'something to eat on the walk', 'something to use in the dark'], answer: 0, ref: 2 },
+      { q: 'What happened after they climbed over the fence?', options: ['They met some other walkers.', 'They saw an animal and ran away.', 'They sat down and had lunch.'], answer: 1, ref: 8 },
+      { q: 'What do we learn from the man on the wall?', options: ['The pub was only a mile away.', 'He had never seen the sign before.', 'The animal wasn’t dangerous at all.'], answer: 2, ref: 10 },
+      { q: 'How did the walk end?', options: ['They got a lift from the farmer.', 'They walked back to look for the rope.', 'They had a drink at the pub.'], answer: 0, ref: 12 }
+    ]
+  },
+  {
+    tab: 'words', topic: 'b1_core_ideas', id: 'en-lt-shop-no-staff', level: 'B1', kind: 'interview',
+    title: { en: 'A shop with no staff', ru: 'Магазин без продавцов', de: 'Ein Laden ohne Personal' },
+    sentences: [
+      { speaker: 'Interviewer', t: 'Mrs Pritchard, your village shop has no staff and no cameras. Isn’t that dangerous?', ru: 'Миссис Притчард, в вашем деревенском магазине нет ни продавцов, ни камер. Это не опасно?', de: 'Frau Pritchard, Ihr Dorfladen hat weder Personal noch Kameras. Ist das nicht gefährlich?' },
+      { speaker: 'Mrs Pritchard', t: 'The {{truth|en:w11:truth}} is, we had no choice. The last owner retired, and there was a complete {{lack|en:w11:lack}} of people who wanted to get up at five.', ru: 'По правде говоря, выбора у нас не было. Последний хозяин ушёл на пенсию, а желающих вставать в пять совершенно не нашлось.', de: 'Um die Wahrheit zu sagen: Wir hatten keine Wahl. Der letzte Besitzer ging in Rente, und es fehlte völlig an Leuten, die um fünf aufstehen wollten.' },
+      { speaker: 'Interviewer', t: 'So how does it work?', ru: 'И как же это работает?', de: 'Und wie funktioniert das?' },
+      { speaker: 'Mrs Pritchard', t: 'There’s one {{rule|en:w11:rule}}: take what you need, write it down, put the money in the tin.', ru: 'Есть одно правило: бери что нужно, записывай и клади деньги в банку.', de: 'Es gibt eine Regel: Nimm, was du brauchst, schreib es auf, leg das Geld in die Dose.' },
+      { speaker: 'Interviewer', t: 'And people really do that?', ru: 'И люди действительно так делают?', de: 'Und das machen die Leute wirklich?' },
+      { speaker: 'Mrs Pritchard', t: 'At the end of the first month we counted everything, and the {{result|en:w11:result}} was a surprise. There was too much money in the tin.', ru: 'В конце первого месяца мы всё пересчитали, и результат нас удивил. В банке оказалось слишком много денег.', de: 'Am Ende des ersten Monats zählten wir alles, und das Ergebnis war eine Überraschung. In der Dose war zu viel Geld.' },
+      { speaker: 'Interviewer', t: 'Too much?', ru: 'Слишком много?', de: 'Zu viel?' },
+      { speaker: 'Mrs Pritchard', t: 'Nobody has the right coins, so they round up. We bought a coffee machine with the difference.', ru: 'Ни у кого нет ровной суммы, вот все и округляют в большую сторону. На разницу мы купили кофемашину.', de: 'Keiner hat es passend, also runden alle auf. Von der Differenz haben wir eine Kaffeemaschine gekauft.' },
+      { speaker: 'Interviewer', t: 'Have there been any {{difficulties|en:w11:difficulty}}?', ru: 'А трудности были?', de: 'Gab es auch Schwierigkeiten?' },
+      { speaker: 'Mrs Pritchard', t: 'One. Somebody took a cheese every Friday without paying. We put up a note: “Dear cheese lover, is everything all right?” The next week there was forty pounds in an envelope and an {{invitation|en:w11:invitation}} to dinner.', ru: 'Одна. Кто-то каждую пятницу брал сыр и не платил. Мы повесили записку: «Дорогой любитель сыра, у вас всё в порядке?» Через неделю в конверте лежали сорок фунтов и приглашение на ужин.', de: 'Eine. Jemand nahm jeden Freitag einen Käse mit, ohne zu bezahlen. Wir hängten einen Zettel auf: „Liebe Käsefreundin, lieber Käsefreund, ist alles in Ordnung?“ In der Woche darauf lagen in einem Umschlag vierzig Pfund und eine Einladung zum Abendessen.' },
+      { speaker: 'Interviewer', t: 'Did you go?', ru: 'Вы пошли?', de: 'Sind Sie hingegangen?' },
+      { speaker: 'Mrs Pritchard', t: 'Of course. He’d lost his job and was too proud to say so. He runs the shop’s garden now.', ru: 'Конечно. Он потерял работу и из гордости молчал об этом. Теперь он ведёт огород при магазине.', de: 'Natürlich. Er hatte seine Arbeit verloren und war zu stolz, es zu sagen. Jetzt kümmert er sich um den Garten des Ladens.' },
+      { speaker: 'Interviewer', t: 'Would it work in a city?', ru: 'А в городе такое бы сработало?', de: 'Würde das auch in einer Stadt funktionieren?' },
+      { speaker: 'Mrs Pritchard', t: 'People ask me that a lot. I think it’s a {{matter|en:w11:matter}} of names. It’s hard to steal from somebody who asks how your mother is.', ru: 'Меня часто об этом спрашивают. По-моему, дело в именах. Трудно украсть у того, кто спрашивает, как здоровье твоей мамы.', de: 'Das werde ich oft gefragt. Ich glaube, es kommt auf die Namen an. Es ist schwer, jemanden zu bestehlen, der fragt, wie es deiner Mutter geht.' }
+    ],
+    questions: [
+      { q: 'Why does the shop have no staff?', options: ['The village wanted to save money.', 'Nobody wanted to do the job.', 'The last owner was dishonest.'], answer: 1, ref: 1 },
+      { q: 'What did they find out after the first month?', options: ['People had paid more than they had to.', 'People had forgotten to write things down.', 'People had taken things without paying.'], answer: 0, ref: 5 },
+      { q: 'How did they solve the problem with the cheese?', options: ['They called the police.', 'They stopped selling cheese.', 'They wrote a friendly message.'], answer: 2, ref: 9 },
+      { q: 'What makes the system work, in Mrs Pritchard’s opinion?', options: ['People are afraid of cameras.', 'People know each other.', 'People have enough money.'], answer: 1, ref: 13 }
+    ]
+  },
+  {
+    tab: 'words', topic: 'b1_core_verbs', id: 'en-lt-noisy-neighbour', level: 'B1', kind: 'story',
+    title: { en: 'Dear neighbour', ru: 'Дорогой сосед', de: 'Lieber Nachbar' },
+    sentences: [
+      { t: 'For three weeks somebody upstairs had been moving furniture at midnight.', ru: 'Уже три недели кто-то наверху в полночь двигал мебель.', de: 'Seit drei Wochen rückte jemand über mir um Mitternacht Möbel.' },
+      { t: 'I didn’t want to {{shout|en:w11:shout}} or {{threaten|en:w11:threaten}} anybody, so I wrote a polite letter.', ru: 'Я не хотел ни кричать, ни угрожать, поэтому написал вежливое письмо.', de: 'Ich wollte niemanden anschreien oder bedrohen, also schrieb ich einen höflichen Brief.' },
+      { t: '“Dear neighbour, I don’t want to {{annoy|en:w11:annoy}} you, but do you have to dance with the wardrobe?”', ru: '«Дорогой сосед, не хочу вас раздражать, но обязательно ли танцевать со шкафом?»', de: '„Lieber Nachbar, ich möchte Sie nicht ärgern, aber müssen Sie denn mit dem Schrank tanzen?“' },
+      { para: true, t: 'The next morning there was an answer under my door.', ru: 'На следующее утро под моей дверью лежал ответ.', de: 'Am nächsten Morgen lag eine Antwort unter meiner Tür.' },
+      { t: '“Dear neighbour, I am eighty-one and I have lost my wedding ring.', ru: '«Дорогой сосед, мне восемьдесят один год, и я потеряла обручальное кольцо.', de: '„Lieber Nachbar, ich bin einundachtzig und habe meinen Ehering verloren.' },
+      { t: 'I can’t sleep, so I {{search|en:w11:search}} for it.', ru: 'Мне не спится, вот я его и ищу.', de: 'Ich kann nicht schlafen, also suche ich danach.' },
+      { t: 'I’m sorry if I {{disturb|en:w11:disturb}} you.”', ru: 'Простите, если я вам мешаю».', de: 'Es tut mir leid, wenn ich Sie störe.“' },
+      { para: true, t: 'I felt terrible for about ten seconds, and then I went up and {{knocked|en:w11:knock}}.', ru: 'Секунд десять мне было ужасно стыдно, а потом я поднялся и постучал.', de: 'Etwa zehn Sekunden lang fühlte ich mich schrecklich, dann ging ich hoch und klopfte.' },
+      { t: 'We {{lifted|en:w11:lift}} the carpet, looked behind the cooker and shook every shoe in the flat.', ru: 'Мы подняли ковёр, заглянули за плиту и вытрясли каждый ботинок в квартире.', de: 'Wir hoben den Teppich an, schauten hinter den Herd und schüttelten jeden Schuh in der Wohnung aus.' },
+      { t: 'By midnight we had {{discovered|en:w11:discover}} eleven pens, a train ticket from 1974 and a photo of a man with big ears.', ru: 'К полуночи мы обнаружили одиннадцать ручек, билет на поезд 1974 года и фото мужчины с большими ушами.', de: 'Bis Mitternacht hatten wir elf Stifte entdeckt, eine Zugfahrkarte von 1974 und das Foto eines Mannes mit großen Ohren.' },
+      { t: '“That’s Harold,” she said, “he never found anything either.”', ru: '«Это Гарольд, — сказала она, — он тоже никогда ничего не мог найти».', de: '„Das ist Harold“, sagte sie, „der hat auch nie etwas gefunden.“' },
+      { t: 'She put the photo back very carefully.', ru: 'Она очень бережно убрала фото на место.', de: 'Sie legte das Foto ganz vorsichtig zurück.' },
+      { para: true, t: 'The ring {{appeared|en:w11:appear}} two days later, inside a jar of plum jam which she had given me to say thank you.', ru: 'Кольцо нашлось через два дня в банке сливового варенья, которую она подарила мне в благодарность.', de: 'Der Ring tauchte zwei Tage später auf, und zwar in einem Glas Pflaumenmarmelade, das sie mir zum Dank geschenkt hatte.' },
+      { t: 'I nearly {{swallowed|en:w11:swallow}} it.', ru: 'Я его чуть не проглотил.', de: 'Ich hätte ihn fast verschluckt.' },
+      { para: true, t: 'It’s quiet upstairs now, but I’ve got used to going to bed late.', ru: 'Теперь наверху тихо, но я уже привык ложиться поздно.', de: 'Oben ist es jetzt still, aber ich habe mich ans späte Zubettgehen gewöhnt.' },
+      { t: 'So on Thursdays we play cards until midnight, and last week the man from downstairs left us a letter.', ru: 'Поэтому по четвергам мы играем в карты до полуночи, а на прошлой неделе жилец снизу оставил нам письмо.', de: 'Deshalb spielen wir donnerstags bis Mitternacht Karten, und letzte Woche hat uns der Mann von unten einen Brief geschrieben.' }
+    ],
+    questions: [
+      { q: 'How did the neighbour react to the letter?', options: ['She came down and complained.', 'She didn’t react at all.', 'She wrote back and explained.'], answer: 2, ref: 3 },
+      { q: 'What did the two of them do together?', options: ['They moved the wardrobe back.', 'They looked for the ring everywhere.', 'They wrote to all the neighbours.'], answer: 1, ref: 8 },
+      { q: 'Where was the ring?', options: ['behind the cooker in her kitchen', 'in one of Harold’s old shoes', 'in a present for the narrator'], answer: 2, ref: 12 },
+      { q: 'What is probably in the letter at the end?', options: ['a complaint about the noise', 'an invitation to play cards', 'a photo of the lost ring'], answer: 0, ref: 15 }
+    ]
+  },
+  {
+    tab: 'words', topic: 'b1_core_describe', id: 'en-lt-hotel-review', level: 'B1', kind: 'complaint',
+    title: { en: 'Two stars, and one is for the goat', ru: 'Две звезды, и одна из них за козу', de: 'Zwei Sterne, und einer ist für die Ziege' },
+    sentences: [
+      { t: 'The website promised “a quiet house right by the sea”, and I want to be {{fair|en:w11:fair}}: both things are {{almost|en:w11:almost}} true.', ru: 'На сайте обещали «тихий дом у самого моря», и буду справедлив: и то и другое почти правда.', de: 'Die Website versprach „ein ruhiges Haus direkt am Meer“, und ich will fair sein: Beides stimmt fast.' },
+      { t: 'You can see the sea if you stand on the edge of the bath, and it is quiet {{except|en:w11:except}} when the goat is {{awake|en:w11:awake}}.', ru: 'Море видно, если встать на край ванны, а тихо там всегда, если только не проснулась коза.', de: 'Man sieht das Meer, wenn man sich auf den Badewannenrand stellt, und es ist ruhig, außer wenn die Ziege wach ist.' },
+      { para: true, t: 'Our room was {{tiny|en:w11:tiny}}, and the bed was so {{narrow|en:w11:narrow}} that we had to turn over together.', ru: 'Номер был крошечный, а кровать такая узкая, что переворачиваться приходилось вместе.', de: 'Unser Zimmer war winzig und das Bett so schmal, dass wir uns nur gemeinsam umdrehen konnten.' },
+      { t: 'When we asked for a second blanket, the owner said that nobody had ever been cold there before, and she brought us the tablecloth.', ru: 'Когда мы попросили второе одеяло, хозяйка сказала, что здесь ещё никто не мёрз, и принесла нам скатерть.', de: 'Als wir um eine zweite Decke baten, sagte die Besitzerin, hier habe noch nie jemand gefroren, und brachte uns die Tischdecke.' },
+      { para: true, t: 'Breakfast was served {{within|en:w11:within}} two hours of ordering it.', ru: 'Завтрак подавали в течение двух часов после заказа.', de: 'Das Frühstück kam innerhalb von zwei Stunden nach der Bestellung.' },
+      { t: 'The coffee was {{weak|en:w11:weak}}, the bread was {{thick|en:w11:thick}}, and {{several|en:w11:several}} guests ate the soap because it looked like cheese.', ru: 'Кофе был слабый, хлеб толстый, а несколько гостей съели мыло, потому что оно было похоже на сыр.', de: 'Der Kaffee war schwach, das Brot dick, und mehrere Gäste aßen die Seife, weil sie wie Käse aussah.' },
+      { t: 'Nobody complained, not even about the soap.', ru: 'Никто не жаловался, даже на мыло.', de: 'Niemand beschwerte sich, nicht einmal über die Seife.' },
+      { para: true, t: 'On the second night a storm blew off part of the roof, and that was the best moment of our stay.', ru: 'На вторую ночь буря унесла часть крыши, и это был лучший момент нашего отдыха.', de: 'In der zweiten Nacht riss ein Sturm einen Teil des Daches ab, und das war der schönste Moment unseres Aufenthalts.' },
+      { t: 'All the guests sat in the kitchen, the owner cooked an {{enormous|en:w11:enormous}} pot of soup, and she wasn’t {{rude|en:w11:rude}} at all when she laughed.', ru: 'Все гости сидели на кухне, хозяйка сварила огромную кастрюлю супа, и, когда она смеялась, вовсе не казалась грубой.', de: 'Alle Gäste saßen in der Küche, die Besitzerin kochte einen riesigen Topf Suppe, und wenn sie lachte, war sie überhaupt nicht unhöflich.' },
+      { t: 'The goat slept on my feet, and for the first time I was warm.', ru: 'Коза спала у меня в ногах, и мне впервые было тепло.', de: 'Die Ziege schlief auf meinen Füßen, und zum ersten Mal war mir warm.' },
+      { para: true, t: 'I can’t recommend this hotel to anyone.', ru: 'Никому не могу порекомендовать этот отель.', de: 'Ich kann dieses Hotel niemandem empfehlen.' },
+      { t: 'We have booked the same room for next July, so please don’t all go there at once.', ru: 'На июль следующего года мы забронировали тот же номер, так что, пожалуйста, не приезжайте все сразу.', de: 'Für nächsten Juli haben wir wieder dasselbe Zimmer gebucht, also fahrt bitte nicht alle auf einmal hin.' }
+    ],
+    questions: [
+      { q: 'What does the writer say about the website?', options: ['Everything on it was a lie.', 'It wasn’t completely honest.', 'It didn’t mention the sea.'], answer: 1, ref: 0 },
+      { q: 'What happened when the guests were cold?', options: ['The owner moved them to another room.', 'The owner turned the heating up.', 'The owner gave them something strange.'], answer: 2, ref: 3 },
+      { q: 'Why did the writer enjoy the night of the storm?', options: ['Everybody was together in a warm kitchen.', 'The view of the sea was much better.', 'The hotel gave the guests their money back.'], answer: 0, ref: 8 },
+      { q: 'What does the writer really think of the hotel?', options: ['He never wants to see it again.', 'He likes it in spite of everything.', 'He finds it too expensive for July.'], answer: 1, ref: 11 }
+    ]
   }
 ]);

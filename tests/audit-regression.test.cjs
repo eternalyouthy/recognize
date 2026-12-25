@@ -911,7 +911,7 @@ async function testAppAndSW() {
   const passages = l => Object.values(GT.packs[l].passages).flat();
   const short = l => passages(l).filter(ps => (!ps.questions || ps.short) && !ps.task).length, long = l => passages(l).filter(ps => ps.questions && !ps.short).length;
   assert.deepEqual(['de', 'en', 'ru'].map(short), [119, 118, 16], 'short passages de / en / ru');
-  assert.deepEqual(['de', 'en', 'ru'].map(long), [56, 56, 0], 'long texts de / en / ru');
+  assert.deepEqual(['de', 'en', 'ru'].map(long), [59, 60, 0], 'long texts de / en / ru');
   const cyrText = /[а-яё]/i;
   for (const l of ['de', 'en', 'ru']) for (const key of Object.keys(GT.packs[l].passages)) {
     assert((GT.packs[l].members[key] || []).length, `passage for an empty topic: ${l} ${key}`);
@@ -922,7 +922,7 @@ async function testAppAndSW() {
       const words = ps.sentences.map(s => s.t.replace(/\{\{([^|}]+)\|[^}]+\}\}/g, '$1')).join(' ').split(/\s+/).length;
       if (!ps.short) assert(words >= 190 && words <= 360, `${at}: ${words} words`);
       assert(ps.questions.length >= (ps.short ? 3 : 4), at + ': enough questions');
-      if (!ps.short) assert(ps.title.ru && ps.title[other] && ps.title[l] && /^(B2|C1)$/.test(ps.level), at + ': title in three languages, level');
+      if (!ps.short) assert(ps.title.ru && ps.title[other] && ps.title[l] && /^(B1|B2|C1)$/.test(ps.level), at + ': title in three languages, level');
       assert(ps.sentences.every(s => cyrText.test(s.ru) && !cyrText.test(s.t + s[other])), at + ': Russian leaked or missing');
       assert(ps.questions.every(q => !cyrText.test(q.q + q.options.join(''))), at + ': questions must be in the learned language');
     }

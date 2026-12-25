@@ -700,5 +700,91 @@ GT.registerPassages([
       { q: 'Womit kann die Schwester rechnen?', options: ['mit weniger Geld, als ein neues Gerät kostet', 'mit einem neuen Laptop von der Versicherung', 'mit gar keinem Geld, weil das Gerät zu alt ist'], answer: 0, ref: 12 },
       { q: 'Was gilt für die Kosten beim Tierarzt?', options: ['Die Schwester muss sie übernehmen.', 'Die Versicherung zahlt die Hälfte davon.', 'Herr Pohl muss sie selbst tragen.'], answer: 2, ref: 16 }
     ]
+  },
+  {
+    tab: 'words', topic: 'b1_core_nouns', id: 'de-lt-ampel', level: 'B1', kind: 'report',
+    title: { de: 'Die Ampel, die niemand wollte', ru: 'Светофор, который никому не был нужен', en: 'The traffic light nobody wanted' },
+    sentences: [
+      { t: 'In der {{Gemeinde|w11-gemeinde}} Oberau leben sechshundert Menschen, und seit März gibt es dort eine {{Ampel|w11-ampel}}.', ru: 'В общине Оберау живёт шестьсот человек, и с марта там есть светофор.', en: 'Six hundred people live in the municipality of Oberau, and since March there has been a traffic light there.' },
+      { t: 'Bestellt hat sie niemand: Sie war für Oberndorf gedacht, vierzig Kilometer weiter.', ru: 'Никто его не заказывал: он предназначался для Оберндорфа, в сорока километрах оттуда.', en: 'Nobody ordered it: it was meant for Oberndorf, forty kilometres away.' },
+      { para: true, t: 'Der {{Bürgermeister|w11-buergermeister}} rief sofort beim zuständigen Amt an.', ru: 'Бургомистр сразу позвонил в ответственное ведомство.', en: 'The mayor immediately rang the office responsible.' },
+      { t: 'Dort erklärte ihm ein {{Beamter|w11-beamte}}, dass der Abbau leider teurer ist als der Aufbau.', ru: 'Там чиновник объяснил ему, что демонтаж, к сожалению, дороже установки.', en: 'There an official explained to him that taking it down would unfortunately cost more than putting it up.' },
+      { t: 'Also blieb die Ampel stehen, und die {{Hälfte|w11-haelfte}} des Dorfes war dagegen.', ru: 'Так светофор и остался, а половина деревни была против.', en: 'So the traffic light stayed, and half the village was against it.' },
+      { t: '„Wir haben hier vierzig Autos und dreihundert Kühe“, sagte der Wirt, „und die Kühe achten nicht auf Rot.“', ru: '«У нас тут сорок машин и триста коров, — сказал трактирщик, — а коровы на красный не смотрят».', en: '“We’ve got forty cars and three hundred cows here,” said the landlord, “and the cows take no notice of red.”' },
+      { para: true, t: 'In den ersten Wochen fuhren alle einfach weiter.', ru: 'В первые недели все просто проезжали мимо.', en: 'In the first few weeks everybody simply drove on.' },
+      { t: 'Dann blieb die alte Frau Huber bei Rot stehen, kurbelte das Fenster herunter und fragte den Fahrer neben ihr, wie es seinem Knie geht.', ru: 'Потом старая госпожа Хубер остановилась на красный, опустила стекло и спросила водителя рядом, как его колено.', en: 'Then old Mrs Huber stopped at the red light, wound down her window and asked the driver next to her how his knee was.' },
+      { t: 'Seitdem halten die Leute gern an, denn an der Ampel erfährt man mehr als aus der Zeitung.', ru: 'С тех пор люди охотно останавливаются: у светофора узнаёшь больше, чем из газеты.', en: 'Since then people have been happy to stop, because you find out more at the traffic light than from the newspaper.' },
+      { t: 'Zwei junge Leute haben sich dort sogar verlobt, er im Traktor, sie auf dem Fahrrad.', ru: 'Двое молодых людей там даже обручились: он в тракторе, она на велосипеде.', en: 'Two young people even got engaged there, he in his tractor, she on her bike.' },
+      { para: true, t: 'Im Sommer stellte jemand eine Bank daneben, und am {{Zaun|w11-zaun}} hängt jetzt ein {{Schild|w11-schild}}: „Hier dürfen Sie auch bei Grün bleiben.“', ru: 'Летом кто-то поставил рядом скамейку, а на заборе теперь висит табличка: «Здесь можно остаться и на зелёный».', en: 'In summer somebody put a bench next to it, and there is now a sign on the fence: “You may stay here even when it’s green.”' },
+      { para: true, t: 'Letzte Woche kam endlich ein Brief: Man hat den Fehler bemerkt und will die Ampel im Herbst kostenlos abholen.', ru: 'На прошлой неделе наконец пришло письмо: ошибку заметили и осенью хотят бесплатно забрать светофор.', en: 'Last week a letter finally arrived: they had noticed the mistake and wanted to collect the traffic light free of charge in autumn.' },
+      { t: 'Noch am selben Abend sammelte das Dorf zweihundert Unterschriften, damit sie bleibt.', ru: 'В тот же вечер деревня собрала двести подписей за то, чтобы он остался.', en: 'That very evening the village collected two hundred signatures to keep it.' },
+      { t: 'Nur der Wirt hat nicht unterschrieben: Er wartet immer noch darauf, dass es endlich grün wird.', ru: 'Не подписался только трактирщик: он всё ещё ждёт, когда наконец загорится зелёный.', en: 'Only the landlord didn’t sign: he is still waiting for it to turn green.' }
+    ],
+    questions: [
+      { q: 'Warum steht die Ampel in Oberau?', options: ['Dort gab es zu viele Unfälle.', 'Jemand hat zwei Orte verwechselt.', 'Der Bürgermeister hat sie bestellt.'], answer: 1, ref: 1 },
+      { q: 'Was dachten die Leute am Anfang über die Ampel?', options: ['Viele wollten sie nicht haben.', 'Alle fanden sie sehr schön.', 'Niemand hat sie bemerkt.'], answer: 0, ref: 4 },
+      { q: 'Warum halten die Leute jetzt gern an?', options: ['Sie haben Angst vor der Polizei.', 'Sie lesen dort die Zeitung.', 'Sie können dort miteinander reden.'], answer: 2, ref: 8 },
+      { q: 'Was passiert am Ende?', options: ['Die Ampel wird nach Oberndorf gebracht.', 'Das Dorf kämpft um seine Ampel.', 'Das Dorf bestellt eine zweite Ampel.'], answer: 1, ref: 12 }
+    ]
+  },
+  {
+    tab: 'words', topic: 'b1_core_verbs', id: 'de-lt-ueberraschung', level: 'B1', kind: 'story',
+    title: { de: 'Eine gut vorbereitete Überraschung', ru: 'Хорошо подготовленный сюрприз', en: 'A well-prepared surprise' },
+    sentences: [
+      { t: 'Zum sechzigsten Geburtstag unserer Chefin wollten wir alles richtig machen.', ru: 'К шестидесятилетию нашей начальницы мы хотели сделать всё как надо.', en: 'For our boss’s sixtieth birthday we wanted to do everything right.' },
+      { t: 'Wir haben {{abgemacht|w11-abmachen}}, dass Murat die Torte holt, Lena den Raum {{dekoriert|w11-dekorieren}} und ich die Chefin um drei Uhr in die Küche bringe.', ru: 'Мы договорились, что Мурат принесёт торт, Лена украсит помещение, а я в три часа приведу начальницу на кухню.', en: 'We agreed that Murat would fetch the cake, Lena would decorate the room and I would bring the boss to the kitchen at three.' },
+      { t: 'Drei Wochen lang haben wir nur geflüstert, und wenn sie ins Zimmer kam, sprachen alle plötzlich vom Wetter.', ru: 'Три недели мы только перешёптывались, а когда она входила, все вдруг начинали говорить о погоде.', en: 'For three weeks we did nothing but whisper, and whenever she came into the room, everybody suddenly talked about the weather.' },
+      { para: true, t: 'Um halb drei rief Murat an: Die Bäckerei hatte die Torte einem anderen Kunden gegeben.', ru: 'В полтретьего позвонил Мурат: в пекарне отдали торт другому клиенту.', en: 'At half past two Murat rang: the bakery had given the cake to another customer.' },
+      { t: 'Auf der, die übrig war, stand „Alles Gute zur Scheidung, Klaus“.', ru: 'На том, что остался, было написано: «С разводом, Клаус!»', en: 'The one that was left said “Happy divorce, Klaus”.' },
+      { t: '„Nimm sie“, sagte ich, „und {{beeil|w11-sich-beeilen}} dich!“', ru: '«Бери, — сказал я, — и поторопись!»', en: '“Take it,” I said, “and hurry up!”' },
+      { para: true, t: 'Inzwischen {{eröffnete|w11-eroeffnen}} Lena in der Küche eine zweite Baustelle.', ru: 'Тем временем на кухне у Лены начались новые неприятности.', en: 'Meanwhile Lena had opened up a second front in the kitchen.' },
+      { t: 'Der Drucker hatte statt „Herzlichen Glückwunsch“ vierzigmal „Papier fehlt“ {{gedruckt|w11-drucken}}, und sie hängte es trotzdem auf.', ru: 'Вместо «Поздравляем!» принтер сорок раз напечатал «Нет бумаги», и она всё равно это развесила.', en: 'Instead of “Congratulations” the printer had printed “Out of paper” forty times, and she hung it up all the same.' },
+      { para: true, t: 'Um drei klopfte ich bei der Chefin.', ru: 'В три я постучал к начальнице.', en: 'At three I knocked on the boss’s door.' },
+      { t: 'Sie {{lächelte|w11-laecheln}} und sagte, dass sie gleich kommt und nur noch etwas {{einpacken|w11-einpacken}} muss.', ru: 'Она улыбнулась и сказала, что сейчас придёт, только ей надо ещё кое-что упаковать.', en: 'She smiled and said she would be right there, she just had to pack something up.' },
+      { t: 'Dann stand sie mit einem Korb voller Brötchen in der Küche, denn sie hatte selbst eine Feier für uns {{vorbereitet|w11-vorbereiten}}.', ru: 'И вот она стояла на кухне с корзиной булочек: она сама подготовила для нас праздник.', en: 'Then she was standing in the kitchen with a basket full of rolls, because she herself had prepared a party for us.' },
+      { para: true, t: 'Alle {{gratulierten|w11-gratulieren}} ihr, sie las die Wände, dann die Torte, und wurde ganz still.', ru: 'Все поздравили её, она прочитала надписи на стенах, потом на торте, и притихла.', en: 'Everybody congratulated her; she read the walls, then the cake, and went very quiet.' },
+      { t: 'Murat wurde rot und hielt schnell die Hand vor den Namen.', ru: 'Мурат покраснел и быстро прикрыл имя рукой.', en: 'Murat went red and quickly put his hand over the name.' },
+      { t: '„Woher wisst ihr das mit Klaus?“, fragte sie.', ru: '«Откуда вы знаете про Клауса?» — спросила она.', en: '“How do you know about Klaus?” she asked.' },
+      { t: 'So haben wir erfahren, dass unsere Chefin wieder frei ist und dass man manche Fehler nicht besser planen kann.', ru: 'Так мы узнали, что наша начальница снова свободна и что некоторые ошибки лучше и не спланируешь.', en: 'That’s how we found out that our boss is single again, and that you couldn’t plan some mistakes any better.' }
+    ],
+    questions: [
+      { q: 'Welches Problem gab es mit der Torte?', options: ['Sie ist auf dem Weg kaputtgegangen.', 'Ein anderer Kunde hatte sie bekommen.', 'Murat hatte sie vergessen.'], answer: 1, ref: 3 },
+      { q: 'Was hing in der Küche an der Wand?', options: ['ein großes Bild von der Chefin', 'die Glückwünsche aller Kollegen', 'Zettel mit einem falschen Text'], answer: 2, ref: 7 },
+      { q: 'Was hatte die Chefin gemacht?', options: ['Sie hatte selbst etwas organisiert.', 'Sie war früher nach Hause gegangen.', 'Sie hatte eine neue Torte gekauft.'], answer: 0, ref: 10 },
+      { q: 'Was erfahren die Kollegen durch die Torte?', options: ['dass Klaus in der Firma arbeitet', 'dass die Chefin geschieden ist', 'dass die Chefin keinen Kuchen mag'], answer: 1, ref: 14 }
+    ]
+  },
+  {
+    tab: 'words', topic: 'b1_core_describe', id: 'de-lt-besichtigung', level: 'B1', kind: 'dialogue',
+    title: { de: 'Hell, zentral, ungewöhnlich', ru: 'Светлая, в центре, необычная', en: 'Bright, central, unusual' },
+    sentences: [
+      { speaker: 'Makler', t: 'Herzlich willkommen! Wie Sie sehen, ist die Wohnung sehr {{zentral|w11-zentral}}.', ru: 'Добро пожаловать! Как видите, квартира в самом центре.', en: 'Welcome! As you can see, the flat is very central.' },
+      { speaker: 'Frau Demir', t: 'Ich sehe vor allem die Straßenbahn. Sie fährt ja fast durchs Schlafzimmer.', ru: 'Я вижу в основном трамвай. Он ведь едет чуть ли не через спальню.', en: 'What I can mainly see is the tram. It practically goes through the bedroom.' },
+      { speaker: 'Makler', t: 'Dafür sind Sie überall {{pünktlich|w11-puenktlich}}. Und nachts zwischen eins und vier ist es ganz {{still|w11-still}}.', ru: 'Зато вы везде будете вовремя. А ночью, с часу до четырёх, совсем тихо.', en: 'But then you’ll always be on time. And between one and four at night it’s completely quiet.' },
+      { speaker: 'Frau Demir', t: 'Und um vier?', ru: 'А в четыре?', en: 'And at four?' },
+      { speaker: 'Makler', t: 'Um vier kommt der Bäcker im Erdgeschoss. Aber dann riecht es sehr gut.', ru: 'В четыре приходит пекарь на первом этаже. Зато потом очень вкусно пахнет.', en: 'At four the baker on the ground floor arrives. But then it smells very good.' },
+      { speaker: 'Frau Demir', t: 'In der Anzeige stand „drei Zimmer“. Ich zähle zwei.', ru: 'В объявлении было «три комнаты». Я насчитала две.', en: 'The advert said “three rooms”. I count two.' },
+      { speaker: 'Makler', t: 'Das dritte ist hier. Etwas {{schmal|w11-schmal}}, aber {{ideal|w11-ideal}} für einen Schreibtisch.', ru: 'Третья здесь. Узковата, зато идеальна для письменного стола.', en: 'The third is here. A bit narrow, but ideal for a desk.' },
+      { speaker: 'Frau Demir', t: 'Entschuldigung, aber das ist kein Zimmer. Das ist ein Schrank.', ru: 'Простите, но это не комната. Это шкаф.', en: 'Excuse me, but that isn’t a room. That’s a cupboard.' },
+      { speaker: 'Makler', t: 'Mit Licht!', ru: 'С освещением!', en: 'With a light!' },
+      { speaker: 'Frau Demir', t: 'Und wo ist das Fenster im Bad?', ru: 'А где окно в ванной?', en: 'And where is the window in the bathroom?' },
+      { speaker: 'Makler', t: 'Im Treppenhaus. Man grüßt dort einfach die Nachbarn.', ru: 'Выходит на лестницу. Там просто здороваешься с соседями.', en: 'It looks onto the stairs. You simply say hello to the neighbours.' },
+      { speaker: 'Frau Demir', t: 'Und warum ist die Wand hier {{feucht|w11-feucht}}?', ru: 'А почему здесь стена сырая?', en: 'And why is the wall damp here?' },
+      { speaker: 'Makler', t: 'Das ist {{verschieden|w11-verschieden}}. Meistens liegt es am Nachbarn oben. Er badet {{regelmäßig|w11-regelmaessig}} seine Hunde.', ru: 'По-разному. Чаще всего из-за соседа сверху. Он регулярно купает своих собак.', en: 'It varies. Mostly it’s the neighbour upstairs. He bathes his dogs regularly.' },
+      { speaker: 'Frau Demir', t: 'Der Boden ist {{schief|w11-schief}}. Mein Kugelschreiber rollt gerade in die Küche.', ru: 'Пол наклонный. Моя ручка как раз катится на кухню.', en: 'The floor isn’t level. My pen is rolling into the kitchen at this very moment.' },
+      { speaker: 'Makler', t: '{{Endlich|w11-endlich}} jemand, der mitdenkt! So finden Sie alles wieder, es liegt immer in der Küche.', ru: 'Наконец-то вдумчивый человек! Так вы всё легко найдёте, оно всегда будет на кухне.', en: 'At last, somebody who thinks! That way you’ll always find everything again: it’ll be in the kitchen.' },
+      { speaker: 'Frau Demir', t: 'Was kostet dieses {{ungewöhnliche|w11-ungewoehnlich}} Angebot?', ru: 'И сколько стоит это необычное предложение?', en: 'And how much does this unusual offer cost?' },
+      { speaker: 'Makler', t: 'Neunhundert Euro, ohne Heizung. Eine Heizung gibt es nämlich nicht.', ru: 'Девятьсот евро без отопления. Отопления здесь, собственно, и нет.', en: 'Nine hundred euros, excluding heating. There isn’t any heating, you see.' },
+      { speaker: 'Frau Demir', t: 'Und wie viele Leute interessieren sich dafür?', ru: 'И сколько людей ей интересуется?', en: 'And how many people are interested in it?' },
+      { speaker: 'Makler', t: 'Vor Ihnen waren heute schon vierzig da. Der Letzte wollte sogar den Schrank allein mieten.', ru: 'До вас сегодня было уже сорок. Последний хотел снять даже один шкаф.', en: 'There have already been forty here today before you. The last one even wanted to rent just the cupboard.' },
+      { speaker: 'Frau Demir', t: 'Ich nehme sie. Wo soll ich unterschreiben?', ru: 'Я её беру. Где подписать?', en: 'I’ll take it. Where do I sign?' },
+      { speaker: 'Makler', t: 'In der Küche. Da liegt ja schon Ihr Stift.', ru: 'На кухне. Ваша ручка ведь уже там.', en: 'In the kitchen. Your pen is already there, after all.' }
+    ],
+    questions: [
+      { q: 'Was sagt der Makler über den Lärm?', options: ['Die Straßenbahn fährt bald nicht mehr.', 'Nur wenige Stunden in der Nacht ist Ruhe.', 'Man hört die Bahn im Schlafzimmer nicht.'], answer: 1, ref: 2 },
+      { q: 'Was stimmt nicht mit dem dritten Zimmer?', options: ['Es gehört zu einer anderen Wohnung.', 'Es hat leider kein Licht.', 'Es ist eigentlich gar kein Zimmer.'], answer: 2, ref: 7 },
+      { q: 'Was erfährt Frau Demir über die Heizung?', options: ['Die Wohnung hat keine.', 'Sie ist im Preis enthalten.', 'Sie kostet neunhundert Euro.'], answer: 0, ref: 16 },
+      { q: 'Wie entscheidet sich Frau Demir?', options: ['Sie möchte noch einmal darüber nachdenken.', 'Sie sucht sich lieber eine andere Wohnung.', 'Sie mietet die Wohnung trotz aller Probleme.'], answer: 2, ref: 19 }
+    ]
   }
 ]);
