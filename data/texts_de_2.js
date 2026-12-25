@@ -594,5 +594,111 @@ GT.registerPassages([
       { q: 'Welchen Nachteil nennt der Autor?', options: ['Man langweilt sich beim Warten.', 'Vieles im Alltag setzt ein Smartphone voraus.', 'Die alten Geräte gehen viel zu schnell kaputt.'], answer: 1, ref: 9 },
       { q: 'Was hat er dauerhaft geändert?', options: ['Er benutzt nur noch das alte Tastenhandy.', 'Er spielt überhaupt nicht mehr.', 'Das Smartphone kommt nicht mehr ins Schlafzimmer.'], answer: 2, ref: 12 }
     ]
+  },
+  {
+    tab: 'words', topic: 'b2_pets', id: 'de-lt-katersuche', level: 'B2', kind: 'story',
+    title: { de: 'Gesucht: Kater, grau, unhöflich', ru: 'Разыскивается: кот, серый, невежливый', en: 'Wanted: tomcat, grey, rude' },
+    sentences: [
+      { t: 'Als Oskar nach drei Tagen nicht zurück war, hängte ich im ganzen Viertel Zettel auf.', ru: 'Когда Оскар не вернулся и через три дня, я развесила по всему району объявления.', en: 'When Oskar hadn’t come back after three days, I put up notes all over the neighbourhood.' },
+      { t: '„Grauer Kater, kastriert, {{anhänglich|w10-anhaenglich}} nur gegen Bezahlung“, schrieb ich, denn ich wollte ehrlich sein.', ru: '«Серый кот, кастрирован, ласков только за вознаграждение», — написала я, потому что хотела быть честной.', en: '“Grey tomcat, neutered, affectionate only in return for payment,” I wrote, because I wanted to be honest.' },
+      { para: true, t: 'Am selben Abend rief eine Frau Lindner aus der Parallelstraße an.', ru: 'В тот же вечер позвонила некая госпожа Линднер с соседней улицы.', en: 'That same evening a Mrs Lindner from the next street rang.' },
+      { t: 'Der Kater auf dem Foto heiße Willi, sagte sie, und wohne seit zwei Jahren bei ihr, jedenfalls vormittags.', ru: 'Кота на фотографии зовут Вилли, сказала она, и живёт он у неё уже два года, по крайней мере до обеда.', en: 'The cat in the photo was called Willi, she said, and had been living with her for two years, in the mornings at least.' },
+      { t: 'Er bekomme dort sein {{Futter|w10-futter}}, danach lege er sich aufs Klavier und {{schnurre|w10-schnurren}}.', ru: 'Там он получает свой корм, а потом ложится на пианино и мурлычет.', en: 'He got his food there, and then he lay down on the piano and purred.' },
+      { t: 'Ich sah zu dem {{Napf|w10-napf}} hinüber, den ich jeden Mittag füllte, und verstand, warum er so selten Hunger gehabt hatte.', ru: 'Я взглянула на миску, которую наполняла каждый полдень, и поняла, почему он так редко бывал голоден.', en: 'I looked over at the bowl that I filled every day at noon and understood why he had so seldom been hungry.' },
+      { para: true, t: 'Aber auch Frau Lindner vermisste ihn seit drei Tagen.', ru: 'Но и госпожа Линднер не видела его уже три дня.', en: 'But Mrs Lindner hadn’t seen him for three days either.' },
+      { t: 'Also gingen wir zusammen los, zwei Frauen mit einer Tüte {{Leckerlis|w10-leckerli}}, und riefen abwechselnd zwei Namen.', ru: 'И мы отправились вместе, две женщины с пакетиком лакомств, и по очереди выкрикивали два имени.', en: 'So we set off together, two women with a bag of treats, calling two names in turn.' },
+      { para: true, t: 'Gefunden haben wir ihn im Wartezimmer des {{Tierarztes|w10-tierarzt}}, wo ihn ein Herr Yilmaz auf dem Schoß hielt.', ru: 'Нашли мы его в приёмной у ветеринара, где его держал на коленях некий господин Йылмаз.', en: 'We found him in the vet’s waiting room, where a Mr Yilmaz was holding him on his lap.' },
+      { t: 'Der Mann hatte ihm am Montag die Pfote verbinden lassen, denn abends, erklärte er, gehöre der Kater ihm und heiße Professor.', ru: 'В понедельник он отвёз кота перевязать лапу, ведь по вечерам, объяснил он, кот принадлежит ему и зовут его Профессор.', en: 'The man had had his paw bandaged on Monday, because in the evenings, he explained, the cat belonged to him and was called Professor.' },
+      { para: true, t: 'Oskar sah uns drei nacheinander an und zeigte keine Spur von Scham.', ru: 'Оскар по очереди посмотрел на нас троих, и ни тени стыда в нём не было.', en: 'Oskar looked at the three of us one after another and showed no trace of shame.' },
+      { t: 'Der {{Tierarzt|w10-tierarzt}} schaute in seinen Computer und fand ihn dort dreimal, geimpft für fünf Leben.', ru: 'Ветеринар заглянул в компьютер и нашёл его там трижды: прививок хватило бы на пять жизней.', en: 'The vet looked at his computer and found him there three times, vaccinated for five lives.' },
+      { t: 'Seitdem teilen wir uns die Rechnungen und treffen uns sonntags zum Kaffee.', ru: 'С тех пор мы делим счета и по воскресеньям встречаемся за кофе.', en: 'Since then we have shared the bills and met for coffee on Sundays.' },
+      { t: 'Der Kater kommt nie dazu, er hat an diesem Tag, wie wir vermuten, noch einen Termin.', ru: 'Кот к нам никогда не присоединяется: мы подозреваем, что в этот день у него ещё одна встреча.', en: 'The cat never joins us; we suspect he has another appointment that day.' }
+    ],
+    questions: [
+      { q: 'Wie beschreibt die Erzählerin ihren Kater?', options: ['nicht nur mit freundlichen Worten', 'als besonders ängstlich und scheu', 'als das liebste Tier der Welt'], answer: 0, ref: 1 },
+      { q: 'Was erfährt sie durch den Anruf?', options: ['Der Kater ist bei einem Unfall gestorben.', 'Jemand will den Kater kaufen und behalten.', 'Der Kater hat noch ein zweites Zuhause.'], answer: 2, ref: 3 },
+      { q: 'Wo taucht der Kater wieder auf?', options: ['auf dem Klavier von Frau Lindner', 'beim Tierarzt, bei einem fremden Mann', 'im Tierheim am anderen Ende der Stadt'], answer: 1, ref: 8 },
+      { q: 'Was vermuten die drei am Ende?', options: ['dass der Kater krank geworden ist', 'dass es noch weitere Besitzer gibt', 'dass der Kater keinen Kaffee mag'], answer: 1, ref: 13 }
+    ]
+  },
+  {
+    tab: 'words', topic: 'b2_music_photo', id: 'de-lt-probenraum', level: 'B2', kind: 'interview',
+    title: { de: 'Vier Akkorde und ein Keller', ru: 'Четыре аккорда и подвал', en: 'Four chords and a cellar' },
+    sentences: [
+      { speaker: 'Moderatorin', t: 'Frau Behrens, Ihre Band hat gerade das kleinste Festival der Stadt gewonnen. Wer spielt denn mit?', ru: 'Госпожа Беренс, ваша группа только что победила на самом маленьком фестивале города. Кто в ней играет?', en: 'Ms Behrens, your band has just won the smallest festival in town. Who’s in it?' },
+      { speaker: 'Frau Behrens', t: 'Ein Busfahrer an der {{Geige|w10-geige}}, meine Zahnärztin am {{Schlagzeug|w10-schlagzeug}}, ein Schüler und ich. Wir haben uns im Treppenhaus kennengelernt, weil sich alle über denselben Lärm beschwert haben.', ru: 'Водитель автобуса на скрипке, моя стоматолог на ударных, школьник и я. Мы познакомились на лестнице, потому что все жаловались на один и тот же шум.', en: 'A bus driver on violin, my dentist on drums, a schoolboy and me. We met on the stairs because we were all complaining about the same noise.' },
+      { speaker: 'Moderatorin', t: 'Und der Lärm war …?', ru: 'А шум — это был…?', en: 'And the noise was …?' },
+      { speaker: 'Frau Behrens', t: 'Ich. Ich habe mit fünfzig angefangen, Gitarre zu {{üben|w10-ueben}}. Die anderen meinten, wenn sie es schon hören müssen, wollen sie wenigstens mitspielen.', ru: 'Я. Я в пятьдесят начала учиться играть на гитаре. Остальные решили: раз уж приходится это слушать, то хотя бы поиграем вместе.', en: 'Me. I started practising the guitar at fifty. The others said that if they had to listen to it, they at least wanted to join in.' },
+      { speaker: 'Moderatorin', t: 'Wo {{proben|w10-proben}} Sie?', ru: 'Где вы репетируете?', en: 'Where do you rehearse?' },
+      { speaker: 'Frau Behrens', t: 'Im Keller, zwischen den Fahrrädern. Seit einem Jahr. Nur dienstags nicht, da ist Waschtag.', ru: 'В подвале, среди велосипедов. Уже год. Только не по вторникам, это день стирки.', en: 'In the cellar, between the bikes. For a year now. Just not on Tuesdays, that’s washing day.' },
+      { speaker: 'Moderatorin', t: 'Auf dem Festival fiel nach zwei Minuten der Strom aus. Ein Albtraum?', ru: 'На фестивале через две минуты отключилось электричество. Кошмар?', en: 'At the festival the power failed after two minutes. A nightmare?' },
+      { speaker: 'Frau Behrens', t: 'Das dachte ich auch. Der {{Verstärker|w10-verstaerker}} war tot, das Licht weg. Dann fing hinten jemand an, den {{Refrain|w10-refrain}} zu {{summen|w10-summen}}, und plötzlich sang der ganze Hof.', ru: 'Я тоже так подумала. Усилитель умолк, свет погас. А потом кто-то сзади стал напевать припев, и вдруг запел весь двор.', en: 'That’s what I thought. The amplifier was dead, the lights were out. Then somebody at the back started humming the chorus, and suddenly the whole courtyard was singing.' },
+      { speaker: 'Moderatorin', t: 'Haben Sie deshalb gewonnen?', ru: 'Поэтому вы и победили?', en: 'Is that why you won?' },
+      { speaker: 'Frau Behrens', t: 'Bestimmt nicht wegen der Technik. Der Mann von der Jury hat gesagt, wir seien die Einzigen gewesen, bei denen er sein Handy vergessen habe.', ru: 'Уж точно не из-за техники. Человек из жюри сказал, что мы единственные, при ком он забыл о своём телефоне.', en: 'Certainly not because of our technique. The man from the jury said we were the only ones who made him forget his phone.' },
+      { speaker: 'Moderatorin', t: 'Es gibt ein Foto von diesem Abend, das jetzt überall hängt.', ru: 'Есть фотография с того вечера, которая теперь висит повсюду.', en: 'There’s a photo of that evening that is now hanging everywhere.' },
+      { speaker: 'Frau Behrens', t: 'Ja, völlig {{verwackelt|w10-verwackelt}}, man erkennt kein einziges Gesicht. Aber man hört es, finden Sie nicht?', ru: 'Да, совершенно смазанная, ни одного лица не разобрать. Но её слышно, вам не кажется?', en: 'Yes, completely blurred, you can’t make out a single face. But you can hear it, don’t you think?' },
+      { speaker: 'Moderatorin', t: 'Was kommt als Nächstes?', ru: 'Что дальше?', en: 'What’s next?' },
+      { speaker: 'Frau Behrens', t: 'Eine Plattenfirma hat angerufen. Wir haben höflich abgelehnt. Dienstags wäre es gegangen, aber da müssen wir ja waschen.', ru: 'Звонила звукозаписывающая компания. Мы вежливо отказались. По вторникам мы бы могли, но ведь по вторникам у нас стирка.', en: 'A record company called. We politely turned them down. Tuesdays would have been possible, but that’s when we do our washing.' }
+    ],
+    questions: [
+      { q: 'Wie hat sich die Band gefunden?', options: ['durch eine Anzeige in der Zeitung', 'durch Ärger über laute Musik im Haus', 'durch einen Kurs an der Musikschule'], answer: 1, ref: 1 },
+      { q: 'Was geschah nach dem Stromausfall?', options: ['Die Band musste den Auftritt abbrechen.', 'Der Busfahrer reparierte die Anlage.', 'Das Publikum machte selbst Musik.'], answer: 2, ref: 7 },
+      { q: 'Was hat den Mann von der Jury überzeugt?', options: ['Die Musik hat ihn gefesselt.', 'Er mochte die moderne Technik.', 'Er kannte die Lieder von früher.'], answer: 0, ref: 9 },
+      { q: 'Wie reagiert die Band auf das Angebot der Firma?', options: ['Sie will erst einmal besser spielen lernen.', 'Sie nimmt es nicht an und scherzt darüber.', 'Sie verlangt mehr Geld für die Aufnahmen.'], answer: 1, ref: 13 }
+    ]
+  },
+  {
+    tab: 'words', topic: 'b2_diy', id: 'de-lt-regal', level: 'B2', kind: 'opinion',
+    title: { de: 'Das schiefe Regal', ru: 'Кривая полка', en: 'The crooked shelf' },
+    sentences: [
+      { t: 'In meinem Flur hängt ein Regal, das niemand gerade nennen würde, und ich möchte es verteidigen.', ru: 'У меня в коридоре висит полка, которую никто не назвал бы ровной, и я хочу её защитить.', en: 'In my hall there is a shelf that nobody would call straight, and I’d like to defend it.' },
+      { t: 'Ich habe es selbst {{montiert|w10-montieren}}, mit einer geliehenen Bohrmaschine, vier {{Dübeln|w10-duebel}} und einem Film aus dem Internet.', ru: 'Я повесил её сам, с одолженной дрелью, четырьмя дюбелями и роликом из интернета.', en: 'I put it up myself, with a borrowed drill, four wall plugs and a video from the internet.' },
+      { para: true, t: 'Es hat einen ganzen Samstag gedauert, zwei Fahrten zum {{Baumarkt|w10-baumarkt}} und eine Freundschaft gekostet, die sich inzwischen erholt hat.', ru: 'Ушла вся суббота, две поездки в строительный магазин и одна дружба, которая с тех пор восстановилась.', en: 'It took a whole Saturday and cost two trips to the DIY store and one friendship, which has since recovered.' },
+      { t: 'Ein Fachmann hätte zwanzig Minuten gebraucht.', ru: 'Мастер справился бы за двадцать минут.', en: 'A professional would have needed twenty minutes.' },
+      { t: 'Rechnet man meinen Stundenlohn, ist es das teuerste {{Brett|w10-brett}} der Stadt.', ru: 'Если считать по моей почасовой ставке, это самая дорогая доска в городе.', en: 'If you go by my hourly rate, it’s the most expensive board in town.' },
+      { para: true, t: 'Trotzdem glaube ich, dass uns etwas verloren geht, wenn wir für jeden Handgriff jemanden rufen.', ru: 'И всё же я думаю, что мы что-то теряем, если ради каждой мелочи зовём мастера.', en: 'Still, I think we lose something if we call somebody in for every little job.' },
+      { t: 'Meine Großmutter wechselte jede {{Dichtung|w10-dichtung}} selbst, nicht weil sie es liebte, sondern weil sie wissen wollte, wie das Haus funktioniert, in dem sie wohnte.', ru: 'Моя бабушка сама меняла каждую прокладку, не потому, что любила это, а потому, что хотела знать, как устроен дом, в котором она живёт.', en: 'My grandmother changed every washer herself, not because she loved it but because she wanted to know how the house she lived in worked.' },
+      { t: 'Wir dagegen wohnen in Häusern wie in Hotels: Wenn etwas {{quietscht|w10-quietschen}}, suchen wir die Rezeption.', ru: 'А мы живём в домах, как в гостиницах: если что-то скрипит, ищем стойку администратора.', en: 'We, on the other hand, live in houses as if they were hotels: if something squeaks, we look for reception.' },
+      { para: true, t: 'Natürlich gibt es Grenzen.', ru: 'Конечно, есть границы.', en: 'Of course there are limits.' },
+      { t: 'An Strom und Gas hat ein Laie nichts verloren, und wer das für Feigheit hält, hat noch keinen {{Kurzschluss|w10-kurzschluss}} erlebt.', ru: 'К электричеству и газу дилетанту лезть незачем, а кто считает это трусостью, тот ещё не видел короткого замыкания.', en: 'Amateurs should stay away from electricity and gas, and anyone who thinks that’s cowardly has never experienced a short circuit.' },
+      { t: 'Mir reicht der Bereich dazwischen: Haken, Griffe, tropfende Hähne, alles, was schlimmstenfalls nass wird oder herunterfällt.', ru: 'Мне хватает того, что между: крючки, ручки, капающие краны, всё, что в худшем случае намокнет или упадёт.', en: 'I’m happy with the area in between: hooks, handles, dripping taps, everything that gets wet or falls down at worst.' },
+      { para: true, t: 'Neulich legte ein Besucher eine Wasserwaage auf mein Regal und wurde blass.', ru: 'Недавно один гость положил на мою полку уровень и побледнел.', en: 'Recently a visitor put a spirit level on my shelf and turned pale.' },
+      { t: 'Ich legte eine Kugel daneben, sie rollte langsam nach links, fiel in die Schale mit den Schlüsseln, und wir waren uns einig, dass man das nirgends kaufen kann.', ru: 'Я положил рядом шарик, он медленно покатился влево, упал в миску с ключами, и мы сошлись на том, что такого нигде не купишь.', en: 'I put a marble next to it, it rolled slowly to the left and dropped into the key bowl, and we agreed that you can’t buy that anywhere.' }
+    ],
+    questions: [
+      { q: 'Was erfahren wir über die Arbeit an dem Regal?', options: ['Ein Fachmann musste am Ende helfen.', 'Sie war mühsam und nicht ohne Streit.', 'Sie war nach zwanzig Minuten erledigt.'], answer: 1, ref: 2 },
+      { q: 'Warum hat die Großmutter vieles selbst repariert?', options: ['Sie hatte kein Geld für Handwerker.', 'Sie arbeitete früher in einem Hotel.', 'Sie wollte ihr Haus verstehen.'], answer: 2, ref: 6 },
+      { q: 'Was sollte man laut Text nicht selbst machen?', options: ['Arbeiten an elektrischen Leitungen', 'das Auswechseln von alten Griffen', 'die Reparatur von Wasserhähnen'], answer: 0, ref: 9 },
+      { q: 'Was zeigt die Szene mit der Kugel?', options: ['Das Regal wird bald von der Wand fallen.', 'Der Fehler hat einen eigenen Reiz bekommen.', 'Der Besucher will sich auch so eins kaufen.'], answer: 1, ref: 12 }
+    ]
+  },
+  {
+    tab: 'words', topic: 'b2_insurance', id: 'de-lt-schadensmeldung', level: 'B2', kind: 'dialogue',
+    title: { de: 'Der Hund, der Kuchen und der Laptop', ru: 'Собака, торт и ноутбук', en: 'The dog, the cake and the laptop' },
+    sentences: [
+      { speaker: 'Frau Adler', t: 'Nordstern Versicherung, Adler, guten Tag. Sie möchten einen Schaden melden?', ru: 'Страховая «Нордштерн», Адлер, добрый день. Вы хотите заявить об ущербе?', en: 'Nordstern Insurance, Adler speaking, good afternoon. You’d like to report some damage?' },
+      { speaker: 'Herr Pohl', t: 'Ja. Mein Hund hat den Laptop meiner Schwester zerstört. Also, eigentlich war es der Kuchen.', ru: 'Да. Моя собака уничтожила ноутбук моей сестры. То есть, вообще-то, это был торт.', en: 'Yes. My dog has destroyed my sister’s laptop. Well, actually it was the cake.' },
+      { speaker: 'Frau Adler', t: 'Der Reihe nach, bitte.', ru: 'По порядку, пожалуйста.', en: 'One thing at a time, please.' },
+      { speaker: 'Herr Pohl', t: 'Der Hund ist auf den Tisch gesprungen, weil dort eine Sahnetorte stand. Die Torte ist auf den Laptop gefallen, und der Hund hat sie dort gefressen. Gründlich.', ru: 'Собака запрыгнула на стол, потому что там стоял торт со взбитыми сливками. Торт упал на ноутбук, и там собака его и съела. Основательно.', en: 'The dog jumped onto the table because there was a cream cake on it. The cake fell onto the laptop, and the dog ate it there. Thoroughly.' },
+      { speaker: 'Frau Adler', t: 'Haben Sie eine Haftpflicht für den Hund?', ru: 'У вас есть страховка ответственности на собаку?', en: 'Do you have liability insurance for the dog?' },
+      { speaker: 'Herr Pohl', t: 'Ja, seit März, mit 150 Euro {{Selbstbeteiligung|w10-selbstbeteiligung}}.', ru: 'Да, с марта, с франшизой в 150 евро.', en: 'Yes, since March, with a 150-euro excess.' },
+      { speaker: 'Frau Adler', t: 'Gut. Wohnt Ihre Schwester bei Ihnen?', ru: 'Хорошо. Ваша сестра живёт с вами?', en: 'Good. Does your sister live with you?' },
+      { speaker: 'Herr Pohl', t: 'Nein, sie war nur zu Besuch. Warum?', ru: 'Нет, она была только в гостях. А что?', en: 'No, she was only visiting. Why?' },
+      { speaker: 'Frau Adler', t: 'Weil wir Schäden im eigenen Haushalt nicht {{erstatten|w10-erstatten}}. Das steht bei den {{Ausschlüssen|w10-ausschluss}}. Sie haben also Glück, dass sie nicht bei Ihnen wohnt.', ru: 'Потому что ущерб внутри одного домохозяйства мы не возмещаем. Это указано в исключениях. Так что вам повезло, что она с вами не живёт.', en: 'Because we don’t reimburse damage within the same household. It’s in the exclusions. So you’re lucky she doesn’t live with you.' },
+      { speaker: 'Herr Pohl', t: 'Das sage ich seit Jahren.', ru: 'Я это уже много лет говорю.', en: 'I’ve been saying that for years.' },
+      { speaker: 'Frau Adler', t: 'Haben Sie denn Fotos gemacht?', ru: 'А фотографии вы сделали?', en: 'Did you take any photos?' },
+      { speaker: 'Herr Pohl', t: 'Eins. Darauf ist der Hund zu sehen. Er sieht sehr zufrieden aus. Was bekommt meine Schwester denn jetzt? Der Laptop war vier Jahre alt.', ru: 'Одну. На ней видно собаку. Вид у неё очень довольный. Так что же получит моя сестра? Ноутбуку было четыре года.', en: 'One. It shows the dog. He looks very pleased with himself. So what will my sister get? The laptop was four years old.' },
+      { speaker: 'Frau Adler', t: 'Den {{Zeitwert|w10-zeitwert}}, nicht den {{Neuwert|w10-neuwert}}. Bei vier Jahren rechnen Sie bitte nicht mit einem neuen Gerät. Und werfen Sie nichts weg, vielleicht schicken wir jemanden, der den Schaden {{begutachtet|w10-begutachten}}.', ru: 'Остаточную стоимость, а не стоимость нового. За четыре года на новый не рассчитывайте. И ничего не выбрасывайте: возможно, мы пришлём человека оценить ущерб.', en: 'The current value, not the replacement value. After four years, please don’t expect a new machine. And don’t throw anything away; we may send somebody to assess the damage.' },
+      { speaker: 'Herr Pohl', t: 'Auch die Torte nicht?', ru: 'И торт тоже?', en: 'Not even the cake?' },
+      { speaker: 'Frau Adler', t: 'Ich denke, die Torte ist weg.', ru: 'Полагаю, торта больше нет.', en: 'I believe the cake is gone.' },
+      { speaker: 'Herr Pohl', t: 'Stimmt. Und die Tierarztrechnung? Ihm war danach zwei Tage schlecht.', ru: 'Верно. А счёт от ветеринара? Ему потом два дня было плохо.', en: 'True. What about the vet’s bill? He was sick for two days afterwards.' },
+      { speaker: 'Frau Adler', t: 'Die zahlen Sie selbst, Herr Pohl. Die Haftpflicht zahlt, was Ihr Hund anderen antut, nicht, was die Torte ihm antut.', ru: 'Его оплатите вы сами, господин Поль. Страховка ответственности платит за то, что ваша собака сделала другим, а не за то, что сделал с ней торт.', en: 'You pay that yourself, Mr Pohl. Liability insurance pays for what your dog does to others, not for what the cake does to him.' }
+    ],
+    questions: [
+      { q: 'Wie ist der Laptop kaputtgegangen?', options: ['Der Hund hat ihn vom Tisch gestoßen.', 'Auf ihm ist eine Torte gelandet.', 'Die Schwester hat Kaffee verschüttet.'], answer: 1, ref: 3 },
+      { q: 'Warum fragt Frau Adler nach dem Wohnort der Schwester?', options: ['Sie will ihr das Geld persönlich bringen.', 'Sie glaubt Herrn Pohl die Geschichte nicht.', 'Davon hängt ab, ob gezahlt wird.'], answer: 2, ref: 8 },
+      { q: 'Womit kann die Schwester rechnen?', options: ['mit weniger Geld, als ein neues Gerät kostet', 'mit einem neuen Laptop von der Versicherung', 'mit gar keinem Geld, weil das Gerät zu alt ist'], answer: 0, ref: 12 },
+      { q: 'Was gilt für die Kosten beim Tierarzt?', options: ['Die Schwester muss sie übernehmen.', 'Die Versicherung zahlt die Hälfte davon.', 'Herr Pohl muss sie selbst tragen.'], answer: 2, ref: 16 }
+    ]
   }
 ]);

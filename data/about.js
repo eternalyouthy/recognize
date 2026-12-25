@@ -133,6 +133,7 @@ GT.START_NOTES = {
     newsTitle: 'Последние обновления',
     news: [
       { date: '25.12.2026', items: [
+        { h: 'Четыре новые бытовые темы', p: 'Животные, музыка и фото, инструменты и ремонт, страховки: 193 новые карточки для немецкого и 204 для английского, у каждой два примера и три сочетания. К каждой теме есть длинный текст с вопросами. Темы лежат в Words, среди тем B2, перед частыми словами.' },
         { h: 'Ещё 44 длинных текста с вопросами', p: 'По 22 новых текста для немецкого и английского, уровни B2–C1. У каждой новой темы частых слов теперь есть свой текст, и ещё у 13 тем в каждом языке: истории, интервью, репортажи и колонки. Всего длинных текстов стало по 52 на язык. Начни с Listen first, а потом ответь на вопросы.' },
         { h: 'Частые слова, которых не хватало', p: 'Добавлена 841 карточка, 440 немецких и 401 английская: betonen, dennoch, Konsequenz, wesentlich или assume, barely, consequence, provided that. Без таких слов трудно объяснить причину, возразить или описать человека. Они разложены по девяти темам в разделе B2: глаголы, существительные, прилагательные, наречия и слова-связки. У каждой карточки два примера и три типичных сочетания.' }
       ] },
@@ -216,6 +217,7 @@ GT.START_NOTES = {
     newsTitle: 'Latest updates',
     news: [
       { date: '25 Dec 2026', items: [
+        { h: 'Four new everyday topics', p: 'Pets, music and photography, tools and home repairs, insurance: 193 new cards for German and 204 for English, each with two examples and three collocations. Every topic has a long text with questions. You will find them in Words, among the B2 topics, before the common words.' },
         { h: '44 more long texts with questions', p: '22 new texts each for German and English, levels B2–C1. Every new topic of common words now has its own text, and so do 13 other topics per language: stories, interviews, reports and opinion pieces. That makes 52 long texts per language. Start with Listen first, then answer the questions.' },
         { h: 'Common words that were missing', p: '841 new cards, 440 German and 401 English: betonen, dennoch, Konsequenz, wesentlich, or assume, barely, consequence, provided that. You need words like these to give a reason, to disagree or to describe a person. They are in nine new B2 topics: verbs, nouns, adjectives, adverbs and linking words. Every card has two examples and three typical collocations.' }
       ] },
@@ -299,6 +301,7 @@ GT.START_NOTES = {
     newsTitle: 'Letzte Updates',
     news: [
       { date: '25.12.2026', items: [
+        { h: 'Vier neue Alltagsthemen', p: 'Haustiere, Musik und Fotografie, Werkzeug und Reparaturen, Versicherungen: 193 neue Karten für Deutsch und 204 für Englisch, jede mit zwei Beispielen und drei Wortverbindungen. Zu jedem Thema gibt es einen langen Text mit Fragen. Du findest sie unter Words bei den B2-Themen, vor den häufigen Wörtern.' },
         { h: '44 weitere lange Texte mit Fragen', p: 'Je 22 neue Texte für Deutsch und Englisch, Niveau B2–C1. Jedes neue Thema mit häufigen Wörtern hat jetzt einen eigenen Text, dazu kommen 13 weitere Themen pro Sprache: Geschichten, Interviews, Reportagen und Kolumnen. Insgesamt sind es damit 52 lange Texte pro Sprache. Fang mit Listen first an und beantworte danach die Fragen.' },
         { h: 'Häufige Wörter, die gefehlt haben', p: '841 neue Karten, 440 deutsche und 401 englische: betonen, dennoch, Konsequenz, wesentlich oder assume, barely, consequence, provided that. Ohne solche Wörter ist es schwer, etwas zu begründen, zu widersprechen oder einen Menschen zu beschreiben. Sie stehen in neun neuen B2-Themen: Verben, Nomen, Adjektive, Adverbien und Verknüpfungen. Jede Karte hat zwei Beispiele und drei typische Kollokationen.' }
       ] },
