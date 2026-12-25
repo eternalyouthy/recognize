@@ -132,6 +132,9 @@ GT.START_NOTES = {
     ],
     newsTitle: 'Последние обновления',
     news: [
+      { date: '25.12.2026', items: [
+        { h: 'Частые слова, которых не хватало', p: 'Добавлена 841 карточка, 440 немецких и 401 английская: betonen, dennoch, Konsequenz, wesentlich или assume, barely, consequence, provided that. Без таких слов трудно объяснить причину, возразить или описать человека. Они разложены по девяти темам в разделе B2: глаголы, существительные, прилагательные, наречия и слова-связки. У каждой карточки два примера и три типичных сочетания.' }
+      ] },
       { date: '24.12.2026', items: [
         { h: 'Сегодня', p: 'На стартовой странице появилась кнопка Today’s session. Она собирает занятие примерно на 15 минут из того, что уже есть: повторения, несколько новых слов, один текст, упражнение на сочетания или грамматику и прошлые ошибки. Видно, что уже сделано, и любой шаг можно пропустить.' },
         { h: 'Сначала слушать', p: 'У каждого текста и диалога появилась кнопка Listen first: сначала звучит аудио, а текст скрыт, потом идут вопросы и только затем открывается текст. Кроме длинных текстов, вопросы теперь есть у 42 немецких и 44 английских диалогов.' },
@@ -211,6 +214,9 @@ GT.START_NOTES = {
     ],
     newsTitle: 'Latest updates',
     news: [
+      { date: '25 Dec 2026', items: [
+        { h: 'Common words that were missing', p: '841 new cards, 440 German and 401 English: betonen, dennoch, Konsequenz, wesentlich, or assume, barely, consequence, provided that. You need words like these to give a reason, to disagree or to describe a person. They are in nine new B2 topics: verbs, nouns, adjectives, adverbs and linking words. Every card has two examples and three typical collocations.' }
+      ] },
       { date: '24 Dec 2026', items: [
         { h: 'Today’s session', p: 'A new button on the start page puts together a session of about 15 minutes from what is already there: reviews, a few new words, one text, a collocation or grammar exercise and past mistakes. You see what is done, and you can skip any step.' },
         { h: 'Listen first', p: 'Every text and dialogue now has a Listen first button: you hear the audio with the text hidden, then answer the questions, and only then see the text. Besides the long texts, 42 German and 44 English dialogues now have questions too.' },
@@ -290,6 +296,9 @@ GT.START_NOTES = {
     ],
     newsTitle: 'Letzte Updates',
     news: [
+      { date: '25.12.2026', items: [
+        { h: 'Häufige Wörter, die gefehlt haben', p: '841 neue Karten, 440 deutsche und 401 englische: betonen, dennoch, Konsequenz, wesentlich oder assume, barely, consequence, provided that. Ohne solche Wörter ist es schwer, etwas zu begründen, zu widersprechen oder einen Menschen zu beschreiben. Sie stehen in neun neuen B2-Themen: Verben, Nomen, Adjektive, Adverbien und Verknüpfungen. Jede Karte hat zwei Beispiele und drei typische Kollokationen.' }
+      ] },
       { date: '24.12.2026', items: [
         { h: 'Heute', p: 'Ein neuer Knopf auf der Startseite, Today’s session, stellt eine Einheit von etwa 15 Minuten aus dem zusammen, was schon da ist: Wiederholungen, ein paar neue Wörter, ein Text, eine Übung zu Kollokationen oder Grammatik und frühere Fehler. Du siehst, was erledigt ist, und kannst jeden Schritt überspringen.' },
         { h: 'Erst hören', p: 'Jeder Text und jeder Dialog hat jetzt den Knopf Listen first: Zuerst hörst du den Text, ohne ihn zu sehen, dann kommen die Fragen und erst danach der Text. Außer den langen Texten haben jetzt auch 42 deutsche und 44 englische Dialoge Fragen.' },
