@@ -3,7 +3,7 @@
  * (fresh when online, cached copy when offline); cache-first for the self-hosted fonts.
  * Bump VERSION when you want to force a clean cache. */
 var CACHE_PREFIX = 'etrnl-recognize-';
-var VERSION = CACHE_PREFIX + '270';
+var VERSION = CACHE_PREFIX + '271';
 var FONT_CACHE = CACHE_PREFIX + 'fonts';
 importScripts('data/manifest.js');
 

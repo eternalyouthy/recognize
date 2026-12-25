@@ -418,12 +418,12 @@
       var it = p.byId[id], o = map[id];
       if (!it) { (p.missingOverlay || (p.missingOverlay = [])).push(id); return; }
       if (o.examples) {
-        // A new example in another sense: the older ones then need their sense named too, and that is the card's gloss.
-        if (o.examples.some(function (e) { return e.sense; })) (it.examples || []).forEach(function (e) {
-          if (!e.sense) Object.defineProperty(e, 'sense', { configurable: true, enumerable: true, get: function () { var m = {}; m[GT.glLang(it)] = GT.gl(it); return m; } });
-        });
         it.examples = (it.examples || []).concat(o.examples);
       }
+      // One example names its sense (a new one in another meaning, or an older one): the others need a sense too, and that is the card's gloss.
+      if ((it.examples || []).some(function (e) { return e.sense; })) it.examples.forEach(function (e) {
+        if (!e.sense) Object.defineProperty(e, 'sense', { configurable: true, enumerable: true, get: function () { var m = {}; m[GT.glLang(it)] = GT.gl(it); return m; } });
+      });
       if (o.colloc) it.colloc = (it.colloc || []).concat(o.colloc);
     });
   };

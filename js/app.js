@@ -1600,6 +1600,7 @@
       main += '<div class="hw-row"><h1 class="hw chunk" lang="' + GT.learn + '">' + rich(it.t) + '</h1>' + speakBtn(it.t, true) + whyBtn(it) + (actions ? bookmarkBtnHTML(it) : '') + '</div>';
       main += lit ? litBylineHTML(it) + literatureExplanation(it) : meanings(it);
       if (it.examples && it.examples.length) main += '<hr class="rule"><span class="label">Examples</span><div style="margin-top:18px">' + examplesHTML(it.examples) + '</div>';
+      main += collocHTML(it);
       if (it.variations && it.variations.length) {
         main += '<hr class="rule"><span class="label">Variations</span><ul class="examples" style="margin-top:18px">' + it.variations.map(function (v) {
           var vt = typeof v === 'string' ? v : v.t, vtr = typeof v === 'string' ? '' : trOf(v);

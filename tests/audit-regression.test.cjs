@@ -977,8 +977,11 @@ async function testAppAndSW() {
     const sensed = list.filter(i => i.examples.some(e => e.sense));
     assert(sensed.length >= 15, l + ' examples in another sense: ' + sensed.length);
     sensed.forEach(i => i.examples.forEach(e => { const v = GT.lx(e, 'sense'); assert(v && /[а-яё]/i.test(v) === (k === 'ru'), i.id + ' sense for ' + k + ': ' + v); }));
-    assert(sensed.every(i => GT.lx(i.examples[0], 'sense') === GT.gl(i)), l + ': the first example keeps the main meaning');
+    // Cards written with one example per sense (their own senses are plain strings) name one sense in each example instead.
+    const perSense = i => i.examples.filter(e => typeof e.sense === 'string').length >= 2;
+    assert(sensed.every(i => perSense(i) || GT.lx(i.examples[0], 'sense') === GT.gl(i)), l + ': the first example keeps the main meaning');
     triggerHash('#/item/' + encodeURIComponent(list[0].id));
+    const ch = list.find(i => i.type === 'chunk'); triggerHash('#/item/' + encodeURIComponent(ch.id)); assert(elements.main.innerHTML.includes('<ul class="colloc">'), l + ': collocations on a phrase card'); triggerHash('#/item/' + encodeURIComponent(list[0].id));
     const box = (elements.main.innerHTML.match(/<ul class="colloc">[\s\S]*?<\/ul>/) || [''])[0];
     assert(box.includes('colloc-tr" lang="' + k + '"') && /[а-яё]/i.test(box) === (k === 'ru'), l + '/' + k + ' collocations on the card');
   }
