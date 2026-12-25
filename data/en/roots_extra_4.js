@@ -1,0 +1,172 @@
+/* English Roots cards, part 4: a second example (roots.vf-burn, roots.vf-write, roots.vf-roll, roots.vf-tear, roots.vf-grow, roots.vf-count, roots.vf-see, roots.vf-tell, roots.vf-speak, roots.vf-know, roots.vf-read, roots.vf-buy, roots.vf-build, roots.vf-meet, roots.vf-show, roots.vf-feel, roots.vf-start, roots.vf-walk, roots.vf-eat).
+ * Original examples; loaded after all cards. */
+(function () {
+  'use strict';
+  function E(t, ru, de, sense) {
+    var e = { t: t, ru: ru, de: de };
+    if (sense) e.sense = { ru: sense[0], de: sense[1] }; // the example shows another meaning
+    return { examples: [e] };
+  }
+
+  GT.enrich({
+    // roots.vf-burn
+    'en:vf5:burn': E('My shoulders are [[burning]], I should have worn a T-shirt.', 'У меня горят плечи, надо было надеть футболку.', 'Meine Schultern brennen, ich hätte ein T-Shirt anziehen sollen.'),
+    'en:vf5:burn-down': E('He nearly [[burned down]] the kitchen making toast.', 'Готовя тосты, он чуть не спалил кухню.', 'Beim Toastmachen hätte er fast die Küche niedergebrannt.'),
+    'en:vf5:burn-out': E('By the time we arrived, the campfire had [[burned out]].', 'Когда мы пришли, костёр уже догорел.', 'Als wir ankamen, war das Lagerfeuer schon heruntergebrannt.', ['догореть', 'herunterbrennen, erlöschen']),
+    'en:vf5:burn-off': E('By noon the sun had [[burned off]] the fog.', 'К полудню солнце разогнало туман.', 'Bis Mittag hatte die Sonne den Nebel aufgelöst.', ['рассеять (туман)', 'auflösen (Nebel)']),
+    'en:vf5:burn-up': E('A small meteor [[burned up]] right above our tent.', 'Прямо над нашей палаткой сгорел маленький метеор.', 'Direkt über unserem Zelt verglühte ein kleiner Meteor.'),
+    'en:vf5:w:burner': E('Turn the [[burner]] down or the milk will boil over.', 'Убавь огонь, а то молоко убежит.', 'Dreh die Flamme herunter, sonst kocht die Milch über.'),
+    'en:vf5:w:burning': E('They ran out of the [[burning]] house with the cat and the wedding photos.', 'Они выбежали из горящего дома с кошкой и свадебными фотографиями.', 'Mit der Katze und den Hochzeitsfotos rannten sie aus dem brennenden Haus.'),
+    // roots.vf-write
+    'en:vf5:write': E('My daughter [[wrote]] to Father Christmas and asked for a crocodile.', 'Дочка написала Деду Морозу и попросила крокодила.', 'Meine Tochter hat dem Weihnachtsmann geschrieben und sich ein Krokodil gewünscht.'),
+    'en:vf5:write-down': E('Grandma never [[wrote down]] her recipe for dumplings.', 'Бабушка так и не записала свой рецепт клёцек.', 'Oma hat ihr Knödelrezept nie aufgeschrieben.'),
+    'en:vf5:write-up': E('She [[wrote up]] the experiment, including the part with the fire engine.', 'Она написала отчёт об опыте, включая часть с пожарной машиной.', 'Sie verfasste den Bericht über das Experiment, einschließlich der Sache mit dem Feuerwehrauto.'),
+    'en:vf5:write-back': E('I wrote to the Queen when I was six, and somebody [[wrote back]].', 'В шесть лет я написала королеве, и мне кто-то ответил.', 'Mit sechs schrieb ich der Queen, und irgendjemand schrieb zurück.'),
+    'en:vf5:write-out': E('The doctor [[wrote out]] a prescription nobody could read.', 'Врач выписал рецепт, который никто не мог прочесть.', 'Der Arzt stellte ein Rezept aus, das niemand lesen konnte.'),
+    'en:vf5:w:writer': E('The [[writer]] of this note clearly doesn’t like my trombone.', 'Автору этой записки явно не нравится мой тромбон.', 'Der Verfasser dieses Zettels mag meine Posaune offenbar nicht.', ['автор (записки, письма)', 'der Verfasser']),
+    'en:vf5:w:handwriting': E('The ransom note was in my little sister’s [[handwriting]].', 'Записка с требованием выкупа была написана почерком моей младшей сестры.', 'Der Erpresserbrief war in der Handschrift meiner kleinen Schwester geschrieben.'),
+    // roots.vf-roll
+    'en:vf5:roll': E('She [[rolled]] the dough so thin that you could read a newspaper through it.', 'Она раскатала тесто так тонко, что сквозь него можно было читать газету.', 'Sie rollte den Teig so dünn aus, dass man durch ihn hindurch Zeitung lesen konnte.', ['раскатывать (тесто)', 'ausrollen (Teig)']),
+    'en:vf5:roll-over': E('[[Roll over]], you’re snoring!', 'Перевернись, ты храпишь!', 'Dreh dich um, du schnarchst!'),
+    'en:vf5:roll-up': E('A carriage [[rolled up]] at the registry office, pulled by two donkeys.', 'К загсу подкатила карета, запряжённая двумя осликами.', 'Vor dem Standesamt fuhr eine Kutsche vor, gezogen von zwei Eseln.'),
+    'en:vf5:roll-back': E('He forgot the handbrake, and the car [[rolled back]] into the pond.', 'Он забыл про ручник, и машина скатилась назад в пруд.', 'Er vergaß die Handbremse, und das Auto rollte rückwärts in den Teich.', ['катиться назад', 'zurückrollen']),
+    'en:vf5:roll-in': E('He [[rolled in]] at four in the morning with a traffic cone on his head.', 'Он ввалился в четыре утра с дорожным конусом на голове.', 'Um vier Uhr morgens trudelte er mit einem Verkehrskegel auf dem Kopf ein.'),
+    'en:vf5:w:roller': E('A heavy [[roller]] flattened the new tarmac and somebody’s hat.', 'Тяжёлый каток раскатал новый асфальт и чью-то шляпу.', 'Eine schwere Walze machte den neuen Asphalt platt und auch jemandes Hut.'),
+    // roots.vf-tear
+    'en:vf5:tear': E('The puppy [[tore]] the newspaper to pieces, starting with the sports section.', 'Щенок разорвал газету на клочки, начав со спортивной страницы.', 'Der Welpe zerriss die Zeitung in Stücke und fing mit dem Sportteil an.'),
+    'en:vf5:tear-up': E('Tree roots have [[torn up]] the pavement outside our house.', 'Корни деревьев взломали тротуар у нашего дома.', 'Baumwurzeln haben den Gehweg vor unserem Haus aufgerissen.', ['взломать, разворотить (покрытие)', 'aufreißen (Belag)']),
+    'en:vf5:tear-down': E('Somebody [[tore down]] all our posters for the flea market.', 'Кто-то сорвал все наши афиши блошиного рынка.', 'Jemand hat alle unsere Flohmarktplakate abgerissen.'),
+    'en:vf5:tear-off': E('The gale [[tore]] half the roof [[off]] the barn.', 'Ураган сорвал с сарая полкрыши.', 'Der Sturm riss das halbe Dach von der Scheune ab.'),
+    'en:vf5:tear-apart': E('Critics [[tore]] the play [[apart]], and it ran for ten years.', 'Критики разнесли пьесу в пух и прах, а она шла десять лет.', 'Die Kritiker verrissen das Stück, und es lief zehn Jahre lang.'),
+    'en:vf5:tear-away': E('If you can [[tear]] yourself [[away]] from your phone, dinner’s ready.', 'Если сможешь оторваться от телефона, ужин готов.', 'Falls du dich von deinem Handy losreißen kannst: Das Essen ist fertig.'),
+    'en:vf5:w:torn': E('He pulled a [[torn]] photograph out of his wallet: only her half was left.', 'Он достал из бумажника разорванную фотографию: осталась только та половина, где была она.', 'Er zog ein zerrissenes Foto aus der Brieftasche: Nur ihre Hälfte war noch da.'),
+    // roots.vf-grow
+    'en:vf5:grow': E('My feet stopped [[growing]] at size forty-six, thank goodness.', 'Мои ноги, слава богу, перестали расти на сорок шестом размере.', 'Meine Füße haben zum Glück bei Größe sechsundvierzig aufgehört zu wachsen.'),
+    'en:vf5:grow-up': E('When I [[grow up]], I want to be a pirate or a dentist.', 'Когда вырасту, хочу стать пиратом или зубным врачом.', 'Wenn ich groß bin, will ich Pirat oder Zahnarzt werden.'),
+    'en:vf5:grow-out-of': E('She has [[grown out of]] her wellies again.', 'Ей опять стали малы резиновые сапоги.', 'Sie ist schon wieder aus ihren Gummistiefeln herausgewachsen.'),
+    'en:vf5:grow-on': E('Our grumpy neighbour has started to [[grow on]] me.', 'Наш ворчливый сосед начинает мне нравиться.', 'Unser mürrischer Nachbar wächst mir langsam ans Herz.'),
+    'en:vf5:grow-apart': E('The brothers [[grew apart]] when one of them moved to Australia.', 'Братья отдалились друг от друга, когда один из них переехал в Австралию.', 'Die Brüder entfremdeten sich, als einer von ihnen nach Australien zog.'),
+    'en:vf5:grow-back': E('A lizard’s tail can [[grow back]].', 'У ящерицы может отрасти новый хвост.', 'Der Schwanz einer Eidechse kann nachwachsen.'),
+    'en:vf5:w:grown-up': E('Our son is more [[grown-up]] than his father.', 'Наш сын взрослее своего отца.', 'Unser Sohn ist erwachsener als sein Vater.', ['взрослый (прил.)', 'erwachsen (Adj.)']),
+    'en:vf5:w:outgrow': E('He never [[outgrew]] his love of model trains.', 'Любовь к моделям поездов у него так и не прошла.', 'Seiner Liebe zu Modelleisenbahnen ist er nie entwachsen.'),
+    // roots.vf-count
+    'en:vf5:count': E('Can your little one [[count]] to ten yet?', 'Ваш малыш уже умеет считать до десяти?', 'Kann euer Kleiner schon bis zehn zählen?'),
+    'en:vf5:count-on': E('We hadn’t [[counted on]] so many vegetarians at the barbecue.', 'Мы не рассчитывали, что на барбекю придёт столько вегетарианцев.', 'Mit so vielen Vegetariern beim Grillen hatten wir nicht gerechnet.', ['рассчитывать на, ожидать', 'rechnen mit']),
+    'en:vf5:count-out': E('The old lady [[counted out]] the exact amount in one-cent coins.', 'Старушка отсчитала нужную сумму монетками по одному центу.', 'Die alte Dame zählte den genauen Betrag in Ein-Cent-Münzen ab.'),
+    'en:vf5:count-down': E('He [[counted down]] from ten, and then the rocket fell over.', 'Он отсчитал от десяти до нуля, и тут ракета упала набок.', 'Er zählte von zehn herunter, und dann kippte die Rakete um.'),
+    'en:vf5:count-towards': E('Does walking to the fridge [[count towards]] my ten thousand steps?', 'А поход к холодильнику идёт в счёт моих десяти тысяч шагов?', 'Zählt der Gang zum Kühlschrank zu meinen zehntausend Schritten?'),
+    'en:vf5:w:countless': E('[[Countless]] stars were reflected in the lake.', 'В озере отражались бесчисленные звёзды.', 'Im See spiegelten sich unzählige Sterne.'),
+    'en:vf5:w:headcount': E('The firm wants to cut its [[headcount]] by ten per cent.', 'Фирма хочет сократить штат на десять процентов.', 'Die Firma will ihren Personalbestand um zehn Prozent verringern.'),
+    // roots.vf-see
+    'en:vf6:see': E('From our balcony you can [[see]] the sea if you lean out dangerously.', 'С нашего балкона видно море, если высунуться с риском для жизни.', 'Von unserem Balkon aus sieht man das Meer, wenn man sich gefährlich weit hinauslehnt.'),
+    'en:vf6:see-off': E('Our tiny terrier [[saw off]] a burglar all by himself.', 'Наш крошечный терьер в одиночку прогнал грабителя.', 'Unser winziger Terrier hat ganz allein einen Einbrecher in die Flucht geschlagen.', ['прогнать', 'in die Flucht schlagen, verjagen']),
+    'en:vf6:see-to': E('You [[see to]] the salad and I’ll light the candles.', 'Ты займись салатом, а я зажгу свечи.', 'Kümmere du dich um den Salat, ich zünde die Kerzen an.'),
+    'en:vf6:see-out': E('We have enough firewood to [[see out]] the winter.', 'Дров нам хватит, чтобы дотянуть до конца зимы.', 'Wir haben genug Brennholz, um über den Winter zu kommen.'),
+    'en:vf6:sight': E('The old dog has lost his [[sight]], but he always finds the sausage.', 'Старый пёс потерял зрение, но колбасу всегда находит.', 'Der alte Hund hat sein Augenlicht verloren, findet aber immer die Wurst.'),
+    'en:vf6:eyesight': E('Hawks have excellent [[eyesight]].', 'У ястребов отличное зрение.', 'Habichte haben ein ausgezeichnetes Sehvermögen.'),
+    'en:vf6:oversight': E('Due to an [[oversight]], the invitation gave the wrong year.', 'По недосмотру в приглашении указали не тот год.', 'Aufgrund eines Versehens stand auf der Einladung das falsche Jahr.'),
+    'en:vf6:unforeseen': E('The invention had one [[unforeseen]] side effect: it attracted wasps.', 'У изобретения был один непредвиденный побочный эффект: оно привлекало ос.', 'Die Erfindung hatte eine unvorhergesehene Nebenwirkung: Sie lockte Wespen an.'),
+    // roots.vf-tell
+    'en:vf6:tell': E('[[Tell]] us the one about the bishop and the bicycle again.', 'Расскажи нам ещё раз ту историю про епископа и велосипед.', 'Erzähl uns noch mal die Geschichte vom Bischof und dem Fahrrad.'),
+    'en:vf6:tell-off': E('Grandma [[told off]] the policeman for walking on her clean floor.', 'Бабушка отчитала полицейского за то, что он наследил на чистом полу.', 'Oma schimpfte den Polizisten aus, weil er über ihren sauberen Boden gelaufen war.'),
+    'en:vf6:tell-apart': E('In the dark I can’t [[tell]] the salt and the sugar [[apart]].', 'В темноте я не отличаю соль от сахара.', 'Im Dunkeln kann ich Salz und Zucker nicht auseinanderhalten.'),
+    'en:vf6:tell-on': E('My sister [[told on]] me for feeding my broccoli to the dog.', 'Сестра наябедничала, что я скормил брокколи собаке.', 'Meine Schwester hat mich verpetzt, weil ich meinen Brokkoli an den Hund verfüttert habe.'),
+    'en:vf6:telling': E('She gave me a [[telling]] glance when he said he could cook.', 'Когда он сказал, что умеет готовить, она бросила на меня красноречивый взгляд.', 'Als er sagte, er könne kochen, warf sie mir einen vielsagenden Blick zu.'),
+    'en:vf6:retell': E('The film [[retells]] the story of Cinderella from the mice’s point of view.', 'Фильм пересказывает историю Золушки глазами мышей.', 'Der Film erzählt die Geschichte von Aschenputtel aus der Sicht der Mäuse nach.'),
+    'en:vf6:foretell': E('The fortune-teller [[foretold]] a long journey and charged twenty euros.', 'Гадалка предсказала дальнюю дорогу и взяла двадцать евро.', 'Die Wahrsagerin prophezeite eine lange Reise und verlangte zwanzig Euro.'),
+    // roots.vf-speak
+    'en:vf6:speak': E('They haven’t [[spoken]] to each other since the Monopoly game.', 'Они не разговаривают с той самой партии в «Монополию».', 'Seit der Monopoly-Partie sprechen sie nicht mehr miteinander.'),
+    'en:vf6:speak-up': E('If you see a mistake on the bill, [[speak up]].', 'Если увидишь ошибку в счёте, не молчи.', 'Wenn du auf der Rechnung einen Fehler siehst, mach den Mund auf.'),
+    'en:vf6:speak-out': E('Many artists [[spoke out]] in favour of saving the old theatre.', 'Многие деятели искусства открыто высказались за сохранение старого театра.', 'Viele Künstler sprachen sich offen für den Erhalt des alten Theaters aus.'),
+    'en:vf6:speak-for': E('I’m sure I [[speak for]] everyone when I say: no more speeches.', 'Уверен, что выражу общее мнение, если скажу: хватит речей.', 'Ich spreche sicher für alle, wenn ich sage: Schluss mit den Reden.'),
+    'en:vf6:speech': E('After the stroke, her [[speech]] came back slowly.', 'После инсульта речь возвращалась к ней медленно.', 'Nach dem Schlaganfall kehrte ihre Sprache langsam zurück.'),
+    'en:vf6:speechless': E('The surprise party left Grandad [[speechless]] for a whole minute.', 'От вечеринки-сюрприза дедушка на целую минуту лишился дара речи.', 'Die Überraschungsparty machte Opa eine ganze Minute lang sprachlos.'),
+    'en:vf6:unspoken': E('He understood her [[unspoken]] question and shook his head.', 'Он понял её немой вопрос и покачал головой.', 'Er verstand ihre unausgesprochene Frage und schüttelte den Kopf.'),
+    'en:vf6:soft-spoken': E('The [[soft-spoken]] librarian turned out to be a heavy metal singer.', 'Тихая библиотекарша оказалась певицей хеви-метала.', 'Die sanft sprechende Bibliothekarin entpuppte sich als Heavy-Metal-Sängerin.'),
+    // roots.vf-know
+    'en:vf6:know': E('Do you [[know]] how to get red wine out of a wedding dress?', 'Ты знаешь, как вывести красное вино со свадебного платья?', 'Weißt du, wie man Rotwein aus einem Brautkleid bekommt?'),
+    'en:vf6:knowledge': E('He sold the piano without my [[knowledge]].', 'Он продал пианино без моего ведома.', 'Er hat das Klavier ohne mein Wissen verkauft.'),
+    'en:vf6:well-known': E('A [[well-known]] actor lives upstairs and borrows our milk.', 'Над нами живёт известный актёр и одалживает у нас молоко.', 'Über uns wohnt ein bekannter Schauspieler und leiht sich unsere Milch.'),
+    'en:vf6:unknown': E('The cause of the green rain is still [[unknown]].', 'Причина зелёного дождя до сих пор неизвестна.', 'Die Ursache des grünen Regens ist noch immer unbekannt.'),
+    'en:vf6:knowledgeable': E('She’s extremely [[knowledgeable]] about cheese and rather proud of it.', 'Она прекрасно разбирается в сыре и весьма этим гордится.', 'Sie kennt sich mit Käse hervorragend aus und ist ziemlich stolz darauf.'),
+    'en:vf6:knowingly': E('The nurse smiled [[knowingly]] when he said it was only a scratch.', 'Медсестра понимающе улыбнулась, когда он сказал, что это всего лишь царапина.', 'Die Krankenschwester lächelte wissend, als er sagte, es sei nur ein Kratzer.'),
+    'en:vf6:know-how': E('It takes real [[know-how]] to fold a fitted sheet.', 'Чтобы сложить простыню на резинке, нужна настоящая сноровка.', 'Um ein Spannbettlaken zu falten, braucht man echtes Know-how.'),
+    // roots.vf-read
+    'en:vf6:read': E('Can you [[read]] the bottom line without your glasses?', 'Можете прочитать нижнюю строчку без очков?', 'Können Sie die unterste Zeile ohne Brille lesen?'),
+    'en:vf6:read-out': E('He [[read out]] the winning number, and nobody moved.', 'Он огласил выигрышный номер, но никто не шелохнулся.', 'Er las die Gewinnzahl vor, und niemand rührte sich.'),
+    'en:vf6:read-up-on': E('Before the baby came, he [[read up on]] everything except nappies.', 'До рождения ребёнка он прочитал обо всём, кроме подгузников.', 'Vor der Geburt hat er sich in alles eingelesen, nur nicht in das Thema Windeln.'),
+    'en:vf6:read-into': E('You’re [[reading]] romance [[into]] a simple “good morning”.', 'Ты видишь романтику в простом «доброе утро».', 'Du interpretierst in ein einfaches „Guten Morgen“ Romantik hinein.'),
+    'en:vf6:read-through': E('She [[read through]] all his old love letters and corrected the commas.', 'Она перечитала все его старые любовные письма и исправила запятые.', 'Sie las alle seine alten Liebesbriefe durch und korrigierte die Kommas.'),
+    'en:vf6:misread': E('He [[misread]] her polite smile and proposed on the spot.', 'Он неверно истолковал её вежливую улыбку и тут же сделал предложение.', 'Er deutete ihr höfliches Lächeln falsch und machte ihr auf der Stelle einen Antrag.'),
+    'en:vf6:well-read': E('You can tell she’s [[well-read]]: she quotes Goethe to the plumber.', 'Сразу видно, что она начитанная: цитирует сантехнику Гёте.', 'Man merkt, dass sie belesen ist: Sie zitiert dem Klempner Goethe.'),
+    'en:vf6:unreadable': E('The rain had made the address on the parcel [[unreadable]].', 'Из-за дождя адрес на посылке стало невозможно прочесть.', 'Durch den Regen war die Adresse auf dem Paket unlesbar geworden.'),
+    // roots.vf-buy
+    'en:vf6:buy': E('Let me [[buy]] you a drink, you’ve just saved my hat.', 'Позвольте вас угостить, вы только что спасли мою шляпу.', 'Ich lade Sie auf ein Getränk ein, Sie haben gerade meinen Hut gerettet.', ['угостить (напитком)', 'einladen (auf ein Getränk)']),
+    'en:vf6:buy-up': E('Fans [[bought up]] every ticket in four minutes.', 'Фанаты раскупили все билеты за четыре минуты.', 'Die Fans kauften in vier Minuten sämtliche Karten auf.'),
+    'en:vf6:buy-out': E('When Uncle Joe retired, the brothers [[bought]] him [[out]].', 'Когда дядя Джо ушёл на пенсию, братья выкупили его долю.', 'Als Onkel Joe in Rente ging, zahlten ihn die Brüder aus.'),
+    'en:vf6:buy-into': E('Plenty of people [[bought into]] the myth that carrots let you see in the dark.', 'Многие поверили в миф, что от моркови начинаешь видеть в темноте.', 'Viele Leute glaubten den Mythos, dass man durch Karotten im Dunkeln sehen kann.'),
+    'en:vf6:buy-off': E('You can’t [[buy]] me [[off]] with a chocolate bar. With two, maybe.', 'Шоколадкой меня не подкупишь. Двумя — может быть.', 'Mit einer Tafel Schokolade kannst du mich nicht kaufen. Mit zwei vielleicht.'),
+    'en:vf6:buyer': E('The [[buyer]] of the haunted house wanted a discount for every ghost.', 'Покупатель дома с привидениями требовал скидку за каждого призрака.', 'Der Käufer des Spukhauses verlangte für jedes Gespenst einen Rabatt.'),
+    'en:vf6:buyout': E('After the [[buyout]], the brewery changed its beer and lost its fans.', 'После поглощения пивоварня сменила рецепт пива и растеряла поклонников.', 'Nach der Übernahme änderte die Brauerei ihr Bier und verlor ihre Fans.'),
+    // roots.vf-build
+    'en:vf6:build': E('A pair of storks have [[built]] a nest on our chimney.', 'Пара аистов свила гнездо на нашей трубе.', 'Ein Storchenpaar hat auf unserem Schornstein ein Nest gebaut.'),
+    'en:vf6:build-up': E('Dust had [[built up]] behind the wardrobe until it looked like a pet.', 'За шкафом скопилось столько пыли, что она стала похожа на домашнего питомца.', 'Hinter dem Schrank hatte sich so viel Staub angesammelt, dass er wie ein Haustier aussah.'),
+    'en:vf6:build-on': E('They want to [[build on]] a conservatory for Grandma’s orchids.', 'Они хотят пристроить зимний сад для бабушкиных орхидей.', 'Sie wollen für Omas Orchideen einen Wintergarten anbauen.', ['пристроить', 'anbauen']),
+    'en:vf6:builder': E('My daughter is a talented [[builder]] of sandcastles.', 'Моя дочь — талантливая строительница песочных замков.', 'Meine Tochter ist eine begabte Baumeisterin von Sandburgen.', ['строитель, создатель (чего-либо)', 'der Erbauer, der Baumeister']),
+    'en:vf6:rebuild': E('After the fire, the whole village helped [[rebuild]] the bakery.', 'После пожара вся деревня помогала отстроить пекарню.', 'Nach dem Brand half das ganze Dorf, die Bäckerei wiederaufzubauen.'),
+    'en:vf6:built-in': E('The boots have [[built-in]] heating, but the battery only lasts ten minutes.', 'В сапоги встроен подогрев, но батарейки хватает лишь на десять минут.', 'Die Stiefel haben eine eingebaute Heizung, aber der Akku hält nur zehn Minuten.'),
+    'en:vf6:build-up-n': E('Vinegar removes the [[build-up]] of limescale in the kettle.', 'Уксус удаляет накипь в чайнике.', 'Essig löst die Kalkablagerungen im Wasserkocher.'),
+    'en:vf6:purpose-built': E('The snails race on a [[purpose-built]] track with lettuce at the end.', 'Улитки соревнуются на специально построенной трассе с салатом на финише.', 'Die Schnecken laufen auf einer eigens gebauten Bahn mit Salat am Ziel um die Wette.'),
+    // roots.vf-meet
+    'en:vf6:meet': E('I’ll [[meet]] you outside the cinema at eight, under the broken lamp.', 'Встретимся в восемь у кинотеатра, под сломанным фонарём.', 'Wir treffen uns um acht vor dem Kino, unter der kaputten Laterne.'),
+    'en:vf6:meet-up': E('The old school friends [[meet up]] every May and tell the same stories.', 'Старые школьные друзья встречаются каждый май и рассказывают одни и те же истории.', 'Die alten Schulfreunde treffen sich jeden Mai und erzählen dieselben Geschichten.'),
+    'en:vf6:meet-with': E('His proposal of marriage [[met with]] laughter.', 'Его предложение руки и сердца было встречено смехом.', 'Sein Heiratsantrag stieß auf Gelächter.'),
+    'en:vf6:meet-halfway': E('He wanted a horse, she wanted a cat; they [[met halfway]] with a big dog.', 'Он хотел лошадь, она — кошку, и сошлись они на большой собаке.', 'Er wollte ein Pferd, sie eine Katze; sie einigten sich in der Mitte auf einen großen Hund.'),
+    'en:vf6:meeting': E('Our first [[meeting]] was a disaster: I spilled soup on his mother.', 'Наша первая встреча обернулась катастрофой: я пролила суп на его маму.', 'Unser erstes Treffen war eine Katastrophe: Ich habe seiner Mutter Suppe übergeschüttet.'),
+    'en:vf6:meeting-point': E('If anyone gets lost, the [[meeting point]] is the ice cream stand.', 'Если кто-то потеряется, место встречи — у киоска с мороженым.', 'Falls jemand verloren geht: Der Treffpunkt ist der Eisstand.'),
+    // roots.vf-show
+    'en:vf6:show': E('The film they [[showed]] on the plane was about a plane crash.', 'В самолёте показывали фильм об авиакатастрофе.', 'Der Film, den sie im Flugzeug zeigten, handelte von einem Flugzeugabsturz.'),
+    'en:vf6:show-up': E('He [[showed up]] an hour late with no shoes and a good excuse.', 'Он явился с опозданием на час, без ботинок, но с хорошим оправданием.', 'Er tauchte eine Stunde zu spät auf, ohne Schuhe, aber mit einer guten Ausrede.'),
+    'en:vf6:show-around': E('A retired sailor [[showed]] us [[around]] the lighthouse.', 'Отставной моряк провёл нас по маяку.', 'Ein pensionierter Seemann führte uns im Leuchtturm herum.'),
+    'en:vf6:show-through': E('Her disappointment [[showed through]], although she thanked us for the socks.', 'Хотя она поблагодарила нас за носки, разочарование было заметно.', 'Ihre Enttäuschung schimmerte durch, obwohl sie sich für die Socken bedankte.'),
+    'en:vf6:showdown': E('The film ends with a [[showdown]] in an empty swimming pool.', 'Фильм заканчивается решающей схваткой в пустом бассейне.', 'Der Film endet mit einem Showdown in einem leeren Schwimmbecken.'),
+    'en:vf6:showcase': E('The baker’s window [[showcases]] a wedding cake shaped like a tractor.', 'В витрине пекарни красуется свадебный торт в виде трактора.', 'Im Schaufenster präsentiert der Bäcker eine Hochzeitstorte in Form eines Traktors.'),
+    'en:vf6:showroom': E('A child was asleep in one of the beds in the [[showroom]].', 'В одной из кроватей в выставочном зале спал ребёнок.', 'In einem der Betten im Ausstellungsraum schlief ein Kind.'),
+    'en:vf6:showy': E('The peacock is a [[showy]] bird with a terrible voice.', 'Павлин — птица эффектная, но с ужасным голосом.', 'Der Pfau ist ein auffälliger Vogel mit einer furchtbaren Stimme.'),
+    // roots.vf-feel
+    'en:vf6:feel': E('[[Feel]] this scarf, it’s as soft as a kitten.', 'Потрогай этот шарф, он мягкий, как котёнок.', 'Fühl mal diesen Schal, er ist weich wie ein Kätzchen.', ['потрогать, пощупать', 'befühlen']),
+    'en:vf6:feel-like': E('After the massage I [[felt like]] a boiled noodle.', 'После массажа я чувствовал себя варёной макарониной.', 'Nach der Massage fühlte ich mich wie eine gekochte Nudel.', ['чувствовать себя (кем-то, чем-то)', 'sich fühlen wie']),
+    'en:vf6:feel-up-to': E('He didn’t [[feel up to]] a whole evening with her parents.', 'Он был не в силах провести с её родителями целый вечер.', 'Einem ganzen Abend mit ihren Eltern fühlte er sich nicht gewachsen.'),
+    'en:vf6:feel-for': E('She [[felt for]] the light switch in the dark and found a nose.', 'Она нащупывала в темноте выключатель и нащупала нос.', 'Im Dunkeln tastete sie nach dem Lichtschalter und fand eine Nase.', ['нащупывать', 'tasten nach']),
+    'en:vf6:feeling': E('I’ve lost all [[feeling]] in my toes.', 'Я совсем не чувствую пальцев на ногах.', 'Ich habe überhaupt kein Gefühl mehr in den Zehen.'),
+    'en:vf6:heartfelt': E('The winner’s [[heartfelt]] speech was mostly about his dog.', 'Прочувствованная речь победителя была в основном о его собаке.', 'In seiner von Herzen kommenden Rede sprach der Sieger vor allem über seinen Hund.'),
+    'en:vf6:unfeeling': E('Only an [[unfeeling]] monster would eat the last piece without asking.', 'Только бесчувственное чудовище съест последний кусок, никого не спросив.', 'Nur ein gefühlloses Monster isst das letzte Stück, ohne zu fragen.'),
+    // roots.vf-start
+    'en:vf6:start': E('The film had already [[started]], and we were still queuing for popcorn.', 'Фильм уже начался, а мы всё ещё стояли в очереди за попкорном.', 'Der Film hatte schon angefangen, und wir standen immer noch für Popcorn an.'),
+    'en:vf6:start-up': E('Two sisters [[started up]] a bakery in their grandmother’s garage.', 'Две сестры открыли пекарню в бабушкином гараже.', 'Zwei Schwestern gründeten in der Garage ihrer Großmutter eine Bäckerei.'),
+    'en:vf6:start-out': E('We [[started out]] before sunrise with two flasks of coffee.', 'Мы вышли ещё до рассвета с двумя термосами кофе.', 'Wir brachen vor Sonnenaufgang mit zwei Thermoskannen Kaffee auf.', ['отправиться в путь', 'aufbrechen']),
+    'en:vf6:start-over': E('She sold everything and [[started over]] in Portugal.', 'Она всё продала и начала жизнь заново в Португалии.', 'Sie verkaufte alles und fing in Portugal noch einmal von vorn an.'),
+    'en:vf6:start-off': E('The day [[started off]] badly: I put salt in my coffee.', 'День начался плохо: я насыпала в кофе соль.', 'Der Tag fing schlecht an: Ich tat Salz in meinen Kaffee.'),
+    'en:vf6:restart': E('After the thunderstorm, they [[restarted]] the match with a dry ball.', 'После грозы матч возобновили с сухим мячом.', 'Nach dem Gewitter setzten sie das Spiel mit einem trockenen Ball fort.', ['возобновить', 'wieder aufnehmen, fortsetzen']),
+    'en:vf6:start-up-n': E('His [[start-up]] sells socks one at a time.', 'Его стартап продаёт носки поштучно.', 'Sein Start-up verkauft Socken einzeln.'),
+    'en:vf6:head-start': E('Children who are read to have a [[head start]] at school.', 'У детей, которым читают вслух, есть преимущество в школе.', 'Kinder, denen vorgelesen wird, haben in der Schule einen Vorsprung.'),
+    'en:vf6:non-starter': E('A picnic in January was a [[non-starter]], but he bought the blanket anyway.', 'Пикник в январе был затеей безнадёжной, но плед он всё равно купил.', 'Ein Picknick im Januar war von vornherein aussichtslos, aber die Decke hat er trotzdem gekauft.'),
+    // roots.vf-walk
+    'en:vf6:walk': E('She [[walks]] six dogs at once, or they walk her.', 'Она выгуливает шесть собак сразу — или они её.', 'Sie führt sechs Hunde gleichzeitig aus oder die Hunde sie.', ['выгуливать (собаку)', 'ausführen (Hund)']),
+    'en:vf6:walk-out': E('He [[walked out]] on his wife and came back for the coffee machine.', 'Он ушёл от жены, а потом вернулся за кофемашиной.', 'Er verließ seine Frau und kam wegen der Kaffeemaschine noch einmal zurück.'),
+    'en:vf6:walk-away': E('Just [[walk away]] from the buffet, slowly and with dignity.', 'Просто отойди от шведского стола, медленно и с достоинством.', 'Geh einfach vom Buffet weg, langsam und mit Würde.'),
+    'en:vf6:walk-into': E('He [[walked]] straight [[into]] their trap.', 'Он угодил прямо в их ловушку.', 'Er tappte direkt in ihre Falle.'),
+    'en:vf6:walkout': E('During the [[walkout]], the zookeepers still fed the animals.', 'Во время забастовки смотрители зоопарка всё равно кормили животных.', 'Während der Arbeitsniederlegung fütterten die Zoowärter trotzdem die Tiere.'),
+    'en:vf6:sleepwalk': E('As a child I used to [[sleepwalk]] to the fridge.', 'В детстве я ходил во сне к холодильнику.', 'Als Kind bin ich zum Kühlschrank geschlafwandelt.'),
+    'en:vf6:walk-of-life': E('At the allotments you meet people from all [[walks of life]].', 'На дачных участках встречаешь людей из самых разных слоёв общества.', 'In der Kleingartenanlage trifft man Leute aus allen Gesellschaftsschichten.'),
+    // roots.vf-eat
+    'en:vf6:eat': E('Who’s been [[eating]] my porridge?', 'Кто ел мою кашу?', 'Wer hat von meinem Brei gegessen?'),
+    'en:vf6:eat-out': E('Whenever my husband cooks, the children suggest [[eating out]].', 'Каждый раз, когда готовит мой муж, дети предлагают поесть в ресторане.', 'Immer wenn mein Mann kocht, schlagen die Kinder vor, essen zu gehen.'),
+    'en:vf6:eat-up': E('The old heater [[eats up]] half our electricity.', 'Старый обогреватель съедает половину нашего электричества.', 'Der alte Heizlüfter frisst die Hälfte unseres Stroms.'),
+    'en:vf6:eat-into': E('Rust has [[eaten into]] the garden gate.', 'Ржавчина разъела садовую калитку.', 'Der Rost hat sich ins Gartentor gefressen.', ['разъедать', 'sich hineinfressen in']),
+    'en:vf6:overeat': E('If you [[overeat]] before swimming, you’ll sink like a stone, says Grandad.', 'Если перед плаванием объешься, пойдёшь на дно как камень, говорит дедушка.', 'Wer sich vor dem Schwimmen überisst, geht unter wie ein Stein, sagt Opa.'),
+    'en:vf6:edible': E('The cake looked terrible, but it was just about [[edible]].', 'Торт выглядел ужасно, но есть его кое-как было можно.', 'Der Kuchen sah furchtbar aus, war aber gerade noch essbar.'),
+    'en:vf6:eater': E('For a small [[eater]], she empties the fridge remarkably fast.', 'Для малоежки она удивительно быстро опустошает холодильник.', 'Für eine schlechte Esserin leert sie den Kühlschrank erstaunlich schnell.'),
+    'en:vf6:uneaten': E('She fed the [[uneaten]] toast to the ducks.', 'Недоеденные тосты она скормила уткам.', 'Den nicht aufgegessenen Toast verfütterte sie an die Enten.')
+  });
+})();
