@@ -133,6 +133,7 @@ GT.START_NOTES = {
     newsTitle: 'Последние обновления',
     news: [
       { date: '25.12.2026', items: [
+        { h: 'Второй пример для английских слов уровня C1', p: 'Все 1165 английских карточек в темах C1 раздела Words получили второй пример. Теперь по два примера есть у каждого немецкого и английского слова в Words. Если пример показывает другое или переносное значение, оно подписано.' },
         { h: 'Второй пример для немецких слов уровня C1', p: 'Все 1159 немецких карточек в темах C1 раздела Words получили второй пример: политика, искусство, наречия, психология, история, этика, город, медиа, климат, деньги, семья, религия и другие темы. Если пример показывает другое или переносное значение, оно подписано.' },
         { h: 'Второй пример для слов уровня B2', p: '1254 карточки в темах B2 раздела Words получили второй пример: 748 немецких и 506 английских. Это психология, медиа, окружающая среда, жильё, отношения, наука, право, здоровье, культура, спорт, кухня, природа, мода, транспорт и другие темы. Если пример показывает другое или переносное значение, оно подписано.' },
         { h: 'Второй пример для слов из общих тем', p: '1392 карточки в разделе Words получили второй пример: 666 немецких и 726 английских. Это общие темы: люди, дом, быт, еда, здоровье, работа, поездки, досуг, документы, общество. Слово стоит в другой ситуации или форме, а если пример показывает другое значение, оно подписано.' },
@@ -223,6 +224,7 @@ GT.START_NOTES = {
     newsTitle: 'Latest updates',
     news: [
       { date: '25 Dec 2026', items: [
+        { h: 'A second example for the English C1 words', p: 'All 1,165 English cards in the C1 topics of Words have a second example. Every German and English card in Words now has at least two. If the example shows another or a figurative meaning, that meaning is named.' },
         { h: 'A second example for the German C1 words', p: 'All 1,159 German cards in the C1 topics of Words have a second example: politics, the arts, adverbs, psychology, history, ethics, the city, media, climate, money, family, religion and more. If the example shows another or a figurative meaning, that meaning is named.' },
         { h: 'A second example for the B2 words', p: '1,254 cards in the B2 topics of Words have a second example: 748 German and 506 English. The topics include psychology, media, the environment, housing, relationships, science, law, health, culture, sport, cooking, nature, fashion and traffic. If the example shows another or a figurative meaning, that meaning is named.' },
         { h: 'A second example for the general topics', p: '1,392 cards in Words have a second example: 666 German and 726 English. These are the general topics: people, home, everyday life, food, health, work, travel, leisure, paperwork and society. The word appears in another situation or form, and if the example shows another meaning, that meaning is named.' },
@@ -313,6 +315,7 @@ GT.START_NOTES = {
     newsTitle: 'Letzte Updates',
     news: [
       { date: '25.12.2026', items: [
+        { h: 'Ein zweites Beispiel für die englischen C1-Wörter', p: 'Alle 1165 englischen Karten in den C1-Themen von Words haben ein zweites Beispiel. Damit hat jede deutsche und englische Karte in Words mindestens zwei. Zeigt das Beispiel eine andere oder übertragene Bedeutung, wird sie genannt.' },
         { h: 'Ein zweites Beispiel für die deutschen C1-Wörter', p: 'Alle 1159 deutschen Karten in den C1-Themen von Words haben ein zweites Beispiel: Politik, Kunst, Adverbien, Psyche, Geschichte, Ethik, Stadt, Medien, Klima, Geld, Familie, Religion und mehr. Zeigt das Beispiel eine andere oder übertragene Bedeutung, wird sie genannt.' },
         { h: 'Ein zweites Beispiel für die B2-Wörter', p: '1254 Karten in den B2-Themen von Words haben ein zweites Beispiel: 748 deutsche und 506 englische. Dazu gehören Psyche, Medien, Umwelt, Wohnen, Beziehungen, Wissenschaft, Recht, Gesundheit, Kultur, Sport, Kochen, Natur, Mode und Verkehr. Zeigt das Beispiel eine andere oder übertragene Bedeutung, wird sie genannt.' },
         { h: 'Ein zweites Beispiel für die allgemeinen Themen', p: '1392 Karten im Bereich Words haben ein zweites Beispiel: 666 deutsche und 726 englische. Das sind die allgemeinen Themen: Menschen, Wohnen, Alltag, Essen, Gesundheit, Arbeit, Reisen, Freizeit, Behörden und Gesellschaft. Das Wort steht in einer anderen Situation oder Form, und wenn das Beispiel eine andere Bedeutung zeigt, wird sie genannt.' },
