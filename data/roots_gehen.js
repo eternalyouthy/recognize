@@ -154,7 +154,7 @@ GT.registerRoot({
       parallel: 'идти ВМЕСТЕ',
       prefixDrill: { ex: 0, meaning: 0, explain: 'mit- выражает совместное действие — пойти вместе с коллегами.' },
       examples: [
-        { de: 'Ich [[gehe]] heute gern mit in die Kantine [[mit]].', ru: 'Я сегодня с удовольствием пойду с вами в столовую.' }
+        { de: 'Ich [[gehe]] heute gern in die Kantine [[mit]].', ru: 'Я сегодня с удовольствием пойду с вами в столовую.' }
       ],
       morph: 'mit-geh-en',
       note: 'Всегда с sein: ist mitgegangen.'

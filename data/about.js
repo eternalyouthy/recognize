@@ -133,6 +133,7 @@ GT.START_NOTES = {
     newsTitle: 'Последние обновления',
     news: [
       { date: '25.12.2026', items: [
+        { h: 'Второй пример для немецких карточек Roots', p: 'Второй пример получили 951 немецкая карточка раздела Roots: все, у которых был только один. Если пример показывает другое или переносное значение, оно подписано.' },
         { h: 'Второй пример для английских слов уровня C1', p: 'Все 1165 английских карточек в темах C1 раздела Words получили второй пример. Теперь по два примера есть у каждого немецкого и английского слова в Words. Если пример показывает другое или переносное значение, оно подписано.' },
         { h: 'Второй пример для немецких слов уровня C1', p: 'Все 1159 немецких карточек в темах C1 раздела Words получили второй пример: политика, искусство, наречия, психология, история, этика, город, медиа, климат, деньги, семья, религия и другие темы. Если пример показывает другое или переносное значение, оно подписано.' },
         { h: 'Второй пример для слов уровня B2', p: '1254 карточки в темах B2 раздела Words получили второй пример: 748 немецких и 506 английских. Это психология, медиа, окружающая среда, жильё, отношения, наука, право, здоровье, культура, спорт, кухня, природа, мода, транспорт и другие темы. Если пример показывает другое или переносное значение, оно подписано.' },
@@ -224,6 +225,7 @@ GT.START_NOTES = {
     newsTitle: 'Latest updates',
     news: [
       { date: '25 Dec 2026', items: [
+        { h: 'A second example for the German Roots cards', p: 'All 951 German cards in Roots that had only one example now have a second. If the example shows another or a figurative meaning, that meaning is named.' },
         { h: 'A second example for the English C1 words', p: 'All 1,165 English cards in the C1 topics of Words have a second example. Every German and English card in Words now has at least two. If the example shows another or a figurative meaning, that meaning is named.' },
         { h: 'A second example for the German C1 words', p: 'All 1,159 German cards in the C1 topics of Words have a second example: politics, the arts, adverbs, psychology, history, ethics, the city, media, climate, money, family, religion and more. If the example shows another or a figurative meaning, that meaning is named.' },
         { h: 'A second example for the B2 words', p: '1,254 cards in the B2 topics of Words have a second example: 748 German and 506 English. The topics include psychology, media, the environment, housing, relationships, science, law, health, culture, sport, cooking, nature, fashion and traffic. If the example shows another or a figurative meaning, that meaning is named.' },
@@ -315,6 +317,7 @@ GT.START_NOTES = {
     newsTitle: 'Letzte Updates',
     news: [
       { date: '25.12.2026', items: [
+        { h: 'Ein zweites Beispiel für die deutschen Roots-Karten', p: 'Alle 951 deutschen Karten in Roots, die nur ein Beispiel hatten, haben jetzt ein zweites. Zeigt das Beispiel eine andere oder übertragene Bedeutung, wird sie genannt.' },
         { h: 'Ein zweites Beispiel für die englischen C1-Wörter', p: 'Alle 1165 englischen Karten in den C1-Themen von Words haben ein zweites Beispiel. Damit hat jede deutsche und englische Karte in Words mindestens zwei. Zeigt das Beispiel eine andere oder übertragene Bedeutung, wird sie genannt.' },
         { h: 'Ein zweites Beispiel für die deutschen C1-Wörter', p: 'Alle 1159 deutschen Karten in den C1-Themen von Words haben ein zweites Beispiel: Politik, Kunst, Adverbien, Psyche, Geschichte, Ethik, Stadt, Medien, Klima, Geld, Familie, Religion und mehr. Zeigt das Beispiel eine andere oder übertragene Bedeutung, wird sie genannt.' },
         { h: 'Ein zweites Beispiel für die B2-Wörter', p: '1254 Karten in den B2-Themen von Words haben ein zweites Beispiel: 748 deutsche und 506 englische. Dazu gehören Psyche, Medien, Umwelt, Wohnen, Beziehungen, Wissenschaft, Recht, Gesundheit, Kultur, Sport, Kochen, Natur, Mode und Verkehr. Zeigt das Beispiel eine andere oder übertragene Bedeutung, wird sie genannt.' },
