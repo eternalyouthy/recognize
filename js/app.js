@@ -3359,6 +3359,21 @@
      Reads and writes are batched (one layout per phase), so it stays cheap on long lists. */
   var FIT_SEL = '.page-head h1, .about-title, .tile h4, .tile-source, .btn, .opt, .seg-tab, .lang-subnav-item, .section-title, .box-head .label, ' +
     '.start-link .nm, .pro-jump-item .name, .side-link .nm, .side-group-head .nm, .rate, .sheet-title, .mean-en, .pair-de, .drill .hint';
+  // Width of the widest single word; one word can span several text nodes (stress marks, coloured prefixes).
+  function widestWord(el) {
+    var tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, nodes = [], text = '', max = 0;
+    while ((n = tw.nextNode())) { nodes.push({ n: n, at: text.length }); text += n.nodeValue; }
+    function spot(pos, end) {
+      for (var i = nodes.length - 1; i >= 0; i--) if (end ? nodes[i].at < pos : nodes[i].at <= pos) return [nodes[i].n, pos - nodes[i].at];
+    }
+    var re = /\S+/g, m;
+    while ((m = re.exec(text))) {
+      var a = spot(m.index), b = spot(m.index + m[0].length, true), wr = document.createRange();
+      wr.setStart(a[0], a[1]); wr.setEnd(b[0], b[1]);
+      max = Math.max(max, wr.getBoundingClientRect().width);
+    }
+    return max;
+  }
   function fitOneLine(root) {
     var scope = root || document;
     var hws = Array.prototype.slice.call(scope.querySelectorAll('.hw'));
@@ -3366,6 +3381,7 @@
     var all = els.concat(hws);
     // 1. reset earlier fits
     all.forEach(function (el) { if (el.hasAttribute('data-fit')) { el.style.fontSize = ''; el.removeAttribute('data-fit'); } });
+    hws.forEach(function (el) { if (el.parentElement.classList.contains('hw-stack')) el.parentElement.classList.remove('hw-stack'); });
     // 2. read: lines, room, font size
     var info = [];
     all.forEach(function (el) {
@@ -3384,19 +3400,15 @@
     info.forEach(function (o) {
       var r = document.createRange(); r.selectNodeContents(o.el);
       o.w = r.getBoundingClientRect().width;
-      if (o.hw) {
-        // widest single word, measured on the text nodes themselves
-        o.word = 0;
-        var tw = document.createTreeWalker(o.el, NodeFilter.SHOW_TEXT), n;
-        while ((n = tw.nextNode())) {
-          var re = /\S+/g, m;
-          while ((m = re.exec(n.nodeValue))) {
-            var wr = document.createRange(); wr.setStart(n, m.index); wr.setEnd(n, m.index + m[0].length);
-            o.word = Math.max(o.word, wr.getBoundingClientRect().width);
-          }
-        }
-      }
+      if (o.hw) o.word = widestWord(o.el);
     });
+    // A long word squeezed by the sound / WHY? / star buttons (narrow phones, wide fonts) would get tiny:
+    // the buttons move under it and the word takes the whole row.
+    var stacked = info.filter(function (o) {
+      return o.hw && o.word > o.room && o.fs * (o.room / o.word) * 0.97 < 24 && o.el.parentElement.classList.contains('hw-row');
+    });
+    stacked.forEach(function (o) { o.el.parentElement.classList.add('hw-stack'); });
+    stacked.forEach(function (o) { o.room = o.el.parentElement.clientWidth; });
     // 4. write the fitted sizes
     var groups = [];
     info.forEach(function (o) {
@@ -3404,11 +3416,22 @@
       var minFs = Math.max(o.fs * 0.74, Math.min(o.fs, 10));
       var want = 0;
       if (o.w > o.room && o.w <= o.room * 1.32) want = o.fs * (o.room / o.w) * 0.97;        // one line (small margin for rounding)
-      else if (o.hw && o.word > o.room) want = Math.max(o.fs * (o.room / o.word) * 0.97, 20); // whole longest word
+      else if (o.hw && o.word > o.room) want = Math.max(o.fs * (o.room / o.word) * 0.97, 14); // whole longest word
       if (want && want < o.fs) {
         if (!o.hw && want < minFs) return;
         o.el.style.fontSize = want.toFixed(2) + 'px'; o.el.setAttribute('data-fit', '');
         if (o.el.matches(FIT_GROUP)) groups.push({ el: o.el, size: want, ratio: want / o.fs });
+      }
+    });
+    // Fonts with optical sizes get relatively wider when small: check the fitted headwords and step down again.
+    info.forEach(function (o) {
+      if (!o.hw) return;
+      for (var i = 0; i < 3; i++) {
+        o.el.style.whiteSpace = 'nowrap';
+        var ww = widestWord(o.el), cur = parseFloat(getComputedStyle(o.el).fontSize);
+        o.el.style.whiteSpace = o.ws;
+        if (ww <= o.room - 1 || cur <= 14) break;   // clientWidth is rounded: keep 1px spare
+        o.el.style.fontSize = Math.max(cur * ((o.room - 1) / ww) * 0.98, 14).toFixed(2) + 'px'; o.el.setAttribute('data-fit', '');
       }
     });
     // 5. answer options, tabs and button rows stay one size: siblings take the smallest fitted size
