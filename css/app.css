@@ -625,7 +625,14 @@ mark.hl { background: none; color: var(--ice); text-decoration: underline; text-
 .rate.good small, .rate.suggest small { color: color-mix(in srgb, var(--ink) 70%, transparent); }
 .rate-grid.has-suggest .rate.good:not(.suggest) { background: transparent; border-color: var(--line-2); color: var(--text); }
 .rate-grid.has-suggest .rate.good:not(.suggest) small { color: var(--muted); }
-.actionbar { position: sticky; bottom: 0; z-index: 5; margin-top: 40px; padding: 18px 0 16px; background: linear-gradient(to top, var(--bg) 72%, transparent); }
+.actionbar { position: sticky; bottom: 0; z-index: 5; margin-top: 40px; padding: 18px 0 16px; }
+/* The plate behind the buttons: solid up to their top edge, so card text never shows through them; the fade sits above. */
+.actionbar::before {
+  content: ""; position: absolute; inset: -20px 0 0; z-index: -1; pointer-events: none;
+  background: var(--bg);
+  -webkit-mask-image: linear-gradient(to top, #000 calc(100% - 32px), transparent);
+  mask-image: linear-gradient(to top, #000 calc(100% - 32px), transparent);
+}
 .actionbar .actions { margin-top: 0; }
 .kbd-hint { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.14em; color: var(--dim); margin-top: 12px; }
 .typing { display: flex; gap: 10px; margin: 8px 0 0; }
@@ -866,7 +873,7 @@ input[type="number"] { width: 90px; }
   .stat:nth-child(2) { border-right: 0; }
   .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line-2); }
   .stat b { font-size: 30px; }
-  .actionbar { position: sticky; z-index: 5; margin-top: 28px; padding-top: 16px; background: linear-gradient(to top, var(--bg) 78%, transparent); bottom: calc(var(--bottomnav-h) + var(--safe-b)); padding-bottom: 14px; margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; }
+  .actionbar { position: sticky; z-index: 5; margin-top: 28px; padding-top: 16px; bottom: calc(var(--bottomnav-h) + var(--safe-b)); padding-bottom: 14px; margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; }
   .actionbar .actions { flex-wrap: nowrap; gap: 8px; }
   .actionbar .btn { flex: 1; padding: 12px 6px; letter-spacing: 0.14em; justify-content: center; font-size: 12px; }
   .rate-grid { gap: 6px; }
@@ -2256,6 +2263,19 @@ body.pack-loading .main { opacity: 0.55; transition: opacity 0.15s; }
     radial-gradient(60% 50% at 85% 10%, rgba(126, 87, 255, 0.35), transparent 70%),
     radial-gradient(50% 45% at 10% 90%, rgba(0, 214, 201, 0.25), transparent 70%),
     radial-gradient(40% 40% at 60% 60%, rgba(255, 92, 170, 0.16), transparent 70%);
+}
+/* The button plate repeats the same glow, pinned to the screen, so it does not stand out as a flat dark box.
+   iOS cannot pin it: there the plate blurs what is behind it instead. */
+[data-theme="holo"] .actionbar::before {
+  background:
+    radial-gradient(60% 50% at 85% 10%, rgba(126, 87, 255, 0.35), transparent 70%),
+    radial-gradient(50% 45% at 10% 90%, rgba(0, 214, 201, 0.25), transparent 70%),
+    radial-gradient(40% 40% at 60% 60%, rgba(255, 92, 170, 0.16), transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
+}
+@supports (-webkit-touch-callout: none) {
+  [data-theme="holo"] .actionbar::before { background: none; -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); }
 }
 
 /* Tablets and zoomed-in desktops (641–1100 px: phone layout on a big screen): headwords at tablet size, not phone size */
