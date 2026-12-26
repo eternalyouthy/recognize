@@ -123,7 +123,7 @@ GT.registerPassages([
     title: { ru: 'Вопр+ос по коммун+алке', en: 'Utilities & management', de: 'Fragen zur Hausverwaltung' },
     sentences: [
       { speaker: 'Жилец', t: 'Здр+авствуйте! +Это {{управл+яющая комп+ания|ru-w-b2e-uk}}? У нас в {{новостр+ойке|ru-w-b2e-novostroyka}} слом+ался {{счётчик|ru-w-b2e-schyotchik}}.', en: 'Hello! Is this the management company? Our meter broke in the new apartment block.', de: 'Hallo! Ist dort die Hausverwaltung? In unserem Neubau ist der Zähler defekt.' },
-      { speaker: 'Диспетчер', t: 'Да, подскаж+ите +адрес. Вы с+обственник с {{ип+отекой|ru-w-b2e-ipoteka}} +или у вас {{съёмное|ru-w-b2e-syomny}} жильё?', en: 'Yes, tell me the address. Are you an owner with a mortgage or is it a rented flat?', de: 'Ja, nennen Sie die Adresse. Sind Sie Eigentümer mit Hypothek oder Mieter?' },
+      { speaker: 'Диспетчер', t: 'Да, подскаж+ите +адрес. Вы с+обственник с {{ипот+екой|ru-w-b2e-ipoteka}} +или у вас {{съёмное|ru-w-b2e-syomny}} жильё?', en: 'Yes, tell me the address. Are you an owner with a mortgage or is it a rented flat?', de: 'Ja, nennen Sie die Adresse. Sind Sie Eigentümer mit Hypothek oder Mieter?' },
       { speaker: 'Жилец', t: 'Мы нед+авно {{засел+ились|ru-w-b2e-zaselyatsya}}, вот н+омер {{арендод+ателя|ru-w-b2e-arendodatel}} — хот+им в+овремя оплат+ить {{коммун+альные усл+уги|ru-w-b2e-kommunalka}}.', en: 'We moved in recently, here is the landlord’s number — we want to pay utilities on time.', de: 'Wir sind kürzlich eingezogen, hier ist die Nummer des Vermieters — wir möchten die Nebenkosten pünktlich zahlen.' }
     ]
   },

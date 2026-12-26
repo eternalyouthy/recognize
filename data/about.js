@@ -133,6 +133,7 @@ GT.START_NOTES = {
     newsTitle: 'Последние обновления',
     news: [
       { date: '26.12.2026', items: [
+        { h: 'Русский: вторые примеры в Chunks и Expressions', p: '350 русских карточек получили второй пример с переводом на английский и немецкий: 178 в Chunks и 172 в Expressions. Исправлены и несколько неверных ударений в старых карточках.' },
         { h: 'Русский: вторые примеры в разделе Roots', p: 'У 400 русских карточек с корнями появился второй пример с переводом на английский и немецкий. Теперь хотя бы по два примера есть у каждой карточки разделов Words и Roots во всех трёх языках.' },
         { h: 'Русский: вторые примеры в разделе Words', p: 'У 689 старых русских слов появился второй пример с переводом на английский и немецкий. Теперь по два примера у каждого слова в разделе Words на всех трёх языках.' },
         { h: 'Русский: 303 новых базовых слова', p: 'В русском разделе 303 новых слова уровней A2–B1, у каждого по два примера. Появились четыре темы: глаголы на каждый день, город, природа и погода, одежда. В старых карточках и уроках исправлены ошибки в ударениях, а там, где ударений не было, они добавлены.' },
@@ -235,6 +236,7 @@ GT.START_NOTES = {
     newsTitle: 'Latest updates',
     news: [
       { date: '26 Dec 2026', items: [
+        { h: 'Russian: second examples in Chunks and Expressions', p: '350 Russian cards now have a second example with English and German translations: 178 in Chunks and 172 in Expressions. A few wrong stress marks in older cards are corrected too.' },
         { h: 'Russian: second examples in Roots', p: '400 Russian root cards now have a second example with English and German translations. Every card in Words and Roots now has at least two examples in all three languages.' },
         { h: 'Russian: second examples in Words', p: '689 older Russian words now have a second example with English and German translations. Every card in Words now has at least two examples in all three languages.' },
         { h: 'Russian: 303 new core words', p: 'The Russian section has 303 new A2–B1 words, each with two examples, and four new topics: core verbs, the city, nature and weather, and clothes. Wrong stress marks in older cards and lessons are corrected, and missing ones are added.' },
@@ -337,6 +339,7 @@ GT.START_NOTES = {
     newsTitle: 'Letzte Updates',
     news: [
       { date: '26.12.2026', items: [
+        { h: 'Russisch: zweite Beispiele in Chunks und Expressions', p: '350 russische Karten haben jetzt ein zweites Beispiel mit englischer und deutscher Übersetzung: 178 in Chunks und 172 in Expressions. Außerdem sind einige falsche Betonungszeichen in älteren Karten korrigiert.' },
         { h: 'Russisch: zweite Beispiele unter Roots', p: '400 russische Wurzelkarten haben jetzt ein zweites Beispiel mit englischer und deutscher Übersetzung. Damit hat jede Karte unter Words und Roots in allen drei Sprachen mindestens zwei Beispiele.' },
         { h: 'Russisch: zweite Beispiele unter Words', p: '689 ältere russische Wörter haben jetzt ein zweites Beispiel mit englischer und deutscher Übersetzung. Damit hat jede Karte unter Words in allen drei Sprachen mindestens zwei Beispiele.' },
         { h: 'Russisch: 303 neue Grundwörter', p: 'Der russische Bereich hat 303 neue Wörter auf A2–B1, jedes mit zwei Beispielen, und vier neue Themen: Grundverben, Stadt, Natur und Wetter, Kleidung. Falsche Betonungszeichen in älteren Karten und Lektionen sind korrigiert, fehlende ergänzt.' },

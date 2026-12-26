@@ -27,7 +27,7 @@
     'ru-w-grazhdanin': E('В самолёте б+ыли [[гр+аждане]] десят+и стран.', 'There were citizens of ten countries on the plane.', 'Im Flugzeug saßen Bürger aus zehn Ländern.'),
     'ru-w-volonter': E('[[Волонтёры]] нашл+и н+овый дом для сорок+а соб+ак.', 'The volunteers found new homes for forty dogs.', 'Die Freiwilligen haben für vierzig Hunde ein neues Zuhause gefunden.'),
     'ru-w-neravenstvo': E('[[Нер+авенство]] в опл+ате труд+а исчез+ает м+едленно.', 'Pay inequality is disappearing slowly.', 'Die Ungleichheit bei der Bezahlung verschwindet nur langsam.'),
-    'ru-w-b2e-ipoteka': E('Он+и в+ыплатили [[ип+отеку]] и устр+оили пр+аздник.', 'They paid off their mortgage and threw a party.', 'Sie haben ihre Hypothek abbezahlt und ein Fest gefeiert.'),
+    'ru-w-b2e-ipoteka': E('Он+и в+ыплатили [[ипот+еку]] и устр+оили пр+аздник.', 'They paid off their mortgage and threw a party.', 'Sie haben ihre Hypothek abbezahlt und ein Fest gefeiert.'),
     'ru-w-b2e-kommunalka': E('В ц+ену ар+енды вх+одят [[коммун+альные усл+уги]].', 'Utilities are included in the rent.', 'Die Nebenkosten sind in der Miete enthalten.'),
     'ru-w-b2e-arendodatel': E('[[Арендод+атель]] прих+одит без предупрежд+ения.', 'The landlord turns up without warning.', 'Der Vermieter kommt ohne Ankündigung vorbei.'),
     'ru-w-b2e-syomny': E('За д+есять лет он п+ожил в сем+и [[съёмных]] кварт+ирах.', 'In ten years he has lived in seven rented flats.', 'In zehn Jahren hat er in sieben Mietwohnungen gewohnt.'),

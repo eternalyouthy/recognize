@@ -11,8 +11,8 @@
   function reg(topic, items) { GT.register({ tab: 'words', topic: topic, items: items }); }
 
   reg('b2_housing', [
-    N('ipoteka', 'ип+отека', 'f', 'B2', 'mortgage', 'die Hypothek, der Immobilienkredit',
-      ex('Мы взял+и [[ип+отеку]] на дв+адцать лет.', 'We took out a twenty-year mortgage.', 'Wir haben eine Hypothek über zwanzig Jahre aufgenommen.')),
+    N('ipoteka', 'ипот+ека', 'f', 'B2', 'mortgage', 'die Hypothek, der Immobilienkredit',
+      ex('Мы взял+и [[ипот+еку]] на дв+адцать лет.', 'We took out a twenty-year mortgage.', 'Wir haben eine Hypothek über zwanzig Jahre aufgenommen.')),
     N('kommunalka', 'коммун+альные усл+уги', 'pl', 'B1', 'utilities (water, heating, rubbish)', 'die Nebenkosten',
       ex('Зим+ой за [[коммун+альные усл+уги]] пл+атим б+ольше.', 'In winter we pay more for utilities.', 'Im Winter zahlen wir mehr Nebenkosten.'),
       ['Colloquially: коммуналка — also a communal flat shared by several families.', 'Umgangssprachlich: коммуналка — auch eine Gemeinschaftswohnung mehrerer Familien.']),

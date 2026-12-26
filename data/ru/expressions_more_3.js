@@ -945,7 +945,7 @@ GT.register({
     I('sdvinut-s-mertvoy', 'сдв+инуть с мёртвой т+очки', 'C1', 'neutral', 'to break the deadlock / get things moving', 'etwas vom toten Punkt wegbewegen',
       ex('П+осле перегов+оров удал+ось [[сдв+инуть про+ект с мёртвой т+очки]].', 'After talks, they managed to get the project moving again.', 'Nach den Verhandlungen gelang es, das Projekt wieder in Gang zu bringen.')),
     I('ruka-ob-ruku', 'идт+и рук+а +об руку', 'B2', 'neutral', 'to go hand in hand', 'Hand in Hand gehen',
-      ex('Усп+ех и уп+орство всегд+а [[ид+ут рук+а +об р+уку]].', 'Success and persistence always go hand in hand.', 'Erfolg und Ausdauer gehen immer Hand in Hand.')),
+      ex('Усп+ех и уп+орство всегд+а [[ид+ут рук+а +об руку]].', 'Success and persistence always go hand in hand.', 'Erfolg und Ausdauer gehen immer Hand in Hand.')),
     I('shag-za-shagom', 'шаг за ш+агом', 'B1', 'neutral', 'step by step', 'Schritt für Schritt',
       ex('Мы внедр+или н+овую сист+ему [[шаг за ш+агом]].', 'We rolled out the new system step by step.', 'Wir haben das neue System Schritt für Schritt eingeführt.')),
     I('na-polnuyu-katushku', 'раб+отать на п+олную кат+ушку', 'B2', 'informal', 'to work flat out / at full throttle', 'auf Hochtouren laufen / alles geben',
@@ -996,7 +996,7 @@ GT.register({
       ex('Л+учше сд+елать к+опию ф+айла — [[подстрахов+аться на вс+який сл+учай]].', 'Better make a copy of the file — play it safe just in case.', 'Besser eine Kopie anlegen, um sich vorsichtshalber abzusichern.')),
     I('vzvesit-vse-za', 'взв+есить все за и пр+отив', 'B2', 'neutral', 'to weigh all the pros and cons', 'alle Für und Wider abwägen',
       ex('П+еред пере+ездом мы [[взв+есили все за и пр+отив]].', 'Before moving we weighed all the pros and cons.', 'Vor dem Umzug haben wir alle Für und Wider abgewogen.')),
-    I('splyasat-ot-pechki', 'пляс+ать от п+ечки', 'C1', 'informal', 'to start from scratch / from the basics', 'ganz von vorn anfangen',
+    I('splyasat-ot-pechki', 'пляс+ать от п+ечки', 'C1', 'informal', 'to start from the basics; to take something as your starting point', 'bei den Grundlagen anfangen; von etwas ausgehen',
       ex('Сх+ема не раб+отает, придётся [[пляс+ать от п+ечки]].', 'The scheme doesn’t work; we’ll have to start from the basics.', 'Das Modell funktioniert nicht, wir müssen ganz von vorn anfangen.')),
     I('rubit-s-plecha', 'руб+ить с плеч+а', 'C1', 'neutral', 'to make rash, blunt decisions', 'voreilig und schroff handeln',
       ex('В сл+ожных сп+орах вр+едно [[руб+ить с плеч+а]].', 'In tricky disputes it’s harmful to act rashly.', 'Bei schwierigen Konflikten ist es schädlich, voreilig durchzugreifen.'))
@@ -1384,7 +1384,7 @@ GT.register({
       'Damit nichts liegen bleibt, legen wir gleich Verantwortlichen und Termin fest.'),
     ch('podvodim-itog-vstrechi', 'it_meeting', ['workcomm', 'presentations'], '+Если подвест+и ит+ог, у нас три конкр+етных шага.', 'C1', 'neutral',
       'To sum up, we have three concrete next steps.', 'Zusammengefasst haben wir drei konkrete nächste Schritte.',
-      'Вр+емя вых+одит: [[+если подвест+и ит+ог, у нас три конкр+етных ш+ага]].',
+      'Вр+емя вых+одит: [[+если подвест+и ит+ог, у нас три конкр+етных шаг+а]].',
       'We’re out of time: summing up, we have three concrete action items.',
       'Die Zeit wird knapp: Kurz gesagt haben wir drei konkrete nächste Schritte.')
   ] });
