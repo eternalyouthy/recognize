@@ -62,7 +62,7 @@
       ['At work means monetary bonus; in arts/science means award (Н+обелевская пр+емия).', 'Im Job „Bonus/Prämie“; in Kultur und Wissenschaft auch „Preis“ (z. B. Nobelpreis).']),
     N('rabotodatel', 'работод+атель', 'm', 'B1', 'employer', 'der Arbeitgeber',
       ex('[[Работод+атель]] опл+ачивает к+урсы нем+ецкого.', 'The employer pays for German courses.', 'Der Arbeitgeber bezahlt die Deutschkurse.'),
-      ['раб+от(а) + д+ать: literally “work-giver”, like German Arbeit-geber.', 'раб+от(а) + д+ать: wörtlich „Arbeit-geber“ — genau wie im Deutschen.']),
+      ['раб+от(а) + дать: literally “work-giver”, like German Arbeit-geber.', 'раб+от(а) + дать: wörtlich „Arbeit-geber“ — genau wie im Deutschen.']),
     N('sotrudnik', 'сотр+удник', 'm', 'B1', 'employee, staff member', 'der Mitarbeiter',
       ex('В н+ашем отд+еле пятн+адцать [[сотр+удников]].', 'There are fifteen employees in our department.', 'In unserer Abteilung gibt es fünfzehn Mitarbeiter.'),
       ['Built from со- (“co-”) + труд (“labour”), meaning “co-worker / employee”.', 'Aus со- („mit-“) + труд („Arbeit“); weibliche Form: сотр+удница.']),

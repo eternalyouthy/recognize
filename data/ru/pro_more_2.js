@@ -51,7 +51,7 @@
       ex('Обновл+ение б+азы пройдёт н+очью в [[окн+е обсл+уживания]].', 'The database upgrade will happen overnight during the maintenance window.', 'Das Datenbank-Update läuft nachts im Wartungsfenster.'),
       ['Uses the same “window” metaphor as English and German; informal: техн+ическое окн+о.', 'Gleiche Metapher wie Wartungsfenster / maintenance window; kurz auch техн+ическое окн+о.']),
     N('klaster', 'кл+астер', 'm', 'B2', 'cluster', 'der Cluster',
-      ex('Мы доб+авили ещё дв+а узл+а в [[кл+астер]] Kubernetes.', 'We added two more nodes to the Kubernetes cluster.', 'Wir haben zwei weitere Knoten zum Kubernetes-Cluster hinzugefügt.'),
+      ex('Мы доб+авили ещё два узл+а в [[кл+астер]] Kubernetes.', 'We added two more nodes to the Kubernetes cluster.', 'Wir haben zwei weitere Knoten zum Kubernetes-Cluster hinzugefügt.'),
       ['Stress on first syllable (кл+астер); plural: кл+астеры (nodes = узл+ы).', 'Betonung auf a (кл+астер); einzelne Rechner heißen узл+ы (Nodes).'])
   ]);
 

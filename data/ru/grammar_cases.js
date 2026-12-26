@@ -7,13 +7,13 @@ GT.registerGrammar({
     en: '<p>The prepositions <b>в</b> (in) and <b>на</b> (on, at) take two different cases:</p>' +
       '<ul><li><b>Где?</b> (where?) → <b>prepositional</b>: <em>Я в о́фисе. Я на рабо́те.</em></li>' +
       '<li><b>Куда́?</b> (where to?) → <b>accusative</b>: <em>Я иду́ в о́фис. Я иду́ на рабо́ту.</em></li></ul>' +
-      '<p>With в and на, use the accusative for a destination and the prepositional for the place where an action happens. Compare <em>е́ду в па́рк</em> (heading to the park) and <em>гуля́ю в па́рке</em> (walking around in the park).</p>' +
+      '<p>With в and на, use the accusative for a destination and the prepositional for the place where an action happens. Compare <em>е́ду в парк</em> (heading to the park) and <em>гуля́ю в па́рке</em> (walking around in the park).</p>' +
       '<p>Which preposition? <b>в</b> for enclosed spaces, cities and countries (в Москве́, в Герма́нии); <b>на</b> for open areas, events and some fixed words: на рабо́те, на у́лице, на конфере́нции, на вокза́ле, на Кавка́зе. These must be learned.</p>' +
       '<p>Prepositional ending: mostly <b>-е</b> (в о́фисе, на у́лице); feminine in -ь and nouns in -ия/-ие → <b>-и</b> (в Герма́нии, в сети́).</p>',
     de: '<p>Die Präpositionen <b>в</b> (in) und <b>на</b> (auf, an) verlangen zwei Fälle:</p>' +
       '<ul><li><b>Где?</b> (wo?) → <b>Präpositiv</b>: <em>Я в о́фисе. Я на рабо́те.</em></li>' +
       '<li><b>Куда́?</b> (wohin?) → <b>Akkusativ</b>: <em>Я иду́ в о́фис. Я иду́ на рабо́ту.</em></li></ul>' +
-      '<p>Bei в und на steht das Ziel im Akkusativ, der Ort der Handlung im Präpositiv. Vergleiche <em>е́ду в па́рк</em> (ich fahre in den Park) und <em>гуля́ю в па́рке</em> (ich gehe im Park spazieren).</p>' +
+      '<p>Bei в und на steht das Ziel im Akkusativ, der Ort der Handlung im Präpositiv. Vergleiche <em>е́ду в парк</em> (ich fahre in den Park) und <em>гуля́ю в па́рке</em> (ich gehe im Park spazieren).</p>' +
       '<p>Welche Präposition? <b>в</b> für geschlossene Räume, Städte und Länder (в Москве́, в Герма́нии); <b>на</b> für offene Flächen, Veranstaltungen und feste Wörter: на рабо́те, на у́лице, на конфере́нции, на вокза́ле. Diese muss man lernen.</p>' +
       '<p>Präpositiv-Endung: meist <b>-е</b> (в о́фисе, на у́лице); Feminina auf -ь und Wörter auf -ия/-ие → <b>-и</b> (в Герма́нии, в сети́).</p>'
   },

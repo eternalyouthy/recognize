@@ -106,7 +106,7 @@
       ] },
     { id: 'ru-w5-daleko', pos: 'adv', level: 'A2', t: 'далек+о', en: 'far (away)', de: 'weit (weg)',
       examples: [
-        { t: 'До пенс+ии ещё [[далек+о]], но я уж+е в+ыбрал кр+есло.', en: 'Retirement is still a long way off, but I’ve already picked the armchair.', de: 'Bis zur Rente ist es noch weit, aber den Sessel habe ich schon ausgesucht.' },
+        { t: 'До п+енсии ещё [[далек+о]], но я уж+е в+ыбрал кр+есло.', en: 'Retirement is still a long way off, but I’ve already picked the armchair.', de: 'Bis zur Rente ist es noch weit, aber den Sessel habe ich schon ausgesucht.' },
         { t: 'Вокз+ал [[далек+о]] отс+юда?', en: 'Is the station far from here?', de: 'Ist der Bahnhof weit von hier?' }
       ] },
     { id: 'ru-w5-shumnyy', pos: 'adj', level: 'A2', t: 'ш+умный', en: 'noisy', de: 'laut',
@@ -225,7 +225,7 @@
     { id: 'ru-w5-ostrov', pos: 'noun', level: 'A2', t: '+остров', gender: 'm', plural: 'остров+а', en: 'island', de: 'die Insel',
       examples: [
         { t: 'На +этом [[+острове]] д+есять ж+ителей и двен+адцать мн+ений.', en: 'This island has ten inhabitants and twelve opinions.', de: 'Auf dieser Insel gibt es zehn Einwohner und zwölf Meinungen.' },
-        { t: 'До [[+острова]] м+ожно допл+ыть на п+ароме.', en: 'You can get to the island by ferry.', de: 'Man kommt mit der Fähre auf die Insel.' }
+        { t: 'До [[+острова]] м+ожно допл+ыть на пар+оме.', en: 'You can get to the island by ferry.', de: 'Man kommt mit der Fähre auf die Insel.' }
       ] },
     { id: 'ru-w5-sobaka', pos: 'noun', level: 'A2', t: 'соб+ака', gender: 'f', plural: 'соб+аки', en: 'dog', de: 'der Hund',
       examples: [

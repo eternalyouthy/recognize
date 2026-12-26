@@ -18,7 +18,7 @@
     N('protokol', 'проток+ол', 'm', 'B2', 'minutes (of a meeting); protocol', 'das Protokoll',
       ex('Кто сег+одня ведёт [[проток+ол]] совещ+ания?', 'Who’s taking the minutes today?', 'Wer führt heute das Protokoll?')),
     N('planyorka', 'планёрка', 'f', 'B2', 'short team meeting, briefing', 'die Teambesprechung, das Daily',
-      ex('[[Планёрка]] к+аждый д+ень в д+евять ноль-ноль.', 'The team briefing is every day at nine sharp.', 'Die Teambesprechung ist jeden Tag um neun Uhr.'),
+      ex('[[Планёрка]] к+аждый день в д+евять ноль-ноль.', 'The team briefing is every day at nine sharp.', 'Die Teambesprechung ist jeden Tag um neun Uhr.'),
       ['From план: a quick planning meeting.', 'Von план: eine kurze Planungsbesprechung.'])
   ]);
 
@@ -65,7 +65,7 @@
       ex('Включ+ите [[двухф+акторную аутентифик+ацию]] в настр+ойках.', 'Turn on two-factor authentication in the settings.', 'Aktivieren Sie die Zwei-Faktor-Authentifizierung in den Einstellungen.'),
       ['Short: 2FA (два-эф-а).', 'Kurz: 2FA.']),
     N('log', 'лог', 'm', 'B2', 'log (file)', 'das Log, die Protokolldatei',
-      ex('В [[л+огах]] в+идно, откуд+а был вход.', 'The logs show where the login came from.', 'In den Logs sieht man, woher der Login kam.'),
+      ex('В [[л+огах]] в+идно, отк+уда был вход.', 'The logs show where the login came from.', 'In den Logs sieht man, woher der Login kam.'),
       ['Usually plural: логи, в логах. Formal: журнал событий.', 'Meist Plural: логи, в логах. Formell: журнал событий.'])
   ]);
 
@@ -73,7 +73,7 @@
     N('podrabotka', 'подраб+отка', 'f', 'B2', 'side job', 'der Nebenjob',
       ex('По выходн+ым у нег+о [[подраб+отка]] в каф+е.', 'He has a side job in a café at weekends.', 'Am Wochenende hat er einen Nebenjob im Café.')),
     N('gibkiy-grafik', 'г+ибкий гр+афик', 'm', 'B2', 'flexible working hours', 'flexible Arbeitszeiten, Gleitzeit',
-      ex('Гл+авный пл+юс +этой раб+оты — [[г+ибкий гр+афик]].', 'The main advantage of this job is flexible hours.', 'Der größte Vorteil dieses Jobs sind die flexiblen Arbeitszeiten.')),
+      ex('Гл+авный плюс +этой раб+оты — [[г+ибкий гр+афик]].', 'The main advantage of this job is flexible hours.', 'Der größte Vorteil dieses Jobs sind die flexiblen Arbeitszeiten.')),
     N('vyhodnoe-posobie', 'выходн+ое пос+обие', 'n', 'B2', 'severance pay', 'die Abfindung',
       ex('При сокращ+ении полаг+ается [[выходн+ое пос+обие]].', 'Redundancy entitles you to severance pay.', 'Bei betriebsbedingter Kündigung steht einem eine Abfindung zu.')),
     N('stazh', 'стаж', 'm', 'B2', 'length of service, work experience', 'die Berufserfahrung, die Dienstjahre',
@@ -82,7 +82,7 @@
 
   reg('words', 'b2_housing', [
     N('rieltor', 'ри+елтор', 'm', 'B2', 'estate agent', 'der Makler',
-      ex('[[Ри+елтор]] показ+ал нам пять кварт+ир за д+ень.', 'The estate agent showed us five flats in one day.', 'Der Makler hat uns an einem Tag fünf Wohnungen gezeigt.')),
+      ex('[[Ри+елтор]] показ+ал нам пять кварт+ир за день.', 'The estate agent showed us five flats in one day.', 'Der Makler hat uns an einem Tag fünf Wohnungen gezeigt.')),
     N('zhilye-usloviya', 'жил+ищные усл+овия', 'pl', 'B2', 'housing conditions', 'die Wohnverhältnisse',
       ex('Мол+одые с+емьи хот+ят улучш+ить [[жил+ищные усл+овия]].', 'Young families want to improve their housing conditions.', 'Junge Familien wollen ihre Wohnverhältnisse verbessern.'))
   ]);

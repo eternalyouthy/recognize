@@ -17,7 +17,7 @@ GT.registerGrammar({
         ["врач","врач+ом","врач+ами"],
         ["р+учка","р+учкой","р+учками"],
         ["м+оре","м+орем","мор+ями"],
-        ["дв+ерь","дв+ерью","двер+ями"]
+        ["дверь","дв+ерью","двер+ями"]
     ]
   }],
   examples: [
@@ -38,7 +38,7 @@ GT.registerGrammar({
       explain: { en: "A writing tool takes the instrumental without a preposition.", de: "Das Schreibwerkzeug steht ohne Präposition im Instrumental." }
     },
     {
-      id: 'ru-g-instrumental-2', kind: 'choice', q: "Хоч+у ч+ай с ___.",
+      id: 'ru-g-instrumental-2', kind: 'choice', q: "Хоч+у чай с ___.",
       options: ["лим+она","лим+он","лим+оном"], answer: 2,
       explain: { en: "An accompaniment uses с and the instrumental.", de: "Eine Zugabe steht mit с und Instrumental." }
     },
@@ -53,7 +53,7 @@ GT.registerGrammar({
       explain: { en: "The means of transport takes the instrumental here.", de: "Das Verkehrsmittel steht hier im Instrumental." }
     },
     {
-      id: 'ru-g-instrumental-5', kind: 'gap', q: "Он+а заним+ается ___. (сп+орт)",
+      id: 'ru-g-instrumental-5', kind: 'gap', q: "Он+а заним+ается ___. (спорт)",
       answer: "сп+ортом",
       hint: { en: "Which case does заниматься govern?", de: "Welchen Kasus verlangt заниматься?" },
       explain: { en: "заниматься + instrumental.", de: "заниматься + Instrumental." }
@@ -65,13 +65,13 @@ GT.registerGrammar({
       explain: { en: "с + instrumental for company.", de: "с + Instrumental für die Begleitung." }
     },
     {
-      id: 'ru-g-instrumental-7', kind: 'gap', q: "Он ст+ал ___. (инжен+ер)",
+      id: 'ru-g-instrumental-7', kind: 'gap', q: "Он стал ___. (инжен+ер)",
       answer: "инжен+ером",
       hint: { en: "Inflect the new role after стал.", de: "Dekliniere die neue Rolle nach стал." },
       explain: { en: "стать + instrumental for a new role.", de: "Nach стать steht die neue Rolle im Instrumental." }
     },
     {
-      id: 'ru-g-instrumental-8', kind: 'gap', q: "Я закр+ыл дв+ерь ___. (кл+юч)",
+      id: 'ru-g-instrumental-8', kind: 'gap', q: "Я закр+ыл дверь ___. (ключ)",
       answer: "ключ+ом",
       hint: { en: "Inflect the tool.", de: "Dekliniere das Werkzeug." },
       explain: { en: "The tool is ключом, with no preposition.", de: "Das Werkzeug steht als ключом ohne Präposition." }

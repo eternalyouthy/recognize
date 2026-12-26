@@ -92,7 +92,7 @@
     { id: 'ru-w5-zloy', pos: 'adj', level: 'A2', t: 'злой', en: 'angry; evil', de: 'böse, wütend',
       examples: [
         { t: 'Пок+а он не поз+автракает, он [[злой]].', en: 'Until he’s had breakfast, he’s in a foul mood.', de: 'Solange er nicht gefrühstückt hat, ist er böse.' },
-        { t: 'Ост+орожно, [[зл+ая]] соб+ака! И х+итрый кот.', en: 'Beware of the dog! And the cunning cat.', de: 'Vorsicht, bissiger Hund! Und ein schlauer Kater.' }
+        { t: 'Остор+ожно, [[зл+ая]] соб+ака! И х+итрый кот.', en: 'Beware of the dog! And the cunning cat.', de: 'Vorsicht, bissiger Hund! Und ein schlauer Kater.' }
       ] },
     { id: 'ru-w5-vesyolyy', pos: 'adj', level: 'A2', t: 'весёлый', en: 'cheerful, fun', de: 'fröhlich, lustig',
       examples: [

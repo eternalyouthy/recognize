@@ -1,9 +1,9 @@
 /* RUSSIAN WORDS — people, home, food and travel. */
 GT.register({ tab: 'words', topic: 'people', items: [
   {
-    id: 'ru-w-brat', pos: 'noun', level: 'A2', t: "бр+ат", gender: 'm', plural: "бр+атья",
+    id: 'ru-w-brat', pos: 'noun', level: 'A2', t: "брат", gender: 'm', plural: "бр+атья",
     en: "brother", de: "der Bruder",
-    examples: [{ t: "Мой [[бр+ат]] живёт в Берл+ине.", en: "My brother lives in Berlin.", de: "Mein Bruder lebt in Berlin." }],
+    examples: [{ t: "Мой [[брат]] живёт в Берл+ине.", en: "My brother lives in Berlin.", de: "Mein Bruder lebt in Berlin." }],
     note: { en: "Irregular plural ending in soft sign + я: бр+атья (Gen. pl. бр+атьев).", de: "Unregelmäßiger Plural mit Weichheitszeichen: бр+атья (Gen. Pl. бр+атьев)." }
   },
   {
@@ -19,16 +19,16 @@ GT.register({ tab: 'words', topic: 'people', items: [
     note: { en: "Genitive plural ends in -ей: у род+ителей; singular род+итель is mainly formal/legal.", de: "Genitiv Plural: род+ителей; der Singular род+итель klingt amtlich/formell." }
   },
   {
-    id: 'ru-w-doch', pos: 'noun', level: 'A2', t: "д+очь", gender: 'f', plural: "д+очери",
+    id: 'ru-w-doch', pos: 'noun', level: 'A2', t: "дочь", gender: 'f', plural: "д+очери",
     en: "daughter", de: "die Tochter",
-    examples: [{ t: "Их [[д+очь]] пошл+а в шк+олу.", en: "Their daughter has started school.", de: "Ihre Tochter ist in die Schule gekommen." }],
+    examples: [{ t: "Их [[дочь]] пошл+а в шк+олу.", en: "Their daughter has started school.", de: "Ihre Tochter ist in die Schule gekommen." }],
     note: { en: "Stem extends with -ер- in oblique cases and plural: д+очери, Instr. sg. д+очерью.", de: "Stammerweiterung -ер- in den gebeugten Fällen: д+очери (wie мать → м+атери)." }
   },
   {
-    id: 'ru-w-syn', pos: 'noun', level: 'A2', t: "с+ын", gender: 'm', plural: "сыновь+я",
+    id: 'ru-w-syn', pos: 'noun', level: 'A2', t: "сын", gender: 'm', plural: "сыновь+я",
     en: "son", de: "der Sohn",
     examples: [{ t: "К+аждое +утро он отв+одит [[с+ына]] в сад.", en: "He takes his son to kindergarten every morning.", de: "Er bringt seinen Sohn jeden Morgen in den Kindergarten." }],
-    note: { en: "Irregular plural with -овья: сыновь+я (compare др+уг → друзь+я).", de: "Unregelmäßiger Plural auf -овья: сыновь+я (wie др+уг → друзь+я)." }
+    note: { en: "Irregular plural with -овья: сыновь+я (compare друг → друзь+я).", de: "Unregelmäßiger Plural auf -овья: сыновь+я (wie друг → друзь+я)." }
   },
   {
     id: 'ru-w-podruga', pos: 'noun', level: 'A2', t: "подр+уга", gender: 'f', plural: "подр+уги",
@@ -37,9 +37,9 @@ GT.register({ tab: 'words', topic: 'people', items: [
     note: { en: "Usually means close female friend (not only romantic girlfriend as often in German Freundin).", de: "Bezeichnet meist eine gute Freundin (nicht automatisch die feste Partnerin wie im Dt.)." }
   },
   {
-    id: 'ru-w-gost', pos: 'noun', level: 'A2', t: "г+ость", gender: 'm', plural: "г+ости",
+    id: 'ru-w-gost', pos: 'noun', level: 'A2', t: "гость", gender: 'm', plural: "г+ости",
     en: "guest", de: "der Gast",
-    examples: [{ t: "П+ервый [[г+ость]] пришёл р+аньше всех.", en: "The first guest came before anyone else.", de: "Der erste Gast kam vor allen anderen." }],
+    examples: [{ t: "П+ервый [[гость]] пришёл р+аньше всех.", en: "The first guest came before anyone else.", de: "Der erste Gast kam vor allen anderen." }],
     note: { en: "Masculine ending in -ь; key phrases: идт+и в г+ости (visit), быть в гост+ях.", de: "Maskulinum auf -ь; wichtig: прийт+и в г+ости (zu Besuch kommen), в гост+ях." }
   },
   {
@@ -82,10 +82,10 @@ GT.register({ tab: 'words', topic: 'home', items: [
     note: { en: "Stress shifts back in plural (+окна); Genitive plural inserts -о-: +окон.", de: "Betonungswechsel im Plural (+окна); Genitiv Plural mit Einschub-o: +окон." }
   },
   {
-    id: 'ru-w-dver', pos: 'noun', level: 'A2', t: "дв+ерь", gender: 'f', plural: "дв+ери",
+    id: 'ru-w-dver', pos: 'noun', level: 'A2', t: "дверь", gender: 'f', plural: "дв+ери",
     en: "door", de: "die Tür",
-    examples: [{ t: "Не заб+удь закр+ыть [[дв+ерь]].", en: "Remember to close the door.", de: "Denk daran, die Tür zu schließen." }],
-    note: { en: "Feminine ending in -ь (3rd declension: за дверью); entry door = входн+ая дв+ерь.", de: "Femininum auf -ь (3. Deklination); Haustür = входн+ая дв+ерь." }
+    examples: [{ t: "Не заб+удь закр+ыть [[дверь]].", en: "Remember to close the door.", de: "Denk daran, die Tür zu schließen." }],
+    note: { en: "Feminine ending in -ь (3rd declension: за дверью); entry door = входн+ая дверь.", de: "Femininum auf -ь (3. Deklination); Haustür = входн+ая дверь." }
   },
   {
     id: 'ru-w-etazh', pos: 'noun', level: 'A2', t: "эт+аж", gender: 'm', plural: "этаж+и",
@@ -94,9 +94,9 @@ GT.register({ tab: 'words', topic: 'home', items: [
     note: { en: "Preposition is на: на +этом этаж+е (stress shifts to ending!); Russian ground floor is п+ервый эт+аж.", de: "Mit на + Präpositiv (на этаж+е); anders als in DE ist п+ервый эт+аж das Erdgeschoss!" }
   },
   {
-    id: 'ru-w-lift', pos: 'noun', level: 'A2', t: "л+ифт", gender: 'm', plural: "л+ифты",
+    id: 'ru-w-lift', pos: 'noun', level: 'A2', t: "лифт", gender: 'm', plural: "л+ифты",
     en: "lift, elevator", de: "der Aufzug",
-    examples: [{ t: "Сег+одня [[л+ифт]] не раб+отает.", en: "The lift isn’t working today.", de: "Der Aufzug funktioniert heute nicht." }],
+    examples: [{ t: "Сег+одня [[лифт]] не раб+отает.", en: "The lift isn’t working today.", de: "Der Aufzug funktioniert heute nicht." }],
     note: { en: "Prepositional singular takes stressed -у after в: ехать в лифт+у or в л+ифте.", de: "In Bewegung meist подн+яться на л+ифте / в л+ифте (= mit dem Aufzug fahren)." }
   },
   {
@@ -130,7 +130,7 @@ GT.register({ tab: 'words', topic: 'food', items: [
     id: 'ru-w-blyudo', pos: 'noun', level: 'A2', t: "бл+юдо", gender: 'n', plural: "бл+юда",
     en: "dish (prepared food)", de: "das Gericht",
     examples: [{ t: "Как+ое [[бл+юдо]] вы посов+етуете?", en: "Which dish would you recommend?", de: "Welches Gericht würden Sie empfehlen?" }],
-    note: { en: "Genitive plural is just бл+юд (новое бл+юдо — мн+ого бл+юд).", de: "Genitiv Plural ohne Endung: бл+юд; gemeint ist das zubereitete Gericht." }
+    note: { en: "Genitive plural is just блюд (новое бл+юдо — мн+ого блюд).", de: "Genitiv Plural ohne Endung: блюд; gemeint ist das zubereitete Gericht." }
   },
   {
     id: 'ru-w-garnir', pos: 'noun', level: 'A2', t: "гарн+ир", gender: 'm', plural: "гарн+иры",
@@ -142,7 +142,7 @@ GT.register({ tab: 'words', topic: 'food', items: [
     id: 'ru-w-napitok', pos: 'noun', level: 'A2', t: "нап+иток", gender: 'm', plural: "нап+итки",
     en: "drink, beverage", de: "das Getränk",
     examples: [{ t: "Как+ие [[нап+итки]] вх+одят в ц+ену?", en: "Which drinks are included in the price?", de: "Welche Getränke sind im Preis enthalten?" }],
-    note: { en: "Fleeting vowel о drops outside Nominative singular: б+ез нап+итка, нап+итки.", de: "Flüchtiges o fällt weg: Genitiv нап+итка, Plural нап+итки." }
+    note: { en: "Fleeting vowel о drops outside Nominative singular: без нап+итка, нап+итки.", de: "Flüchtiges o fällt weg: Genitiv нап+итка, Plural нап+итки." }
   },
   {
     id: 'ru-w-cena', pos: 'noun', level: 'A2', t: "цен+а", gender: 'f', plural: "ц+ены",
@@ -157,9 +157,9 @@ GT.register({ tab: 'words', topic: 'food', items: [
     note: { en: "Also ticket window at stations/theatres (билетная к+асса); prepositions на / в к+ассе.", de: "Auch Fahrkarten-/Theaterkasse; Präposition обычно на к+ассе (an der Kasse)." }
   },
   {
-    id: 'ru-w-chek', pos: 'noun', level: 'A2', t: "ч+ек", gender: 'm', plural: "ч+еки",
+    id: 'ru-w-chek', pos: 'noun', level: 'A2', t: "чек", gender: 'm', plural: "ч+еки",
     en: "receipt", de: "der Kassenbon",
-    examples: [{ t: "Сохран+ите [[ч+ек]] на сл+учай возвр+ата.", en: "Keep the receipt in case you need to return it.", de: "Bewahren Sie den Kassenbon auf, falls Sie den Artikel zurückgeben möchten." }],
+    examples: [{ t: "Сохран+ите [[чек]] на сл+учай возвр+ата.", en: "Keep the receipt in case you need to return it.", de: "Bewahren Sie den Kassenbon auf, falls Sie den Artikel zurückgeben möchten." }],
     note: { en: "Means store receipt (German Kassenbon / английский receipt), not only bank cheque!", de: "Meint im Alltag den Kassenbon im Supermarkt oder Café (nicht nur Bankscheck)." }
   },
   {
@@ -190,10 +190,10 @@ GT.register({ tab: 'words', topic: 'travel', items: [
     note: { en: "Track is путь (на втор+ом пут+и), whereas платф+орма / перр+он is the platform itself.", de: "Gleis heißt путь; der Bahnsteig selbst heißt платф+орма oder перр+он." }
   },
   {
-    id: 'ru-w-reys', pos: 'noun', level: 'A2', t: "р+ейс", gender: 'm', plural: "р+ейсы",
+    id: 'ru-w-reys', pos: 'noun', level: 'A2', t: "рейс", gender: 'm', plural: "р+ейсы",
     en: "flight; scheduled service", de: "der Flug; die Linienfahrt",
-    examples: [{ t: "Наш [[р+ейс]] отмен+или.", en: "Our flight was cancelled.", de: "Unser Flug wurde gestrichen." }],
-    note: { en: "Common collocations: прямой р+ейс (direct flight), посадка на р+ейс.", de: "Gängig für Flüge und Buslinien: прямой р+ейс (= Direktflug), отм+ена р+ейса." }
+    examples: [{ t: "Наш [[рейс]] отмен+или.", en: "Our flight was cancelled.", de: "Unser Flug wurde gestrichen." }],
+    note: { en: "Common collocations: прямой рейс (direct flight), посадка на рейс.", de: "Gängig für Flüge und Buslinien: прямой рейс (= Direktflug), отм+ена р+ейса." }
   },
   {
     id: 'ru-w-bagazh', pos: 'noun', level: 'A2', t: "баг+аж", gender: 'm',

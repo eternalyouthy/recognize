@@ -59,20 +59,20 @@ GT.registerGrammar({
     en: '<p>Many Russian verbs take a case or preposition that English and German speakers would not guess. Learn them as chunks:</p>' +
       '<ul><li><b>Genitive</b>: <em>бо+яться, избег+ать, доб+иться, достиг+ать</em>: <em>бо+юсь <b>соб+ак</b></em>, <em>доб+иться <b>усп+еха</b></em>.</li>' +
       '<li><b>Dative</b>: <em>пом+очь, меш+ать, звон+ить, сов+етовать, удивл+яться, р+адоваться, зав+идовать</em>: <em>удивл+яюсь <b>теб+е</b></em>, <em>р+адуюсь <b>встр+ече</b></em>.</li>' +
-      '<li><b>Instrumental</b>: <em>заним+аться, интерес+оваться, горд+иться, руковод+ить, вл+адеть, польз+оваться, восхищ+аться</em>: <em>горж+усь <b>с+ыном</b></em>, <em>руковож+у <b>отд+елом</b></em>.</li>' +
+      '<li><b>Instrumental</b>: <em>заним+аться, интерес+оваться, горд+иться, руковод+ить, вл+адеть, п+ользоваться, восхищ+аться</em>: <em>горж+усь <b>с+ыном</b></em>, <em>руковож+у <b>отд+елом</b></em>.</li>' +
       '<li><b>за + Acc</b>: <em>благодар+ить за, отвеч+ать за, голосов+ать за</em>; <b>на + Acc</b>: <em>ж+аловаться на, серд+иться на, над+еяться на</em>; <b>по + Dat</b>: <em>скуч+ать по</em>; <b>в + Acc</b>: <em>в+ерить в</em>; <b>о + Prep</b>: <em>мечт+ать о, забот+иться о</em>.</li></ul>',
     de: '<p>Viele russische Verben verlangen einen Kasus oder eine Präposition, die man nicht erraten kann — wie die deutschen Verben mit Präposition. Als Einheit lernen:</p>' +
       '<ul><li><b>Genitiv</b>: <em>бо+яться, избег+ать, доб+иться</em>: <em>бо+юсь <b>соб+ак</b></em> (ich habe Angst vor Hunden).</li>' +
       '<li><b>Dativ</b>: <em>пом+очь, меш+ать, звон+ить, сов+етовать, удивл+яться, р+адоваться</em>: <em>р+адуюсь <b>встр+ече</b></em> (ich freue mich über das Treffen).</li>' +
-      '<li><b>Instrumental</b>: <em>заним+аться, интерес+оваться, горд+иться, руковод+ить, польз+оваться</em>: <em>интерес+уюсь <b>иск+усством</b></em> (ich interessiere mich für Kunst).</li>' +
+      '<li><b>Instrumental</b>: <em>заним+аться, интерес+оваться, горд+иться, руковод+ить, п+ользоваться</em>: <em>интерес+уюсь <b>иск+усством</b></em> (ich interessiere mich für Kunst).</li>' +
       '<li><b>за + Akk</b>: <em>благодар+ить за</em> (danken für); <b>на + Akk</b>: <em>ж+аловаться на</em> (sich beschweren über), <em>серд+иться на</em>; <b>по + Dat</b>: <em>скуч+ать по</em> (vermissen); <b>в + Akk</b>: <em>в+ерить в</em> (glauben an); <b>о + Präp</b>: <em>мечт+ать о</em> (träumen von).</li></ul>'
   },
   tables: [
     { caption: { en: 'Common verbs', de: 'Häufige Verben' },
       head: { en: ['Verb', 'Case', 'Example'], de: ['Verb', 'Kasus', 'Beispiel'] },
       deCols: [0, 2],
-      rows: { en: [['бо+яться', 'Gen.', 'бо+юсь темнот+ы'], ['пом+очь', 'Dat.', 'пом+очь сос+еду'], ['интерес+оваться', 'Instr.', 'интерес+уюсь ист+орией'], ['благодар+ить за', 'за + Acc.', 'спас+ибо за п+омощь'], ['ж+аловаться на', 'на + Acc.', 'ж+алуется на ш+ум'], ['скуч+ать по', 'по + Dat.', 'скуч+аю по д+ому'], ['в+ерить в', 'в + Acc.', 'в+ерю в теб+я']],
-              de: [['бо+яться', 'Gen.', 'бо+юсь темнот+ы'], ['пом+очь', 'Dat.', 'пом+очь сос+еду'], ['интерес+оваться', 'Instr.', 'интерес+уюсь ист+орией'], ['благодар+ить за', 'за + Akk.', 'спас+ибо за п+омощь'], ['ж+аловаться на', 'на + Akk.', 'ж+алуется на ш+ум'], ['скуч+ать по', 'по + Dat.', 'скуч+аю по д+ому'], ['в+ерить в', 'в + Akk.', 'в+ерю в теб+я']] } }
+      rows: { en: [['бо+яться', 'Gen.', 'бо+юсь темнот+ы'], ['пом+очь', 'Dat.', 'пом+очь сос+еду'], ['интерес+оваться', 'Instr.', 'интерес+уюсь ист+орией'], ['благодар+ить за', 'за + Acc.', 'спас+ибо за п+омощь'], ['ж+аловаться на', 'на + Acc.', 'ж+алуется на шум'], ['скуч+ать по', 'по + Dat.', 'скуч+аю по д+ому'], ['в+ерить в', 'в + Acc.', 'в+ерю в теб+я']],
+              de: [['бо+яться', 'Gen.', 'бо+юсь темнот+ы'], ['пом+очь', 'Dat.', 'пом+очь сос+еду'], ['интерес+оваться', 'Instr.', 'интерес+уюсь ист+орией'], ['благодар+ить за', 'за + Akk.', 'спас+ибо за п+омощь'], ['ж+аловаться на', 'на + Akk.', 'ж+алуется на шум'], ['скуч+ать по', 'по + Dat.', 'скуч+аю по д+ому'], ['в+ерить в', 'в + Akk.', 'в+ерю в теб+я']] } }
   ],
   examples: [
     { t: 'Я +очень скуч+аю [[по семь+е]].', en: 'I miss my family a lot.', de: 'Ich vermisse meine Familie sehr.' },
@@ -87,7 +87,7 @@ GT.registerGrammar({
   ],
   drills: [
     { id: 'ru-g-gov-1', kind: 'choice', q: 'Он+а интерес+уется ___.', options: ['пол+итикой', 'пол+итику', 'о пол+итике'], answer: 0, explain: { en: 'интересоваться + instrumental.', de: 'интересоваться + Instrumental.' } },
-    { id: 'ru-g-gov-2', kind: 'choice', q: 'Сос+еди ж+алуются ___ ш+ум.', options: ['на', 'о', 'за'], answer: 0, explain: { en: 'жаловаться на + accusative.', de: 'жаловаться на + Akkusativ.' } },
+    { id: 'ru-g-gov-2', kind: 'choice', q: 'Сос+еди ж+алуются ___ шум.', options: ['на', 'о', 'за'], answer: 0, explain: { en: 'жаловаться на + accusative.', de: 'жаловаться на + Akkusativ.' } },
     { id: 'ru-g-gov-3', kind: 'gap', q: 'Ребёнок бо+ится ___. (темнот+а)', answer: 'темнот+ы', explain: { en: 'бояться + genitive.', de: 'бояться + Genitiv.' } },
     { id: 'ru-g-gov-4', kind: 'gap', q: 'Я +очень скуч+аю по ___. (вы)', answer: 'вас', explain: { en: 'скучать по + dative; with pronouns по вас / по вам are both used, по вас is traditional.', de: 'скучать по + Dativ; bei Pronomen ist по вас traditionell, по вам auch üblich.' } },
     { id: 'ru-g-gov-5', kind: 'choice', q: 'Мы благодар+им вас ___ п+омощь.', options: ['за', 'на', 'для'], answer: 0, explain: { en: 'благодарить за + accusative.', de: 'благодарить за + Akkusativ.' } }
@@ -106,20 +106,20 @@ GT.registerGrammar({
       '<li>Dative: <em>к пят+и друзь+ям, по трём сторон+ам</em></li>' +
       '<li>Instrumental: <em>с пять+ю друзь+ями, с двум+я колл+егами</em></li>' +
       '<li>Prepositional: <em>о пят+и друзь+ях, в двух город+ах</em></li></ul>' +
-      '<p><b>Two, three, four</b> decline like adjectives in the plural: <em>двух, двум, двумя, (о) двух</em>. <b>5–20, 30</b> decline like <em>тетрадь</em>: <em>пят+и, пять+ю</em>. <b>40, 90, 100</b> have only two forms: <em>сорок / сорок+а, сто / ст+а</em>. <b>тысяча</b> is a feminine noun: <em>с т+ысячей</em> (or <em>т+ысячью</em>), <em>+около т+ысячи</em>. In compound numbers <b>every part</b> declines: <em>с двадцать+ю пять+ю</em>.</p>' +
+      '<p><b>Two, three, four</b> decline like adjectives in the plural: <em>двух, двум, двумя, (о) двух</em>. <b>5–20, 30</b> decline like <em>тетрадь</em>: <em>пят+и, пять+ю</em>. <b>40, 90, 100</b> have only two forms: <em>сорок / сорок+а, сто / ста</em>. <b>тысяча</b> is a feminine noun: <em>с т+ысячей</em> (or <em>т+ысячью</em>), <em>+около т+ысячи</em>. In compound numbers <b>every part</b> declines: <em>с двадцать+ю пять+ю</em>.</p>' +
       '<p>In speech, people often simplify long numbers; in writing, full declension is expected.</p>',
     de: '<p>Im Nominativ/Akkusativ regiert die Zahl das Nomen (<em>пять друз+ей</em>). In <b>allen anderen Kasus</b> ist es umgekehrt: das <b>Zahlwort wird dekliniert</b>, und das Nomen steht im <b>selben Kasus Plural</b>:</p>' +
       '<ul><li>Genitiv: <em>от пят+и друз+ей, +около двух час+ов</em></li>' +
       '<li>Dativ: <em>к пят+и друзь+ям</em></li>' +
       '<li>Instrumental: <em>с пять+ю друзь+ями, с двум+я колл+егами</em></li>' +
       '<li>Präpositiv: <em>о пят+и друзь+ях, в двух город+ах</em></li></ul>' +
-      '<p><b>2, 3, 4</b> deklinieren wie Adjektive im Plural: <em>двух, двум, двумя</em>. <b>5–20, 30</b> wie <em>тетрадь</em>: <em>пят+и, пять+ю</em>. <b>40, 90, 100</b> haben nur zwei Formen: <em>сорок / сорок+а, сто / ст+а</em>. <b>тысяча</b> ist ein feminines Nomen: <em>+около т+ысячи</em>. Bei zusammengesetzten Zahlen wird <b>jeder Teil</b> dekliniert.</p>'
+      '<p><b>2, 3, 4</b> deklinieren wie Adjektive im Plural: <em>двух, двум, двумя</em>. <b>5–20, 30</b> wie <em>тетрадь</em>: <em>пят+и, пять+ю</em>. <b>40, 90, 100</b> haben nur zwei Formen: <em>сорок / сорок+а, сто / ста</em>. <b>тысяча</b> ist ein feminines Nomen: <em>+около т+ысячи</em>. Bei zusammengesetzten Zahlen wird <b>jeder Teil</b> dekliniert.</p>'
   },
   tables: [
     { caption: { en: 'Case forms', de: 'Kasusformen' },
       head: { en: ['Case', '2', '3', '5', '100'], de: ['Kasus', '2', '3', '5', '100'] },
       deCols: [1, 2, 3, 4],
-      rows: [['Nom.', 'два / две', 'три', 'пять', 'сто'], ['Gen.', 'двух', 'трёх', 'пят+и', 'ст+а'], ['Dat.', 'двум', 'трём', 'пят+и', 'ст+а'], ['Instr.', 'двум+я', 'трем+я', 'пять+ю', 'ст+а'], ['Prep.', 'о двух', 'о трёх', 'о пят+и', 'о ст+а']] }
+      rows: [['Nom.', 'два / две', 'три', 'пять', 'сто'], ['Gen.', 'двух', 'трёх', 'пят+и', 'ста'], ['Dat.', 'двум', 'трём', 'пят+и', 'ста'], ['Instr.', 'двум+я', 'трем+я', 'пять+ю', 'ста'], ['Prep.', 'о двух', 'о трёх', 'о пят+и', 'о ста']] }
   ],
   examples: [
     { t: 'Я разгов+аривал [[с трем+я]] кли+ентами.', en: 'I spoke with three clients.', de: 'Ich habe mit drei Kunden gesprochen.' },
@@ -131,7 +131,7 @@ GT.registerGrammar({
     { title: { en: 'Don’t keep the nominative', de: 'Nicht im Nominativ lassen' },
       html: { en: '<span class="wrong">с пять друз+ей</span> → <span class="right">с пять+ю друзь+ями</span>.', de: '<span class="wrong">с пять друз+ей</span> → <span class="right">с пять+ю друзь+ями</span>.' } },
     { title: { en: 'около, более, менее + genitive', de: 'около, более, менее + Genitiv' },
-      html: { en: '<span class="right">+около пят+и мин+ут, б+олее ст+а челов+ек</span> — the number goes into the genitive.', de: '<span class="right">+около пят+и мин+ут, б+олее ст+а челов+ек</span> — die Zahl steht im Genitiv.' } }
+      html: { en: '<span class="right">+около пят+и мин+ут, б+олее ста челов+ек</span> — the number goes into the genitive.', de: '<span class="right">+около пят+и мин+ут, б+олее ста челов+ек</span> — die Zahl steht im Genitiv.' } }
   ],
   drills: [
     { id: 'ru-g-nc-1', kind: 'choice', q: 'Я зн+аю +этого челов+ека уж+е б+олее ___ лет.', options: ['десят+и', 'д+есять', 'десять+ю'], answer: 0, explain: { en: 'более + genitive → десяти.', de: 'более + Genitiv → десяти.' } },
@@ -212,7 +212,7 @@ GT.registerGrammar({
               de: [['ipf. + -ся', 'Мост стр+оится.', 'Vorgang, schriftlich'], ['pf. Kurzpartizip', 'Мост постр+оен.', 'Ergebnis, schriftlich'], ['3. Plural', 'Мост стр+оят / постр+оили.', 'gesprochen']] } }
   ],
   examples: [
-    { t: 'Зак+аз [[б+ыл отпр+авлен]] вчер+а.', en: 'The order was sent yesterday.', de: 'Die Bestellung wurde gestern verschickt.' },
+    { t: 'Зак+аз [[был отпр+авлен]] вчер+а.', en: 'The order was sent yesterday.', de: 'Die Bestellung wurde gestern verschickt.' },
     { t: 'Так+ие вопр+осы [[реш+аются]] на совещ+ании.', en: 'Such questions are decided at the meeting.', de: 'Solche Fragen werden in der Besprechung entschieden.' },
     { t: '[[Говор+ят]], ск+оро откр+оют н+овую л+инию метр+о.', en: 'They say a new metro line will open soon.', de: 'Man sagt, bald wird eine neue U-Bahn-Linie eröffnet.' },
     { t: 'Карт+ина [[нап+исана]] изв+естным худ+ожником.', en: 'The painting was painted by a famous artist.', de: 'Das Bild wurde von einem bekannten Maler gemalt.' }
@@ -267,7 +267,7 @@ GT.registerGrammar({
     explanation: {
       en: '<p>Unstressed particles carry nuance that English puts into intonation or modal adverbs:</p>' +
         '<ul><li><b>же</b> — stands right after the emphasised word; reminds of an obvious/shared fact (“after all / didn’t you know?”): <em>Мы же догов+аривались!</em></li>' +
-        '<li><b>ведь</b> — usually opens or sits early in an explanation (“you know / after all”): <em>Ведь без сн+а никт+о не выдержит.</em></li>' +
+        '<li><b>ведь</b> — usually opens or sits early in an explanation (“you know / after all”): <em>Ведь без сна никт+о не выдержит.</em></li>' +
         '<li><b>р+азве</b> vs. <b>неуж+ели</b> in questions: <em>Р+азве</em> checks mild doubt (“is that really so?”), while <em>неуж+ели</em> conveys strong disbelief (“can it really be?!”).</li>' +
         '<li><b>всё-таки</b> — “nevertheless / after all / in the end”: <em>Он всё-таки согл+асился.</em></li></ul>',
       de: '<p>Unbetonte Partikeln tragen Nuancen, die im Deutschen oft durch Modalpartikeln (<em>doch, ja, denn, etwa</em>) ausgedrückt werden:</p>' +
@@ -311,7 +311,7 @@ GT.registerGrammar({
       }
     }],
     drills: [
-      { id: 'ru-g-x27-part-1', kind: 'choice', q: 'Я ___ тебе говор+ил, что л+учше взять з+онт!', options: ['же', 'ли', 'разве'], answer: 0, explain: { en: 'Reminding of an obvious earlier warning → же.', de: 'Erinnerung an früheren Hinweis („doch“) → же.' } },
+      { id: 'ru-g-x27-part-1', kind: 'choice', q: 'Я ___ тебе говор+ил, что л+учше взять зонт!', options: ['же', 'ли', 'разве'], answer: 0, explain: { en: 'Reminding of an obvious earlier warning → же.', de: 'Erinnerung an früheren Hinweis („doch“) → же.' } },
       { id: 'ru-g-x27-part-2', kind: 'choice', q: '___ ты не видишь, что здесь ош+ибка? (недоумение, удивление)', options: ['Неуж+ели', 'Ведь', 'Вроде'], answer: 0, explain: { en: 'Strong disbelief in a question → неужели.', de: 'Starkes Staunen / Unverständnis → неужели.' } },
       { id: 'ru-g-x27-part-3', kind: 'gap', q: 'Он не хот+ел спорить, но ___ сказ+ал правду. (тем не менее / всё-таки)', answer: 'всё-таки', explain: { en: '“Did it in the end despite reluctance” → всё-таки.', de: '„am Ende doch“ → всё-таки.' } },
       { id: 'ru-g-x27-part-4', kind: 'choice', q: '___ завтра суббота? Я д+умал, сегодня четв+ерг!', options: ['Р+азве', 'Же', 'Ведь'], answer: 0, explain: { en: 'Surprised check of a fact (“is tomorrow really…?”) → Разве.', de: 'Zweifelnde Rückfrage („etwa?“) → Разве.' } },
@@ -336,7 +336,7 @@ GT.registerGrammar({
       en: '<p>To express “whoever, whatever, however, wherever…”, Russian builds a fixed frame: <b>Question word + бы + … + ни + past-form / infinitive verb</b>.</p>' +
         '<ul><li><b>Critical spelling rule</b>: use <b>ни</b> (affirmative emphasis, “any/no matter”), NEVER <b>не</b>! Notice <em>Как бы то <b>ни</b> было</em> vs. negative <em>не</em>.</li>' +
         '<li><b>Adverb / adjective splits the frame</b>: <em><b>Как бы тр+удно</b> это <b>ни</b> б+ыло…</em> / <em><b>Ск+олько бы вр+емени</b> ни прошл+о…</em></li>' +
-        '<li><b>Without бы</b> (real generalisation in present/future): <em>Куда ни посм+отришь — везд+е сн+ег.</em></li></ul>',
+        '<li><b>Without бы</b> (real generalisation in present/future): <em>Куда ни посм+отришь — везд+е снег.</em></li></ul>',
       de: '<p>Für „wer auch immer, wie auch immer, wohin auch“ nutzt das Russische den Rahmen: <b>Fragewort + бы + … + ни + Präteritumsform</b>.</p>' +
         '<ul><li><b>Wichtigste Schreibregel</b>: immer <b>ни</b>, niemals <b>не</b>!</li>' +
         '<li><b>Einschub</b>: Adjektive, Adverbien und Nomen stehen zwischen <em>бы</em> und <em>ни</em>: <em><b>Какой бы сл+ожной</b> ни была зад+ача…</em></li>' +
@@ -498,13 +498,13 @@ GT.registerGrammar({
     examples: [
       { t: 'Кто [[брал]] мой м+аркер? Он леж+ал здесь, а теп+ерь на друг+ом стол+е.', en: 'Who took my marker (and put it back / moved it)?', de: 'Wer hatte meinen Marker (in der Hand)?' },
       { t: 'В зал [[нельз+я занос+ить]] нап+итки — таков+ы пр+авила.', en: 'Drinks must not be brought into the hall — those are the rules.', de: 'Man darf keine Getränke in den Saal mitnehmen — das sind die Regeln.' },
-      { t: 'С+ейф заблок+ирован, ег+о [[нельз+я откр+ыть]] без к+ода.', en: 'The safe is locked; it’s impossible to open it without the code.', de: 'Der Safe ist gesperrt, man kann ihn ohne Code nicht öffnen.' },
+      { t: 'Сейф заблок+ирован, ег+о [[нельз+я откр+ыть]] без к+ода.', en: 'The safe is locked; it’s impossible to open it without the code.', de: 'Der Safe ist gesperrt, man kann ihn ohne Code nicht öffnen.' },
       { t: 'Мы не [[дозвон+ились]] в +офис, хот+я пр+обовали тр+ижды.', en: 'We failed to get through to the office, though we tried three times.', de: 'Wir haben das Büro nicht erreicht, obwohl wir es dreimal versucht haben.' }
     ],
     pitfalls: [{
       title: { en: 'не + impf. vs. не + perf. in excuses', de: 'не + ipf. vs. не + pf.' },
       html: {
-        en: '<em>Я не сдав+ал отчёт</em> = I never submitted / didn’t take it. <em>Я не успел сд+ать</em> / <em>не сдал</em> = I tried or had an obligation and didn’t finish.',
+        en: '<em>Я не сдав+ал отчёт</em> = I never submitted / didn’t take it. <em>Я не успел сдать</em> / <em>не сдал</em> = I tried or had an obligation and didn’t finish.',
         de: '<em>не звон+ил</em> = hat es gar nicht versucht; <em>не дозвон+ился</em> = hat es versucht, ohne Ergebnis.'
       }
     }],
@@ -658,11 +658,11 @@ GT.registerGrammar({
     },
     explanation: {
       en: '<p>Short adjectives act strictly as predicates (after a subject, never before a noun!) and take only four endings: <b>Ø</b> (masc.), <b>-а</b> (fem.), <b>-о</b> (neuter), <b>-ы/-и</b> (plural).</p>' +
-        '<ul><li><b>Always/mostly short in predicates</b>: <em>рад</em> (no long form!), <em>д+олжен / должн+а</em> (obligation), <em>пр+ав / прав+а</em> (right), <em>винов+ат</em> (at fault).</li>' +
+        '<ul><li><b>Always/mostly short in predicates</b>: <em>рад</em> (no long form!), <em>д+олжен / должн+а</em> (obligation), <em>прав / прав+а</em> (right), <em>винов+ат</em> (at fault).</li>' +
         '<li><b>State vs. permanent trait</b>: <em>Он сч+астлив</em> / <em>Она ув+ерена</em> / <em>Вход закр+ыт</em> / <em>Отчёт гот+ов</em>.</li>' +
         '<li><b>Dative subject with нужен</b>: <em>Мне н+ужен билет</em> (masc.), <em>Мне нужн+а виза</em> (fem.), <em>Мне нужн+ы очк+и</em> (pl.).</li></ul>',
       de: '<p>Kurzadjektive stehen nur als Prädikat und ändern sich ausschließlich nach Genus und Numerus (<b>Ø / -а / -о / -ы</b>):</p>' +
-        '<ul><li><b>Fest als Kurzform</b>: <em>рад</em> (keine Langform!), <em>д+олжен / должн+а</em> (müssen), <em>пр+ав</em> (recht haben).</li>' +
+        '<ul><li><b>Fest als Kurzform</b>: <em>рад</em> (keine Langform!), <em>д+олжен / должн+а</em> (müssen), <em>прав</em> (recht haben).</li>' +
         '<li><b>Ergebnis oder aktueller Zustand</b>: <em>Обед гот+ов. Магаз+ин откр+ыт. Я ув+ерен.</em></li>' +
         '<li><b>н+ужен + Dativ</b> richtet sich nach der benötigten Sache: <em>Мне нужн+а к+арта / н+ужен отв+ет / нужн+ы д+анные.</em></li></ul>'
     },
@@ -691,7 +691,7 @@ GT.registerGrammar({
     }],
     examples: [
       { t: 'Письм+о уж+е [[гот+ово]], м+ожно отправл+ять.', en: 'The letter is already ready; you can send it.', de: 'Der Brief ist schon fertig, man kann ihn abschicken.' },
-      { t: '+Анна [[должн+а]] сд+ать ключ+и на рес+епшене.', en: 'Anna has to hand in the keys at reception.', de: 'Anna muss die Schlüssel an der Rezeption abgeben.' },
+      { t: '+Анна [[должн+а]] сдать ключ+и на рес+епшене.', en: 'Anna has to hand in the keys at reception.', de: 'Anna muss die Schlüssel an der Rezeption abgeben.' },
       { t: 'Мы +очень [[р+ады]], что вы смогл+и при+ехать!', en: 'We are very glad you could come!', de: 'Wir freuen uns sehr, dass Sie kommen konnten!' },
       { t: 'Для по+ездки вам [[нужн+ы]] уд+обные бот+инки.', en: 'For the trip you need comfortable boots.', de: 'Für die Reise brauchen Sie bequeme Schuhe.' }
     ],
@@ -710,7 +710,7 @@ GT.registerGrammar({
       { id: 'ru-g-x27-sa-5', kind: 'choice', q: 'Я ___ в том, что мы усп+еем до в+ечера. (муж. р.)', options: ['ув+ерен', 'ув+ерена', 'ув+еренный'], answer: 0, explain: { en: 'Masculine short predicate → уверен (в + Prep.).', de: 'Maskulin Prädikat → уверен.' } },
       { id: 'ru-g-x27-sa-6', kind: 'gap', q: 'Секрет+арь ___ в+ыслать копию по п+очте. (обяз+ательство, жен. р. Марина)', answer: 'должн+а', explain: { en: 'Feminine short predicate for obligation → должна.', de: 'Feminine Verpflichtungsform → должна.' } },
       { id: 'ru-g-x27-sa-7', kind: 'choice', q: 'Она так ___ встр+ече, что при+ехала заранее.', options: ['р+ада', 'р+адая', 'рад'], answer: 0, explain: { en: 'рад has no long form; feminine singular → рада.', de: 'рад hat keine Langform; feminin → рада.' } },
-      { id: 'ru-g-x27-sa-8', kind: 'choice', q: { en: 'Why does *хороший say something different from хорош here?', de: 'Unterschied: Он хороший vs. Он хорош собой?' }, options: ['Кр+аткая форма ч+асто описывает оц+енку или состо+яние, а не т+ип.', 'Кр+аткая форма всегд+а значит пр+ошлое.', 'Кр+аткие формы не склоняются по род+ам.'], answer: 0, explain: { en: 'Short forms focus on a situation/evaluation; long forms classify.', de: 'Kurzformen betonen Zustand/Wertung.' } }
+      { id: 'ru-g-x27-sa-8', kind: 'choice', q: { en: 'Why does *хороший say something different from хорош here?', de: 'Unterschied: Он хороший vs. Он хорош собой?' }, options: ['Кр+аткая форма ч+асто описывает оц+енку или состо+яние, а не тип.', 'Кр+аткая форма всегд+а значит пр+ошлое.', 'Кр+аткие формы не склоняются по род+ам.'], answer: 0, explain: { en: 'Short forms focus on a situation/evaluation; long forms classify.', de: 'Kurzformen betonen Zustand/Wertung.' } }
     ]
   });
 
@@ -944,7 +944,7 @@ GT.registerGrammar({
       de: '<p>Sammelzahlwörter (<b>дв+ое, тр+ое, ч+етверо, п+ятеро…</b>) verlangen immer den <b>Genitiv Plural</b>:</p>' +
         '<ul><li><b>Pflichtfälle</b>: Pluraliatantum (<em>дв+ое с+уток, тр+ое брюк</em>), Paarobjekte, <em>дв+ое дет+ей / ребя́т</em>.</li>' +
         '<li><b>Menschen (männlich / gemischt)</b>: <em>нас п+ятеро, дв+ое колл+ег (m.)</em>. Niemals für weibliche Substantive (*двое девушек → <em>две д+евушки</em>!).</li>' +
-        '<li><b>+оба (m./n.) vs. +обе (f.)</b>: <em>+оба сл+ова / об+оих сл+ов</em> vs. <em>+обе кн+иги / об+еих кн+иг</em>.</li></ul>'
+        '<li><b>+оба (m./n.) vs. +обе (f.)</b>: <em>+оба сл+ова / об+оих слов</em> vs. <em>+обе кн+иги / об+еих книг</em>.</li></ul>'
     },
     tables: [{
       caption: { en: 'Collective numerals & оба/обе declension', de: 'Sammelzahlwörter und оба/обе' },

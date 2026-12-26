@@ -133,6 +133,7 @@ GT.START_NOTES = {
     newsTitle: 'Последние обновления',
     news: [
       { date: '26.12.2026', items: [
+        { h: 'Русский: вторые примеры в разделе Words', p: 'У 689 старых русских слов появился второй пример с переводом на английский и немецкий. Теперь по два примера у каждого слова в разделе Words на всех трёх языках.' },
         { h: 'Русский: 303 новых базовых слова', p: 'В русском разделе 303 новых слова уровней A2–B1, у каждого по два примера. Появились четыре темы: глаголы на каждый день, город, природа и погода, одежда. В старых карточках и уроках исправлены ошибки в ударениях, а там, где ударений не было, они добавлены.' },
         { h: 'Второй пример для английских карточек Expressions', p: 'Второй пример получили 479 английских карточек раздела Expressions. Теперь хотя бы по два примера есть у каждой немецкой и английской карточки во всех разделах.' },
         { h: 'Второй пример для немецких карточек Expressions', p: 'Второй пример получили 437 немецких карточек раздела Expressions: идиомы и повседневные фразы, у которых был только один.' },
@@ -233,6 +234,7 @@ GT.START_NOTES = {
     newsTitle: 'Latest updates',
     news: [
       { date: '26 Dec 2026', items: [
+        { h: 'Russian: second examples in Words', p: '689 older Russian words now have a second example with English and German translations. Every card in Words now has at least two examples in all three languages.' },
         { h: 'Russian: 303 new core words', p: 'The Russian section has 303 new A2–B1 words, each with two examples, and four new topics: core verbs, the city, nature and weather, and clothes. Wrong stress marks in older cards and lessons are corrected, and missing ones are added.' },
         { h: 'A second example for the English Expressions cards', p: '479 English cards in Expressions now have a second example. Every German and English card in every section now has at least two.' },
         { h: 'A second example for the German Expressions cards', p: '437 German cards in Expressions, the idioms and everyday phrases that had only one example, now have a second.' },
@@ -333,6 +335,7 @@ GT.START_NOTES = {
     newsTitle: 'Letzte Updates',
     news: [
       { date: '26.12.2026', items: [
+        { h: 'Russisch: zweite Beispiele unter Words', p: '689 ältere russische Wörter haben jetzt ein zweites Beispiel mit englischer und deutscher Übersetzung. Damit hat jede Karte unter Words in allen drei Sprachen mindestens zwei Beispiele.' },
         { h: 'Russisch: 303 neue Grundwörter', p: 'Der russische Bereich hat 303 neue Wörter auf A2–B1, jedes mit zwei Beispielen, und vier neue Themen: Grundverben, Stadt, Natur und Wetter, Kleidung. Falsche Betonungszeichen in älteren Karten und Lektionen sind korrigiert, fehlende ergänzt.' },
         { h: 'Ein zweites Beispiel für die englischen Expressions-Karten', p: '479 englische Karten in Expressions haben jetzt ein zweites Beispiel. Damit hat jede deutsche und englische Karte in allen Bereichen mindestens zwei.' },
         { h: 'Ein zweites Beispiel für die deutschen Expressions-Karten', p: '437 deutsche Karten in Expressions, also Redewendungen und Alltagsphrasen mit nur einem Beispiel, haben jetzt ein zweites.' },

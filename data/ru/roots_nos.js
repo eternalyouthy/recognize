@@ -23,7 +23,7 @@ GT.registerRoot({
       id: 'ru-r-nos-prinosit', core: true, pos: 'verb', aspect: 'impf', level: 'B1', t: "принос+ить", prefix: 'при',
       forms: { praes: "принош+у, прин+осишь", praet: "принос+ил", perf: "pf. принест+и (принес+у, принёс)" },
       en: "to bring (by hand); to bring about", de: "mitbringen; bringen",
-      examples: [{ t: "[[Принес+и]], пож+алуйста, ст+ул.", en: "Bring a chair, please.", de: "Bring bitte einen Stuhl mit." }],
+      examples: [{ t: "[[Принес+и]], пож+алуйста, стул.", en: "Bring a chair, please.", de: "Bring bitte einen Stuhl mit." }],
       prefixDrill: { ex: 0, meaning: 0, explain: {
         en: "при- marks bringing the chair to the speaker’s location.", de: "при- zeigt, dass der Stuhl zum Sprecher gebracht wird."
       } }

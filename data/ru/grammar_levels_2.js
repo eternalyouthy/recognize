@@ -127,7 +127,7 @@ GT.registerGrammar({
     { t: '[[Чит+ая]] н+овости, я пью к+офе.', en: 'I drink coffee while reading the news.', de: 'Beim Zeitunglesen trinke ich Kaffee.' },
     { t: '[[Зак+ончив]] раб+оту, он пошёл дом+ой.', en: 'Having finished work, he went home.', de: 'Nachdem er die Arbeit beendet hatte, ging er nach Hause.' },
     { t: '[[Верн+увшись]] из +отпуска, он+а ср+азу позвон+ила.', en: 'After coming back from holiday, she called straight away.', de: 'Nach ihrer Rückkehr aus dem Urlaub rief sie sofort an.' },
-    { t: '[[Несмотр+я на]] д+ождь, мы пошл+и гул+ять.', en: 'Despite the rain, we went for a walk.', de: 'Trotz des Regens gingen wir spazieren.' }
+    { t: '[[Несмотр+я на]] дождь, мы пошл+и гул+ять.', en: 'Despite the rain, we went for a walk.', de: 'Trotz des Regens gingen wir spazieren.' }
   ],
   pitfalls: [
     { title: { en: 'Same subject only', de: 'Nur gleiches Subjekt' },
@@ -135,7 +135,7 @@ GT.registerGrammar({
   ],
   drills: [
     { id: 'ru-g-ger-1', kind: 'choice', q: 'Он+а пьёт к+офе, ___ н+овости.', options: ['чит+ая', 'прочит+ав', 'проч+итанный'], answer: 0, explain: { en: 'Two actions at the same time → imperfective чит+ая.', de: 'Gleichzeitige Handlungen → imperfektiv чит+ая.' } },
-    { id: 'ru-g-ger-2', kind: 'choice', q: '___ дом+ой, я сн+ял к+уртку.', options: ['Прид+я', 'Приход+я', 'Пришедший'], answer: 0, explain: { en: 'First arrived, then took off → perfective придя.', de: 'Erst angekommen, dann ausgezogen → perfektiv придя.' } },
+    { id: 'ru-g-ger-2', kind: 'choice', q: '___ дом+ой, я снял к+уртку.', options: ['Прид+я', 'Приход+я', 'Пришедший'], answer: 0, explain: { en: 'First arrived, then took off → perfective придя.', de: 'Erst angekommen, dann ausgezogen → perfektiv придя.' } },
     { id: 'ru-g-ger-3', kind: 'gap', q: '___ по пог+оде, з+автра б+удет снег. (суд+ить)', answer: 'Суд+я', explain: { en: 'Fixed phrase: суд+я по.', de: 'Feste Wendung: суд+я по.' } },
     { id: 'ru-g-ger-4', kind: 'gap', q: 'Он говор+ит по телеф+ону, ___ маш+ину. (вест+и)', answer: 'вед+я', explain: { en: 'вед+ут → вед+я (simultaneous).', de: 'вед+ут → вед+я (gleichzeitig).' } }
   ]
@@ -172,7 +172,7 @@ GT.registerGrammar({
   drills: [
     { id: 'ru-g-cht-1', kind: 'choice', q: 'Я хоч+у, чт+обы ты ___ мне правду.', options: ['сказ+ал', 'ск+ажешь', 'сказ+ать'], answer: 0, explain: { en: 'Different subject → past form.', de: 'Anderes Subjekt → Präteritumform.' } },
     { id: 'ru-g-cht-2', kind: 'choice', q: 'Он к+упит велосип+ед, чт+обы ___ на раб+оту.', options: ['+ездить', '+ездил', '+ездит'], answer: 0, explain: { en: 'Same subject → infinitive.', de: 'Gleiches Subjekt → Infinitiv.' } },
-    { id: 'ru-g-cht-3', kind: 'choice', q: 'Вр+ач сказ+ал, ___ я б+ольше сп+ал.', options: ['чт+обы', 'что', 'чем'], answer: 0, explain: { en: 'An instruction (he told me to) → чтобы.', de: 'Eine Aufforderung → чтобы.' } },
+    { id: 'ru-g-cht-3', kind: 'choice', q: 'Врач сказ+ал, ___ я б+ольше спал.', options: ['чт+обы', 'что', 'чем'], answer: 0, explain: { en: 'An instruction (he told me to) → чтобы.', de: 'Eine Aufforderung → чтобы.' } },
     { id: 'ru-g-cht-4', kind: 'gap', q: { en: 'Н+ужно, чт+обы вы ___ ф+орму. (зап+олнить → past, вы)', de: 'Н+ужно, чт+обы вы ___ ф+орму. (зап+олнить → Präteritum, вы)' }, answer: 'зап+олнили', explain: { en: 'вы → plural past: зап+олнили.', de: 'вы → Plural Präteritum: зап+олнили.' } }
   ]
 });
@@ -198,7 +198,7 @@ GT.registerGrammar({
   examples: [
     { t: 'На стол+е леж+ит [[кн+ига]].', en: 'There is a book on the table.', de: 'Auf dem Tisch liegt ein Buch.' },
     { t: '[[Кн+ига]] леж+ит на стол+е.', en: 'The book is on the table.', de: 'Das Buch liegt auf dem Tisch.' },
-    { t: '+Этот д+ом постр+оил [[мой дед]].', en: 'This house was built by my grandfather.', de: 'Dieses Haus hat mein Großvater gebaut.' }
+    { t: '+Этот дом постр+оил [[мой дед]].', en: 'This house was built by my grandfather.', de: 'Dieses Haus hat mein Großvater gebaut.' }
   ],
   pitfalls: [
     { title: { en: 'Copying English order', de: 'Englische Reihenfolge übernehmen' },

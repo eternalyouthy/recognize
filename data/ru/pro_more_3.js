@@ -4966,8 +4966,8 @@ GT.register({
       ex('Иллюстр+атор получ+ает [[лицензи+онное вознагражд+ение]] с к+аждого комм+ерческого тираж+а.', 'The illustrator receives a licensing fee from each commercial print run.', 'Die Illustratorin erhält eine Lizenzgebühr für jede kommerzielle Auflage.')),
     N('litsenzionnyy-dogovor', 'лицензи+онный догов+ор', 'm', 'лицензи+онные догов+оры', 'C1', 'licence agreement', 'der Lizenzvertrag',
       ex('В [[лицензи+онном догов+оре]] проп+исаны гран+ицы исп+ользования шр+ифта.', 'The licence agreement specifies the limits on how the font may be used.', 'Im Lizenzvertrag sind die Nutzungsgrenzen der Schriftart festgelegt.')),
-    N('narushenie-patent', 'наруш+ение исключ+ительных пр+ав', 'n', 'наруш+ения', 'C1', 'infringement of exclusive rights', 'die Schutzrechtsverletzung',
-      ex('Отв+етчик получ+ил прет+ензию о [[наруш+ении исключ+ительных пр+ав]].', 'The defendant received a formal notice for infringement of exclusive rights.', 'Der Beklagte erhielt eine Abmahnung wegen Schutzrechtsverletzung.'))
+    N('narushenie-patent', 'наруш+ение исключ+ительных прав', 'n', 'наруш+ения', 'C1', 'infringement of exclusive rights', 'die Schutzrechtsverletzung',
+      ex('Отв+етчик получ+ил прет+ензию о [[наруш+ении исключ+ительных прав]].', 'The defendant received a formal notice for infringement of exclusive rights.', 'Der Beklagte erhielt eine Abmahnung wegen Schutzrechtsverletzung.'))
   ]);
 
   reg('legal_criminal', [
@@ -4995,7 +4995,7 @@ GT.register({
       ex('Онл+айн-[[регистр+ация за+езда]] ускор+яет получ+ение ключ+а на ст+ойке.', 'Online check-in speeds up picking up your key at the desk.', 'Der Online-Check-in beschleunigt die Schlüsselausgabe an der Rezeption.')),
     N('kategoriya-nomera', 'катег+ория н+омера', 'f', 'катег+ории номер+ов', 'B2', 'room category', 'die Zimmerkategorie',
       ex('При оверб+укинге г+остю беспл+атно повыш+ают [[катег+орию н+омера]].', 'In case of overbooking, the guest gets a free room category upgrade.', 'Bei Überbuchung erhält der Gast ein kostenloses Upgrade der Zimmerkategorie.')),
-    N('seif-nomere', 'с+ейф в н+омере', 'm', 'с+ейфы', 'B1', 'in-room safe', 'der Zimmersafe',
+    N('seif-nomere', 'сейф в н+омере', 'm', 'с+ейфы', 'B1', 'in-room safe', 'der Zimmersafe',
       ex('П+аспорт и бил+еты уд+обнее всег+о ост+авить в [[с+ейфе в н+омере]].', 'It’s safest to leave your passport and tickets in the in-room safe.', 'Reisepass und Tickets lässt man am besten im Zimmersafe.')),
     N('zalog-hotel', 'депоз+ит при засел+ении', 'm', 'депоз+иты', 'B2', 'check-in security deposit', 'die Kaution beim Check-in',
       ex('При в+ыезде [[депоз+ит при засел+ении]] автомат+ически возвращ+ается на к+арту.', 'At check-out, the security deposit is automatically refunded to the card.', 'Beim Check-out wird die Kaution automatisch auf die Karte zurückgebucht.'))
@@ -5288,8 +5288,8 @@ GT.register({
       ex('+Если [[электр+онная к+арта-кл+юч]] размагн+итилась, мы замен+им её на ст+ойке.', 'If a keycard gets demagnetised, we replace it at the front desk.', 'Wenn eine Schlüsselkarte entmagnetisiert ist, tauschen wir sie am Empfang.')),
     N('minibar', 'мини-б+ар', 'm', 'мини-б+ары', 'B1', 'minibar', 'die Minibar',
       ex('Сотр+удники пополн+яют [[м+ини-б+ар]] во вр+емя дневн+ой уб+орки.', 'Staff restock the minibar during daytime housekeeping.', 'Mitarbeitende füllen die Minibar bei der täglichen Reinigung auf.')),
-    N('zavtrak-shvedskiy-stol', 'шв+едский ст+ол', 'm', '', 'B1', 'breakfast buffet', 'das Frühstücksbuffet',
-      ex('З+автрак «[[шв+едский ст+ол]]» сервир+уют в з+имнем сад+у с шест+и тридцат+и.', 'The breakfast buffet is served in the conservatory from 6:30.', 'Das Frühstücksbuffet wird ab sechs Uhr dreißig im Wintergarten serviert.')),
+    N('zavtrak-shvedskiy-stol', 'шв+едский стол', 'm', '', 'B1', 'breakfast buffet', 'das Frühstücksbuffet',
+      ex('З+автрак «[[шв+едский стол]]» сервир+уют в з+имнем сад+у с шест+и тридцат+и.', 'The breakfast buffet is served in the conservatory from 6:30.', 'Das Frühstücksbuffet wird ab sechs Uhr dreißig im Wintergarten serviert.')),
     V('vyselyatsya', 'высел+яться', 'impf', 'B1', ['высел+яюсь, высел+яешься', 'высел+ялся', 'pf. в+ыселиться'], 'to check out (of a hotel)', 'auschecken',
       ex('Г+ости об+ычно начин+ают [[высел+яться]] п+осле десят+и утр+а.', 'Guests usually begin checking out after ten in the morning.', 'Gäste checken gewöhnlich ab zehn Uhr morgens aus.')),
     A('svobodnyy-nomer', 'adj', 'звукоизол+ированный', 'B2', 'soundproofed', 'schallisoliert',

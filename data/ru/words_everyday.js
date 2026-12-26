@@ -92,7 +92,7 @@ GT.register({ tab: 'words', topic: 'people', items: [
   id: 'ru-w-rodstvennik', pos: 'noun', level: 'B1', t: 'р+одственник', gender: 'm', plural: 'р+одственники',
   en: 'relative', de: 'der Verwandte',
   examples: [{ t: 'На пра́здник прие́хали все [[р+одственники]].', en: 'All the relatives came for the holiday.', de: 'Zum Fest kamen alle Verwandten.' }],
-  parts: [['р+од', { en: 'root: birth, kin', de: 'Wurzel: Geburt, Sippe' }], ['-ствен-', { en: 'adjective suffix', de: 'Adjektivsuffix' }], ['-ник', { en: 'person', de: 'Person' }]],
+  parts: [['род', { en: 'root: birth, kin', de: 'Wurzel: Geburt, Sippe' }], ['-ствен-', { en: 'adjective suffix', de: 'Adjektivsuffix' }], ['-ник', { en: 'person', de: 'Person' }]],
   note: { en: 'Same root as род (kin), родители (parents), родина (homeland).', de: 'Gleiche Wurzel wie род (Geschlecht), родители (Eltern), родина (Heimat).' }
 },
 {

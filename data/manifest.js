@@ -349,7 +349,8 @@ self.GT_PACKS = {
       'enrich_fields.js',
       'pro_balance_ru.js',
       'passages_ru.js',
-      'memberships_dec26.js'
+      'memberships_dec26.js',
+      'words_extra_1.js', 'words_extra_2.js', 'words_extra_3.js', 'words_extra_4.js', 'words_extra_5.js'
     ]
   }
 };

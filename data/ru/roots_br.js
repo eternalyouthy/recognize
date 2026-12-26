@@ -1,6 +1,6 @@
 /* RUSSIAN WORD FAMILY -БР- / -БЕР- / -БИР-. */
 GT.registerRoot({
-  id: 'бр', verb: "бр+ать", t: "бр+ать", label: '-БР- / -БЕР- / -БИР-',
+  id: 'бр', verb: "брать", t: "брать", label: '-БР- / -БЕР- / -БИР-',
   en: "to take", de: "nehmen",
   note: {
     en: "The stem alternates between бр- (брать), бер- (беру, заберу) and бир- (забирать). Learn the prefix together with its context: выбирать = choose, забирать = pick up, подбирать = select something suitable or pick something up.",
@@ -8,8 +8,8 @@ GT.registerRoot({
   },
   words: [
     {
-      id: 'ru-r-br-brat', base: true, core: true, pos: 'verb', aspect: 'impf', level: 'A2', t: "бр+ать",
-      forms: { praes: "бер+у, берёшь", praet: "бр+ал, брал+а", perf: "pf. вз+ять (возьм+у, возьмёшь)" },
+      id: 'ru-r-br-brat', base: true, core: true, pos: 'verb', aspect: 'impf', level: 'A2', t: "брать",
+      forms: { praes: "бер+у, берёшь", praet: "брал, брал+а", perf: "pf. взять (возьм+у, возьмёшь)" },
       en: "to take", de: "nehmen",
       examples: [{ t: "В дождь я всегд+а [[бер+у]] зонт.", en: "I always take an umbrella when it rains.", de: "Bei Regen nehme ich immer einen Schirm mit." }]
     },
@@ -23,7 +23,7 @@ GT.registerRoot({
       id: 'ru-r-br-vybirat', core: true, pos: 'verb', aspect: 'impf', level: 'B1', t: "выбир+ать", prefix: 'вы',
       forms: { praes: "выбир+аю, выбир+аешь", praet: "выбир+ал", perf: "pf. в+ыбрать (в+ыберу, в+ыберешь)" },
       en: "to choose, select", de: "auswählen",
-      examples: [{ t: "Н+ам н+ужно [[в+ыбрать]] од+ин вари+ант.", en: "We need to choose one option.", de: "Wir müssen uns für eine Variante entscheiden." }]
+      examples: [{ t: "Нам н+ужно [[в+ыбрать]] од+ин вари+ант.", en: "We need to choose one option.", de: "Wir müssen uns für eine Variante entscheiden." }]
     },
     {
       id: 'ru-r-br-podbirat', core: true, pos: 'verb', aspect: 'impf', level: 'B1', t: "подбир+ать", prefix: 'под',
@@ -35,7 +35,7 @@ GT.registerRoot({
       id: 'ru-r-br-otbirat', core: true, pos: 'verb', aspect: 'impf', level: 'B1', t: "отбир+ать", prefix: 'от',
       forms: { praes: "отбир+аю, отбир+аешь", praet: "отбир+ал", perf: "pf. отобр+ать (отбер+у, отберёшь)" },
       en: "to take away; to select candidates or material", de: "wegnehmen; Bewerber oder Material auswählen",
-      examples: [{ t: "У н+ас [[отобр+али]] телеф+оны.", en: "They took our phones away.", de: "Man hat uns die Handys weggenommen." }],
+      examples: [{ t: "У нас [[отобр+али]] телеф+оны.", en: "They took our phones away.", de: "Man hat uns die Handys weggenommen." }],
       prefixDrill: { ex: 0, meaning: 0, explain: {
         en: "от- marks taking the phones away from their owners.", de: "от- zeigt, dass den Besitzern die Handys weggenommen werden."
       } }

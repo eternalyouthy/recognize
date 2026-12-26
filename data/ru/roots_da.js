@@ -9,9 +9,9 @@ GT.registerRoot({
   words: [
     {
       id: 'ru-r-da-davat', base: true, core: true, pos: 'verb', aspect: 'impf', level: 'A2', t: "дав+ать",
-      forms: { praes: "да+ю, даёшь", praet: "дав+ал", perf: "pf. д+ать (д+ам, д+ашь)" },
+      forms: { praes: "да+ю, даёшь", praet: "дав+ал", perf: "pf. дать (дам, дашь)" },
       en: "to give, hand over", de: "geben, reichen",
-      examples: [{ t: "[[Д+ай]] мне, пож+алуйста, р+учку.", en: "Give me a pen, please.", de: "Gib mir bitte einen Stift." }]
+      examples: [{ t: "[[Дай]] мне, пож+алуйста, р+учку.", en: "Give me a pen, please.", de: "Gib mir bitte einen Stift." }]
     },
     {
       id: 'ru-r-da-otdavat', core: true, pos: 'verb', aspect: 'impf', level: 'B1', t: "отдав+ать", prefix: 'от',
@@ -40,7 +40,7 @@ GT.registerRoot({
     },
     {
       id: 'ru-r-da-sdavat', core: true, pos: 'verb', aspect: 'impf', level: 'B1', t: "сдав+ать",
-      forms: { praes: "сда+ю, сдаёшь", praet: "сдав+ал", perf: "pf. сд+ать (сд+ам, сд+ашь)" },
+      forms: { praes: "сда+ю, сдаёшь", praet: "сдав+ал", perf: "pf. сдать (сдам, сдашь)" },
       en: "to hand in; to take an exam; to rent out", de: "abgeben; eine Prüfung ablegen; vermieten",
       examples: [{ t: "Он [[сдаёт]] кварт+иру студ+ентам.", en: "He rents out the flat to students.", de: "Er vermietet die Wohnung an Studierende." }]
     },

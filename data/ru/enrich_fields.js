@@ -164,7 +164,7 @@
     ['впечатление', 'в- + печа́ть («stamp/seal»): literal imprint pressed into the mind (cf. German Ein-druck, English im-pression).', 'в- („ein“) + печа́ть („Siegel/Druck“): wörtlich „Ein-druck“ / „im-pression“.'],
     ['влияние', 'в- («in») + лить («pour»): Old Church Slavonic calque of Latin in-fluentia («flowing in»).', 'Kirchenslawische Lehnübersetzung von lat. in-fluentia („Ein-fließen“, vgl. Ein-fluss).'],
     ['предложение', 'пред- («before») + ложи́ть («lay»): “putting before someone” = offer/proposal, AND a grammatical sentence (like German Satz!).', 'пред- („vor“) + ложи́ть („legen“): Angebot, Vorschlag UND grammatischer „Satz“.'],
-    ['образование', 'об- + ра́з / о́браз («form/image»): “shaping, forming” — exact parallel to German Bild-ung (Bild = о́браз)!', 'Zu о́браз („Bild/Gestalt“): genaue Parallele zu deutsch „Bild-ung“!'],
+    ['образование', 'об- + раз / о́браз («form/image»): “shaping, forming” — exact parallel to German Bild-ung (Bild = о́браз)!', 'Zu о́браз („Bild/Gestalt“): genaue Parallele zu deutsch „Bild-ung“!'],
     ['окружение', 'о- + круг («circle»): everything “around in a circle” — surroundings / social circle.', 'о- + круг („Kreis“): alles im Umkreis = Umgebung / Umfeld.'],
     ['переговоры', 'пере- («back and forth») + гово́р («speech»): speaking back and forth until both sides agree = negotiations.', 'пере- („hin und her“) + говор („Rede“): Hin-und-her-Reden = Verhandlungen.'],
     ['разочарование', 'раз- («undo») + о- + ча́ры («magic spell/charm»): “un-enchantment”, identical to dis-illusionment and Ent-täuschung!', 'раз- („ent-“) + чары („Zauber“): wörtlich „Ent-zauberung“ = Enttäuschung.'],

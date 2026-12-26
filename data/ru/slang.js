@@ -70,7 +70,7 @@
       ['Said about memes and situations you recognise.', 'Über Memes und Situationen, die man kennt.'],
       ['From «жизненно» (true to life), social network VKontakte around 2015.', 'Von «жизненно» (lebensnah), VKontakte um 2015.'],
       ['Teens, students, social media.', 'Teenager, Studis, soziale Medien.']),
-    S('kringe', 'slang-react', 'кр+инж', 'cringe, embarrassing', 'cringe, peinlich', [
+    S('kringe', 'slang-react', 'кринж', 'cringe, embarrassing', 'cringe, peinlich', [
       ['Он пел в метр+о? Как+ой [[кринж]]!', 'He sang in the metro? So cringe!', 'Er hat in der U-Bahn gesungen? Wie cringe!'],
       ['Мо+и ст+арые ф+отки — [[кринж]].', 'My old photos are cringe.', 'Meine alten Fotos sind cringe.'],
       ['Не [[кринж+уй]], всё норм+ально.', 'Don’t cringe, it’s fine.', 'Schäm dich nicht, ist doch okay.']],
@@ -494,7 +494,7 @@
     S('kidala', 'slang-rude', 'кид+ала', 'scammer, con man', 'Abzocker, Betrüger', [
       ['Он [[кид+ала]], д+енег не вернёт.', 'He’s a scammer, you won’t get the money back.', 'Er ist ein Abzocker, das Geld siehst du nie wieder.'],
       ['Мен+я [[к+инули]] на т+ысячу.', 'I got scammed out of a thousand.', 'Man hat mich um tausend abgezockt.'],
-      ['Ост+орожно, на Ав+ито полн+о [[кид+ал]].', 'Careful, Avito is full of scammers.', 'Vorsicht, auf Avito wimmelt es von Abzockern.']],
+      ['Остор+ожно, на Ав+ито полн+о [[кид+ал]].', 'Careful, Avito is full of scammers.', 'Vorsicht, auf Avito wimmelt es von Abzockern.']],
       ['Someone who takes your money and disappears. Verb «кинуть» = to cheat, to not pay. Common gender: «он кидала».', 'Jemand, der dein Geld nimmt und verschwindet. Verb «кинуть» = übers Ohr hauen, nicht zahlen. Beidgeschlechtlich: «он кидала».'],
       ['1990s criminal slang: «кидалово» = a scam.', 'Kriminellen-Slang der 1990er: «кидалово» = Betrug.'],
       ['Everywhere: business, online marketplaces.', 'Überall: Geschäfte, Online-Marktplätze.'], V),

@@ -49,7 +49,7 @@ GT.register({ tab: 'words', topic: 'health', items: [
   en: 'prescription; recipe', de: 'das Rezept (Arzt und Küche)',
   examples: [
     { sense: { en: 'prescription', de: 'ärztliches Rezept' }, t: 'Э́то лека́рство продаю́т то́лько по [[рец+епту]].', en: 'This medicine is sold only on prescription.', de: 'Dieses Medikament gibt es nur auf Rezept.' },
-    { sense: { en: 'recipe', de: 'Kochrezept' }, t: 'Да́й мне [[рец+епт]] э́того пирога́!', en: 'Give me the recipe for this pie!', de: 'Gib mir das Rezept für diesen Kuchen!' }
+    { sense: { en: 'recipe', de: 'Kochrezept' }, t: 'Дай мне [[рец+епт]] э́того пирога́!', en: 'Give me the recipe for this pie!', de: 'Gib mir das Rezept für diesen Kuchen!' }
   ],
   meaningType: 'polysemous',
   meaningExplanation: { en: 'Exactly like German Rezept: a doctor’s prescription and a cooking recipe. English needs two words.', de: 'Genau wie das deutsche Rezept: ärztliche Verordnung und Kochrezept.' },

@@ -65,7 +65,7 @@
     E('bez-ponyatiya', 'Без пон+ятия.', 'A2', 'informal', 'No idea.', 'Keine Ahnung.',
       ex('Где ключ+и? — [[Без пон+ятия]].', 'Where are the keys? — No idea.', 'Wo sind die Schlüssel? — Keine Ahnung.')),
     E('vsyo-ravno', 'Мне всё равн+о.', 'A2', 'neutral', 'I don’t mind. / I don’t care.', 'Mir ist das egal.',
-      ex('Ч+ай +или к+офе? — [[Мне всё равн+о]].', 'Tea or coffee? — I don’t mind.', 'Tee oder Kaffee? — Mir egal.'),
+      ex('Чай +или к+офе? — [[Мне всё равн+о]].', 'Tea or coffee? — I don’t mind.', 'Tee oder Kaffee? — Mir egal.'),
       ['Can sound indifferent; softer: «Мне без разницы» or «Как хочешь».', 'Kann gleichgültig klingen; weicher: «Мне без разницы» oder «Как хочешь».']),
     E('nichego-sebe', 'Ничег+о себ+е!', 'B1', 'informal', 'Wow! / Well I never!', 'Wahnsinn! / Na so was!',
       ex('[[Ничег+о себ+е]], как+ой вид из окн+а!', 'Wow, what a view from the window!', 'Wahnsinn, was für eine Aussicht!'),
@@ -126,7 +126,7 @@
     C('perenesti', 'appointments', ['health', 'work'], 'М+ожно перенест+и встр+ечу на [день]?', 'neutral', 'Can we move the meeting to [day]?', 'Können wir das Treffen auf [Tag] verschieben?',
       ex('[[М+ожно перенест+и встр+ечу на]] четв+ерг?', 'Can we move the meeting to Thursday?', 'Können wir das Treffen auf Donnerstag verschieben?')),
     C('vam-udobno', 'appointments', ['work', 'workcomm'], 'Вам уд+обно в [день] в [время]?', 'formal', 'Does [day] at [time] suit you?', 'Passt es Ihnen am [Tag] um [Uhrzeit]?',
-      ex('[[Вам уд+обно в]] п+ятницу [[в]] дв+а час+а?', 'Does Friday at two suit you?', 'Passt es Ihnen am Freitag um zwei?')),
+      ex('[[Вам уд+обно в]] п+ятницу [[в]] два час+а?', 'Does Friday at two suit you?', 'Passt es Ihnen am Freitag um zwei?')),
     // email
     C('zdravstvuyte', 'email', ['work', 'authorities'], 'Здр+авствуйте, [Имя Отчество]!', 'formal', 'Dear [name],', 'Sehr geehrte(r) [Name],',
       ex('[[Здр+авствуйте]], Ир+ина Петр+овна!', 'Dear Irina Petrovna,', 'Sehr geehrte Frau Irina Petrowna,'),

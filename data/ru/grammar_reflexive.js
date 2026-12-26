@@ -35,7 +35,7 @@ GT.registerGrammar({
   examples: [
     { t: "Ребёнок уж+е [[од+елся]].", en: "The child has already got dressed.", de: "Das Kind hat sich schon angezogen." },
     { t: "Мы [[встр+етились]] с друзь+ями п+осле раб+оты.", en: "We met up with friends after work.", de: "Wir haben uns nach der Arbeit mit Freunden getroffen." },
-    { t: "Дв+ерь [[откр+ылась]].", en: "The door opened.", de: "Die Tür ging auf." }
+    { t: "Дверь [[откр+ылась]].", en: "The door opened.", de: "Die Tür ging auf." }
   ],
   pitfalls: [
     { title: { en: "-тся and -ться", de: "-тся und -ться" },

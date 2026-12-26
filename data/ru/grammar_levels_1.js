@@ -56,23 +56,23 @@ GT.registerGrammar({
   explanation: {
     en: '<p>The Russian past is easy: take the infinitive, drop <b>-ть</b>, add <b>-л</b> (masculine), <b>-ла</b> (feminine), <b>-ло</b> (neuter), <b>-ли</b> (plural). It shows <b>gender</b>, not person — so a woman says <em>я раб+отала</em>, a man <em>я раб+отал</em>.</p>' +
       '<p><b>вы</b> always takes the plural, even when you speak politely to one person: <em>Вы б+ыли в Москв+е?</em></p>' +
-      '<p>Irregular: <em>идт+и → шёл, шл+а, шл+и; есть → ел; мочь → мог, могл+а; нест+и → нёс, несл+а</em>. Stress often moves to the ending in the feminine: <em>был — был+а, жил — жил+а, дал — дал+а</em>.</p>' +
+      '<p>Irregular: <em>идт+и → шёл, шла, шли; есть → ел; мочь → мог, могл+а; нест+и → нёс, несл+а</em>. Stress often moves to the ending in the feminine: <em>был — был+а, жил — жил+а, дал — дал+а</em>.</p>' +
       '<p>Choose imperfective or perfective as in the aspect lesson: <em>чит+ала</em> (was reading) — <em>прочит+ала</em> (read through).</p>',
     de: '<p>Die russische Vergangenheit ist einfach: Infinitiv ohne <b>-ть</b> + <b>-л</b> (maskulin), <b>-ла</b> (feminin), <b>-ло</b> (neutral), <b>-ли</b> (Plural). Sie zeigt das <b>Genus</b>, nicht die Person — eine Frau sagt <em>я раб+отала</em>, ein Mann <em>я раб+отал</em>.</p>' +
       '<p><b>вы</b> steht immer im Plural, auch beim Siezen einer Person: <em>Вы б+ыли в Москв+е?</em></p>' +
-      '<p>Unregelmäßig: <em>идт+и → шёл, шл+а, шл+и; есть → ел; мочь → мог, могл+а; нест+и → нёс, несл+а</em>. Im Femininum wandert die Betonung oft auf die Endung: <em>был — был+а, жил — жил+а</em>.</p>' +
+      '<p>Unregelmäßig: <em>идт+и → шёл, шла, шли; есть → ел; мочь → мог, могл+а; нест+и → нёс, несл+а</em>. Im Femininum wandert die Betonung oft auf die Endung: <em>был — был+а, жил — жил+а</em>.</p>' +
       '<p>Den Aspekt wählt man wie in der Aspekt-Lektion: <em>чит+ала</em> (las gerade) — <em>прочит+ала</em> (hat zu Ende gelesen).</p>'
   },
   tables: [
     { caption: { en: 'Forms', de: 'Formen' },
       head: { en: ['Infinitive', 'он', 'она', 'оно', 'они'], de: ['Infinitiv', 'он', 'она', 'оно', 'они'] },
       deCols: [0, 1, 2, 3, 4],
-      rows: [['раб+отать', 'раб+отал', 'раб+отала', 'раб+отало', 'раб+отали'], ['быть', 'был', 'был+а', 'б+ыло', 'б+ыли'], ['идт+и', 'шёл', 'шл+а', 'шл+о', 'шл+и'], ['мочь', 'мог', 'могл+а', 'могл+о', 'могл+и'], ['есть', 'ел', '+ела', '+ело', '+ели']] }
+      rows: [['раб+отать', 'раб+отал', 'раб+отала', 'раб+отало', 'раб+отали'], ['быть', 'был', 'был+а', 'б+ыло', 'б+ыли'], ['идт+и', 'шёл', 'шла', 'шло', 'шли'], ['мочь', 'мог', 'могл+а', 'могл+о', 'могл+и'], ['есть', 'ел', '+ела', '+ело', '+ели']] }
   ],
   examples: [
     { t: 'Вчер+а я [[раб+отала]] до восьм+и.', en: 'Yesterday I (f.) worked until eight.', de: 'Gestern habe ich (w.) bis acht gearbeitet.' },
     { t: 'Где ты [[был]] в+ечером?', en: 'Where were you (m.) in the evening?', de: 'Wo warst du (m.) am Abend?' },
-    { t: 'Мы [[шл+и]] д+олго, но не уст+али.', en: 'We walked for a long time but weren’t tired.', de: 'Wir gingen lange, waren aber nicht müde.' },
+    { t: 'Мы [[шли]] д+олго, но не уст+али.', en: 'We walked for a long time but weren’t tired.', de: 'Wir gingen lange, waren aber nicht müde.' },
     { t: 'Он+а не [[могл+а]] прийт+и.', en: 'She couldn’t come.', de: 'Sie konnte nicht kommen.' },
     { t: 'Вы уж+е [[б+ыли]] у врач+а?', en: 'Have you already been to the doctor?', de: 'Waren Sie schon beim Arzt?' }
   ],
@@ -85,7 +85,7 @@ GT.registerGrammar({
   drills: [
     { id: 'ru-g-past-1', kind: 'choice', q: '+Анна вчер+а ___ в кин+о.', options: ['был+а', 'был', 'б+ыли'], answer: 0, explain: { en: 'Анна is feminine → был+а.', de: 'Анна ist feminin → был+а.' } },
     { id: 'ru-g-past-2', kind: 'gap', q: 'Он ___ дом+ой п+оздно. (идт+и)', answer: 'шёл', explain: { en: 'идти → шёл (irregular).', de: 'идти → шёл (unregelmäßig).' } },
-    { id: 'ru-g-past-3', kind: 'choice', q: 'Вы ___ м+ой отчёт?', options: ['чит+али', 'чит+ал', 'чит+ала'], answer: 0, explain: { en: 'вы always takes -ли.', de: 'вы verlangt immer -ли.' } },
+    { id: 'ru-g-past-3', kind: 'choice', q: 'Вы ___ мой отчёт?', options: ['чит+али', 'чит+ал', 'чит+ала'], answer: 0, explain: { en: 'вы always takes -ли.', de: 'вы verlangt immer -ли.' } },
     { id: 'ru-g-past-4', kind: 'gap', q: 'Мы не ___ найт+и адрес. (мочь)', answer: 'могл+и', explain: { en: 'мочь → могл+и.', de: 'мочь → могл+и.' } },
     { id: 'ru-g-past-5', kind: 'choice', q: 'Окн+о ___ откр+ыто всю ночь.', options: ['б+ыло', 'был', 'был+а'], answer: 0, explain: { en: 'окно is neuter → б+ыло.', de: 'окно ist neutral → б+ыло.' } }
   ]
@@ -101,13 +101,13 @@ GT.registerGrammar({
     en: '<p>Take the <b>они</b>-form, drop the ending: <em>чит+ают → чита-</em>. Then:</p>' +
       '<ul><li>stem ends in a vowel → <b>-й</b>: <em>чит+ай!</em></li>' +
       '<li>stressed ending in the я-form or two consonants → <b>-и</b>: <em>говор+и! пиш+и! п+омни!</em></li>' +
-      '<li>stem stress in the я-form → <b>-ь</b>: <em>вст+ань! б+удь! отв+еть!</em></li></ul>' +
+      '<li>stem stress in the я-form → <b>-ь</b>: <em>встань! будь! отв+еть!</em></li></ul>' +
       '<p>Add <b>-те</b> for вы: <em>чит+айте, скаж+ите</em>. <b>Давай(те) + infinitive / мы-form</b> = “let’s”: <em>Дав+айте начнём!</em></p>' +
       '<p><b>Aspect:</b> a single concrete request → <b>perfective</b> (<em>Закр+ойте дверь, пож+алуйста</em>); an invitation, general advice or “go ahead” → <b>imperfective</b> (<em>Проход+ите, сад+итесь!</em>). With <b>не</b> use the imperfective: <em>Не закрыв+айте!</em> Negative perfective is a warning: <em>Не упад+и!</em> (Don’t fall!)</p>',
     de: '<p>Man nimmt die <b>они</b>-Form ohne Endung: <em>чит+ают → чита-</em>. Dann:</p>' +
       '<ul><li>Stamm auf Vokal → <b>-й</b>: <em>чит+ай!</em></li>' +
       '<li>betonte Endung in der я-Form oder zwei Konsonanten → <b>-и</b>: <em>говор+и! пиш+и! п+омни!</em></li>' +
-      '<li>Stammbetonung in der я-Form → <b>-ь</b>: <em>вст+ань! б+удь! отв+еть!</em></li></ul>' +
+      '<li>Stammbetonung in der я-Form → <b>-ь</b>: <em>встань! будь! отв+еть!</em></li></ul>' +
       '<p>Für вы kommt <b>-те</b> dazu: <em>чит+айте, скаж+ите</em>. <b>Давай(те) + Infinitiv / мы-Form</b> = „lass(t) uns“: <em>Дав+айте начнём!</em></p>' +
       '<p><b>Aspekt:</b> eine einmalige konkrete Bitte → <b>perfektiv</b> (<em>Закр+ойте дверь, пож+алуйста</em>); Einladung, allgemeiner Rat, „bitte sehr“ → <b>imperfektiv</b> (<em>Проход+ите, сад+итесь!</em>). Mit <b>не</b> steht der imperfektive Aspekt: <em>Не закрыв+айте!</em> Verneinter perfektiver Imperativ ist eine Warnung: <em>Не упад+и!</em></p>'
   },
@@ -115,7 +115,7 @@ GT.registerGrammar({
     { caption: { en: 'Formation', de: 'Bildung' },
       head: { en: ['Infinitive', 'они', 'ты', 'вы'], de: ['Infinitiv', 'они', 'ты', 'вы'] },
       deCols: [0, 1, 2, 3],
-      rows: [['чит+ать', 'чит+ают', 'чит+ай', 'чит+айте'], ['сказ+ать', 'ск+ажут', 'скаж+и', 'скаж+ите'], ['вст+ать', 'вст+анут', 'вст+ань', 'вст+аньте'], ['быть', 'б+удут', 'будь', 'б+удьте'], ['дать', 'дад+ут', 'дай', 'д+айте']] }
+      rows: [['чит+ать', 'чит+ают', 'чит+ай', 'чит+айте'], ['сказ+ать', 'ск+ажут', 'скаж+и', 'скаж+ите'], ['встать', 'вст+анут', 'встань', 'вст+аньте'], ['быть', 'б+удут', 'будь', 'б+удьте'], ['дать', 'дад+ут', 'дай', 'д+айте']] }
   ],
   examples: [
     { t: '[[Скаж+ите]], пож+алуйста, где вокз+ал?', en: 'Could you tell me where the station is, please?', de: 'Sagen Sie bitte, wo ist der Bahnhof?' },
@@ -131,7 +131,7 @@ GT.registerGrammar({
       html: { en: 'A concrete request with <em>пожалуйста</em> is normally perfective: <span class="right">Откр+ойте окн+о, пож+алуйста.</span> The imperfective can sound like urging: <span class="right">Открыв+айте!</span> = “Go on, open it!”', de: 'Eine konkrete Bitte mit <em>пожалуйста</em> ist meist perfektiv: <span class="right">Откр+ойте окн+о, пож+алуйста.</span> Imperfektiv kann drängend klingen: <span class="right">Открыв+айте!</span>' } }
   ],
   drills: [
-    { id: 'ru-g-imp-1', kind: 'choice', q: { en: '___, пож+алуйста, дв+ерь. (one request)', de: '___, пож+алуйста, дв+ерь. (einmalige Bitte)' }, options: ['Закр+ойте', 'Закрыв+айте', 'Закр+оете'], answer: 0, explain: { en: 'A single concrete request → perfective.', de: 'Einmalige konkrete Bitte → perfektiv.' } },
+    { id: 'ru-g-imp-1', kind: 'choice', q: { en: '___, пож+алуйста, дверь. (one request)', de: '___, пож+алуйста, дверь. (einmalige Bitte)' }, options: ['Закр+ойте', 'Закрыв+айте', 'Закр+оете'], answer: 0, explain: { en: 'A single concrete request → perfective.', de: 'Einmalige konkrete Bitte → perfektiv.' } },
     { id: 'ru-g-imp-2', kind: 'choice', q: 'Не ___ +этот файл!', options: ['удал+яй', 'удал+и', 'удал+ишь'], answer: 0, explain: { en: 'не + imperfective imperative.', de: 'не + imperfektiver Imperativ.' } },
     { id: 'ru-g-imp-3', kind: 'gap', q: '___ мне +адрес, пож+алуйста. (дать, ты)', answer: 'Дай', explain: { en: 'дать → дай.', de: 'дать → дай.' } },
     { id: 'ru-g-imp-4', kind: 'gap', q: '___ здор+овы! (быть, вы)', answer: 'Б+удьте', explain: { en: 'быть → будь / б+удьте.', de: 'быть → будь / б+удьте.' } },
@@ -166,7 +166,7 @@ GT.registerGrammar({
       rows: [['час', 'од+ин час', 'два час+а', 'пять час+ов'], ['мин+ута', 'одн+а мин+ута', 'две мин+уты', 'пять мин+ут'], ['год', 'од+ин год', 'два г+ода', 'пять лет'], ['рубль', 'од+ин рубль', 'два рубл+я', 'пять рубл+ей'], ['челов+ек', 'од+ин челов+ек', 'два челов+ека', 'пять челов+ек']] }
   ],
   examples: [
-    { t: 'Я жд+у уж+е [[дв+адцать мин+ут]].', en: 'I’ve been waiting for twenty minutes already.', de: 'Ich warte schon zwanzig Minuten.' },
+    { t: 'Я жду уж+е [[дв+адцать мин+ут]].', en: 'I’ve been waiting for twenty minutes already.', de: 'Ich warte schon zwanzig Minuten.' },
     { t: 'Ем+у [[тр+идцать од+ин год]].', en: 'He is thirty-one.', de: 'Er ist einunddreißig.' },
     { t: 'Мы ж+или там [[три г+ода]].', en: 'We lived there for three years.', de: 'Wir haben dort drei Jahre gewohnt.' },
     { t: 'На встр+ече б+ыло [[мн+ого люд+ей]].', en: 'There were lots of people at the meeting.', de: 'Beim Treffen waren viele Leute.' },

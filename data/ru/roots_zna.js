@@ -1,6 +1,6 @@
 /* RUSSIAN WORD FAMILY -ЗНА-. */
 GT.registerRoot({
-  id: 'зна', verb: "зн+ать", t: "зн+ать", label: '-ЗНА-',
+  id: 'зна', verb: "знать", t: "знать", label: '-ЗНА-',
   en: "to know", de: "wissen, kennen",
   note: {
     en: "Знать describes an existing state of knowledge. Узнавать → узнать describes finding something out or recognising someone. The forms are related, but узнать is paired with узнавать in these meanings.",
@@ -8,8 +8,8 @@ GT.registerRoot({
   },
   words: [
     {
-      id: 'ru-r-zna-znat', base: true, core: true, pos: 'verb', aspect: 'impf', level: 'A2', t: "зн+ать",
-      forms: { praes: "зн+аю, зн+аешь", praet: "зн+ал" },
+      id: 'ru-r-zna-znat', base: true, core: true, pos: 'verb', aspect: 'impf', level: 'A2', t: "знать",
+      forms: { praes: "зн+аю, зн+аешь", praet: "знал" },
       en: "to know (a fact, a person or a place)", de: "wissen; kennen",
       examples: [{ t: "Я [[зн+аю]], где он живёт.", en: "I know where he lives.", de: "Ich weiß, wo er wohnt." }]
     },

@@ -104,7 +104,7 @@
     C('vtoraya-polovina', 'appointments', ['health', 'authorities'], 'Уд+обно ли вам во втор+ой полов+ине дня?', 'formal', 'Would the afternoon work for you?', 'Passt es Ihnen am Nachmittag?',
       ex('+Утром я з+анят — [[уд+обно ли вам во втор+ой полов+ине дня]]?', 'I’m busy in the morning — does the afternoon suit you?', 'Vormittags bin ich beschäftigt — passt es Ihnen am Nachmittag?')),
     C('boyus-ne-smogu', 'appointments', ['workcomm', 'health'], 'Я бо+юсь, что не смог+у прийт+и в [вр+емя].', 'neutral', 'I’m afraid I won’t be able to make it at [time].', 'Ich fürchte, ich schaffe es um [Zeit] nicht.',
-      ex('[[Я бо+юсь, что не смог+у прийт+и в]] д+есять — перенесём на днём на ч+ас?', 'I’m afraid I can’t make ten — shall we move it to one in the afternoon?', 'Ich fürchte, um zehn schaffe ich es nicht — verschieben wir auf ein Uhr nachmittags?')),
+      ex('[[Я бо+юсь, что не смог+у прийт+и в]] д+есять — перенесём на днём на час?', 'I’m afraid I can’t make ten — shall we move it to one in the afternoon?', 'Ich fürchte, um zehn schaffe ich es nicht — verschieben wir auf ein Uhr nachmittags?')),
     // email (2)
     C('podtverdit-poluchenie', 'email', ['workcomm', 'authorities'], 'Прош+у подтверд+ить получ+ение письм+а.', 'formal', 'Please confirm receipt of this email.', 'Bitte bestätigen Sie den Erhalt dieser E-Mail.',
       ex('Докум+енты во влож+ении. [[Прош+у подтверд+ить получ+ение письм+а]].', 'Documents attached. Please confirm receipt of the email.', 'Unterlagen anbei. Bitte bestätigen Sie den Erhalt.')),

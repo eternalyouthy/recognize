@@ -147,7 +147,7 @@
     { id: 'ru-w5-padat', pos: 'verb', level: 'A2', t: 'п+адать', aspect: 'impf', forms: { praes: 'п+адаю, п+адаешь', praet: 'п+адал', perf: 'pf. уп+асть (упад+у, упадёшь; уп+ал)' }, en: 'to fall', de: 'fallen',
       examples: [
         { t: 'Бутербр+од всегд+а [[п+адает]] м+аслом вниз.', en: 'A slice of bread always falls butter side down.', de: 'Das Butterbrot fällt immer auf die Butterseite.' },
-        { t: 'Ост+орожно, не [[упад+и]] в сугр+об!', en: 'Careful, don’t fall into the snowdrift!', de: 'Vorsicht, fall nicht in die Schneewehe!' }
+        { t: 'Остор+ожно, не [[упад+и]] в сугр+об!', en: 'Careful, don’t fall into the snowdrift!', de: 'Vorsicht, fall nicht in die Schneewehe!' }
       ] },
     { id: 'ru-w5-otvechat', pos: 'verb', level: 'A2', t: 'отвеч+ать', aspect: 'impf', forms: { praes: 'отвеч+аю, отвеч+аешь', praet: 'отвеч+ал', perf: 'pf. отв+етить (отв+ечу, отв+етишь)' }, en: 'to answer, to reply; to be responsible for', de: 'antworten; verantwortlich sein für', gov: 'на + Вин. (на вопр+ос); за + Вин. (за про+ект)',
       examples: [

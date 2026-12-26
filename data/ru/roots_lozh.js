@@ -2,15 +2,15 @@
  * the imperfective partner usually has -кладывать (отложить → откладывать) or -лагать (предложить → предлагать).
  * Compare German legen → ablegen, vorlegen, beilegen. Original examples. */
 GT.registerRoot({
-  id: 'лож', verb: 'кл+асть', t: 'кл+асть', label: 'КЛАСТЬ / ПОЛОЖИТЬ', sub: 'root -лож- / -лаг- / -клад-',
+  id: 'лож', verb: 'класть', t: 'класть', label: 'КЛАСТЬ / ПОЛОЖИТЬ', sub: 'root -лож- / -лаг- / -клад-',
   en: 'to lay, to put (flat)', de: 'legen',
   note: {
     en: 'The Russian twin of German legen: отложить ≈ verschieben/zurücklegen, предложить ≈ vorschlagen (“lay before”), приложить ≈ beilegen/anhängen. The root has three shapes: -лож- (pf.), -клад- and -лаг- (impf.).',
     de: 'Das russische Gegenstück zu legen: отложить ≈ verschieben/zurücklegen, предложить ≈ vorschlagen („vorlegen“), приложить ≈ beilegen/anhängen. Die Wurzel hat drei Formen: -лож- (pf.), -клад- und -лаг- (impf.).'
   },
   words: [
-    { id: 'ru-r-lozh-klast', base: true, core: true, pos: 'verb', aspect: 'impf', level: 'A2', t: 'кл+асть',
-      forms: { praes: 'клад+у, кладёшь', praet: 'кл+ал', perf: 'pf. полож+ить (полож+у, пол+ожишь)' },
+    { id: 'ru-r-lozh-klast', base: true, core: true, pos: 'verb', aspect: 'impf', level: 'A2', t: 'класть',
+      forms: { praes: 'клад+у, кладёшь', praet: 'клал', perf: 'pf. полож+ить (полож+у, пол+ожишь)' },
       en: 'to put, to lay (flat)', de: 'legen',
       examples: [{ t: '[[Полож+и]] ключ+и на стол, пож+алуйста.', en: 'Put the keys on the table, please.', de: 'Leg bitte die Schlüssel auf den Tisch.' }],
       note: { en: 'Класть / положить — lying flat (keys, a book on the table). Standing upright is ставить / поставить.', de: 'Класть / положить — liegend (Schlüssel, ein Buch auf den Tisch). Stehend: ставить / поставить.' } },
@@ -42,7 +42,7 @@ GT.registerRoot({
     { id: 'ru-r-lozh-vkladyvat', core: true, pos: 'verb', aspect: 'impf', level: 'B2', prefix: 'в', t: 'вкл+адывать',
       forms: { praes: 'вкл+адываю, вкл+адываешь', praet: 'вкл+адывал', perf: 'pf. влож+ить (влож+у, вл+ожишь)' },
       en: 'to put in; to invest', de: 'hineinlegen; investieren',
-      examples: [{ t: 'Он+и [[влож+или]] вс+е сбереж+ения в рем+онт д+ома.', en: 'They put all their savings into renovating the house.', de: 'Sie haben ihr ganzes Erspartes in die Renovierung des Hauses gesteckt.' }],
+      examples: [{ t: 'Он+и [[влож+или]] все сбереж+ения в рем+онт д+ома.', en: 'They put all their savings into renovating the house.', de: 'Sie haben ihr ganzes Erspartes in die Renovierung des Hauses gesteckt.' }],
       prefixDrill: { ex: 0, meaning: 0, explain: { en: 'в- = into: money goes into the house.', de: 'в- = hinein: das Geld steckt im Haus.' } },
       transparency: 'transparent' },
     { id: 'ru-r-lozh-vykladyvat', core: true, pos: 'verb', aspect: 'impf', level: 'B1', prefix: 'вы', t: 'выкл+адывать',
@@ -63,11 +63,11 @@ GT.registerRoot({
     { id: 'ru-r-lozh-prilozhenie', pos: 'noun', gender: 'n', level: 'B1', t: 'прилож+ение',
       en: 'app; attachment; appendix', de: 'die App; der Anhang; die Anlage',
       examples: [{ t: 'Скач+айте [[прилож+ение]] б+анка.', en: 'Download the bank’s app.', de: 'Laden Sie die App der Bank herunter.' }] },
-    { id: 'ru-r-lozh-sklad', pos: 'noun', gender: 'm', level: 'B1', t: 'скл+ад',
+    { id: 'ru-r-lozh-sklad', pos: 'noun', gender: 'm', level: 'B1', t: 'склад',
       en: 'warehouse, storage', de: 'das Lager',
-      examples: [{ t: 'Тов+ара н+ет на [[скл+аде]].', en: 'The item is out of stock in the warehouse.', de: 'Der Artikel ist nicht auf Lager.' }] },
-    { id: 'ru-r-lozh-vklad', pos: 'noun', gender: 'm', level: 'B2', t: 'вкл+ад',
+      examples: [{ t: 'Тов+ара нет на [[скл+аде]].', en: 'The item is out of stock in the warehouse.', de: 'Der Artikel ist nicht auf Lager.' }] },
+    { id: 'ru-r-lozh-vklad', pos: 'noun', gender: 'm', level: 'B2', t: 'вклад',
       en: 'contribution; bank deposit', de: 'der Beitrag; die Einlage',
-      examples: [{ t: 'Спас+ибо вс+ем за [[вкл+ад]] в про+ект.', en: 'Thanks, everyone, for your contribution to the project.', de: 'Danke an alle für euren Beitrag zum Projekt.' }] }
+      examples: [{ t: 'Спас+ибо всем за [[вклад]] в про+ект.', en: 'Thanks, everyone, for your contribution to the project.', de: 'Danke an alle für euren Beitrag zum Projekt.' }] }
   ]
 });

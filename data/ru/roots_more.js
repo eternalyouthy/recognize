@@ -175,7 +175,7 @@
     ['Note the consonant alternation т/ч in 1st person singular (плат+ить → плач+у, пл+атишь). Prefixes give exact payment types: заплат+ить (pay), оплат+ить (pay for a bill/item + Acc.), переплат+ить (overpay), доплат+ить (pay the extra difference), выпл+ачивать (pay out in instalments/salaries).',
      'Beachte den Wechsel т/ч in der 1. Person Singular (плат+ить → плач+у, пл+атишь). Präfixe unterscheiden Zahlungsarten genau: заплат+ить (bezahlen), оплат+ить (eine Rechnung begleichen), переплат+ить (zu viel zahlen), доплат+ить (nachzahlen), выпл+ачивать (auszahlen).'], [
     v('plat-platit', 'плат+ить', 'impf', ['плач+у, пл+атишь', 'плат+ил', 'pf. заплат+ить'], 'to pay', 'bezahlen, zahlen',
-      ex('Зд+есь м+ожно [[плат+ить]] к+артой +или телеф+оном.', 'You can pay here by card or phone.', 'Hier kann man mit Karte oder Handy bezahlen.'),
+      ex('Здесь м+ожно [[плат+ить]] к+артой +или телеф+оном.', 'You can pay here by card or phone.', 'Hier kann man mit Karte oder Handy bezahlen.'),
       { base: true, pair: 'заплат+ить', pairLabel: 'Perfective', level: 'A2' }),
     v('plat-zaplatit', 'заплат+ить', 'pf', ['заплач+у, запл+атишь', 'заплат+ил', 'impf. плат+ить'], 'to pay (for something — за + Acc.)', 'bezahlen (für + Akk.)',
       ex('Мы уж+е [[заплат+или]] за +ужин и м+ожем идт+и.', 'We have already paid for dinner and can go.', 'Wir haben das Abendessen schon bezahlt und können gehen.'),
@@ -270,7 +270,7 @@
     n('stro-nastroyka', 'настр+ойка', 'f', 'настр+ойки', 'setting, configuration (usually pl. настройки)', 'die Einstellung, Konfiguration',
       ex('Пров+ерьте [[настр+ойки]] уведомл+ений в л+ичном кабин+ете.', 'Check your notification settings in your account.', 'Prüfen Sie die Benachrichtigungseinstellungen in Ihrem Konto.')),
     n('stro-ustroystvo', 'устр+ойство', 'n', 'устр+ойства', 'device, gadget; layout/structure', 'das Gerät; der Aufbau',
-      ex('+Это [[устр+ойство]] раб+отает до дв+ух с+уток без подзар+ядки.', 'This device runs up to two days without recharging.', 'Dieses Gerät läuft bis zu zwei Tage ohne Aufladen.')),
+      ex('+Это [[устр+ойство]] раб+отает до двух с+уток без подзар+ядки.', 'This device runs up to two days without recharging.', 'Dieses Gerät läuft bis zu zwei Tage ohne Aufladen.')),
     n('stro-stroyka', 'стр+ойка', 'f', 'стр+ойки', 'construction site, building work', 'die Baustelle, der Bau',
       ex('Из-за [[стр+ойки]] на сос+едней +улице перекр+ыли троту+ар.', 'Because of construction on the next street, the pavement is closed.', 'Wegen der Baustelle in der Nachbarstraße ist der Gehweg gesperrt.')),
   ]);

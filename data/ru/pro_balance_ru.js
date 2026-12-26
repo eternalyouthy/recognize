@@ -19,7 +19,7 @@
       [{ t: 'Сд+елку одобр+яет [[сов+ет директ+оров]].', en: 'The board of directors approves the transaction.', de: 'Der Verwaltungsrat genehmigt die Transaktion.' }]),
     w('ru-pbal-lco3', 'уст+авный капит+ал', 'm', 'noun', 'share capital / authorised capital', 'Stammkapital / Grundkapital',
       [{ t: 'Миним+альный [[уст+авный капит+ал]] внесён на счёт.', en: 'The minimum share capital has been paid into the account.', de: 'Das Mindeststammkapital wurde eingezahlt.' }]),
-    w('ru-pbal-lco4', 'юрид+ический а́дрес'.replace('а́','+а').replace('+ди','д+и'), 'm', 'noun', 'registered business address', 'Geschäftssitz / ladungsfähige Anschrift',
+    w('ru-pbal-lco4', 'юрид+ический а́дрес'.replace('а́','+а').replace('+ди','ди'), 'm', 'noun', 'registered business address', 'Geschäftssitz / ladungsfähige Anschrift',
       [{ t: 'Уведомл+ения прих+одят на [[юрид+ический +адрес]].', en: 'Official notices arrive at the registered address.', de: 'Amtliche Zustellungen gehen an den Geschäftssitz.' }]),
     w('ru-pbal-lco6', 'пр+аво п+одписи', 'n', 'noun', 'signing authority', 'Unterschriftsberechtigung',
       [{ t: 'Генер+альный дир+ектор им+еет [[пр+аво п+одписи]].', en: 'The CEO holds signing authority.', de: 'Der Geschäftsführer hat Zeichnungsberechtigung.' }])

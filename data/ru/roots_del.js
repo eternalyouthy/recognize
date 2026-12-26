@@ -28,7 +28,7 @@ GT.registerRoot({
     { id: 'ru-r-del-poddelyvat', core: true, pos: 'verb', aspect: 'impf', level: 'B2', prefix: 'под', t: 'подд+елывать',
       forms: { praes: 'подд+елываю, подд+елываешь', praet: 'подд+елывал', perf: 'pf. подд+елать' },
       en: 'to fake, to forge', de: 'fälschen',
-      examples: [{ t: 'Мош+енники [[подд+елали]] с+айт б+анка.', en: 'Fraudsters faked the bank’s website.', de: 'Betrüger haben die Website der Bank gefälscht.' }],
+      examples: [{ t: 'Мош+енники [[подд+елали]] сайт б+анка.', en: 'Fraudsters faked the bank’s website.', de: 'Betrüger haben die Website der Bank gefälscht.' }],
       prefixDrill: { ex: 0, meaning: 2, explain: { en: 'под- = slightly, on the side: made to look like the original, but secretly different.', de: 'под- = nebenbei, heimlich: es sieht aus wie das Original, ist aber anders.' } },
       transparency: 'figurative' },
     { id: 'ru-r-del-prodelyvat', pos: 'verb', aspect: 'impf', level: 'B2', prefix: 'про', t: 'прод+елывать',

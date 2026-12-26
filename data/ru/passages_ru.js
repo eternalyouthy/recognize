@@ -8,7 +8,7 @@ GT.registerPassages([
     sentences: [
       { speaker: 'Анна', t: 'Прив+ет! Ты вчер+а всё {{усп+ел|ru-w-uspevat}} сд+елать до в+ечера?', en: 'Hi! Did you manage to get everything done before evening yesterday?', de: 'Hallo! Hast du gestern vor dem Abend noch alles geschafft?' },
       { speaker: 'Иван', t: 'Почт+и всё, {{хот+я|ru-w-hotya}} {{вр+емя|ru-w-vremya}} пролет+ело +очень б+ыстро.', en: 'Almost everything, although time flew by very quickly.', de: 'Fast alles, obwohl die Zeit sehr schnell verflogen ist.' },
-      { speaker: 'Анна', t: 'И я вчер+а д+олго {{реш+ала|ru-w-reshat}}, ч+ем {{заним+аться|ru-w-zanimatsya}} на выходн+ых.', en: 'I also spent a long time yesterday deciding what to do at the weekend.', de: 'Ich habe gestern auch lange überlegt, womit ich mich am Wochenende beschäftigen soll.' },
+      { speaker: 'Анна', t: 'И я вчер+а д+олго {{реш+ала|ru-w-reshat}}, чем {{заним+аться|ru-w-zanimatsya}} на выходн+ых.', en: 'I also spent a long time yesterday deciding what to do at the weekend.', de: 'Ich habe gestern auch lange überlegt, womit ich mich am Wochenende beschäftigen soll.' },
       { speaker: 'Иван', t: '{{По+этому|ru-w-poetomu}} мне {{пор+а|ru-w-pora}} беж+ать — {{ср+азу|ru-w-srazu}} как верн+усь, {{получ+у|ru-w-poluchat}} пос+ылку.', en: 'That is why it is time for me to run — as soon as I get back, I will pick up the parcel.', de: 'Deshalb muss ich los — sobald ich zurückkomme, hole ich das Paket ab.' },
       { speaker: 'Анна', t: 'Уд+ачи! {{Нав+ерное|ru-w-navernoe}}, ув+идимся в+ечером.', en: 'Good luck! We will probably see each other in the evening.', de: 'Viel Erfolg! Wahrscheinlich sehen wir uns heute Abend.' }
     ]

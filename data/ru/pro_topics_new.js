@@ -23,7 +23,7 @@
       ex('Аккур+атная [[типогр+афика]] д+елает д+аже сл+ожный дашб+орд спок+ойным и чит+аемым.', 'Clean typography makes even a complex dashboard calm and easy to scan.', 'Saubere Typografie macht selbst ein komplexes Dashboard ruhig und lesbar.'),
       ['Stress on -а- (типогра́фика); uncountable feminine noun.', 'Betonung auf a (типогра́фика); unzählbares Femininum.']),
     N('palitra', 'пал+итра', 'f', 'B1', 'colour palette', 'die Farbpalette',
-      ex('Для б+азовой [[пал+итры]] мы в+ыбрали дв+а нейтр+альных т+она и од+ин акц+ентный цвет.', 'For the base palette we picked two neutral tones and one accent colour.', 'Für die Grundpalette haben wir zwei neutrale Töne und eine Akzentfarbe gewählt.'),
+      ex('Для б+азовой [[пал+итры]] мы в+ыбрали два нейтр+альных т+она и од+ин акц+ентный цвет.', 'For the base palette we picked two neutral tones and one accent colour.', 'Für die Grundpalette haben wir zwei neutrale Töne und eine Akzentfarbe gewählt.'),
       ['Covers both painting palettes and UI brand colour systems.', 'Steht für Farbpaletten beim Malen ebenso wie für Farbschemata im UI-Design.']),
     N('kontrast', 'контр+аст', 'm', 'B1', 'contrast', 'der Kontrast',
       ex('Пров+ерь [[контр+аст]] м+ежду т+екстом и ф+оном на кн+опках.', 'Check the contrast between text and background on the buttons.', 'Prüfe den Kontrast zwischen Text und Hintergrund auf den Buttons.'),
