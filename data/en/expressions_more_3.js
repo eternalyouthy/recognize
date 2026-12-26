@@ -130,7 +130,7 @@
       ex('Outages every Monday? [[This situation simply can’t continue]].', 'Сбои каждый понедельник? Так дальше продолжаться не может.', 'Jeden Montag Ausfälle? So kann das einfach nicht weitergehen.')),
     X('already-raised', 'I already raised [X] back on [date].', 'B2', 'я уже поднимал(а) вопрос о [X] ещё [дата]', 'ich habe bereits am [Datum] auf [X] hingewiesen',
       ex('[[I already raised]] the broken heating [[back on]] 4 November.', 'Я уже сообщал о сломанном отоплении ещё 4 ноября.', 'Ich habe bereits am 4. November auf die defekte Heizung hingewiesen.')),
-    X('ask-full-refund', 'I must ask for a full refund.', 'B2', 'я вынужден(а) просить полный возврат средств', 'ich muss um vollständige Rückerstattung bitten',
+    X('ask-full-refund', 'I must ask for a full refund.', 'B2', 'я вынужден(а) просить полного возврата средств', 'ich muss um vollständige Rückerstattung bitten',
       ex('The service was down all week, so [[I must ask for a full refund]].', 'Сервис не работал всю неделю, поэтому я прошу полный возврат.', 'Der Dienst war die ganze Woche offline, daher bitte ich um vollständige Erstattung.'))
   ]);
 

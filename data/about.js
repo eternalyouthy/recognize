@@ -133,7 +133,8 @@ GT.START_NOTES = {
     newsTitle: 'Последние обновления',
     news: [
       { date: '26.12.2026', items: [
-        { h: 'Второй пример для немецких карточек Chunks', p: 'Второй пример получили 718 немецких карточек раздела Chunks: все, у которых был только один. Одна и та же готовая фраза теперь показана в двух разных ситуациях. Дальше — английские Chunks.' },
+        { h: 'Второй пример для английских карточек Chunks', p: 'Второй пример получили 713 английских карточек раздела Chunks: все, у которых был только один. Теперь по два примера есть у каждой немецкой и английской карточки в Words, Roots и Chunks.' },
+        { h: 'Второй пример для немецких карточек Chunks', p: 'Второй пример получили 718 немецких карточек раздела Chunks: все, у которых был только один. Одна и та же готовая фраза теперь показана в двух разных ситуациях.' },
       ] },
       { date: '25.12.2026', items: [
         { h: 'Второй пример для английских карточек Roots', p: 'Второй пример получили 872 английские карточки раздела Roots: все, у которых был только один. Теперь по два примера есть у каждой немецкой и английской карточки в Words и Roots. Если пример показывает другое или переносное значение, оно подписано.' },
@@ -229,7 +230,8 @@ GT.START_NOTES = {
     newsTitle: 'Latest updates',
     news: [
       { date: '26 Dec 2026', items: [
-        { h: 'A second example for the German Chunks cards', p: 'All 718 German cards in Chunks that had only one example now have a second, so you see each ready-made phrase in two different situations. English Chunks come next.' },
+        { h: 'A second example for the English Chunks cards', p: 'All 713 English cards in Chunks that had only one example now have a second. Every German and English card in Words, Roots and Chunks now has at least two.' },
+        { h: 'A second example for the German Chunks cards', p: 'All 718 German cards in Chunks that had only one example now have a second, so you see each ready-made phrase in two different situations.' },
       ] },
       { date: '25 Dec 2026', items: [
         { h: 'A second example for the English Roots cards', p: 'All 872 English cards in Roots that had only one example now have a second. Every German and English card in Words and Roots now has at least two. If the example shows another or a figurative meaning, that meaning is named.' },
@@ -325,7 +327,8 @@ GT.START_NOTES = {
     newsTitle: 'Letzte Updates',
     news: [
       { date: '26.12.2026', items: [
-        { h: 'Ein zweites Beispiel für die deutschen Chunks-Karten', p: 'Alle 718 deutschen Karten in Chunks, die nur ein Beispiel hatten, haben jetzt ein zweites. So begegnet dir jede fertige Wendung in zwei verschiedenen Situationen. Als Nächstes folgen die englischen Chunks.' },
+        { h: 'Ein zweites Beispiel für die englischen Chunks-Karten', p: 'Alle 713 englischen Karten in Chunks, die nur ein Beispiel hatten, haben jetzt ein zweites. Damit hat jede deutsche und englische Karte in Words, Roots und Chunks mindestens zwei.' },
+        { h: 'Ein zweites Beispiel für die deutschen Chunks-Karten', p: 'Alle 718 deutschen Karten in Chunks, die nur ein Beispiel hatten, haben jetzt ein zweites. So begegnet dir jede fertige Wendung in zwei verschiedenen Situationen.' },
       ] },
       { date: '25.12.2026', items: [
         { h: 'Ein zweites Beispiel für die englischen Roots-Karten', p: 'Alle 872 englischen Karten in Roots, die nur ein Beispiel hatten, haben jetzt ein zweites. Damit hat jede deutsche und englische Karte in Words und Roots mindestens zwei. Zeigt das Beispiel eine andere oder übertragene Bedeutung, wird sie genannt.' },
