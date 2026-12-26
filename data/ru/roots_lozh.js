@@ -35,7 +35,7 @@ GT.registerRoot({
     { id: 'ru-r-lozh-skladyvat', core: true, pos: 'verb', aspect: 'impf', level: 'B1', prefix: 'с', t: 'скл+адывать',
       forms: { praes: 'скл+адываю, скл+адываешь', praet: 'скл+адывал', perf: 'pf. слож+ить (слож+у, сл+ожишь)' },
       en: 'to fold; to stack; to add up', de: 'zusammenlegen, falten; addieren',
-      examples: [{ t: 'Он акур+атно [[слож+ил]] руб+ашки в чемод+ан.', en: 'He neatly folded the shirts into the suitcase.', de: 'Er legte die Hemden ordentlich zusammen in den Koffer.' }],
+      examples: [{ t: 'Он аккур+атно [[слож+ил]] руб+ашки в чемод+ан.', en: 'He neatly folded the shirts into the suitcase.', de: 'Er legte die Hemden ordentlich zusammen in den Koffer.' }],
       prefixDrill: { ex: 0, meaning: 0, explain: { en: 'с- = together: the shirts are laid together.', de: 'с- = zusammen: die Hemden werden zusammengelegt.' } },
       transparency: 'transparent',
       note: { en: 'Сложить два и три — to add two and three. Сложный (“laid together”) means complicated.', de: 'Сложить два и три — zwei und drei addieren. Сложный („zusammengelegt“) heißt kompliziert.' } },
