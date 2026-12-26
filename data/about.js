@@ -133,6 +133,7 @@ GT.START_NOTES = {
     newsTitle: 'Последние обновления',
     news: [
       { date: '26.12.2026', items: [
+        { h: 'Второй пример для немецких карточек Expressions', p: 'Второй пример получили 437 немецких карточек раздела Expressions: идиомы и повседневные фразы, у которых был только один. Дальше — английские.' },
         { h: 'Второй пример для английских карточек Chunks', p: 'Второй пример получили 713 английских карточек раздела Chunks: все, у которых был только один. Теперь по два примера есть у каждой немецкой и английской карточки в Words, Roots и Chunks.' },
         { h: 'Второй пример для немецких карточек Chunks', p: 'Второй пример получили 718 немецких карточек раздела Chunks: все, у которых был только один. Одна и та же готовая фраза теперь показана в двух разных ситуациях.' },
       ] },
@@ -230,6 +231,7 @@ GT.START_NOTES = {
     newsTitle: 'Latest updates',
     news: [
       { date: '26 Dec 2026', items: [
+        { h: 'A second example for the German Expressions cards', p: '437 German cards in Expressions, the idioms and everyday phrases that had only one example, now have a second. The English ones come next.' },
         { h: 'A second example for the English Chunks cards', p: 'All 713 English cards in Chunks that had only one example now have a second. Every German and English card in Words, Roots and Chunks now has at least two.' },
         { h: 'A second example for the German Chunks cards', p: 'All 718 German cards in Chunks that had only one example now have a second, so you see each ready-made phrase in two different situations.' },
       ] },
@@ -327,6 +329,7 @@ GT.START_NOTES = {
     newsTitle: 'Letzte Updates',
     news: [
       { date: '26.12.2026', items: [
+        { h: 'Ein zweites Beispiel für die deutschen Expressions-Karten', p: '437 deutsche Karten in Expressions, also Redewendungen und Alltagsphrasen mit nur einem Beispiel, haben jetzt ein zweites. Als Nächstes folgen die englischen.' },
         { h: 'Ein zweites Beispiel für die englischen Chunks-Karten', p: 'Alle 713 englischen Karten in Chunks, die nur ein Beispiel hatten, haben jetzt ein zweites. Damit hat jede deutsche und englische Karte in Words, Roots und Chunks mindestens zwei.' },
         { h: 'Ein zweites Beispiel für die deutschen Chunks-Karten', p: 'Alle 718 deutschen Karten in Chunks, die nur ein Beispiel hatten, haben jetzt ein zweites. So begegnet dir jede fertige Wendung in zwei verschiedenen Situationen.' },
       ] },

@@ -191,6 +191,7 @@ self.GT_DATA_FILES = [
   'words_extra_6.js', 'words_extra_7.js', 'words_extra_8.js', 'words_extra_9.js', 'words_extra_10.js',
   'roots_extra_1.js', 'roots_extra_2.js', 'roots_extra_3.js', 'roots_extra_4.js',
   'chunks_extra_1.js', 'chunks_extra_2.js', 'chunks_extra_3.js',
+  'expressions_extra_1.js', 'expressions_extra_2.js',
   'practice_de.js', 'colloc_de.js', 'similar_de.js', 'questions_de.js',
   'grammar_practice_2.js'
 ];
