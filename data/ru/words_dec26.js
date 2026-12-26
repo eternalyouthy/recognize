@@ -33,7 +33,7 @@
     E.N('vybrosy', 'в+ыбросы', 'pl', 'emissions', 'die Emissionen',
       ex('Зав+од об+язан сокращ+ать [[в+ыбросы]] в атмосф+еру.', 'The plant is obliged to reduce its emissions into the atmosphere.', 'Das Werk ist verpflichtet, seine Emissionen in die Atmosphäre zu senken.')),
     E.N('zagryaznenie', 'загрязн+ение', 'n', 'pollution', 'die Verschmutzung',
-      ex('[[Загрязн+ение]] рек+и зам+етили ж+ители с+оседней дер+евни.', 'The residents of the neighbouring village noticed the river pollution.', 'Die Bewohner des Nachbardorfs bemerkten die Verschmutzung des Flusses.')),
+      ex('[[Загрязн+ение]] рек+и зам+етили ж+ители сос+едней дер+евни.', 'The residents of the neighbouring village noticed the river pollution.', 'Die Bewohner des Nachbardorfs bemerkten die Verschmutzung des Flusses.')),
     E.N('utilizatsiya', 'утилиз+ация', 'f', 'disposal (of waste, old equipment)', 'die Entsorgung',
       ex('Предпри+ятие пл+атит за [[утилиз+ацию]] ст+арой т+ехники.', 'The company pays for the disposal of old equipment.', 'Das Unternehmen zahlt für die Entsorgung alter Geräte.')),
     E.N('svalka', 'св+алка', 'f', 'landfill, rubbish dump', 'die Mülldeponie',

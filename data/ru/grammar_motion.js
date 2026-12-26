@@ -56,7 +56,7 @@ GT.registerGrammar({
     { id: 'ru-g-motion-6', kind: 'gap', q: { en: 'Ты ча́сто ___ к роди́телям? (е́здить, ты-form)', de: 'Ты ча́сто ___ к роди́телям? (е́здить, ты-Form)' }, answer: 'е́здишь',
       hint: { en: 'Habit, by vehicle.', de: 'Gewohnheit, mit Fahrzeug.' },
       explain: { en: '“Often” = repeated trips → е́здить → ты е́здишь.', de: '„Oft“ = wiederholte Fahrten → е́здить → ты е́здишь.' } },
-    { id: 'ru-g-motion-7', kind: 'choice', q: 'Ребёнок ещё ма́ленький, он то́лько учи́тся ___.', options: ['идти́', 'ходи́ть'], answer: 1,
+    { id: 'ru-g-motion-7', kind: 'choice', q: 'Ребёнок ещё ма́ленький, он то́лько у́чится ___.', options: ['идти́', 'ходи́ть'], answer: 1,
       explain: { en: 'Walking as an ability (no direction) → ходить.', de: 'Gehen als Fähigkeit (ohne Richtung) → ходить.' } },
     { id: 'ru-g-motion-8', kind: 'choice', q: 'Куда́ ты ___? — В апте́ку.', options: ['идёшь', 'хо́дишь'], answer: 0,
       explain: { en: 'Asking about the current trip → идёшь.', de: 'Frage nach dem aktuellen Weg → идёшь.' } }

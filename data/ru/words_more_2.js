@@ -11,12 +11,12 @@
 
   reg('it', 'workcomm', [
     N('dedlayn', 'дедл+айн', 'm', 'B1', 'deadline', 'die Deadline, die Frist',
-      ex('[[Дедл+айн]] по пр+оекту — п+ятница.', 'The project deadline is Friday.', 'Die Deadline für das Projekt ist Freitag.'),
+      ex('[[Дедл+айн]] по про+екту — п+ятница.', 'The project deadline is Friday.', 'Die Deadline für das Projekt ist Freitag.'),
       ['Office slang; neutral: срок.', 'Büro-Jargon; neutral: срок.']),
     N('povestka', 'пов+естка дня', 'f', 'B2', 'agenda', 'die Tagesordnung',
-      ex('Перв+ый пункт [[пов+естки дня]] — бюдж+ет.', 'The first item on the agenda is the budget.', 'Der erste Punkt der Tagesordnung ist das Budget.')),
-    N('protokol', 'прот+окол', 'm', 'B2', 'minutes (of a meeting); protocol', 'das Protokoll',
-      ex('Кто сег+одня ведёт [[прот+окол]] совещ+ания?', 'Who’s taking the minutes today?', 'Wer führt heute das Protokoll?')),
+      ex('П+ервый пункт [[пов+естки дня]] — бюдж+ет.', 'The first item on the agenda is the budget.', 'Der erste Punkt der Tagesordnung ist das Budget.')),
+    N('protokol', 'проток+ол', 'm', 'B2', 'minutes (of a meeting); protocol', 'das Protokoll',
+      ex('Кто сег+одня ведёт [[проток+ол]] совещ+ания?', 'Who’s taking the minutes today?', 'Wer führt heute das Protokoll?')),
     N('planyorka', 'планёрка', 'f', 'B2', 'short team meeting, briefing', 'die Teambesprechung, das Daily',
       ex('[[Планёрка]] к+аждый д+ень в д+евять ноль-ноль.', 'The team briefing is every day at nine sharp.', 'Die Teambesprechung ist jeden Tag um neun Uhr.'),
       ['From план: a quick planning meeting.', 'Von план: eine kurze Planungsbesprechung.'])
@@ -27,7 +27,7 @@
       ex('+Эту [[ф+ичу]] в+ыкатим в сл+едующем рел+изе.', 'We’ll ship this feature in the next release.', 'Dieses Feature rollen wir im nächsten Release aus.'),
       ['From English feature; neutral: функция, возможность.', 'Von engl. feature; neutral: функция, возможность.']),
     V('razvyortyvat', 'развёртывать', 'impf', 'B2', ['развёртываю, развёртываешь', 'развёртывал', 'pf. разверн+уть'], 'to deploy; to unfold', 'bereitstellen, deployen; entfalten',
-      ex('Нов+ую в+ерсию [[разверн+ули]] н+очью.', 'The new version was deployed overnight.', 'Die neue Version wurde nachts deployt.'),
+      ex('Н+овую в+ерсию [[разверн+ули]] н+очью.', 'The new version was deployed overnight.', 'Die neue Version wurde nachts deployt.'),
       ['Slang: задеплоить, выкатить.', 'Jargon: задеплоить, выкатить.']),
     N('baza-dannyh', 'б+аза д+анных', 'f', 'B1', 'database', 'die Datenbank',
       ex('Кли+енты хран+ятся в отд+ельной [[б+азе д+анных]].', 'Customers are stored in a separate database.', 'Die Kunden werden in einer separaten Datenbank gespeichert.'),
@@ -36,7 +36,7 @@
       ex('На [[код-ревь+ю]] нашл+и две ош+ибки.', 'Two bugs were found in code review.', 'Beim Code-Review wurden zwei Fehler gefunden.'),
       ['Indeclinable: на код-ревью, после код-ревью.', 'Indeklinabel: на код-ревью, после код-ревью.']),
     N('zavisimost', 'зав+исимость', 'f', 'B2', 'dependency; addiction', 'die Abhängigkeit',
-      ex('Н+ужно обнов+ить [[зав+исимости]] пр+оекта.', 'We need to update the project’s dependencies.', 'Wir müssen die Abhängigkeiten des Projekts aktualisieren.')),
+      ex('Н+ужно обнов+ить [[зав+исимости]] про+екта.', 'We need to update the project’s dependencies.', 'Wir müssen die Abhängigkeiten des Projekts aktualisieren.')),
     N('stend', 'стенд', 'm', 'B2', 'test environment, staging (IT slang); stand, booth', 'die Testumgebung; der Messestand',
       ex('На [[ст+енде]] всё раб+отает, а в пр+оде — нет.', 'Everything works on staging but not in production.', 'Auf dem Testsystem läuft alles, in Produktion nicht.'),
       ['Outside IT: a stand at a trade fair.', 'Außerhalb der IT: ein Messestand.'])
@@ -44,12 +44,12 @@
 
   reg('it', 'infra', [
     N('virtualka', 'вирту+альная маш+ина', 'f', 'B2', 'virtual machine', 'die virtuelle Maschine',
-      ex('Подним+и нов+ую [[вирту+альную маш+ину]] для т+естов.', 'Spin up a new virtual machine for testing.', 'Setz eine neue virtuelle Maschine für Tests auf.'),
+      ex('Подним+и н+овую [[вирту+альную маш+ину]] для т+естов.', 'Spin up a new virtual machine for testing.', 'Setz eine neue virtuelle Maschine für Tests auf.'),
       ['Slang: виртуалка. «Поднять» = to spin up.', 'Jargon: виртуалка. «Поднять» = aufsetzen.']),
     N('data-tsentr', 'д+ата-центр', 'm', 'B2', 'data centre', 'das Rechenzentrum',
-      ex('Наш+и с+ерверы сто+ят в [[д+ата-центре]] под М+осквой.', 'Our servers are in a data centre near Moscow.', 'Unsere Server stehen in einem Rechenzentrum bei Moskau.')),
-    N('propusknaya', 'пропускн+ая сп+особность', 'f', 'B2', 'bandwidth, throughput', 'die Bandbreite, der Durchsatz',
-      ex('[[Пропускн+ой сп+особности]] кан+ала не хват+ает.', 'The channel doesn’t have enough bandwidth.', 'Die Bandbreite der Leitung reicht nicht aus.')),
+      ex('Н+аши с+ерверы сто+ят в [[д+ата-ц+ентре]] под Москв+ой.', 'Our servers are in a data centre near Moscow.', 'Unsere Server stehen in einem Rechenzentrum bei Moskau.')),
+    N('propusknaya', 'пропускн+ая спос+обность', 'f', 'B2', 'bandwidth, throughput', 'die Bandbreite, der Durchsatz',
+      ex('[[Пропускн+ой спос+обности]] кан+ала не хват+ает.', 'The channel doesn’t have enough bandwidth.', 'Die Bandbreite der Leitung reicht nicht aus.')),
     V('perezagruzhat', 'перезагруж+ать', 'impf', 'B1', ['перезагруж+аю, перезагруж+аешь', 'перезагруж+ал', 'pf. перезагруз+ить'], 'to restart, to reboot', 'neu starten',
       ex('Попр+обуй [[перезагруз+ить]] р+оутер.', 'Try restarting the router.', 'Versuch, den Router neu zu starten.'),
       ['Noun: перезагрузка. Also figurative: a fresh start.', 'Substantiv: перезагрузка. Auch bildlich: Neustart.']),
@@ -61,8 +61,8 @@
     N('shifrovanie', 'шифров+ание', 'n', 'B2', 'encryption', 'die Verschlüsselung',
       ex('Все д+анные перед+аются со [[шифров+анием]].', 'All data is transmitted encrypted.', 'Alle Daten werden verschlüsselt übertragen.'),
       ['From шифр (cipher). Verb: шифровать / зашифровать.', 'Von шифр (Chiffre). Verb: шифровать / зашифровать.']),
-    N('2fa', 'двухфакт+орная аутентифик+ация', 'f', 'B2', 'two-factor authentication', 'die Zwei-Faktor-Authentifizierung',
-      ex('Включ+ите [[двухфакт+орную аутентифик+ацию]] в настр+ойках.', 'Turn on two-factor authentication in the settings.', 'Aktivieren Sie die Zwei-Faktor-Authentifizierung in den Einstellungen.'),
+    N('2fa', 'двухф+акторная аутентифик+ация', 'f', 'B2', 'two-factor authentication', 'die Zwei-Faktor-Authentifizierung',
+      ex('Включ+ите [[двухф+акторную аутентифик+ацию]] в настр+ойках.', 'Turn on two-factor authentication in the settings.', 'Aktivieren Sie die Zwei-Faktor-Authentifizierung in den Einstellungen.'),
       ['Short: 2FA (два-эф-а).', 'Kurz: 2FA.']),
     N('log', 'лог', 'm', 'B2', 'log (file)', 'das Log, die Protokolldatei',
       ex('В [[л+огах]] в+идно, откуд+а был вход.', 'The logs show where the login came from.', 'In den Logs sieht man, woher der Login kam.'),
@@ -71,7 +71,7 @@
 
   reg('it', 'b2_work', [
     N('podrabotka', 'подраб+отка', 'f', 'B2', 'side job', 'der Nebenjob',
-      ex('По в+ыходным у нег+о [[подраб+отка]] в каф+е.', 'He has a side job in a café at weekends.', 'Am Wochenende hat er einen Nebenjob im Café.')),
+      ex('По выходн+ым у нег+о [[подраб+отка]] в каф+е.', 'He has a side job in a café at weekends.', 'Am Wochenende hat er einen Nebenjob im Café.')),
     N('gibkiy-grafik', 'г+ибкий гр+афик', 'm', 'B2', 'flexible working hours', 'flexible Arbeitszeiten, Gleitzeit',
       ex('Гл+авный пл+юс +этой раб+оты — [[г+ибкий гр+афик]].', 'The main advantage of this job is flexible hours.', 'Der größte Vorteil dieses Jobs sind die flexiblen Arbeitszeiten.')),
     N('vyhodnoe-posobie', 'выходн+ое пос+обие', 'n', 'B2', 'severance pay', 'die Abfindung',
@@ -97,9 +97,9 @@
 
   reg('words', 'b2_health', [
     N('medosmotr', 'медосм+отр', 'm', 'B2', 'medical check-up', 'die ärztliche Untersuchung',
-      ex('Перед раб+отой н+ужно пройт+и [[медосм+отр]].', 'You have to have a medical before starting the job.', 'Vor Arbeitsbeginn muss man eine ärztliche Untersuchung machen.')),
+      ex('П+еред раб+отой н+ужно пройт+и [[медосм+отр]].', 'You have to have a medical before starting the job.', 'Vor Arbeitsbeginn muss man eine ärztliche Untersuchung machen.')),
     N('golovokruzhenie', 'головокруж+ение', 'n', 'B2', 'dizziness', 'der Schwindel',
-      ex('Утр+ом у мен+я б+ыло сильное [[головокруж+ение]].', 'This morning I felt very dizzy.', 'Heute Morgen war mir sehr schwindelig.'),
+      ex('+Утром у мен+я б+ыло с+ильное [[головокруж+ение]].', 'This morning I felt very dizzy.', 'Heute Morgen war mir sehr schwindelig.'),
       ['голова + кружиться (to spin).', 'голова (Kopf) + кружиться (sich drehen).']),
     N('travma', 'тр+авма', 'f', 'B2', 'injury; trauma', 'die Verletzung; das Trauma',
       ex('Он получ+ил [[тр+авму]] на тренир+овке.', 'He got injured in training.', 'Er hat sich beim Training verletzt.'))
@@ -107,7 +107,7 @@
 
   reg('words', 'b2_travel', [
     N('viza', 'в+иза', 'f', 'B1', 'visa', 'das Visum',
-      ex('Для по+ездки н+ужна [[в+иза]]?', 'Do you need a visa for the trip?', 'Braucht man für die Reise ein Visum?')),
+      ex('Для по+ездки нужн+а [[в+иза]]?', 'Do you need a visa for the trip?', 'Braucht man für die Reise ein Visum?')),
     N('tamozhnya', 'там+ожня', 'f', 'B2', 'customs', 'der Zoll',
       ex('На [[там+ожне]] нас пров+ерили б+ыстро.', 'We got through customs quickly.', 'Beim Zoll ging die Kontrolle schnell.'))
   ]);

@@ -55,7 +55,7 @@ GT.registerRoot({
     {
       id: 'ru-r-br-vybor', pos: 'noun', gender: 'm', level: 'B1', t: "в+ыбор",
       en: "choice, selection", de: "die Wahl; die Auswahl",
-      examples: [{ t: "Спас+ибо за [[в+ыбор]] н+ашего серв+иса.", en: "Thank you for choosing our service.", de: "Vielen Dank, dass Sie sich für unseren Dienst entschieden haben." }]
+      examples: [{ t: "Спас+ибо за [[в+ыбор]] н+ашего с+ервиса.", en: "Thank you for choosing our service.", de: "Vielen Dank, dass Sie sich für unseren Dienst entschieden haben." }]
     }
   ]
 });

@@ -87,18 +87,18 @@
       ['In daily Agile speech often shortened to р+етро.', 'Im Agile-Alltag meist kurz р+етро genannt.']),
     N('gipoteza', 'гип+отеза', 'f', 'B2', 'hypothesis', 'die Hypothese',
       ex('П+еред разраб+откой мы провер+яем [[гип+отезу]] на прост+ом протот+ипе.', 'Before building, we test the hypothesis on a simple prototype.', 'Vor der Entwicklung prüfen wir die Hypothese an einem einfachen Prototyp.'),
-      ['Typical verbs: выдв+инуть / пров+ерить / подтверд+ить гип+отезу.', 'Typische Verben: выдв+инуть (= aufstellen) / пров+ерить (= prüfen) гип+отезу.']),
+      ['Typical verbs: в+ыдвинуть / пров+ерить / подтверд+ить гип+отезу.', 'Typische Verben: в+ыдвинуть (= aufstellen) / пров+ерить (= prüfen) гип+отезу.']),
     N('funktsional', 'функцион+ал', 'm', 'B2', 'functionality, feature set', 'der Funktionsumfang',
       ex('Б+азовый [[функцион+ал]] уж+е гот+ов, ост+ались т+олько настр+ойки +экспорта.', 'The core functionality is ready; only export settings remain.', 'Der Grundfunktionsumfang ist fertig, es fehlen nur noch Exporteinstellungen.'),
       ['Very common in Russian IT speech for “set of features”; formal written alternative: функцион+альность.', 'In der russischen IT-Sprache Standard für „Funktionsumfang“; förmlicher: функцион+альность.']),
     N('zapusk', 'з+апуск', 'm', 'B1', 'launch, rollout', 'der Start, die Markteinführung',
-      ex('[[З+апуск]] н+ового тар+ифа заплан+ирован на нач+ало +осени.', 'The launch of the new plan is scheduled for early autumn.', 'Der Start des neuen Tarifs ist für Anfang Herbst geplant.'),
+      ex('[[З+апуск]] н+ового тар+ифа запланир+ован на нач+ало +осени.', 'The launch of the new plan is scheduled for early autumn.', 'Der Start des neuen Tarifs ist für Anfang Herbst geplant.'),
       ['Stress on first syllable (за́пуск); verb: запуск+ать / запуст+ить.', 'Erstbetonung (за́пуск); Verb: запуск+ать / запуст+ить (= starten / launchen).']),
     N('vovlechennost', 'вовлечённость', 'f', 'B2', 'engagement (user/employee engagement)', 'die Einbindung, das Engagement',
       ex('Кор+откие подск+азки пов+ысили [[вовлечённость]] н+овых п+ользователей.', 'Short tips increased new-user engagement.', 'Kurze Tipps steigerten das Engagement neuer Nutzer.'),
       ['Written with ё (always stressed); measures active participation in a product or team.', 'Mit stets betontem ё; misst aktive Nutzung oder Mitarbeiterbindung.']),
     V('vnedryat', 'внедр+ять', 'impf', 'B2', ['внедр+яю, внедр+яешь', 'внедр+ял', 'pf. внедр+ить'], 'to implement, roll out, adopt', 'einführen, umsetzen',
-      ex('Мы начин+аем [[внедр+ять]] н+овую сист+ему учёта по одн+ому отд+елу в м+есяц.', 'We are rolling out the new tracking system one department per month.', 'Wir führen das neue Erfassungssystem Abteilung für Abteilung ein.'),
+      ex('Мы начин+аем [[внедр+ять]] н+овую сист+ему учёта по одном+у отд+елу в м+есяц.', 'We are rolling out the new tracking system one department per month.', 'Wir führen das neue Erfassungssystem Abteilung für Abteilung ein.'),
       ['Key business/IT verb for introducing new software or processes; noun: внедр+ение.', 'Zentrales IT-/Business-Verb für das Einführen neuer Systeme; Substantiv: внедр+ение.'])
   ]);
 
@@ -685,7 +685,7 @@ GT.register({
       "de": "der Schadensersatz",
       "examples": [
         {
-          "t": "Стор+оны обсужд+ают [[возмещ+ение ущ+ерба]].",
+          "t": "Ст+ороны обсужд+ают [[возмещ+ение ущ+ерба]].",
           "en": "The parties are discussing damages.",
           "de": "Die Parteien besprechen den Schadensersatz."
         }
@@ -1065,7 +1065,7 @@ GT.register({
       "de": "der Aufhebungsvertrag",
       "examples": [
         {
-          "t": "Стор+оны обсужд+ают [[соглаш+ение о расторж+ении]] догов+ора.",
+          "t": "Ст+ороны обсужд+ают [[соглаш+ение о расторж+ении]] догов+ора.",
           "en": "The parties are discussing a mutual termination agreement.",
           "de": "Die Parteien besprechen einen Aufhebungsvertrag."
         }
@@ -1608,14 +1608,14 @@ GT.register({
     },
     {
       "id": "ru-content26-account-receivable",
-      "t": "дебит+орская зад+олженность",
+      "t": "деб+иторская зад+олженность",
       "level": "C1",
       "pos": "noun",
       "en": "accounts receivable",
       "de": "die Forderungen",
       "examples": [
         {
-          "t": "Проср+оченная [[дебит+орская зад+олженность]] возросл+а.",
+          "t": "Проср+оченная [[деб+иторская зад+олженность]] возросл+а.",
           "en": "Overdue accounts receivable have increased.",
           "de": "Die überfälligen Forderungen sind gestiegen."
         }
@@ -1628,14 +1628,14 @@ GT.register({
     },
     {
       "id": "ru-content26-account-payable",
-      "t": "кредит+орская зад+олженность",
+      "t": "кред+иторская зад+олженность",
       "level": "C1",
       "pos": "noun",
       "en": "accounts payable",
       "de": "die Verbindlichkeiten",
       "examples": [
         {
-          "t": "[[Кредит+орская зад+олженность]] включ+ает долг поставщик+ам.",
+          "t": "[[Кред+иторская зад+олженность]] включ+ает долг поставщик+ам.",
           "en": "Accounts payable include amounts owed to suppliers.",
           "de": "Die Verbindlichkeiten umfassen Schulden gegenüber Lieferanten."
         }
@@ -3285,7 +3285,7 @@ GT.register({
       "de": "der Einzelunternehmer",
       "examples": [
         {
-          "t": "Как [[индивиду+альный предприним+атель]], он сам ведёт бухг+алтерию.",
+          "t": "Как [[индивиду+альный предприним+атель]], он сам ведёт бухгалт+ерию.",
           "de": "Als Einzelunternehmer erledigt er die Buchhaltung selbst.",
           "en": "As a sole proprietor, he does the bookkeeping himself.",
           "sense": {
@@ -4504,7 +4504,7 @@ GT.register({
       "de": "die Zahlungserinnerung",
       "examples": [
         {
-          "t": "П+еред звонк+ом бухг+алтерия отпр+авила [[напомин+ание об опл+ате]].",
+          "t": "П+еред звонк+ом бухгалт+ерия отпр+авила [[напомин+ание об опл+ате]].",
           "de": "Vor dem Anruf schickte die Buchhaltung eine Zahlungserinnerung.",
           "en": "Before calling, the accounts team sent a payment reminder.",
           "sense": {
@@ -4939,121 +4939,121 @@ GT.register({
 
   reg('bureau_offices', [
     N('razreshenie-rabota', 'разреш+ение на раб+оту', 'n', 'разреш+ения на раб+оту', 'B2', 'work permit', 'die Arbeitserlaubnis',
-      ex('Без действующего [[разреш+ения на раб+оту]] отдел кадров не подпишет договор.', 'Without a valid work permit, HR will not sign the contract.', 'Ohne gültige Arbeitserlaubnis unterschreibt die Personalabteilung den Vertrag nicht.')),
+      ex('Без д+ействующего [[разреш+ения на раб+оту]] отд+ел к+адров не подп+ишет догов+ор.', 'Without a valid work permit, HR will not sign the contract.', 'Ohne gültige Arbeitserlaubnis unterschreibt die Personalabteilung den Vertrag nicht.')),
     N('munitsipalitet', 'муниципалит+ет', 'm', 'муниципалит+еты', 'B2', 'municipality, local council', 'die Gemeinde, Stadtverwaltung',
-      ex('Профильный [[муниципалит+ет]] рассматривает подобные заявления в течение месяца.', 'The relevant municipality processes such applications within a month.', 'Die zuständige Gemeinde bearbeitet solche Anträge innerhalb eines Monats.')),
+      ex('Пр+офильный [[муниципалит+ет]] рассм+атривает под+обные заявл+ения в теч+ение м+есяца.', 'The relevant municipality processes such applications within a month.', 'Die zuständige Gemeinde bearbeitet solche Anträge innerhalb eines Monats.')),
     N('registratsiya-adresa', 'регистр+ация по м+есту ж+ительства', 'f', '', 'B1', 'address registration', 'die Anmeldung (Wohnsitz)',
-      ex('После переезда [[регистр+ация по м+есту ж+ительства]] оформляется в течение двух недель.', 'After moving, address registration is completed within two weeks.', 'Nach dem Umzug erfolgt die Wohnsitzanmeldung innerhalb von zwei Wochen.')),
+      ex('П+осле пере+езда [[регистр+ация по м+есту ж+ительства]] оформл+яется в теч+ение двух нед+ель.', 'After moving, address registration is completed within two weeks.', 'Nach dem Umzug erfolgt die Wohnsitzanmeldung innerhalb von zwei Wochen.')),
     N('priem-grazhdan', 'приём гр+аждан', 'm', '', 'B2', 'public office hours / citizen reception', 'die Sprechzeit, Bürgersprechstunde',
-      ex('[[Приём гр+аждан]] по записи ведётся по вторникам и четвергам.', 'Citizen reception by appointment takes place on Tuesdays and Thursdays.', 'Die Sprechzeit nach Termin findet dienstags und donnerstags statt.'))
+      ex('[[Приём гр+аждан]] по з+аписи ведётся по вт+орникам и четверг+ам.', 'Citizen reception by appointment takes place on Tuesdays and Thursdays.', 'Die Sprechzeit nach Termin findet dienstags und donnerstags statt.'))
   ]);
 
   reg('bureau_docs', [
     N('svidetelstvo-brake', 'свид+етельство о бр+аке', 'n', 'свид+етельства о бр+аке', 'B1', 'marriage certificate', 'die Eheurkunde',
-      ex('Для смены фамилии приложите к+опию [[свид+етельства о бр+аке]].', 'To change your surname, attach a copy of the marriage certificate.', 'Für die Namensänderung fügen Sie eine Kopie der Eheurkunde bei.')),
+      ex('Для см+ены фам+илии прилож+ите к+опию [[свид+етельства о бр+аке]].', 'To change your surname, attach a copy of the marriage certificate.', 'Für die Namensänderung fügen Sie eine Kopie der Eheurkunde bei.')),
     N('apostil', 'апост+иль', 'm', 'апост+или', 'C1', 'apostille (official authentication stamp)', 'die Apostille',
-      ex('Для признания диплома за границей нужен [[апост+иль]] на оригинале.', 'To have your degree recognised abroad, you need an apostille on the original.', 'Für die Anerkennung des Diploms im Ausland ist eine Apostille auf dem Original nötig.')),
+      ex('Для призн+ания дипл+ома за гран+ицей н+ужен [[апост+иль]] на оригин+але.', 'To have your degree recognised abroad, you need an apostille on the original.', 'Für die Anerkennung des Diploms im Ausland ist eine Apostille auf dem Original nötig.')),
     N('arkhivnaya-spravka', 'арх+ивная спр+авка', 'f', 'арх+ивные спр+авки', 'B2', 'archival certificate, record extract', 'der Archivauszug, die Bescheinigung',
-      ex('Запрос на [[арх+ивную спр+авку]] можно подать через портал госуслуг.', 'A request for an archival record extract can be submitted via the public portal.', 'Der Antrag auf eine Archivbescheinigung kann über das Portal gestellt werden.')),
+      ex('Запр+ос на [[арх+ивную спр+авку]] м+ожно под+ать ч+ерез порт+ал госусл+уг.', 'A request for an archival record extract can be submitted via the public portal.', 'Der Antrag auf eine Archivbescheinigung kann über das Portal gestellt werden.')),
     N('blank', 'бланк', 'm', 'бл+анки', 'B1', 'official form', 'das Formular, der Vordruck',
-      ex('Заполните стандартный [[бланк]] синей ручкой без исправлений.', 'Fill out the standard form in blue ink without corrections.', 'Füllen Sie das Standardformular mit blauem Stift ohne Korrekturen aus.'))
+      ex('Зап+олните станд+артный [[бланк]] с+иней р+учкой без исправл+ений.', 'Fill out the standard form in blue ink without corrections.', 'Füllen Sie das Standardformular mit blauem Stift ohne Korrekturen aus.'))
   ]);
 
   reg('legal_ip', [
     N('tovarnaya-marka', 'тов+арная м+арка', 'f', 'тов+арные м+арки', 'B2', 'brand, trademark', 'die Handelsmarke',
-      ex('Юристы зарегистрировали [[тов+арную м+арку]] до выхода продукта на рынок.', 'The lawyers registered the brand before the product launched on the market.', 'Die Juristen meldeten die Handelsmarke vor dem Marktstart an.')),
+      ex('Юр+исты зарегистр+ировали [[тов+арную м+арку]] до в+ыхода прод+укта на р+ынок.', 'The lawyers registered the brand before the product launched on the market.', 'Die Juristen meldeten die Handelsmarke vor dem Marktstart an.')),
     N('litsenzionnoe-voznagrazhdenie', 'лицензи+онное вознагражд+ение', 'n', 'лицензи+онные вознагражд+ения', 'C1', 'licensing fee, royalty', 'die Lizenzgebühr',
-      ex('Иллюстратор получает [[лицензи+онное вознагражд+ение]] с каждого коммерческого тиража.', 'The illustrator receives a licensing fee from each commercial print run.', 'Die Illustratorin erhält eine Lizenzgebühr für jede kommerzielle Auflage.')),
+      ex('Иллюстр+атор получ+ает [[лицензи+онное вознагражд+ение]] с к+аждого комм+ерческого тираж+а.', 'The illustrator receives a licensing fee from each commercial print run.', 'Die Illustratorin erhält eine Lizenzgebühr für jede kommerzielle Auflage.')),
     N('litsenzionnyy-dogovor', 'лицензи+онный догов+ор', 'm', 'лицензи+онные догов+оры', 'C1', 'licence agreement', 'der Lizenzvertrag',
-      ex('В [[лицензи+онном догов+оре]] прописаны границы использования шрифта.', 'The licence agreement specifies the limits on how the font may be used.', 'Im Lizenzvertrag sind die Nutzungsgrenzen der Schriftart festgelegt.')),
+      ex('В [[лицензи+онном догов+оре]] проп+исаны гран+ицы исп+ользования шр+ифта.', 'The licence agreement specifies the limits on how the font may be used.', 'Im Lizenzvertrag sind die Nutzungsgrenzen der Schriftart festgelegt.')),
     N('narushenie-patent', 'наруш+ение исключ+ительных пр+ав', 'n', 'наруш+ения', 'C1', 'infringement of exclusive rights', 'die Schutzrechtsverletzung',
-      ex('Ответчик получил претензию о [[наруш+ении исключ+ительных пр+ав]].', 'The defendant received a formal notice for infringement of exclusive rights.', 'Der Beklagte erhielt eine Abmahnung wegen Schutzrechtsverletzung.'))
+      ex('Отв+етчик получ+ил прет+ензию о [[наруш+ении исключ+ительных пр+ав]].', 'The defendant received a formal notice for infringement of exclusive rights.', 'Der Beklagte erhielt eine Abmahnung wegen Schutzrechtsverletzung.'))
   ]);
 
   reg('legal_criminal', [
     N('prigovor', 'пригов+ор', 'm', 'пригов+оры', 'B2', 'verdict, sentence', 'das Urteil, Strafmaß',
-      ex('Защита обжаловала [[пригов+ор]] в апелляционном суде.', 'The defence appealed the verdict in the appellate court.', 'Die Verteidigung legte gegen das Urteil Berufung ein.')),
+      ex('Защ+ита обж+аловала [[пригов+ор]] в апелляци+онном суд+е.', 'The defence appealed the verdict in the appellate court.', 'Die Verteidigung legte gegen das Urteil Berufung ein.')),
     N('alibi', '+алиби', 'n', '', 'B2', 'alibi', 'das Alibi',
-      ex('Записи с проходной подтвердили [[+алиби]] подозреваемого.', 'Gatehouse logs confirmed the suspect’s alibi.', 'Die Zugangsdaten der Pforte bestätigten das Alibi des Verdächtigen.')),
+      ex('З+аписи с проходн+ой подтверд+или [[+алиби]] подозрев+аемого.', 'Gatehouse logs confirmed the suspect’s alibi.', 'Die Zugangsdaten der Pforte bestätigten das Alibi des Verdächtigen.')),
     N('apellyatsionnaya-zhaloba', 'апелляци+онная ж+алоба', 'f', 'апелляци+онные ж+алобы', 'C1', 'appeal brief, notice of appeal', 'die Berufungsschrift',
-      ex('Адвок+ат п+одал [[апелляци+онную ж+алобу]] в установленный законом срок.', 'The lawyer filed the notice of appeal within the statutory deadline.', 'Der Anwalt reichte die Berufungsschrift innerhalb der gesetzlichen Frist ein.')),
+      ex('Адвок+ат п+одал [[апелляци+онную ж+алобу]] в устан+овленный зак+оном срок.', 'The lawyer filed the notice of appeal within the statutory deadline.', 'Der Anwalt reichte die Berufungsschrift innerhalb der gesetzlichen Frist ein.')),
     N('svidetel', 'свид+етель', 'm', 'свид+етели', 'B2', 'witness', 'der Zeuge',
-      ex('Ключевой [[свид+етель]] дал показания по видеосвязи.', 'The key witness gave testimony via video link.', 'Der Hauptzeuge sagte per Videoschalte aus.'))
+      ex('Ключев+ой [[свид+етель]] дал показ+ания по видеосв+язи.', 'The key witness gave testimony via video link.', 'Der Hauptzeuge sagte per Videoschalte aus.'))
   ]);
 
   reg('legal_corporate', [
     N('audit-riskov', 'ауд+ит р+исков', 'm', 'ауд+иты р+исков', 'C1', 'risk audit', 'die Risikoprüfung',
-      ex('Ежегодный [[ауд+ит р+исков]] выявил пробелы в хранении паролей.', 'The annual risk audit uncovered gaps in password storage.', 'Die jährliche Risikoprüfung deckte Lücken bei der Passwortspeicherung auf.')),
+      ex('Ежег+одный [[ауд+ит р+исков]] в+ыявил проб+елы в хран+ении пар+олей.', 'The annual risk audit uncovered gaps in password storage.', 'Die jährliche Risikoprüfung deckte Lücken bei der Passwortspeicherung auf.')),
     N('sanktsii', 'с+анкции', 'pl', 'с+анкции', 'B2', 'sanctions, penalties', 'die Sanktionen',
-      ex('Проверка контрагентов помогает вовремя учесть действующие [[с+анкции]].', 'Screening business partners helps account for current sanctions in time.', 'Die Prüfung von Geschäftspartnern hilft, geltende Sanktionen rechtzeitig zu berücksichtigen.')),
+      ex('Пров+ерка контраг+ентов помог+ает в+овремя уч+есть д+ействующие [[с+анкции]].', 'Screening business partners helps account for current sanctions in time.', 'Die Prüfung von Geschäftspartnern hilft, geltende Sanktionen rechtzeitig zu berücksichtigen.')),
     N('korporativnyy-kodeks', 'корпорат+ивный к+одекс', 'm', 'корпорат+ивные к+одексы', 'C1', 'corporate code of conduct', 'der Unternehmenskodex',
-      ex('Правила предотвращения конфликта интересов закреплены в [[корпорат+ивном к+одексе]].', 'Rules for preventing conflicts of interest are laid down in the corporate code of conduct.', 'Regeln zur Vermeidung von Interessenkonflikten sind im Unternehmenskodex festgelegt.'))
+      ex('Пр+авила предотвращ+ения конфл+икта интер+есов закреплен+ы в [[корпорат+ивном к+одексе]].', 'Rules for preventing conflicts of interest are laid down in the corporate code of conduct.', 'Regeln zur Vermeidung von Interessenkonflikten sind im Unternehmenskodex festgelegt.'))
   ]);
 
   reg('svc_hotel', [
     N('registratsiya-zaezda', 'регистр+ация за+езда', 'f', '', 'B1', 'check-in', 'der Check-in',
-      ex('Онлайн-[[регистр+ация за+езда]] ускоряет получение ключа на стойке.', 'Online check-in speeds up picking up your key at the desk.', 'Der Online-Check-in beschleunigt die Schlüsselausgabe an der Rezeption.')),
+      ex('Онл+айн-[[регистр+ация за+езда]] ускор+яет получ+ение ключ+а на ст+ойке.', 'Online check-in speeds up picking up your key at the desk.', 'Der Online-Check-in beschleunigt die Schlüsselausgabe an der Rezeption.')),
     N('kategoriya-nomera', 'катег+ория н+омера', 'f', 'катег+ории номер+ов', 'B2', 'room category', 'die Zimmerkategorie',
-      ex('При овербукинге гостю бесплатно повышают [[катег+орию н+омера]].', 'In case of overbooking, the guest gets a free room category upgrade.', 'Bei Überbuchung erhält der Gast ein kostenloses Upgrade der Zimmerkategorie.')),
+      ex('При оверб+укинге г+остю беспл+атно повыш+ают [[катег+орию н+омера]].', 'In case of overbooking, the guest gets a free room category upgrade.', 'Bei Überbuchung erhält der Gast ein kostenloses Upgrade der Zimmerkategorie.')),
     N('seif-nomere', 'с+ейф в н+омере', 'm', 'с+ейфы', 'B1', 'in-room safe', 'der Zimmersafe',
-      ex('Паспорт и билеты удобнее всего оставить в [[с+ейфе в н+омере]].', 'It’s safest to leave your passport and tickets in the in-room safe.', 'Reisepass und Tickets lässt man am besten im Zimmersafe.')),
+      ex('П+аспорт и бил+еты уд+обнее всег+о ост+авить в [[с+ейфе в н+омере]].', 'It’s safest to leave your passport and tickets in the in-room safe.', 'Reisepass und Tickets lässt man am besten im Zimmersafe.')),
     N('zalog-hotel', 'депоз+ит при засел+ении', 'm', 'депоз+иты', 'B2', 'check-in security deposit', 'die Kaution beim Check-in',
-      ex('При выезде [[депоз+ит при засел+ении]] автоматически возвращается на карту.', 'At check-out, the security deposit is automatically refunded to the card.', 'Beim Check-out wird die Kaution automatisch auf die Karte zurückgebucht.'))
+      ex('При в+ыезде [[депоз+ит при засел+ении]] автомат+ически возвращ+ается на к+арту.', 'At check-out, the security deposit is automatically refunded to the card.', 'Beim Check-out wird die Kaution automatisch auf die Karte zurückgebucht.'))
   ]);
 
   reg('svc_gastro', [
     N('allergen', 'аллерг+ен', 'm', 'аллерг+ены', 'B2', 'allergen', 'das Allergen',
-      ex('В карточке каждого блюда указаны основные [[аллерг+ены]].', 'The main allergens are listed on each dish’s card.', 'Auf jeder Speisekarte sind die wichtigsten Allergene angegeben.')),
+      ex('В к+арточке к+аждого бл+юда ук+азаны основн+ые [[аллерг+ены]].', 'The main allergens are listed on each dish’s card.', 'Auf jeder Speisekarte sind die wichtigsten Allergene angegeben.')),
     N('sanitarnye-normy', 'санит+арные н+ормы', 'pl', 'санит+арные н+ормы', 'B2', 'hygiene / sanitary regulations', 'die Hygienevorschriften',
-      ex('На кухне строго соблюдаются [[санит+арные н+ормы]] хранения продуктов.', 'Hygiene regulations for food storage are strictly followed in the kitchen.', 'In der Küche werden die Hygienevorschriften zur Lagerung streng eingehalten.')),
+      ex('На к+ухне стр+ого соблюд+аются [[санит+арные н+ормы]] хран+ения прод+уктов.', 'Hygiene regulations for food storage are strictly followed in the kitchen.', 'In der Küche werden die Hygienevorschriften zur Lagerung streng eingehalten.')),
     N('banket', 'банк+ет', 'm', 'банк+еты', 'B1', 'banquet, catered function', 'das Bankett',
-      ex('Команда официантов заранее накрыла зал к вечернему [[банк+ету]].', 'The waitstaff set up the hall in advance for the evening banquet.', 'Das Serviceteam deckte den Saal vorab für das Abendbankett ein.')),
+      ex('Ком+анда офици+антов зар+анее накр+ыла зал к веч+ернему [[банк+ету]].', 'The waitstaff set up the hall in advance for the evening banquet.', 'Das Serviceteam deckte den Saal vorab für das Abendbankett ein.')),
     N('beznalichnyy-raschet', 'безнал+ичный расчёт', 'm', '', 'B1', 'cashless payment', 'die bargeldlose Zahlung',
-      ex('В зале принимается как наличный, так и [[безнал+ичный расчёт]].', 'Both cash and cashless payment are accepted in the dining room.', 'Im Restaurant werden sowohl Barzahlung als auch bargeldlose Zahlung akzeptiert.'))
+      ex('В з+але приним+ается как нал+ичный, так и [[безнал+ичный расчёт]].', 'Both cash and cashless payment are accepted in the dining room.', 'Im Restaurant werden sowohl Barzahlung als auch bargeldlose Zahlung akzeptiert.'))
   ]);
 
   reg('fin_marketing', [
     N('prezentatsiya', 'презент+ация', 'f', 'презент+ации', 'B1', 'presentation, pitch deck', 'die Präsentation',
-      ex('Перед встречей проверьте, открывается ли [[презент+ация]] на проекторе.', 'Before the meeting, check whether the presentation opens on the projector.', 'Prüfen Sie vor dem Termin, ob sich die Präsentation auf dem Beamer öffnet.')),
+      ex('П+еред встр+ечей пров+ерьте, открыв+ается ли [[презент+ация]] на про+екторе.', 'Before the meeting, check whether the presentation opens on the projector.', 'Prüfen Sie vor dem Termin, ob sich die Präsentation auf dem Beamer öffnet.')),
     N('lid', 'лид', 'm', 'л+иды', 'B2', 'sales lead', 'der Lead, Interessent',
-      ex('После вебинара отдел продаж получил сорок новых [[л+идов]].', 'After the webinar, sales received forty new leads.', 'Nach dem Webinar erhielt der Vertrieb vierzig neue Leads.')),
+      ex('П+осле вебин+ара отд+ел прод+аж получ+ил с+орок н+овых [[л+идов]].', 'After the webinar, sales received forty new leads.', 'Nach dem Webinar erhielt der Vertrieb vierzig neue Leads.')),
     N('pozitsionirovanie', 'позицион+ирование', 'n', '', 'B2', 'brand positioning', 'die Positionierung',
-      ex('Обновлённое [[позицион+ирование]] помогло выделить продукт среди конкурентов.', 'Updated positioning helped set the product apart from competitors.', 'Die überarbeitete Positionierung hob das Produkt von der Konkurrenz ab.')),
+      ex('Обновлённое [[позицион+ирование]] помогл+о в+ыделить прод+укт сред+и конкур+ентов.', 'Updated positioning helped set the product apart from competitors.', 'Die überarbeitete Positionierung hob das Produkt von der Konkurrenz ab.')),
     N('tsennostnoe-predlozhenie', 'ц+енностное предлож+ение', 'n', 'ц+енностные предлож+ения', 'C1', 'value proposition', 'das Wertversprechen',
-      ex('На первом слайде важно чётко сформулировать [[ц+енностное предлож+ение]].', 'On the first slide, it’s important to state the value proposition clearly.', 'Auf der ersten Folie sollte das Wertversprechen klar formuliert werden.'))
+      ex('На п+ервом сл+айде в+ажно чётко сформул+ировать [[ц+енностное предлож+ение]].', 'On the first slide, it’s important to state the value proposition clearly.', 'Auf der ersten Folie sollte das Wertversprechen klar formuliert werden.'))
   ]);
 
   reg('fin_hr', [
     N('karyernyy-rost', 'карь+ерный рост', 'm', '', 'B1', 'career progression', 'der berufliche Aufstieg',
-      ex('Прозрачная система грейдов делает [[карь+ерный рост]] понятным для сотрудников.', 'A clear grading system makes career progression transparent to staff.', 'Ein klares Stufensystem macht den beruflichen Aufstieg für Mitarbeitende nachvollziehbar.')),
+      ex('Прозр+ачная сист+ема гр+ейдов д+елает [[карь+ерный рост]] пон+ятным для сотр+удников.', 'A clear grading system makes career progression transparent to staff.', 'Ein klares Stufensystem macht den beruflichen Aufstieg für Mitarbeitende nachvollziehbar.')),
     N('preemnik', 'пре+емник', 'm', 'пре+емники', 'B2', 'successor', 'der Nachfolger',
-      ex('Руководитель передал дела своему [[пре+емнику]] за месяц до перехода.', 'The manager handed over duties to his successor a month before moving on.', 'Der Leiter übergab die Aufgaben einen Monat vor seinem Wechsel an seinen Nachfolger.')),
+      ex('Руковод+итель п+ередал дел+а своем+у [[пре+емнику]] за м+есяц до перех+ода.', 'The manager handed over duties to his successor a month before moving on.', 'Der Leiter übergab die Aufgaben einen Monat vor seinem Wechsel an seinen Nachfolger.')),
     N('stazher', 'стажёр', 'm', 'стажёры', 'B1', 'intern, trainee', 'der Praktikant',
-      ex('Наш [[стажёр]] подготовил аналитический обзор за две недели.', 'Our intern prepared the analytical overview in two weeks.', 'Unser Praktikant erstellte den Analyseüberblick in zwei Wochen.')),
+      ex('Наш [[стажёр]] подгот+овил аналит+ический обз+ор за две нед+ели.', 'Our intern prepared the analytical overview in two weeks.', 'Unser Praktikant erstellte den Analyseüberblick in zwei Wochen.')),
     N('vigovor', 'в+ыговор', 'm', 'в+ыговоры', 'B2', 'formal reprimand', 'die Abmahnung, Verwarnung',
-      ex('За систематическое нарушение сроков сотруднику объявили [[в+ыговор]].', 'For systematically missing deadlines, the employee was given a formal reprimand.', 'Wegen systematischer Terminverstöße erhielt der Mitarbeiter eine Verwarnung.'))
+      ex('За системат+ическое наруш+ение ср+оков сотр+уднику объяв+или [[в+ыговор]].', 'For systematically missing deadlines, the employee was given a formal reprimand.', 'Wegen systematischer Terminverstöße erhielt der Mitarbeiter eine Verwarnung.'))
   ]);
 
   reg('med_clinical', [
     N('napravlenie-vrach', 'направл+ение к специал+исту', 'n', 'направл+ения', 'B1', 'specialist referral', 'die Überweisung',
-      ex('Терапевт выписал [[направл+ение к специал+исту]] для точной диагностики.', 'The GP issued a specialist referral for an accurate diagnosis.', 'Die Hausärztin stellte eine Überweisung zum Facharzt aus.')),
-    N('triaj', 'медс+естринская сортир+овка', 'f', '', 'C1', 'triage (emergency assessment)', 'die Triage, Ersteinschätzung',
-      ex('В приёмном отделении [[медс+естринская сортир+овка]] определяет срочность помощи.', 'In the emergency ward, triage determines the urgency of care.', 'In der Notaufnahme legt die Triage die Dringlichkeit der Behandlung fest.')),
+      ex('Терап+евт в+ыписал [[направл+ение к специал+исту]] для т+очной диагн+остики.', 'The GP issued a specialist referral for an accurate diagnosis.', 'Die Hausärztin stellte eine Überweisung zum Facharzt aus.')),
+    N('triaj', 'медсестр+инская сортир+овка', 'f', '', 'C1', 'triage (emergency assessment)', 'die Triage, Ersteinschätzung',
+      ex('В приёмном отдел+ении [[медсестр+инская сортир+овка]] определ+яет ср+очность п+омощи.', 'In the emergency ward, triage determines the urgency of care.', 'In der Notaufnahme legt die Triage die Dringlichkeit der Behandlung fest.')),
     A('ambulatornyy', 'adj', 'амбулат+орный', 'B2', 'outpatient', 'ambulant',
-      ex('Небольшую операцию провели в [[амбулат+орном]] режиме без госпитализации.', 'The minor procedure was carried out on an outpatient basis without admission.', 'Der kleine Eingriff erfolgte ambulant ohne stationäre Aufnahme.')),
+      ex('Небольш+ую опер+ацию провел+и в [[амбулат+орном]] реж+име без госпитализ+ации.', 'The minor procedure was carried out on an outpatient basis without admission.', 'Der kleine Eingriff erfolgte ambulant ohne stationäre Aufnahme.')),
     A('statsionarnyy', 'adj', 'стацион+арный', 'B2', 'inpatient', 'stationär',
-      ex('После травмы спортсмен три дня находился на [[стацион+арном]] лечении.', 'After the injury, the athlete stayed on inpatient treatment for three days.', 'Nach der Verletzung befand sich der Sportler drei Tage in stationärer Behandlung.'))
+      ex('П+осле тр+авмы спортсм+ен три дня наход+ился на [[стацион+арном]] леч+ении.', 'After the injury, the athlete stayed on inpatient treatment for three days.', 'Nach der Verletzung befand sich der Sportler drei Tage in stationärer Behandlung.'))
   ]);
 
   reg('bureau_tax', [
     N('nalogovaya-inspektsiya', 'нал+оговая инсп+екция', 'f', 'нал+оговые инсп+екции', 'B1', 'tax office', 'das Finanzamt',
-      ex('[[Нал+оговая инсп+екция]] прислала уведомление о проверке вычетов.', 'The tax office sent a notice about reviewing the deductions.', 'Das Finanzamt schickte einen Bescheid zur Prüfung der Abzüge.')),
+      ex('[[Нал+оговая инсп+екция]] присл+ала уведомл+ение о пров+ерке в+ычетов.', 'The tax office sent a notice about reviewing the deductions.', 'Das Finanzamt schickte einen Bescheid zur Prüfung der Abzüge.')),
     N('inn', 'ИНН', 'm', '', 'B2', 'taxpayer identification number', 'die Steuernummer',
-      ex('Укажите ваш [[ИНН]] в реквизитах договора с заказчиком.', 'Enter your taxpayer ID number in the contract details with the client.', 'Geben Sie Ihre Steuernummer in den Vertragsdaten für den Auftraggeber an.')),
+      ex('Укаж+ите ваш [[ИНН]] в реквиз+итах догов+ора с зак+азчиком.', 'Enter your taxpayer ID number in the contract details with the client.', 'Geben Sie Ihre Steuernummer in den Vertragsdaten für den Auftraggeber an.')),
     N('vypiska-scheta', 'в+ыписка со счёта', 'f', 'в+ыписки со счёта', 'B1', 'bank statement', 'der Kontoauszug',
-      ex('Для бухгалтерии нужна свежая [[в+ыписка со счёта]] за прошлый месяц.', 'Accounting needs a fresh bank statement for last month.', 'Für die Buchhaltung wird ein aktueller Kontoauszug vom letzten Monat benötigt.')),
+      ex('Для бухгалт+ерии нужн+а св+ежая [[в+ыписка со счёта]] за пр+ошлый м+есяц.', 'Accounting needs a fresh bank statement for last month.', 'Für die Buchhaltung wird ein aktueller Kontoauszug vom letzten Monat benötigt.')),
     N('raschetnyy-listok', 'расчётный лист+ок', 'm', 'расчётные листк+и', 'B2', 'payslip', 'die Gehaltsabrechnung',
-      ex('В [[расчётном листк+е]] подробно видны начисления и налоги.', 'Earnings and taxes are shown in detail on the payslip.', 'Auf der Gehaltsabrechnung sind Vergütung und Abzüge im Detail aufgeführt.'))
+      ex('В [[расчётном листк+е]] подр+обно видн+ы начисл+ения и нал+оги.', 'Earnings and taxes are shown in detail on the payslip.', 'Auf der Gehaltsabrechnung sind Vergütung und Abzüge im Detail aufgeführt.'))
   ]);
 })();
 
@@ -5077,222 +5077,222 @@ GT.register({
   // 1. legal_contracts (+14 -> 22)
   reg('legal_contracts', [
     N('punkt-dogovora', 'пункт догов+ора', 'm', 'п+ункты догов+ора', 'B2', 'contract clause', 'die Vertragsklausel',
-      ex('Перечит+айте седьмой [[пункт догов+ора]] перед подписанием.', 'Re-read the seventh contract clause before signing.', 'Lesen Sie die siebte Vertragsklausel vor der Unterschrift erneut.')),
+      ex('Перечит+айте седьм+ой [[пункт догов+ора]] п+еред подпис+анием.', 'Re-read the seventh contract clause before signing.', 'Lesen Sie die siebte Vertragsklausel vor der Unterschrift erneut.')),
     N('storona-sdelki', 'сторона догов+ора', 'f', 'ст+ороны догов+ора', 'B2', 'contracting party', 'die Vertragspartei',
-      ex('К+аждая [[сторона догов+ора]] получает один подписанный экземпляр.', 'Each contracting party receives one signed copy.', 'Jede Vertragspartei erhält ein unterschriebenes Exemplar.')),
+      ex('К+аждая [[сторон+а догов+ора]] получ+ает од+ин подп+исанный экземпл+яр.', 'Each contracting party receives one signed copy.', 'Jede Vertragspartei erhält ein unterschriebenes Exemplar.')),
     N('rastorzhenie', 'расторж+ение догов+ора', 'n', '', 'C1', 'contract termination', 'die Vertragsauflösung',
-      ex('Уведомление о [[расторж+ении догов+ора]] направляется за тридцать дней.', 'Notice of contract termination is sent thirty days ahead.', 'Die Mitteilung zur Vertragsauflösung erfolgt dreißig Tage im Voraus.')),
+      ex('Уведомл+ение о [[расторж+ении догов+ора]] направл+яется за тр+идцать дней.', 'Notice of contract termination is sent thirty days ahead.', 'Die Mitteilung zur Vertragsauflösung erfolgt dreißig Tage im Voraus.')),
     N('fors-mazhor', 'форс-маж+ор', 'm', '', 'B2', 'force majeure', 'die höhere Gewalt',
-      ex('Стихийное бедствие считается обстоятельством [[форс-маж+ора]].', 'A natural disaster counts as force majeure.', 'Eine Naturkatastrophe gilt als höhere Gewalt.')),
+      ex('Стих+ийное б+едствие счит+ается обсто+ятельством [[форс-маж+ора]].', 'A natural disaster counts as force majeure.', 'Eine Naturkatastrophe gilt als höhere Gewalt.')),
     N('dopolnitelnoe-soglashenie', 'дополн+ительное соглаш+ение', 'n', 'дополн+ительные соглаш+ения', 'B2', 'addendum, amendment', 'der Nachtrag, die Zusatzvereinbarung',
-      ex('Изменения цены оформили через [[дополн+ительное соглаш+ение]].', 'The price changes were formalised via an addendum.', 'Die Preisänderungen wurden per Zusatzvereinbarung festgehalten.')),
+      ex('Измен+ения цен+ы оф+ормили ч+ерез [[дополн+ительное соглаш+ение]].', 'The price changes were formalised via an addendum.', 'Die Preisänderungen wurden per Zusatzvereinbarung festgehalten.')),
     N('garantiynyy-srok', 'гарант+ийный срок', 'm', 'гарант+ийные ср+оки', 'B2', 'warranty period', 'die Gewährleistungsfrist',
-      ex('На промышленное оборудование действует [[гарант+ийный срок]] два г+ода.', 'Industrial equipment carries a two-year warranty period.', 'Für Industrieanlagen gilt eine zweijährige Gewährleistungsfrist.')),
+      ex('На пром+ышленное обор+удование д+ействует [[гарант+ийный срок]] два г+ода.', 'Industrial equipment carries a two-year warranty period.', 'Für Industrieanlagen gilt eine zweijährige Gewährleistungsfrist.')),
     N('mirovoe-soglashenie', 'миров+ое соглаш+ение', 'n', 'миров+ые соглаш+ения', 'C1', 'settlement agreement', 'der Vergleich',
-      ex('До начала суда стороны заключили [[миров+ое соглаш+ение]].', 'Before trial, the parties concluded a settlement agreement.', 'Vor Prozessbeginn schlossen die Parteien einen Vergleich.')),
+      ex('До нач+ала суд+а ст+ороны заключ+или [[миров+ое соглаш+ение]].', 'Before trial, the parties concluded a settlement agreement.', 'Vor Prozessbeginn schlossen die Parteien einen Vergleich.')),
     N('konfidentsialnost', 'обяз+ательство о неразглаш+ении', 'n', 'обяз+ательства о неразглаш+ении', 'B2', 'non-disclosure undertaking', 'die Verschwiegenheitsverpflichtung',
-      ex('Перед обменом макетами партнёры подписали [[обяз+ательство о неразглаш+ении]].', 'Before exchanging mockups, the partners signed a non-disclosure undertaking.', 'Vor dem Austausch der Entwürfe unterzeichneten die Partner eine Verschwiegenheitsverpflichtung.')),
+      ex('П+еред обм+еном мак+етами партнёры подпис+али [[обяз+ательство о неразглаш+ении]].', 'Before exchanging mockups, the partners signed a non-disclosure undertaking.', 'Vor dem Austausch der Entwürfe unterzeichneten die Partner eine Verschwiegenheitsverpflichtung.')),
     N('subpodryadchik', 'субподр+ядчик', 'm', 'субподр+ядчики', 'B2', 'subcontractor', 'der Subunternehmer',
-      ex('Привлечение [[субподр+ядчика]] требует согласия заказчика.', 'Engaging a subcontractor requires the client’s consent.', 'Die Beauftragung eines Subunternehmers bedarf der Zustimmung des Kunden.')),
+      ex('Привлеч+ение [[субподр+ядчика]] тр+ебует согл+асия зак+азчика.', 'Engaging a subcontractor requires the client’s consent.', 'Die Beauftragung eines Subunternehmers bedarf der Zustimmung des Kunden.')),
     N('predmet-dogovora', 'предм+ет догов+ора', 'm', '', 'B2', 'subject matter of a contract', 'der Vertragsgegenstand',
-      ex('В первой главе чётко сформулирован [[предм+ет догов+ора]].', 'The first chapter clearly defines the subject matter of the contract.', 'Im ersten Abschnitt ist der Vertragsgegenstand klar formuliert.')),
+      ex('В п+ервой глав+е чётко сформул+ирован [[предм+ет догов+ора]].', 'The first chapter clearly defines the subject matter of the contract.', 'Im ersten Abschnitt ist der Vertragsgegenstand klar formuliert.')),
     V('prolongirovat', 'пролонг+ировать', 'impf', 'C1', ['пролонг+ирую, пролонг+ируешь', 'пролонг+ировал', 'pf. пролонг+ировать'], 'to extend, roll over (a term/contract)', 'verlängern, prolongieren',
-      ex('Аренду офиса решили [[пролонг+ировать]] ещё на двенадцать м+есяцев.', 'They decided to roll over the office lease for another twelve months.', 'Man beschloss, den Büromietvertrag um weitere zwölf Monate zu verlängern.')),
+      ex('Ар+енду +офиса реш+или [[пролонг+ировать]] ещё на двен+адцать м+есяцев.', 'They decided to roll over the office lease for another twelve months.', 'Man beschloss, den Büromietvertrag um weitere zwölf Monate zu verlängern.')),
     V('obyazyvatsya', 'об+язываться', 'impf', 'C1', ['обяз+уюсь, обяз+уешься', 'об+язывался', 'pf. обяз+аться'], 'to undertake, commit legally', 'sich verpflichten',
-      ex('Поставщик [[обяз+уется]] заменить бракованную партию за свой счёт.', 'The supplier undertakes to replace the faulty batch at its own expense.', 'Der Lieferant verpflichtet sich, die fehlerhafte Charge auf eigene Kosten zu ersetzen.')),
+      ex('Поставщ+ик [[обяз+уется]] замен+ить брак+ованную п+артию за свой счёт.', 'The supplier undertakes to replace the faulty batch at its own expense.', 'Der Lieferant verpflichtet sich, die fehlerhafte Charge auf eigene Kosten zu ersetzen.')),
     A('yuridicheski-obyazyvayushchiy', 'adj', 'юрид+ически об+язывающий', 'C1', 'legally binding', 'rechtsverbindlich',
-      ex('Электронная подпись придаёт документу [[юрид+ически об+язывающую]] с+илу.', 'An electronic signature gives the document legally binding force.', 'Eine elektronische Signatur verleiht dem Dokument rechtsverbindliche Kraft.')),
+      ex('Электр+онная п+одпись придаёт докум+енту [[юрид+ически об+язывающую]] с+илу.', 'An electronic signature gives the document legally binding force.', 'Eine elektronische Signatur verleiht dem Dokument rechtsverbindliche Kraft.')),
     A('deystvitelnyy', 'adj', 'неоспор+имый', 'C1', 'indisputable, legally sound', 'unumstößlich, unanfechtbar',
-      ex('Нотариально заверенный акт имеет [[неоспор+имую]] доказательную силу.', 'A notarised deed carries indisputable evidential weight.', 'Eine notarielle Urkunde hat unanfechtbare Beweiskraft.'))
+      ex('Нотари+ально зав+еренный акт им+еет [[неоспор+имую]] доказ+ательную с+илу.', 'A notarised deed carries indisputable evidential weight.', 'Eine notarielle Urkunde hat unanfechtbare Beweiskraft.'))
   ]);
 
   // 2. ops_logistics (+12 -> 21)
   reg('ops_logistics', [
     N('gruzoperevozchik', 'перев+озчик', 'm', 'перев+озчики', 'B2', 'carrier, haulage firm', 'der Frachtführer, Spediteur',
-      ex('Логисты уже выбрали надёжного [[перев+озчика]] для северного маршрута.', 'Logistics staff already picked a reliable carrier for the northern route.', 'Die Logistik hat bereits einen zuverlässigen Spediteur für die Nordroute gewählt.')),
+      ex('Лог+исты уж+е в+ыбрали надёжного [[перев+озчика]] для с+еверного маршр+ута.', 'Logistics staff already picked a reliable carrier for the northern route.', 'Die Logistik hat bereits einen zuverlässigen Spediteur für die Nordroute gewählt.')),
     N('nakladnaya-tovarnaya', 'тов+арная накладн+ая', 'f', 'тов+арные накладн+ые', 'B2', 'consignment note, shipping manifest', 'der Frachtbrief, Lieferschein',
-      ex('Водитель предъявил [[тов+арную накладн+ую]] на въ+езде на склад.', 'The driver presented the shipping manifest at the warehouse gate.', 'Der Fahrer legte den Lieferschein am Lagertor vor.')),
+      ex('Вод+итель предъяв+ил [[тов+арную накладн+ую]] на въ+езде на склад.', 'The driver presented the shipping manifest at the warehouse gate.', 'Der Fahrer legte den Lieferschein am Lagertor vor.')),
     N('rastamozhka', 'там+оженная оч+истка', 'f', '', 'C1', 'customs clearance', 'die Verzollung, Zollabfertigung',
-      ex('[[Там+оженная оч+истка]] груза заняла двое суток.', 'Customs clearance of the cargo took forty-eight hours.', 'Die Zollabfertigung der Fracht dauerte zwei Tage.')),
+      ex('[[Там+оженная оч+истка]] гр+уза занял+а дв+ое с+уток.', 'Customs clearance of the cargo took forty-eight hours.', 'Die Zollabfertigung der Fracht dauerte zwei Tage.')),
     N('pallet', 'подд+он', 'm', 'подд+оны', 'B2', 'pallet', 'die Palette',
-      ex('На одном [[подд+оне]] помещается двадцать четыре стандартные коробки.', 'Twenty-four standard boxes fit onto a single pallet.', 'Auf eine Palette passen vierundzwanzig Standardkartons.')),
+      ex('На одн+ом [[подд+оне]] помещ+ается дв+адцать чет+ыре станд+артные кор+обки.', 'Twenty-four standard boxes fit onto a single pallet.', 'Auf eine Palette passen vierundzwanzig Standardkartons.')),
     N('tsupochka-postavok', 'цепь пост+авок', 'f', 'ц+епи пост+авок', 'B2', 'supply network', 'das Liefernetzwerk',
-      ex('Сбой на заводе нарушил всю [[цепь пост+авок]].', 'A factory outage disrupted the entire supply network.', 'Ein Ausfall im Werk störte das gesamte Liefernetzwerk.')),
+      ex('Сбой на зав+оде нар+ушил всю [[цепь пост+авок]].', 'A factory outage disrupted the entire supply network.', 'Ein Ausfall im Werk störte das gesamte Liefernetzwerk.')),
     N('partiya-tovara', 'п+артия тов+ара', 'f', 'п+артии тов+аров', 'B2', 'consignment, batch of goods', 'die Warencharge, Sendung',
-      ex('Новая [[п+артия тов+ара]] поступит на распределительный центр в среду.', 'The new batch of goods reaches the distribution centre on Wednesday.', 'Die neue Warencharge trifft am Mittwoch im Verteilzentrum ein.')),
+      ex('Н+овая [[п+артия тов+ара]] пост+упит на распредел+ительный центр в ср+еду.', 'The new batch of goods reaches the distribution centre on Wednesday.', 'Die neue Warencharge trifft am Mittwoch im Verteilzentrum ein.')),
     N('otgruzka', 'отгр+узка', 'f', 'отгр+узки', 'B2', 'dispatch, shipment release', 'der Versand, die Auslieferung',
-      ex('Утренняя [[отгр+узка]] начинается ровно в семь тридцать.', 'Morning dispatch begins at seven thirty sharp.', 'Der morgendliche Versand beginnt pünktlich um sieben Uhr dreißig.')),
+      ex('Утр+енняя [[отгр+узка]] начин+ается р+овно в семь тр+идцать.', 'Morning dispatch begins at seven thirty sharp.', 'Der morgendliche Versand beginnt pünktlich um sieben Uhr dreißig.')),
     N('khrupkiy-gruz', 'хр+упкий груз', 'm', '', 'B2', 'fragile cargo', 'zerbrechliche Fracht',
-      ex('Коробки с отметкой «[[хр+упкий груз]]» размещают наверху.', 'Boxes marked “fragile cargo” are placed on top.', 'Kartons mit der Kennzeichnung „zerbrechliche Fracht“ stehen ganz oben.')),
+      ex('Кор+обки с отм+еткой «[[хр+упкий груз]]» размещ+ают наверх+у.', 'Boxes marked “fragile cargo” are placed on top.', 'Kartons mit der Kennzeichnung „zerbrechliche Fracht“ stehen ganz oben.')),
     N('srok-khraneniya', 'срок реализ+ации', 'm', 'ср+оки реализ+ации', 'B2', 'sell-by period, shelf life', 'die Verkaufsfrist, Haltbarkeitsfrist',
-      ex('Складская программа отслеживает [[срок реализ+ации]] каждой партии.', 'Warehouse software tracks the sell-by period of every batch.', 'Die Lagersoftware überwacht die Verkaufsfrist jeder Charge.')),
+      ex('Складск+ая прогр+амма отсл+еживает [[срок реализ+ации]] к+аждой п+артии.', 'Warehouse software tracks the sell-by period of every batch.', 'Die Lagersoftware überwacht die Verkaufsfrist jeder Charge.')),
     N('vozvrat-tovara', 'возвр+атная логистика', 'f', '', 'C1', 'reverse logistics, returns handling', 'die Retourenabwicklung',
-      ex('Отдел [[возвр+атной логистики]] проверяет сохранность возвращённой техники.', 'Returns handling checks the condition of returned equipment.', 'Die Retourenabwicklung prüft den Zustand zurückgesandter Geräte.')),
+      ex('Отд+ел [[возвр+атной лог+истики]] провер+яет сохр+анность возвращённой т+ехники.', 'Returns handling checks the condition of returned equipment.', 'Die Retourenabwicklung prüft den Zustand zurückgesandter Geräte.')),
     V('upakovyvat', 'упак+овывать', 'impf', 'B1', ['упак+овываю, упак+овываешь', 'упак+овывал', 'pf. упак+овать'], 'to pack, wrap', 'verpacken',
-      ex('Стекло нужно [[упак+овывать]] в плотный пузырчатый мат+ериал.', 'Glass needs to be packed in thick bubble wrap.', 'Glas muss in dicke Luftpolsterfolie verpackt werden.')),
+      ex('Стекл+о н+ужно [[упак+овывать]] в пл+отный пуз+ырчатый мат+ериал.', 'Glass needs to be packed in thick bubble wrap.', 'Glas muss in dicke Luftpolsterfolie verpackt werden.')),
     V('otslezhivat', 'отсл+еживать', 'impf', 'B2', ['отсл+еживаю, отсл+еживаешь', 'отсл+еживал', 'pf. отслед+ить'], 'to track (a parcel, fleet)', 'verfolgen, tracken',
-      ex('Клиент может [[отсл+еживать]] посылку по трек-номеру в реальном времени.', 'The client can track the parcel via tracking number in real time.', 'Der Kunde kann das Paket per Sendungsnummer in Echtzeit verfolgen.'))
+      ex('Кли+ент м+ожет [[отсл+еживать]] пос+ылку по трек-н+омеру в ре+альном вр+емени.', 'The client can track the parcel via tracking number in real time.', 'Der Kunde kann das Paket per Sendungsnummer in Echtzeit verfolgen.'))
   ]);
 
   // 3. bureau_offices (+12 -> 22)
   reg('bureau_offices', [
     N('vedomstvo', 'инст+анция', 'f', 'инст+анции', 'C1', 'official authority / tier of appeal', 'die Instanz, Behörde',
-      ex('Вышестоящая [[инст+анция]] пересмотрела прежнее решение за неделю.', 'The higher authority reviewed the prior ruling within a week.', 'Die übergeordnete Instanz überprüfte den früheren Bescheid binnen einer Woche.')),
+      ex('Вышесто+ящая [[инст+анция]] пересмотр+ела пр+ежнее реш+ение за нед+елю.', 'The higher authority reviewed the prior ruling within a week.', 'Die übergeordnete Instanz überprüfte den früheren Bescheid binnen einer Woche.')),
     N('vid-na-zhitelstvo', 'разреш+ение на прожив+ание', 'n', 'разреш+ения на прожив+ание', 'B2', 'residence authorisation', 'die Aufenthaltsgenehmigung',
-      ex('Заявление на [[разреш+ение на прожив+ание]] подаётся за два м+есяца.', 'The residence authorisation application is filed two months ahead.', 'Der Antrag auf Aufenthaltsgenehmigung wird zwei Monate vorher gestellt.')),
-    N('poshlina', 'госпошл+ина', 'f', 'госпошл+ины', 'B2', 'administrative / state fee', 'die Verwaltungsgebühr',
-      ex('Квитанция об оплате [[госпошл+ины]] прикладывается к анкете.', 'The receipt for paying the state fee is attached to the form.', 'Der Zahlungsbeleg über die Verwaltungsgebühr wird dem Formular beigelegt.')),
+      ex('Заявл+ение на [[разреш+ение на прожив+ание]] подаётся за два м+есяца.', 'The residence authorisation application is filed two months ahead.', 'Der Antrag auf Aufenthaltsgenehmigung wird zwei Monate vorher gestellt.')),
+    N('poshlina', 'госп+ошлина', 'f', 'госп+ошлины', 'B2', 'administrative / state fee', 'die Verwaltungsgebühr',
+      ex('Квит+анция об опл+ате [[госп+ошлины]] прикл+адывается к анк+ете.', 'The receipt for paying the state fee is attached to the form.', 'Der Zahlungsbeleg über die Verwaltungsgebühr wird dem Formular beigelegt.')),
     N('zapis-na-priem', 'предвар+ительная з+апись', 'f', '', 'B1', 'prior appointment booking', 'die Terminvereinbarung',
-      ex('Приём в окне паспортного стола идёт только по [[предвар+ительной з+аписи]].', 'Passport desk visits operate strictly by prior appointment.', 'Termine in der Passstelle gibt es nur nach vorheriger Vereinbarung.')),
+      ex('Приём в окн+е п+аспортного стол+а идёт т+олько по [[предвар+ительной з+аписи]].', 'Passport desk visits operate strictly by prior appointment.', 'Termine in der Passstelle gibt es nur nach vorheriger Vereinbarung.')),
     N('srok-deystviya', 'срок д+ействия', 'm', 'ср+оки д+ействия', 'B2', 'validity period', 'die Gültigkeitsdauer',
-      ex('Проверьте [[срок д+ействия]] загранпаспорта перед покупкой билетов.', 'Check the passport’s validity period before buying tickets.', 'Prüfen Sie vor dem Ticketkauf die Gültigkeitsdauer des Reisepasses.')),
+      ex('Пров+ерьте [[срок д+ействия]] загранп+аспорта п+еред пок+упкой бил+етов.', 'Check the passport’s validity period before buying tickets.', 'Prüfen Sie vor dem Ticketkauf die Gültigkeitsdauer des Reisepasses.')),
     N('reshenie-otkaz', 'письм+енный отк+аз', 'm', 'письм+енные отк+азы', 'B2', 'written refusal / rejection notice', 'der Ablehnungsbescheid',
-      ex('На [[письм+енный отк+аз]] можно подать возражение в течение месяца.', 'You can file an objection against a written refusal within one month.', 'Gegen einen Ablehnungsbescheid kann binnen eines Monats Widerspruch eingelegt werden.')),
+      ex('На [[письм+енный отк+аз]] м+ожно под+ать возраж+ение в теч+ение м+есяца.', 'You can file an objection against a written refusal within one month.', 'Gegen einen Ablehnungsbescheid kann binnen eines Monats Widerspruch eingelegt werden.')),
     N('khodataystvo', 'ходат+айство', 'n', 'ходат+айства', 'C1', 'formal petition / motion', 'der Antrag, das Gesuch',
-      ex('Работодатель приложил [[ходат+айство]] об ускоренном рассмотрении дела.', 'The employer attached a petition for expedited review.', 'Der Arbeitgeber fügte ein Gesuch auf beschleunigte Bearbeitung bei.')),
+      ex('Работод+атель прилож+ил [[ходат+айство]] об уск+оренном рассмотр+ении д+ела.', 'The employer attached a petition for expedited review.', 'Der Arbeitgeber fügte ein Gesuch auf beschleunigte Bearbeitung bei.')),
     N('konsultatsiya-okno', 'спр+авочное окн+о', 'n', 'спр+авочные +окна', 'B1', 'information desk / counter', 'der Informationsschalter',
-      ex('На входе работает [[спр+авочное окн+о]], где подсказывают номер кабинета.', 'There is an information counter at the entrance giving room numbers.', 'Am Eingang hilft der Informationsschalter bei der Raumnummer.')),
+      ex('На вх+оде раб+отает [[спр+авочное окн+о]], где подск+азывают н+омер кабин+ета.', 'There is an information counter at the entrance giving room numbers.', 'Am Eingang hilft der Informationsschalter bei der Raumnummer.')),
     N('podvedomstvennost', 'юрисд+икция', 'f', '', 'C1', 'jurisdiction', 'die Zuständigkeit',
-      ex('Этот спор относится к [[юрисд+икции]] городского административного суда.', 'This dispute falls under the city administrative court’s jurisdiction.', 'Dieser Streit fällt in die Zuständigkeit des Verwaltungsgerichts.')),
+      ex('+Этот спор отн+осится к [[юрисд+икции]] городск+ого администрат+ивного суд+а.', 'This dispute falls under the city administrative court’s jurisdiction.', 'Dieser Streit fällt in die Zuständigkeit des Verwaltungsgerichts.')),
     N('elektronnyy-portal', 'госуд+арственный порт+ал', 'm', 'госуд+арственные порт+алы', 'B2', 'public e-services portal', 'das Bürgerportal',
-      ex('Справку о доходах теперь удобно скачать через [[госуд+арственный порт+ал]].', 'Income statements can now easily be downloaded via the citizen portal.', 'Einkommensbescheinigungen lassen sich bequem über das Bürgerportal abrufen.')),
+      ex('Спр+авку о дох+одах теп+ерь уд+обно скач+ать ч+ерез [[госуд+арственный порт+ал]].', 'Income statements can now easily be downloaded via the citizen portal.', 'Einkommensbescheinigungen lassen sich bequem über das Bürgerportal abrufen.')),
     V('udostoveryat', 'удостовер+ять', 'impf', 'B2', ['удостовер+яю, удостовер+яешь', 'удостовер+ял', 'pf. удостовер+ить'], 'to certify, verify identity/copy', 'beglaubigen, bescheinigen',
-      ex('Чиновник уполномочен [[удостовер+ять]] подлинность подписи гражданина.', 'The official is authorised to certify the authenticity of a citizen’s signature.', 'Der Beamte ist befugt, die Echtheit einer Unterschrift zu beglaubigen.')),
+      ex('Чин+овник уполном+очен [[удостовер+ять]] п+одлинность п+одписи граждан+ина.', 'The official is authorised to certify the authenticity of a citizen’s signature.', 'Der Beamte ist befugt, die Echtheit einer Unterschrift zu beglaubigen.')),
     V('obzhalovat', 'обж+аловать', 'pf', 'C1', ['обж+алую, обж+алуешь', 'обж+аловал', 'impf. обж+аловать'], 'to appeal (a ruling)', 'anfechten, Beschwerde einlegen',
-      ex('Заявитель вправе [[обж+аловать]] постановление в вышестоящей инстанции.', 'The applicant has the right to appeal the ruling to a higher body.', 'Der Antragsteller darf den Bescheid bei der nächsthöheren Stelle anfechten.'))
+      ex('Заяв+итель впр+аве [[обж+аловать]] постановл+ение в вышесто+ящей инст+анции.', 'The applicant has the right to appeal the ruling to a higher body.', 'Der Antragsteller darf den Bescheid bei der nächsthöheren Stelle anfechten.'))
   ]);
 
   // 4. svc_gastro (+12 -> 22)
   reg('svc_gastro', [
     N('zakaz-na-vynos', 'зак+аз навынос', 'm', 'зак+азы навынос', 'B1', 'takeaway order', 'die Bestellung zum Mitnehmen',
-      ex('Стойка для [[зак+азов навынос]] расположена слева от кассы.', 'The counter for takeaway orders sits to the left of the till.', 'Die Theke für Bestellungen zum Mitnehmen liegt links neben der Kasse.')),
+      ex('Ст+ойка для [[зак+азов навын+ос]] располож+ена сл+ева от к+ассы.', 'The counter for takeaway orders sits to the left of the till.', 'Die Theke für Bestellungen zum Mitnehmen liegt links neben der Kasse.')),
     N('sezonna-karta', 'сез+онное мен+ю', 'n', '', 'B2', 'seasonal menu', 'die Saisonkarte',
-      ex('Весной ресторан полностью обновляет [[сез+онное мен+ю]].', 'In spring the restaurant completely refreshes its seasonal menu.', 'Im Frühjahr erneuert das Restaurant seine Saisonkarte vollständig.')),
+      ex('Весн+ой рестор+ан п+олностью обновл+яет [[сез+онное мен+ю]].', 'In spring the restaurant completely refreshes its seasonal menu.', 'Im Frühjahr erneuert das Restaurant seine Saisonkarte vollständig.')),
     N('napitki-karta', 'в+инная к+арта', 'f', 'в+инные к+арты', 'B2', 'wine list', 'die Weinkarte',
-      ex('Сомелье помог гостям подобрать напиток по [[в+инной к+арте]].', 'The sommelier helped guests choose from the wine list.', 'Der Sommelier beriet die Gäste anhand der Weinkarte.')),
-    N('dieticheskiy-zapros', 'особ+ые тр+ебования к пит+анию', 'n', '', 'B2', 'dietary requirements', 'die Ernährungsbesonderheiten',
-      ex('Просим гостей указывать [[особ+ые тр+ебования к пит+анию]] при бронировании.', 'We ask guests to note dietary requirements when booking.', 'Bitte geben Sie Ernährungsbesonderheiten bereits bei der Buchung an.')),
+      ex('Сомель+е пом+ог гост+ям подобр+ать нап+иток по [[в+инной к+арте]].', 'The sommelier helped guests choose from the wine list.', 'Der Sommelier beriet die Gäste anhand der Weinkarte.')),
+    N('dieticheskiy-zapros', 'ос+обые тр+ебования к пит+анию', 'n', '', 'B2', 'dietary requirements', 'die Ernährungsbesonderheiten',
+      ex('Пр+осим гост+ей ук+азывать [[ос+обые тр+ебования к пит+анию]] при брон+ировании.', 'We ask guests to note dietary requirements when booking.', 'Bitte geben Sie Ernährungsbesonderheiten bereits bei der Buchung an.')),
     N('komanda-zala', 'обсл+уживающий персон+ал', 'm', '', 'B2', 'waiting / service staff', 'das Servicepersonal',
-      ex('Перед банкетом [[обсл+уживающий персон+ал]] проходит инструктаж по подаче.', 'Before the banquet, service staff receive a briefing on plating and flow.', 'Vor dem Bankett erhält das Servicepersonal eine Einweisung.')),
+      ex('П+еред банк+етом [[обсл+уживающий персон+ал]] прох+одит инструкт+аж по под+аче.', 'Before the banquet, service staff receive a briefing on plating and flow.', 'Vor dem Bankett erhält das Servicepersonal eine Einweisung.')),
     N('zakupka-produktov', 'свеж+айшие прод+укты', 'pl', '', 'B1', 'fresh produce, ingredients', 'frische Zutaten',
-      ex('Шеф-повар каждое утро принимает [[свеж+айшие прод+укты]] с рынка.', 'Every morning the chef receives fresh produce from the market.', 'Der Küchenchef nimmt jeden Morgen frische Zutaten vom Markt entgegen.')),
+      ex('Шеф-п+овар к+аждое +утро приним+ает [[свеж+айшие прод+укты]] с р+ынка.', 'Every morning the chef receives fresh produce from the market.', 'Der Küchenchef nimmt jeden Morgen frische Zutaten vom Markt entgegen.')),
     N('chayovye', 'чаев+ые', 'pl', '', 'B1', 'tip, gratuity', 'das Trinkgeld',
-      ex('[[Чаев+ые]] можно добавить прямо на экране терминала картой.', 'A tip can be added directly on the card terminal screen.', 'Trinkgeld kann direkt am Kartenterminal hinzugefügt werden.')),
+      ex('[[Чаев+ые]] м+ожно доб+авить пр+ямо на экр+ане термин+ала к+артой.', 'A tip can be added directly on the card terminal screen.', 'Trinkgeld kann direkt am Kartenterminal hinzugefügt werden.')),
     N('razdelnyy-schet', 'разд+ельный счёт', 'm', 'разд+ельные счет+а', 'B1', 'split bill', 'getrennte Rechnung',
-      ex('Компания попросила официанта принести [[разд+ельный счёт]] на четверых.', 'The group asked the waiter to bring split bills for four.', 'Die Gruppe bat den Kellner um getrennte Rechnungen für vier Personen.')),
+      ex('Комп+ания попрос+ила офици+анта принест+и [[разд+ельный счёт]] на четвер+ых.', 'The group asked the waiter to bring split bills for four.', 'Die Gruppe bat den Kellner um getrennte Rechnungen für vier Personen.')),
     N('vremya-ozhidaniya-bluda', 'вр+емя под+ачи', 'n', '', 'B2', 'serving time, kitchen wait time', 'die Wartezeit auf das Essen',
-      ex('При полной посадке предупреждайте гостей о [[вр+емени под+ачи]].', 'When the dining room is full, warn guests about the kitchen wait time.', 'Bei vollem Haus sollte man Gäste über die Wartezeit informieren.')),
+      ex('При п+олной пос+адке предупрежд+айте гост+ей о [[вр+емени под+ачи]].', 'When the dining room is full, warn guests about the kitchen wait time.', 'Bei vollem Haus sollte man Gäste über die Wartezeit informieren.')),
     N('sanitarnaya-knizhka', 'медиц+инская кн+ижка', 'f', 'медиц+инские кн+ижки', 'B2', 'food-handler health certificate', 'das Gesundheitszeugnis',
-      ex('Каждый повар обязан иметь действующую [[медиц+инскую кн+ижку]].', 'Every cook must hold a valid food-handler health certificate.', 'Jeder Koch muss ein gültiges Gesundheitszeugnis besitzen.')),
+      ex('К+аждый п+овар об+язан им+еть д+ействующую [[медиц+инскую кн+ижку]].', 'Every cook must hold a valid food-handler health certificate.', 'Jeder Koch muss ein gültiges Gesundheitszeugnis besitzen.')),
     V('servirovat', 'сервиров+ать', 'impf', 'B2', ['сервир+ую, сервир+уешь', 'сервиров+ал', 'pf. отсервиров+ать'], 'to lay/set the table; plate/serve', 'den Tisch decken; anrichten',
-      ex('Столы в банкетном зале начинают [[сервиров+ать]] за два ч+аса до гостей.', 'Staff begin laying tables in the banquet hall two hours before guests arrive.', 'Die Tische im Bankettsaal werden zwei Stunden vor Eintreffen der Gäste gedeckt.')),
+      ex('Стол+ы в банк+етном з+але начин+ают [[сервиров+ать]] за два час+а до гост+ей.', 'Staff begin laying tables in the banquet hall two hours before guests arrive.', 'Die Tische im Bankettsaal werden zwei Stunden vor Eintreffen der Gäste gedeckt.')),
     V('predlagat-alternativu', 'коррект+ировать', 'impf', 'B2', ['коррект+ирую, коррект+ируешь', 'коррект+ировал', 'pf. скоррект+ировать'], 'to adjust (a dish/recipe)', 'anpassen, korrigieren',
-      ex('По запросу кухня может [[коррект+ировать]] соус и убрать лишние специи.', 'On request the kitchen can adjust the sauce and omit extra spices.', 'Auf Wunsch kann die Küche die Soße anpassen und scharfe Gewürze weglassen.'))
+      ex('По запр+осу к+ухня м+ожет [[коррект+ировать]] с+оус и убр+ать л+ишние сп+еции.', 'On request the kitchen can adjust the sauce and omit extra spices.', 'Auf Wunsch kann die Küche die Soße anpassen und scharfe Gewürze weglassen.'))
   ]);
 
   // 5. bureau_docs (+11 -> 22)
   reg('bureau_docs', [
     N('zakaznoe-pismo', 'ц+енное письм+о', 'n', 'ц+енные п+исьма', 'B2', 'insured / registered post with declared value', 'der Wertbrief',
-      ex('Оригинал контракта отправили [[ц+енным письм+ом]] с описью вложения.', 'The original contract was sent by insured registered post with inventory.', 'Das Original des Vertrags wurde per Wertbrief mit Inhaltsverzeichnis verschickt.')),
+      ex('Оригин+ал контр+акта отпр+авили [[ц+енным письм+ом]] с +описью влож+ения.', 'The original contract was sent by insured registered post with inventory.', 'Das Original des Vertrags wurde per Wertbrief mit Inhaltsverzeichnis verschickt.')),
     N('doverennost-doc', 'нотари+альная дов+еренность', 'f', 'нотари+альные дов+еренности', 'B2', 'notarised power of attorney', 'die notarielle Vollmacht',
-      ex('Для получения ключей представителю нужна [[нотари+альная дов+еренность]].', 'To collect the keys, a representative needs notarised power of attorney.', 'Zur Schlüsselabholung braucht ein Vertreter eine notarielle Vollmacht.')),
+      ex('Для получ+ения ключ+ей представ+ителю нужн+а [[нотари+альная дов+еренность]].', 'To collect the keys, a representative needs notarised power of attorney.', 'Zur Schlüsselabholung braucht ein Vertreter eine notarielle Vollmacht.')),
     N('zaverennaya-kopiya', 'дублик+ат докум+ента', 'm', 'дублик+аты докум+ентов', 'B2', 'official duplicate document', 'das Duplikat',
-      ex('При утрате оригинала архив выдал [[дублик+ат докум+ента]].', 'When the original was lost, the archive issued an official duplicate.', 'Bei Verlust des Originals stellte das Archiv ein Duplikat aus.')),
+      ex('При утр+ате оригин+ала арх+ив в+ыдал [[дублик+ат докум+ента]].', 'When the original was lost, the archive issued an official duplicate.', 'Bei Verlust des Originals stellte das Archiv ein Duplikat aus.')),
     N('zaverennyy-perevod', 'нотари+альное удостовер+ение', 'n', '', 'C1', 'notarial certification / authentication', 'die notarielle Beglaubigung',
-      ex('Перевод подаётся после [[нотари+ального удостовер+ения]] подписи переводчика.', 'The translation is filed after notarial certification of the translator’s signature.', 'Die Übersetzung wird nach notarieller Beglaubigung der Unterschrift eingereicht.')),
+      ex('Перев+од подаётся п+осле [[нотари+ального удостовер+ения]] п+одписи перев+одчика.', 'The translation is filed after notarial certification of the translator’s signature.', 'Die Übersetzung wird nach notarieller Beglaubigung der Unterschrift eingereicht.')),
     N('akt-priema', 'проток+ол перед+ачи', 'm', 'проток+олы перед+ачи', 'B2', 'handover record / minutes', 'das Übergabeprotokoll',
-      ex('Показания счётчиков зафиксировали в [[проток+оле перед+ачи]].', 'Meter readings were recorded in the handover minutes.', 'Die Zählerstände wurden im Protokoll festgehalten.')),
+      ex('Показ+ания счётчиков зафикс+ировали в [[проток+оле перед+ачи]].', 'Meter readings were recorded in the handover minutes.', 'Die Zählerstände wurden im Protokoll festgehalten.')),
     N('srok-khraneniya-dok', 'срок хран+ения докум+ентов', 'm', 'ср+оки хран+ения докум+ентов', 'C1', 'statutory retention period', 'die Aufbewahrungsfrist',
-      ex('Бухгалтерские счета подлежат [[ср+оку хран+ения]] в десять лет.', 'Accounting invoices are subject to a ten-year statutory retention period.', 'Buchhaltungsbelege unterliegen einer zehnjährigen Aufbewahrungsfrist.')),
+      ex('Бухг+алтерские счет+а подлеж+ат [[ср+оку хран+ения]] в д+есять лет.', 'Accounting invoices are subject to a ten-year statutory retention period.', 'Buchhaltungsbelege unterliegen einer zehnjährigen Aufbewahrungsfrist.')),
     N('pretenzionnoe-pismo', 'досуд+ебная прет+ензия', 'f', 'досуд+ебные прет+ензии', 'C1', 'formal dunning / demand letter', 'das Mahnschreiben',
-      ex('После двух напоминаний юристы направили [[досуд+ебную прет+ензию]].', 'After two reminders, legal counsel sent a formal dunning letter.', 'Nach zwei Erinnerungen verschickte die Rechtsabteilung ein Mahnschreiben.')),
+      ex('П+осле двух напомин+аний юр+исты напр+авили [[досуд+ебную прет+ензию]].', 'After two reminders, legal counsel sent a formal dunning letter.', 'Nach zwei Erinnerungen verschickte die Rechtsabteilung ein Mahnschreiben.')),
     N('vkhodyashchiy-nomer', 'вход+ящий н+омер', 'm', 'вход+ящие номер+а', 'B2', 'incoming registration / docket number', 'die Eingangsnummer',
-      ex('В переписке с ведомством обязательно указывайте [[вход+ящий н+омер]] обращения.', 'Always quote the incoming registration number when writing to the agency.', 'Geben Sie im Schriftverkehr mit dem Amt stets die Eingangsnummer an.')),
+      ex('В переп+иске с в+едомством обяз+ательно ук+азывайте [[вход+ящий н+омер]] обращ+ения.', 'Always quote the incoming registration number when writing to the agency.', 'Geben Sie im Schriftverkehr mit dem Amt stets die Eingangsnummer an.')),
     N('oprosnyy-list', 'офици+альный запр+ос', 'm', 'офици+альные запр+осы', 'B2', 'official written enquiry', 'die amtliche Anfrage',
-      ex('Ответ на [[офици+альный запр+ос]] готовится в десятидневный срок.', 'A reply to an official written enquiry is prepared within ten days.', 'Die Antwort auf eine amtliche Anfrage wird binnen zehn Tagen erstellt.')),
+      ex('Отв+ет на [[офици+альный запр+ос]] гот+овится в десятидн+евный срок.', 'A reply to an official written enquiry is prepared within ten days.', 'Die Antwort auf eine amtliche Anfrage wird binnen zehn Tagen erstellt.')),
     V('podshivat', 'приобщ+ать к д+елу', 'impf', 'C1', ['приобщ+аю, приобщ+аешь', 'приобщ+ал', 'pf. приобщ+ить'], 'to place on file', 'zu den Akten nehmen',
-      ex('Все приложенные справки сотрудники обязаны [[приобщ+ать к д+елу]].', 'Staff must place all attached certificates on file.', 'Mitarbeitende müssen alle beigefügten Bescheinigungen zu den Akten nehmen.')),
+      ex('Все прил+оженные спр+авки сотр+удники об+язаны [[приобщ+ать к д+елу]].', 'Staff must place all attached certificates on file.', 'Mitarbeitende müssen alle beigefügten Bescheinigungen zu den Akten nehmen.')),
     A('deystvuyushchiy-obrazets', 'adj', 'установл+енного образц+а', 'C1', 'in prescribed official format', 'vorgeschriebener Form',
-      ex('Справка должна быть оформлена на бланке [[установл+енного образц+а]].', 'The certificate must be issued on a form in the prescribed official format.', 'Die Bescheinigung muss auf einem Vordruck in vorgeschriebener Form ausgestellt sein.'))
+      ex('Спр+авка должн+а быть оф+ормлена на бл+анке [[установл+енного образц+а]].', 'The certificate must be issued on a form in the prescribed official format.', 'Die Bescheinigung muss auf einem Vordruck in vorgeschriebener Form ausgestellt sein.'))
   ]);
 
   // 6. legal_criminal (+11 -> 22)
   reg('legal_criminal', [
     N('sledovatel', 'сл+едователь', 'm', 'сл+едователи', 'B2', 'investigator, detective', 'der Ermittler',
-      ex('[[Сл+едователь]] опросил трёх очевидцев происшествия.', 'The investigator questioned three eyewitnesses to the incident.', 'Der Ermittler befragte drei Augenzeugen des Vorfalls.')),
+      ex('[[Сл+едователь]] опрос+ил трёх очев+идцев происш+ествия.', 'The investigator questioned three eyewitnesses to the incident.', 'Der Ermittler befragte drei Augenzeugen des Vorfalls.')),
     N('zashchitnik', 'адвок+ат по угол+овным дел+ам', 'm', 'адвок+аты по угол+овным дел+ам', 'B2', 'criminal defence counsel', 'der Strafverteidiger',
-      ex('[[Адвок+ат по угол+овным дел+ам]] заявил ходатайство о приобщении записей.', 'Defence counsel moved to admit the recordings into evidence.', 'Der Strafverteidiger beantragte die Aufnahme der Aufzeichnungen als Beweismittel.')),
+      ex('[[Адвок+ат по угол+овным дел+ам]] заяв+ил ходат+айство о приобщ+ении з+аписей.', 'Defence counsel moved to admit the recordings into evidence.', 'Der Strafverteidiger beantragte die Aufnahme der Aufzeichnungen als Beweismittel.')),
     N('uslovnyy-srok', 'усл+овный срок', 'm', 'усл+овные ср+оки', 'C1', 'suspended sentence', 'die Bewährungsstrafe',
-      ex('С учётом смягчающих обстоятельств суд назначил [[усл+овный срок]].', 'Given mitigating circumstances, the court imposed a suspended sentence.', 'Unter Berücksichtigung mildernder Umstände verhängte das Gericht eine Bewährungsstrafe.')),
+      ex('С учётом смягч+ающих обсто+ятельств суд назн+ачил [[усл+овный срок]].', 'Given mitigating circumstances, the court imposed a suspended sentence.', 'Unter Berücksichtigung mildernder Umstände verhängte das Gericht eine Bewährungsstrafe.')),
     N('soderzhanie-pod-strazhey', 'заключ+ение под стр+ажу', 'n', '', 'C1', 'pre-trial detention, remand', 'die Untersuchungshaft',
-      ex('Мера в виде [[заключ+ения под стр+ажу]] применяется при риске скрыться.', 'Pre-trial detention is ordered when there is a flight risk.', 'Untersuchungshaft wird bei Fluchtgefahr angeordnet.')),
+      ex('М+ера в в+иде [[заключ+ения под стр+ажу]] примен+яется при р+иске скр+ыться.', 'Pre-trial detention is ordered when there is a flight risk.', 'Untersuchungshaft wird bei Fluchtgefahr angeordnet.')),
     N('ulika', 'ул+ика', 'f', 'ул+ики', 'B2', 'piece of physical evidence', 'das Indiz, Beweisstück',
-      ex('Криминалисты изъ+яли ключевую [[ул+ику]] для лабораторной экспертизы.', 'Forensics seized a key piece of evidence for lab analysis.', 'Die Spurensicherung beschlagnahmte ein wichtiges Beweisstück zur Laboranalyse.')),
+      ex('Криминал+исты изъ+яли ключев+ую [[ул+ику]] для лаборат+орной эксперт+изы.', 'Forensics seized a key piece of evidence for lab analysis.', 'Die Spurensicherung beschlagnahmte ein wichtiges Beweisstück zur Laboranalyse.')),
     N('sudimost', 'суд+имость', 'f', 'суд+имости', 'B2', 'criminal record / conviction', 'die Vorstrafe',
-      ex('Для работы в школе требуется справка об отсутствии [[суд+имости]].', 'Working at a school requires a certificate showing no criminal record.', 'Für eine Stelle an einer Schule ist ein Führungszeugnis ohne Vorstrafen nötig.')),
+      ex('Для раб+оты в шк+оле тр+ебуется спр+авка об отс+утствии [[суд+имости]].', 'Working at a school requires a certificate showing no criminal record.', 'Für eine Stelle an einer Schule ist ein Führungszeugnis ohne Vorstrafen nötig.')),
     N('zalog-sud', 'освобожд+ение под зал+ог', 'n', '', 'C1', 'release on bail', 'die Freilassung gegen Kaution',
-      ex('Защита ходатайствовала об [[освобожд+ении под зал+ог]].', 'The defence applied for release on bail.', 'Die Verteidigung beantragte die Freilassung gegen Kaution.')),
+      ex('Защ+ита ход+атайствовала об [[освобожд+ении под зал+ог]].', 'The defence applied for release on bail.', 'Die Verteidigung beantragte die Freilassung gegen Kaution.')),
     N('poterpevshiy', 'потерп+евший', 'm', 'потерп+евшие', 'B2', 'injured party, victim', 'der Geschädigte',
-      ex('В ходе заседания суд выслушал заявления [[потерп+евших]].', 'During the hearing, the court heard statements from the injured parties.', 'In der Verhandlung hörte das Gericht die Aussagen der Geschädigten.')),
+      ex('В х+оде засед+ания суд в+ыслушал заявл+ения [[потерп+евших]].', 'During the hearing, the court heard statements from the injured parties.', 'In der Verhandlung hörte das Gericht die Aussagen der Geschädigten.')),
     N('obyvsk', '+обыск', 'm', '+обыски', 'B2', 'search (of premises, by warrant)', 'die Durchsuchung',
-      ex('[[+Обыск]] офиса прошёл строго на основании судебного ордера.', 'The office search took place strictly under a court warrant.', 'Die Durchsuchung des Büros erfolgte streng aufgrund eines richterlichen Beschlusses.')),
+      ex('[[+Обыск]] +офиса прошёл стр+ого на основ+ании суд+ебного +ордера.', 'The office search took place strictly under a court warrant.', 'Die Durchsuchung des Büros erfolgte streng aufgrund eines richterlichen Beschlusses.')),
     V('rassledovat', 'рассл+едовать', 'impf', 'B2', ['рассл+едую, рассл+едуешь', 'рассл+едовал', 'pf. рассл+едовать'], 'to investigate (a crime/case)', 'ermitteln, untersuchen',
-      ex('Специальная комиссия продолжает [[рассл+едовать]] финансовые махинации.', 'A special committee continues to investigate the financial irregularities.', 'Eine Sonderkommission untersucht weiterhin die finanziellen Unregelmäßigkeiten.')),
+      ex('Специ+альная ком+иссия продолж+ает [[рассл+едовать]] фин+ансовые махин+ации.', 'A special committee continues to investigate the financial irregularities.', 'Eine Sonderkommission untersucht weiterhin die finanziellen Unregelmäßigkeiten.')),
     V('opravdat', 'опр+авдывать', 'impf', 'B2', ['опр+авдываю, опр+авдываешь', 'опр+авдывал', 'pf. оправд+ать'], 'to acquit (in court)', 'freisprechen',
-      ex('Присяжные могут [[оправд+ать]] подсудимого при недостатке доказательств.', 'The jury may acquit the defendant when proof is insufficient.', 'Die Geschworenen können den Angeklagten mangels Beweisen freisprechen.'))
+      ex('Прис+яжные м+огут [[оправд+ать]] подсуд+имого при недост+атке доказ+ательств.', 'The jury may acquit the defendant when proof is insufficient.', 'Die Geschworenen können den Angeklagten mangels Beweisen freisprechen.'))
   ]);
 
   // 7. legal_ip (+11 -> 22)
   reg('legal_ip', [
     N('soavtorstvo', 'со+авторство', 'n', '', 'B2', 'co-authorship', 'die Miturheberschaft',
-      ex('Доли [[со+авторства]] исследователи закрепили до публикации статьи.', 'Researchers recorded co-authorship shares before publishing the paper.', 'Die Anteile an der Miturheberschaft hielten die Forschenden vorab fest.')),
+      ex('Д+оли [[со+авторства]] иссл+едователи закреп+или до публик+ации стать+и.', 'Researchers recorded co-authorship shares before publishing the paper.', 'Die Anteile an der Miturheberschaft hielten die Forschenden vorab fest.')),
     N('pretenziya-ip', 'тр+ебование о прекращ+ении наруш+ения', 'n', '', 'C1', 'cease-and-desist demand', 'die Unterlassungsaufforderung',
-      ex('Правообладатель направил [[тр+ебование о прекращ+ении наруш+ения]] в издательство.', 'The rights holder sent a cease-and-desist demand to the publisher.', 'Der Rechteinhaber schickte eine Unterlassungsaufforderung an den Verlag.')),
+      ex('Правооблад+атель напр+авил [[тр+ебование о прекращ+ении наруш+ения]] в изд+ательство.', 'The rights holder sent a cease-and-desist demand to the publisher.', 'Der Rechteinhaber schickte eine Unterlassungsaufforderung an den Verlag.')),
     N('kontrafakt', 'контраф+актная прод+укция', 'f', '', 'C1', 'counterfeit goods', 'gefälschte Ware, Produktpiraterie',
-      ex('Таможня задержала партию [[контраф+актной прод+укции]] без маркировки.', 'Customs intercepted a batch of counterfeit goods lacking official marks.', 'Der Zoll hielt eine Sendung gefälschter Ware ohne Kennzeichnung zurück.')),
+      ex('Там+ожня задерж+ала п+артию [[контраф+актной прод+укции]] без маркир+овки.', 'Customs intercepted a batch of counterfeit goods lacking official marks.', 'Der Zoll hielt eine Sendung gefälschter Ware ohne Kennzeichnung zurück.')),
     N('isklyuchitelnaya-litsenziya', 'исключ+ительная лиц+ензия', 'f', 'исключ+ительные лиц+ензии', 'C1', 'exclusive licence', 'die ausschließliche Lizenz',
-      ex('Издатель получил [[исключ+ительную лиц+ензию]] на перевод книги.', 'The publisher acquired an exclusive licence to translate the book.', 'Der Verlag erwarb eine ausschließliche Lizenz für die Übersetzung.')),
+      ex('Изд+атель получ+ил [[исключ+ительную лиц+ензию]] на перев+од кн+иги.', 'The publisher acquired an exclusive licence to translate the book.', 'Der Verlag erwarb eine ausschließliche Lizenz für die Übersetzung.')),
     N('avtorskoe-otchislenie', '+авторский гонор+ар', 'm', '+авторские гонор+ары', 'B2', 'royalty payment', 'das Autorenhonorar',
-      ex('Издательство выплачивает [[+авторский гонор+ар]] раз в полгода.', 'The publisher pays out royalty payments twice a year.', 'Der Verlag zahlt das Autorenhonorar halbjährlich aus.')),
+      ex('Изд+ательство выпл+ачивает [[+авторский гонор+ар]] раз в полг+ода.', 'The publisher pays out royalty payments twice a year.', 'Der Verlag zahlt das Autorenhonorar halbjährlich aus.')),
     N('tsitirovanie', 'правом+ерное цит+ирование', 'n', '', 'C1', 'fair quotation / citation', 'das Zitatrecht',
-      ex('Короткая выдержка со ссылкой подпадает под [[правом+ерное цит+ирование]].', 'A brief excerpt with attribution falls under fair quotation.', 'Ein kurzes Zitat mit Quellenangabe fällt unter das Zitatrecht.')),
+      ex('Кор+откая в+ыдержка со сс+ылкой подпад+ает под [[правом+ерное цит+ирование]].', 'A brief excerpt with attribution falls under fair quotation.', 'Ein kurzes Zitat mit Quellenangabe fällt unter das Zitatrecht.')),
     N('otkrytaya-litsenziya', 'откр+ытая лиц+ензия', 'f', 'откр+ытые лиц+ензии', 'B2', 'open-source / open licence', 'die freie Lizenz',
-      ex('Библиотека публикуется под [[откр+ытой лиц+ензией]] с указанием автора.', 'The library is published under an open licence requiring attribution.', 'Die Bibliothek erscheint unter einer freien Lizenz mit Namensnennung.')),
+      ex('Библиот+ека публик+уется под [[откр+ытой лиц+ензией]] с указ+анием +автора.', 'The library is published under an open licence requiring attribution.', 'Die Bibliothek erscheint unter einer freien Lizenz mit Namensnennung.')),
     N('registratsiya-patenta', 'пат+ентный п+оиск', 'm', 'пат+ентные п+оиски', 'C1', 'patent search, prior-art search', 'die Patentrecherche',
-      ex('[[Пат+ентный п+оиск]] проводят до подачи заявки в ведомство.', 'A patent search is carried out before filing an application.', 'Eine Patentrecherche erfolgt vor der Anmeldung beim Amt.')),
+      ex('[[Пат+ентный п+оиск]] пров+одят до под+ачи за+явки в в+едомство.', 'A patent search is carried out before filing an application.', 'Eine Patentrecherche erfolgt vor der Anmeldung beim Amt.')),
     V('zashchishchat-prava', 'патентов+ать', 'impf', 'B2', ['патент+ую, патент+уешь', 'патентов+ал', 'pf. запатентов+ать'], 'to patent', 'patentieren lassen',
-      ex('Стартап решил [[патентов+ать]] ключевой алгоритм сжатия данных.', 'The startup decided to patent its core compression algorithm.', 'Das Start-up beschloss, den zentralen Kompressionsalgorithmus patentieren zu lassen.')),
+      ex('Старт+ап реш+ил [[патентов+ать]] ключев+ой алгор+итм сж+атия д+анных.', 'The startup decided to patent its core compression algorithm.', 'Das Start-up beschloss, den zentralen Kompressionsalgorithmus patentieren zu lassen.')),
     V('narushat-avtorskoe', 'присв+аивать', 'impf', 'C1', ['присв+аиваю, присв+аиваешь', 'присв+аивал', 'pf. присв+оить'], 'to misappropriate, claim credit falsely', 'sich aneignen',
-      ex('Недопустимо [[присв+аивать]] чужие иллюстрации без разрешения.', 'It is unacceptable to misappropriate someone else’s artwork without permission.', 'Es ist unzulässig, sich fremde Illustrationen ohne Erlaubnis anzueignen.')),
+      ex('Недопуст+имо [[присв+аивать]] ч+ужие иллюстр+ации без разреш+ения.', 'It is unacceptable to misappropriate someone else’s artwork without permission.', 'Es ist unzulässig, sich fremde Illustrationen ohne Erlaubnis anzueignen.')),
     A('okhranyaemyy-zakonom', 'adj', 'проприет+арный', 'C1', 'proprietary, closed-source', 'proprietär',
-      ex('Не загружайте [[проприет+арный]] код компании в публичные сервисы.', 'Do not upload the company’s proprietary code to public tools.', 'Laden Sie keinen proprietären Firmencode in öffentliche Dienste hoch.'))
+      ex('Не загруж+айте [[проприет+арный]] код комп+ании в публ+ичные с+ервисы.', 'Do not upload the company’s proprietary code to public tools.', 'Laden Sie keinen proprietären Firmencode in öffentliche Dienste hoch.'))
   ]);
 
   // 8. svc_hotel (+12 -> 19)
   reg('svc_hotel', [
     N('overbuking', 'избыт+очное брон+ирование', 'n', '', 'B2', 'overbooking', 'die Überbuchung',
-      ex('При [[избыт+очном брон+ировании]] администратор переселяет гостя в партнерский отель.', 'During overbooking, reception moves the guest to a partner hotel.', 'Bei einer Überbuchung bringt der Empfang den Gast in einem Partnerhotel unter.')),
+      ex('При [[избыт+очном брон+ировании]] администр+атор пересел+яет г+остя в партн+ерский от+ель.', 'During overbooking, reception moves the guest to a partner hotel.', 'Bei einer Überbuchung bringt der Empfang den Gast in einem Partnerhotel unter.')),
     N('kompliment-otelya', 'беспл+атное повыш+ение катег+ории', 'n', '', 'B2', 'complimentary room upgrade', 'das kostenlose Zimmer-Upgrade',
-      ex('В честь юбилея гостям предложили [[беспл+атное повыш+ение катег+ории]].', 'To mark their anniversary, guests received a complimentary upgrade.', 'Zum Jubiläum erhielten die Gäste ein kostenloses Zimmer-Upgrade.')),
+      ex('В честь юбил+ея гост+ям предлож+или [[беспл+атное повыш+ение катег+ории]].', 'To mark their anniversary, guests received a complimentary upgrade.', 'Zum Jubiläum erhielten die Gäste ein kostenloses Zimmer-Upgrade.')),
     N('turisticheskiy-sbor', 'кур+ортный сбор', 'm', 'кур+ортные сб+оры', 'B1', 'tourist / city tax', 'die Kurtaxe',
-      ex('Городской [[кур+ортный сбор]] оплачивается отдельно при выезде.', 'The city tourist tax is settled separately on departure.', 'Die städtische Kurtaxe wird bei Abreise separat bezahlt.')),
+      ex('Городск+ой [[кур+ортный сбор]] опл+ачивается отд+ельно при в+ыезде.', 'The city tourist tax is settled separately on departure.', 'Die städtische Kurtaxe wird bei Abreise separat bezahlt.')),
     N('otmena-broni-shtraf', 'штраф за отм+ену бр+они', 'm', 'штр+афы за отм+ену', 'B2', 'cancellation fee', 'die Stornogebühr',
-      ex('При отмене менее чем за сутки взимается [[штраф за отм+ену бр+они]].', 'Cancelling under 24 hours ahead incurs a cancellation fee.', 'Bei Stornierung unter 24 Stunden fällt eine Stornogebühr an.')),
+      ex('При отм+ене м+енее чем за с+утки взим+ается [[штраф за отм+ену бр+они]].', 'Cancelling under 24 hours ahead incurs a cancellation fee.', 'Bei Stornierung unter 24 Stunden fällt eine Stornogebühr an.')),
     N('kamera-khraneniya-hotel', 'к+омната хран+ения багаж+а', 'f', '', 'B1', 'luggage storage room', 'die Gepäckaufbewahrung',
-      ex('До заселения чемоданы можно оставить в [[к+омнате хран+ения багаж+а]].', 'Before check-in, suitcases can stay in the luggage storage room.', 'Vor dem Einchecken können Koffer in der Gepäckaufbewahrung bleiben.')),
+      ex('До засел+ения чемод+аны м+ожно ост+авить в [[к+омнате хран+ения багаж+а]].', 'Before check-in, suitcases can stay in the luggage storage room.', 'Vor dem Einchecken können Koffer in der Gepäckaufbewahrung bleiben.')),
     N('peredacha-smeny', 'перед+ача см+ены', 'f', '', 'B2', 'shift handover', 'die Schichtübergabe',
-      ex('На [[перед+аче см+ены]] ночной портье отмечает все ранние выезды.', 'At shift handover, the night clerk notes all early departures.', 'Bei der Schichtübergabe vermerkt der Nachtportier alle Frühabreisen.')),
+      ex('На [[перед+аче см+ены]] ночн+ой порть+е отмеч+ает все р+анние в+ыезды.', 'At shift handover, the night clerk notes all early departures.', 'Bei der Schichtübergabe vermerkt der Nachtportier alle Frühabreisen.')),
     N('rannee-zaselenie', 'р+анний за+езд', 'm', 'р+анние за+езды', 'B1', 'early check-in', 'der frühe Check-in',
-      ex('[[Р+анний за+езд]] с девяти утра возможен при наличии свободных номеров.', 'Early check-in from 9 a.m. is available subject to room readiness.', 'Früher Check-in ab neun Uhr ist je nach Verfügbarkeit möglich.')),
+      ex('[[Р+анний за+езд]] с девят+и утр+а возм+ожен при нал+ичии своб+одных номер+ов.', 'Early check-in from 9 a.m. is available subject to room readiness.', 'Früher Check-in ab neun Uhr ist je nach Verfügbarkeit möglich.')),
     N('klyuch-karta', 'электронная к+арта-кл+юч', 'f', 'электронные к+арты-ключ+и', 'B1', 'keycard', 'die Schlüsselkarte',
-      ex('Если [[электронная к+арта-кл+юч]] размагнитилась, мы заменим её на стойке.', 'If a keycard gets demagnetised, we replace it at the front desk.', 'Wenn eine Schlüsselkarte entmagnetisiert ist, tauschen wir sie am Empfang.')),
+      ex('+Если [[электр+онная к+арта-кл+юч]] размагн+итилась, мы замен+им её на ст+ойке.', 'If a keycard gets demagnetised, we replace it at the front desk.', 'Wenn eine Schlüsselkarte entmagnetisiert ist, tauschen wir sie am Empfang.')),
     N('minibar', 'мини-б+ар', 'm', 'мини-б+ары', 'B1', 'minibar', 'die Minibar',
-      ex('Сотрудники пополняют [[мини-б+ар]] во время дневной уборки.', 'Staff restock the minibar during daytime housekeeping.', 'Mitarbeitende füllen die Minibar bei der täglichen Reinigung auf.')),
+      ex('Сотр+удники пополн+яют [[м+ини-б+ар]] во вр+емя дневн+ой уб+орки.', 'Staff restock the minibar during daytime housekeeping.', 'Mitarbeitende füllen die Minibar bei der täglichen Reinigung auf.')),
     N('zavtrak-shvedskiy-stol', 'шв+едский ст+ол', 'm', '', 'B1', 'breakfast buffet', 'das Frühstücksbuffet',
-      ex('Завтрак «[[шв+едский ст+ол]]» сервируют в зимнем саду с шести тридцати.', 'The breakfast buffet is served in the conservatory from 6:30.', 'Das Frühstücksbuffet wird ab sechs Uhr dreißig im Wintergarten serviert.')),
+      ex('З+автрак «[[шв+едский ст+ол]]» сервир+уют в з+имнем сад+у с шест+и тридцат+и.', 'The breakfast buffet is served in the conservatory from 6:30.', 'Das Frühstücksbuffet wird ab sechs Uhr dreißig im Wintergarten serviert.')),
     V('vyselyatsya', 'высел+яться', 'impf', 'B1', ['высел+яюсь, высел+яешься', 'высел+ялся', 'pf. в+ыселиться'], 'to check out (of a hotel)', 'auschecken',
-      ex('Гости обычно начинают [[высел+яться]] после десяти утра.', 'Guests usually begin checking out after ten in the morning.', 'Gäste checken gewöhnlich ab zehn Uhr morgens aus.')),
+      ex('Г+ости об+ычно начин+ают [[высел+яться]] п+осле десят+и утр+а.', 'Guests usually begin checking out after ten in the morning.', 'Gäste checken gewöhnlich ab zehn Uhr morgens aus.')),
     A('svobodnyy-nomer', 'adj', 'звукоизол+ированный', 'B2', 'soundproofed', 'schallisoliert',
-      ex('Окна номеров со стороны трамвая полностью [[звукоизол+ированы]].', 'Rooms facing the tramway have fully soundproofed windows.', 'Die Zimmer zur Straßenbahn hin sind vollständig schallisoliert.'))
+      ex('+Окна номер+ов со сторон+ы трамв+ая п+олностью [[звукоизол+ированы]].', 'Rooms facing the tramway have fully soundproofed windows.', 'Die Zimmer zur Straßenbahn hin sind vollständig schallisoliert.'))
   ]);
 })();

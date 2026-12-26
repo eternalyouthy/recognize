@@ -112,7 +112,7 @@ GT.register({ tab: 'words', topic: 'people', items: [
   id: 'ru-w-doveryat', pos: 'verb', level: 'B1', aspect: 'impf', t: 'довер+ять', gov: '+ Dat.',
   forms: { praes: 'довер+яю, довер+яешь', praet: 'довер+ял', perf: 'pf. дов+ерить' },
   en: 'to trust', de: 'vertrauen',
-  examples: [{ t: 'Я [[довер+яю]] своей кома́нде.', en: 'I trust my team.', de: 'Ich vertraue meinem Team.' }],
+  examples: [{ t: 'Я [[довер+яю]] сво+ей кома́нде.', en: 'I trust my team.', de: 'Ich vertraue meinem Team.' }],
   note: { en: 'Dative like German vertrauen + Dat. Noun: дове́рие (trust).', de: 'Dativ wie im Deutschen: vertrauen + Dat. Substantiv: дове́рие (Vertrauen).' }
 }
 ]});
@@ -145,7 +145,7 @@ GT.register({ tab: 'words', topic: 'home', items: [
 {
   id: 'ru-w-sosed', pos: 'noun', level: 'A2', t: 'сос+ед', gender: 'm', plural: 'сос+еди',
   en: 'neighbour', de: 'der Nachbar',
-  examples: [{ t: 'Наши [[сос+еди]] о́чень шу́мные.', en: 'Our neighbours are very noisy.', de: 'Unsere Nachbarn sind sehr laut.' }],
+  examples: [{ t: 'Н+аши [[сос+еди]] о́чень шу́мные.', en: 'Our neighbours are very noisy.', de: 'Unsere Nachbarn sind sehr laut.' }],
   note: { en: 'Soft plural: сосе́ди, сосе́дей. Female: сосе́дка.', de: 'Weicher Plural: сосе́ди, сосе́дей. Weiblich: сосе́дка.' }
 },
 {

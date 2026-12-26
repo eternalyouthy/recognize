@@ -12,12 +12,12 @@ GT.registerGrammar({
       '<ul><li><b>1st conjugation</b> (most verbs in -ать, -ять, -овать): endings <b>-ю/-у, -ешь, -ет, -ем, -ете, -ют/-ут</b>: <em>чит+аю, чит+аешь, чит+ает</em>.</li>' +
       '<li><b>2nd conjugation</b> (most verbs in -ить, plus a few in -еть/-ать like смотр+еть, сл+ышать): <b>-ю/-у, -ишь, -ит, -им, -ите, -ят/-ат</b>: <em>говор+ю, говор+ишь, говор+ит</em>.</li></ul>' +
       '<p>Verbs in <b>-овать</b> swap -ова- for -у-: <em>рисов+ать → рис+ую, рис+уешь</em>. In the 2nd conjugation the <b>я</b>-form often changes the consonant: <em>ход+ить → хож+у, люб+ить → любл+ю, сид+еть → сиж+у</em> — only in the я-form.</p>' +
-      '<p>After ж, ш, ч, щ write <b>-у / -ат</b>, not -ю / -ят: <em>слыш+у, сл+ышат</em>.</p>',
+      '<p>After ж, ш, ч, щ write <b>-у / -ат</b>, not -ю / -ят: <em>сл+ышу, сл+ышат</em>.</p>',
     de: '<p>Russische Verben ändern die Endung für jede Person. Es gibt zwei Muster:</p>' +
       '<ul><li><b>1. Konjugation</b> (die meisten Verben auf -ать, -ять, -овать): Endungen <b>-ю/-у, -ешь, -ет, -ем, -ете, -ют/-ут</b>: <em>чит+аю, чит+аешь, чит+ает</em>.</li>' +
       '<li><b>2. Konjugation</b> (die meisten Verben auf -ить, dazu einige auf -еть/-ать wie смотр+еть, сл+ышать): <b>-ю/-у, -ишь, -ит, -им, -ите, -ят/-ат</b>: <em>говор+ю, говор+ишь, говор+ит</em>.</li></ul>' +
       '<p>Verben auf <b>-овать</b> tauschen -ова- gegen -у-: <em>рисов+ать → рис+ую</em>. In der 2. Konjugation ändert die <b>я</b>-Form oft den Konsonanten: <em>ход+ить → хож+у, люб+ить → любл+ю</em> — nur in der я-Form.</p>' +
-      '<p>Nach ж, ш, ч, щ schreibt man <b>-у / -ат</b>: <em>слыш+у, сл+ышат</em>.</p>'
+      '<p>Nach ж, ш, ч, щ schreibt man <b>-у / -ат</b>: <em>сл+ышу, сл+ышат</em>.</p>'
   },
   tables: [
     { caption: { en: 'Endings', de: 'Endungen' },
@@ -26,7 +26,7 @@ GT.registerGrammar({
       rows: [['я', 'чит+аю', 'говор+ю', 'рис+ую'], ['ты', 'чит+аешь', 'говор+ишь', 'рис+уешь'], ['он / он+а', 'чит+ает', 'говор+ит', 'рис+ует'], ['мы', 'чит+аем', 'говор+им', 'рис+уем'], ['вы', 'чит+аете', 'говор+ите', 'рис+уете'], ['он+и', 'чит+ают', 'говор+ят', 'рис+уют']] }
   ],
   examples: [
-    { t: 'Я [[чит+аю]] нов+ости к+аждое +утро.', en: 'I read the news every morning.', de: 'Ich lese jeden Morgen die Nachrichten.' },
+    { t: 'Я [[чит+аю]] н+овости к+аждое +утро.', en: 'I read the news every morning.', de: 'Ich lese jeden Morgen die Nachrichten.' },
     { t: 'Ты [[говор+ишь]] по-нем+ецки?', en: 'Do you speak German?', de: 'Sprichst du Deutsch?' },
     { t: 'Он+и [[раб+отают]] в одн+ой комп+ании.', en: 'They work at the same company.', de: 'Sie arbeiten in derselben Firma.' },
     { t: 'Я ч+асто [[хож+у]] пешк+ом.', en: 'I often walk.', de: 'Ich gehe oft zu Fuß.' },
@@ -70,7 +70,7 @@ GT.registerGrammar({
       rows: [['раб+отать', 'раб+отал', 'раб+отала', 'раб+отало', 'раб+отали'], ['быть', 'был', 'был+а', 'б+ыло', 'б+ыли'], ['идт+и', 'шёл', 'шл+а', 'шл+о', 'шл+и'], ['мочь', 'мог', 'могл+а', 'могл+о', 'могл+и'], ['есть', 'ел', '+ела', '+ело', '+ели']] }
   ],
   examples: [
-    { t: 'Вчер+а я [[раб+отала]] до в+осьми.', en: 'Yesterday I (f.) worked until eight.', de: 'Gestern habe ich (w.) bis acht gearbeitet.' },
+    { t: 'Вчер+а я [[раб+отала]] до восьм+и.', en: 'Yesterday I (f.) worked until eight.', de: 'Gestern habe ich (w.) bis acht gearbeitet.' },
     { t: 'Где ты [[был]] в+ечером?', en: 'Where were you (m.) in the evening?', de: 'Wo warst du (m.) am Abend?' },
     { t: 'Мы [[шл+и]] д+олго, но не уст+али.', en: 'We walked for a long time but weren’t tired.', de: 'Wir gingen lange, waren aber nicht müde.' },
     { t: 'Он+а не [[могл+а]] прийт+и.', en: 'She couldn’t come.', de: 'Sie konnte nicht kommen.' },
@@ -122,7 +122,7 @@ GT.registerGrammar({
     { t: '[[Проход+ите]], [[сад+итесь]]!', en: 'Come in, sit down!', de: 'Kommen Sie herein, setzen Sie sich!' },
     { t: '[[Не забыв+ай]] пар+оль!', en: 'Don’t forget the password!', de: 'Vergiss das Passwort nicht!' },
     { t: '[[Дав+ай]] встр+етимся з+автра.', en: 'Let’s meet tomorrow.', de: 'Lass uns morgen treffen.' },
-    { t: '[[Позвон+и]] мне, когд+а приед+ешь.', en: 'Call me when you arrive.', de: 'Ruf mich an, wenn du ankommst.' }
+    { t: '[[Позвон+и]] мне, когд+а при+едешь.', en: 'Call me when you arrive.', de: 'Ruf mich an, wenn du ankommst.' }
   ],
   pitfalls: [
     { title: { en: 'Negation → imperfective', de: 'Verneinung → imperfektiv' },
@@ -149,13 +149,13 @@ GT.registerGrammar({
     en: '<p>The noun’s form depends on the <b>last word</b> of the number:</p>' +
       '<ul><li><b>1</b> (21, 31, 101 …) → nominative singular: <em>одн+а мин+ута, дв+адцать од+ин год</em></li>' +
       '<li><b>2, 3, 4</b> (22, 33, 104 …) → <b>genitive singular</b>: <em>две мин+уты, три г+ода, чет+ыре час+а</em></li>' +
-      '<li><b>5–20</b>, 25, 30, 100 … and <b>мн+ого, м+ало, ск+олько, неск+олько</b> → <b>genitive plural</b>: <em>пять мин+ут, двен+адцать лет, мн+ого люд+ей</em></li></ul>' +
+      '<li><b>5–20</b>, 25, 30, 100 … and <b>мн+ого, м+ало, ск+олько, н+есколько</b> → <b>genitive plural</b>: <em>пять мин+ут, двен+адцать лет, мн+ого люд+ей</em></li></ul>' +
       '<p>11–14 always take the genitive plural: <em>од+иннадцать час+ов</em> (not “one”!). <b>Один / два</b> agree in gender: <em>од+ин стол, одн+а кн+ига, одн+о окн+о; два стол+а, две кн+иги</em>.</p>' +
       '<p>Irregular: <em>год → лет</em> (5 лет), <em>челов+ек → челов+ек</em> (5 челов+ек), <em>раз → раз</em>.</p>',
     de: '<p>Die Form des Nomens hängt vom <b>letzten Wort</b> der Zahl ab:</p>' +
       '<ul><li><b>1</b> (21, 31, 101 …) → Nominativ Singular: <em>одн+а мин+ута, дв+адцать од+ин год</em></li>' +
       '<li><b>2, 3, 4</b> (22, 33, 104 …) → <b>Genitiv Singular</b>: <em>две мин+уты, три г+ода, чет+ыре час+а</em></li>' +
-      '<li><b>5–20</b>, 25, 30, 100 … und <b>мн+ого, м+ало, ск+олько, неск+олько</b> → <b>Genitiv Plural</b>: <em>пять мин+ут, двен+адцать лет, мн+ого люд+ей</em></li></ul>' +
+      '<li><b>5–20</b>, 25, 30, 100 … und <b>мн+ого, м+ало, ск+олько, н+есколько</b> → <b>Genitiv Plural</b>: <em>пять мин+ут, двен+адцать лет, мн+ого люд+ей</em></li></ul>' +
       '<p>11–14 haben immer Genitiv Plural: <em>од+иннадцать час+ов</em>. <b>Один / два</b> richten sich nach dem Genus: <em>од+ин стол, одн+а кн+ига; два стол+а, две кн+иги</em>.</p>' +
       '<p>Unregelmäßig: <em>год → лет</em> (5 лет), <em>челов+ек → челов+ек</em> (5 челов+ек), <em>раз → раз</em>.</p>'
   },
@@ -166,7 +166,7 @@ GT.registerGrammar({
       rows: [['час', 'од+ин час', 'два час+а', 'пять час+ов'], ['мин+ута', 'одн+а мин+ута', 'две мин+уты', 'пять мин+ут'], ['год', 'од+ин год', 'два г+ода', 'пять лет'], ['рубль', 'од+ин рубль', 'два рубл+я', 'пять рубл+ей'], ['челов+ек', 'од+ин челов+ек', 'два челов+ека', 'пять челов+ек']] }
   ],
   examples: [
-    { t: 'Я жд+у уж+е [[двадцать мин+ут]].', en: 'I’ve been waiting for twenty minutes already.', de: 'Ich warte schon zwanzig Minuten.' },
+    { t: 'Я жд+у уж+е [[дв+адцать мин+ут]].', en: 'I’ve been waiting for twenty minutes already.', de: 'Ich warte schon zwanzig Minuten.' },
     { t: 'Ем+у [[тр+идцать од+ин год]].', en: 'He is thirty-one.', de: 'Er ist einunddreißig.' },
     { t: 'Мы ж+или там [[три г+ода]].', en: 'We lived there for three years.', de: 'Wir haben dort drei Jahre gewohnt.' },
     { t: 'На встр+ече б+ыло [[мн+ого люд+ей]].', en: 'There were lots of people at the meeting.', de: 'Beim Treffen waren viele Leute.' },
@@ -213,10 +213,10 @@ GT.registerGrammar({
               de: [['Nom.', 'кот+орый / кот+орое', 'кот+орая', 'кот+орые'], ['Akk.', 'кот+орый / кот+орого (belebt)', 'кот+орую', 'кот+орые / кот+орых'], ['Gen.', 'кот+орого', 'кот+орой', 'кот+орых'], ['Dat.', 'кот+орому', 'кот+орой', 'кот+орым'], ['Instr.', 'кот+орым', 'кот+орой', 'кот+орыми'], ['Präp.', 'о кот+ором', 'о кот+орой', 'о кот+орых']] } }
   ],
   examples: [
-    { t: 'Это колл+ега, [[кот+орый]] мне помог+ал.', en: 'This is the colleague who helped me.', de: 'Das ist der Kollege, der mir geholfen hat.' },
-    { t: 'Кв+артира, [[кот+орую]] мы сним+аем, +очень св+етлая.', en: 'The flat we rent is very bright.', de: 'Die Wohnung, die wir mieten, ist sehr hell.' },
+    { t: '+Это колл+ега, [[кот+орый]] мне помог+ал.', en: 'This is the colleague who helped me.', de: 'Das ist der Kollege, der mir geholfen hat.' },
+    { t: 'Кварт+ира, [[кот+орую]] мы сним+аем, +очень св+етлая.', en: 'The flat we rent is very bright.', de: 'Die Wohnung, die wir mieten, ist sehr hell.' },
     { t: 'Друг, [[кот+орому]] я позвон+ил, не отв+етил.', en: 'The friend I called didn’t answer.', de: 'Der Freund, den ich angerufen habe, ging nicht ran.' },
-    { t: 'Это фильм, [[о кот+ором]] все говор+ят.', en: 'This is the film everyone is talking about.', de: 'Das ist der Film, über den alle reden.' },
+    { t: '+Это фильм, [[о кот+ором]] все говор+ят.', en: 'This is the film everyone is talking about.', de: 'Das ist der Film, über den alle reden.' },
     { t: 'Л+юди, [[с кот+орыми]] я раб+отаю, +очень дружел+юбные.', en: 'The people I work with are very friendly.', de: 'Die Leute, mit denen ich arbeite, sind sehr freundlich.' }
   ],
   pitfalls: [

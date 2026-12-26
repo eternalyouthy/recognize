@@ -35,7 +35,7 @@ GT.registerGrammar({
     }
   }],
   examples: [
-    { t: "Мы ищ+ем [[н+овую кварт+иру]].", en: "We’re looking for a new flat.", de: "Wir suchen eine neue Wohnung." },
+    { t: "Мы +ищем [[н+овую кварт+иру]].", en: "We’re looking for a new flat.", de: "Wir suchen eine neue Wohnung." },
     { t: "Я ув+идел [[н+ового студ+ента]].", en: "I saw a new student.", de: "Ich habe einen neuen Studenten gesehen." },
     { t: "Он+и жив+ут [[в н+овом д+оме]].", en: "They live in a new house.", de: "Sie wohnen in einem neuen Haus." }
   ],

@@ -83,7 +83,7 @@ GT.registerGrammar({
       explain: { en: "дверь is feminine, so use -лась.", de: "дверь ist feminin, daher steht hier -лась." }
     },
     {
-      id: 'ru-g-reflexive-8', kind: 'gap', q: "П+ора ___ к экз+амену. (гот+овиться)",
+      id: 'ru-g-reflexive-8', kind: 'gap', q: "Пор+а ___ к экз+амену. (гот+овиться)",
       answer: "гот+овиться",
       hint: { en: "After пора use an infinitive.", de: "Nach пора steht der Infinitiv." },
       explain: { en: "Use готовиться with -ться.", de: "Setze готовиться mit -ться ein." }

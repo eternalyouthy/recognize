@@ -69,10 +69,10 @@ GT.register({ tab: 'words', topic: 'b2_media', items: [
   note: { en: 'Countable, unlike English “news”: одна новость, две новости. Suffix -ость (see Roots → Suffixes).', de: 'Zählbar: одна новость, две новости. Suffix -ость (siehe Roots → Suffixe).' }
 },
 {
-  id: 'ru-w-dostoverny', pos: 'adj', level: 'B2', t: 'дост+оверный',
+  id: 'ru-w-dostoverny', pos: 'adj', level: 'B2', t: 'достов+ерный',
   alsoIn: [['words', 'c1_argumentation']],
   en: 'reliable, credible (information)', de: 'glaubwürdig, verlässlich',
-  examples: [{ t: 'Э́то [[дост+оверный]] исто́чник?', en: 'Is that a reliable source?', de: 'Ist das eine verlässliche Quelle?' }],
+  examples: [{ t: 'Э́то [[достов+ерный]] исто́чник?', en: 'Is that a reliable source?', de: 'Ist das eine verlässliche Quelle?' }],
   parts: [['досто-', { en: 'worthy (cf. дост+ойный)', de: 'würdig (vgl. дост+ойный)' }], ['-вер-', { en: 'belief (cf. в+ерить)', de: 'Glaube (vgl. в+ерить)' }], ['-ный', { en: 'adjective', de: 'Adjektiv' }]],
   transparency: 'transparent',
   note: { en: 'Used about information and sources, not people (for people: надёжный).', de: 'Für Informationen und Quellen, nicht für Menschen (dafür: надёжный).' }
@@ -81,7 +81,7 @@ GT.register({ tab: 'words', topic: 'b2_media', items: [
   id: 'ru-w-rasprostranyat', pos: 'verb', level: 'B2', aspect: 'impf', t: 'распростран+ять',
   forms: { praes: 'распростран+яю, распростран+яешь', praet: 'распростран+ял', perf: 'pf. распростран+ить' },
   en: 'to spread, to distribute', de: 'verbreiten',
-  examples: [{ t: 'Боты [[распростран+яют]] фейки.', en: 'Bots spread fake news.', de: 'Bots verbreiten Fake News.' }],
+  examples: [{ t: 'Б+оты [[распростран+яют]] ф+ейки.', en: 'Bots spread fake news.', de: 'Bots verbreiten Fake News.' }],
   parts: [['рас-', { en: 'apart, in all directions', de: 'auseinander' }], ['простран-', { en: 'space, wide', de: 'Raum, weit' }], ['-ять', { en: 'verb', de: 'Verb' }]],
   transparency: 'transparent'
 },
@@ -134,7 +134,7 @@ GT.register({ tab: 'words', topic: 'b2_society', items: [
   note: { en: 'False friend: a business meeting is «совещание» or «встреча»; митинг is a political rally.', de: 'Falscher Freund: ein Meeting heißt «совещание» oder «встреча»; митинг ist eine politische Kundgebung.' }
 },
 {
-  id: 'ru-w-golosovat', pos: 'verb', level: 'B1', aspect: 'impf', t: 'голосов+ать', gov: 'за + Acc. / прот+ив + Gen.',
+  id: 'ru-w-golosovat', pos: 'verb', level: 'B1', aspect: 'impf', t: 'голосов+ать', gov: 'за + Acc. / пр+отив + Gen.',
   forms: { praes: 'голос+ую, голос+уешь', praet: 'голосов+ал', perf: 'pf. проголосов+ать' },
   en: 'to vote', de: 'abstimmen, wählen',
   examples: [{ t: 'Большинство́ [[проголосов+ало]] за прое́кт.', en: 'The majority voted for the project.', de: 'Die Mehrheit stimmte für das Projekt.' }],

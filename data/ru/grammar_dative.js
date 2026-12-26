@@ -23,7 +23,7 @@ GT.registerGrammar({
     ]
   }],
   examples: [
-    { t: "Я отправл+ю [[сестр+е]] фотогр+афию.", en: "I’ll send my sister a photo.", de: "Ich schicke meiner Schwester ein Foto." },
+    { t: "Я отпр+авлю [[сестр+е]] фотогр+афию.", en: "I’ll send my sister a photo.", de: "Ich schicke meiner Schwester ein Foto." },
     { t: "[[Мне]] нр+авится +этот фильм.", en: "I like this film.", de: "Mir gefällt dieser Film." },
     { t: "З+автра ид+у [[к врач+у]].", en: "I’m going to the doctor tomorrow.", de: "Ich gehe morgen zum Arzt." }
   ],
@@ -50,7 +50,7 @@ GT.registerGrammar({
       explain: { en: "к takes the dative.", de: "к verlangt den Dativ." }
     },
     {
-      id: 'ru-g-dative-4', kind: 'choice', q: "Мне ___ +эти песн+и.",
+      id: 'ru-g-dative-4', kind: 'choice', q: "Мне ___ +эти п+есни.",
       options: ["нр+авятся","нр+авится"], answer: 0,
       explain: { en: "The plural subject эти песни requires нравятся.", de: "Zum Pluralsubjekt эти песни gehört нравятся." }
     },

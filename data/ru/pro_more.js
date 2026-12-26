@@ -93,10 +93,10 @@
       ex('Из-за [[нехв+атки к+адров]] про+ект сдв+инули на м+есяц.', 'Because of the staff shortage, the project was pushed back a month.', 'Wegen des Fachkräftemangels wurde das Projekt um einen Monat verschoben.'),
       ['From не хват+ать (“to lack”) + к+адры (personnel); takes Genitive.', 'Zu не хват+ать („fehlen“) + к+адры (Personal); im Deutschen Fachkräftemangel.']),
     N('smennaya-rabota', 'см+енная раб+ота', 'f', 'B2', 'shift work', 'der Schichtdienst',
-      ex('В техподд+ержке об+ычно [[см+енная раб+ота]] по гр+афику два через два.', 'In tech support there is usually shift work on a two-on, two-off rota.', 'Im Tech-Support gibt es meist Schichtdienst im Zwei-Tage-Rhythmus.'),
+      ex('В техподд+ержке об+ычно [[см+енная раб+ота]] по гр+афику два ч+ерез два.', 'In tech support there is usually shift work on a two-on, two-off rota.', 'Im Tech-Support gibt es meist Schichtdienst im Zwei-Tage-Rhythmus.'),
       ['Work in shifts = раб+отать посм+енно; individual shift = см+ена.', 'Im Schichtdienst arbeiten = раб+отать посм+енно; eine Schicht = см+ена.']),
     N('perekvalifikatsiya', 'переквалифик+ация', 'f', 'B2', 'retraining, reskilling', 'die Umschulung',
-      ex('П+осле десят+и лет в бухг+алтерии он+а прошл+а [[переквалифик+ацию]] в тестир+овщики.', 'After ten years in accounting, she retrained as a QA tester.', 'Nach zehn Jahren in der Buchhaltung machte sie eine Umschulung zur Testerin.'),
+      ex('П+осле десят+и лет в бухгалт+ерии он+а прошл+а [[переквалифик+ацию]] в тестир+овщики.', 'After ten years in accounting, she retrained as a QA tester.', 'Nach zehn Jahren in der Buchhaltung machte sie eine Umschulung zur Testerin.'),
       ['Prefix пере- means “re-/over”; verb: пройти переквалификацию or переуч+иться.', 'Vorsilbe пере- bedeutet „um-“; typisches Verb: пройт+и переквалифик+ацию.'])
   ]);
 })();

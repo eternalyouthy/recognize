@@ -21,7 +21,7 @@ GT.registerRoot({
     { id: 'ru-r-zhiv-perezhivat', core: true, pos: 'verb', aspect: 'impf', level: 'B1', prefix: 'пере', t: 'пережив+ать',
       forms: { praes: 'пережив+аю, пережив+аешь', praet: 'пережив+ал', perf: 'pf. переж+ить (пережив+у, переживёшь)' },
       en: 'to go through, survive; to worry (about)', de: 'durchleben, überstehen; sich sorgen',
-      examples: [{ t: 'Не [[пережив+ай]], мы успеем к д+есяти.', en: 'Don’t worry, we’ll make it by ten.', de: 'Mach dir keine Sorgen, wir schaffen es bis zehn.' }],
+      examples: [{ t: 'Не [[пережив+ай]], мы усп+еем к десят+и.', en: 'Don’t worry, we’ll make it by ten.', de: 'Mach dir keine Sorgen, wir schaffen es bis zehn.' }],
       prefixDrill: { ex: 0, meaning: 0, explain: { en: 'пере- = going across/through an emotional or tough moment.', de: 'пере- = über eine schwierige Lage hinwegkommen (und sich sorgen).' } },
       transparency: 'figurative',
       note: { en: 'Переживать за + Acc. or из-за + Gen. = to worry about. Пережить (pf.) = to survive or outlive.', de: 'Переживать за + Akk. / из-за + Gen. = sich sorgen. Пережить (pf.) = überleben, überstehen.' } },

@@ -33,7 +33,7 @@ GT.registerRoot({
     { id: 'ru-r-pros-vyprashivat', pos: 'verb', aspect: 'impf', level: 'B2', prefix: 'вы', t: 'выпр+ашивать',
       forms: { praes: 'выпр+ашиваю, выпр+ашиваешь', praet: 'выпр+ашивал', perf: 'pf. в+ыпросить (в+ыпрошу, в+ыпросишь)' },
       en: 'to beg for, to get by persistent asking', de: 'erbitten, erbetteln',
-      examples: [{ t: 'Мы еле [[в+ыпросили]] ещё дв+а дня на тест+ирование.', en: 'We barely managed to get two extra days for testing.', de: 'Wir haben kaum zwei zusätzliche Tage fürs Testen erbeten.' }],
+      examples: [{ t: 'Мы +еле [[в+ыпросили]] ещё дв+а дня на тест+ирование.', en: 'We barely managed to get two extra days for testing.', de: 'Wir haben kaum zwei zusätzliche Tage fürs Testen erbeten.' }],
       prefixDrill: { ex: 0, meaning: 1, explain: { en: 'вы- = getting a result through persistence.', de: 'вы- = ein Ergebnis durch Beharrlichkeit erreichen.' } },
       transparency: 'transparent' },
     { id: 'ru-r-pros-doprashivat', pos: 'verb', aspect: 'impf', level: 'B2', prefix: 'до', t: 'допр+ашивать',

@@ -42,8 +42,8 @@
       pair('Sofya spends the night with Molchalin. When Liza points out that it is already morning, Sofya replies with this line.', 'Sofja verbringt die Nacht mit Moltschalin. Als Lisa darauf hinweist, dass es schon Morgen ist, antwortet Sofja mit diesem Satz.'),
       pair('A warm or teasing remark when someone loses track of time while enjoying themselves.', 'Eine herzliche oder neckische Bemerkung, wenn jemand vor lauter Freude die Zeit vergisst.'),
       'час+ов', pair('of clocks or watches, genitive plural of часы', 'Genitiv Plural von часы, Uhr'),
-      [ex('Засид+елись до пол+уночи, а пок+азалось, что прошёл всег+о час. [[Счастл+ивые час+ов не наблюд+ают]].', 'We stayed up until midnight, but it felt as if only an hour had passed. Time flies when you’re happy.', 'Wir saßen bis Mitternacht zusammen, aber gefühlt war nur eine Stunde vergangen. Wer glücklich ist, vergisst die Zeit.'),
-        ex('«Уж+е два ч+аса пр+ошло?» — «[[Счастл+ивые час+ов не наблюд+ают]]».', '“Has it been two hours already?” “Happy people don’t watch the clock.”', '„Sind schon zwei Stunden vergangen?“ – „Glückliche schauen nicht auf die Uhr.“')]),
+      [ex('Засид+елись до пол+уночи, а показ+алось, что прошёл всег+о час. [[Счастл+ивые час+ов не наблюд+ают]].', 'We stayed up until midnight, but it felt as if only an hour had passed. Time flies when you’re happy.', 'Wir saßen bis Mitternacht zusammen, aber gefühlt war nur eine Stunde vergangen. Wer glücklich ist, vergisst die Zeit.'),
+        ex('«Уж+е два час+а прошл+о?» — «[[Счастл+ивые час+ов не наблюд+ают]]».', '“Has it been two hours already?” “Happy people don’t watch the clock.”', '„Sind schon zwei Stunden vergangen?“ – „Glückliche schauen nicht auf die Uhr.“')]),
     card('serdechnoe', 'Мы то всег+о верн+ее г+убим, что с+ердцу н+ашему мил+ей', 'C1', 'elevated',
       source('Фёдор Тютчев', 'Fyodor Tyutchev', 'Fjodor Tjutschew', 'О, как убийственно мы любим…', 1851, 'Oh, How Murderously We Love…', 'O, wie mörderisch wir lieben …'),
       pair('we are most likely to ruin what we love most', 'am ehesten zerstören wir, was uns am meisten am Herzen liegt'), pair('we most surely destroy what is dearest to our hearts', 'Am sichersten zerstören wir das, was unserem Herzen am liebsten ist.'),
@@ -52,7 +52,7 @@
       pair('Lyrical and solemn, especially when paired with verbs of care or loss.', 'Lyrisch und feierlich, besonders mit Verben der Fürsorge oder des Verlusts.'),
       'мил+ей', pair('poetic short comparative of милый, dear', 'poetische kurze Komparativform von милый, lieb'),
       [ex('Он так бо+ялся её потер+ять, что ревнов+ал к к+аждому. [[Мы то всег+о верн+ее г+убим, что с+ердцу н+ашему мил+ей]].', 'He was so afraid of losing her that he was jealous of everyone. We are most likely to ruin what we love most.', 'Er fürchtete so sehr, sie zu verlieren, dass er auf jeden eifersüchtig war. Am ehesten zerstören wir, was uns am meisten am Herzen liegt.'),
-        ex('Из всех под+арков ей [[мил+ей всег+о]] был+о ег+о письм+о.', 'Of all the gifts, his letter meant the most to her.', 'Von allen Geschenken bedeutete ihr sein Brief am meisten.')]),
+        ex('Из всех под+арков ей [[мил+ей всег+о]] б+ыло ег+о письм+о.', 'Of all the gifts, his letter meant the most to her.', 'Von allen Geschenken bedeutete ihr sein Brief am meisten.')]),
     card('kak-sleduet', 'полюб+ил, как сл+едует, по-насто+ящему', 'B2', 'neutral',
       source('Антон Чехов', 'Anton Chekhov', 'Anton Tschechow', 'Дама с собачкой', 1899, 'The Lady with the Dog', 'Die Dame mit dem Hündchen'),
       pair('fell properly, genuinely in love', 'verliebte sich ernsthaft und wirklich'), pair('came to love as one should, for real', 'lernte zu lieben, wie es sich gehört, ganz echt'),
@@ -61,7 +61,7 @@
       pair('Plain words with unusual emotional force, at home in personal writing.', 'Alltägliche Worte mit großer emotionaler Kraft, passend in persönlichen Texten.'),
       'по-насто+ящему', pair('genuinely, in earnest', 'wirklich, im Ernst'),
       [ex('Он мн+ого с кем встреч+ался, но т+олько теп+ерь [[полюб+ил по-насто+ящему]].', 'He had dated many people, but only now had he genuinely fallen in love.', 'Er hatte viele Beziehungen, aber erst jetzt verliebte er sich wirklich.'),
-        ex('Он пон+ял, что [[л+юбит её по-насто+ящему]], когд+а он+а у+ехала.', 'He realised he truly loved her when she left.', 'Als sie wegging, begriff er, dass er sie wirklich liebte.')]),
+        ex('Он п+онял, что [[л+юбит её по-насто+ящему]], когд+а он+а у+ехала.', 'He realised he truly loved her when she left.', 'Als sie wegging, begriff er, dass er sie wirklich liebte.')]),
     card('loved-tenderly', 'Я вас люб+ил так +искренно, так н+ежно', 'B2', 'literary',
       source('Александр Пушкин', 'Alexander Pushkin', 'Alexander Puschkin', 'Я вас любил: любовь ещё, быть может…', 1829, 'I Loved You', 'Ich liebte Sie'),
       pair('I loved you so sincerely and tenderly', 'ich habe Sie so aufrichtig und zärtlich geliebt'), pair('I loved you so sincerely, so tenderly', 'Ich liebte Sie so aufrichtig, so zärtlich.'),
@@ -90,8 +90,8 @@
       pair('The narrator reflects on the price of having felt deeply, just after describing his friendship with Onegin.', 'Kurz nach der Beschreibung seiner Freundschaft mit Onegin denkt der Erzähler über den Preis tiefer Gefühle nach.'),
       pair('A reflective image for nostalgia that unsettles someone.', 'Ein nachdenkliches Bild für beunruhigende Nostalgie.'),
       'невозврат+имый', pair('irretrievable, unable to be brought back', 'unwiederbringlich'),
-      [ex('На ст+арой фотогр+афии снов+а вся семь+я вм+есте. [[Пр+израк невозврат+имых дней]].', 'In the old photograph the whole family is together again. A ghost of days gone by.', 'Auf dem alten Foto ist die ganze Familie wieder zusammen. Ein Schatten unwiederbringlicher Tage.'),
-        ex('Эта п+есня нап+омнила ей о [[невозврат+имых днях]] д+етства.', 'That song reminded her of childhood days she could never get back.', 'Das Lied erinnerte sie an die unwiederbringlichen Tage ihrer Kindheit.')]),
+      [ex('На ст+арой фотогр+афии сн+ова вся семь+я вм+есте. [[Пр+израк невозврат+имых дней]].', 'In the old photograph the whole family is together again. A ghost of days gone by.', 'Auf dem alten Foto ist die ganze Familie wieder zusammen. Ein Schatten unwiederbringlicher Tage.'),
+        ex('+Эта п+есня нап+омнила ей о [[невозврат+имых днях]] д+етства.', 'That song reminded her of childhood days she could never get back.', 'Das Lied erinnerte sie an die unwiederbringlichen Tage ihrer Kindheit.')]),
     card('bessmyslennyi', 'бессм+ысленный и т+усклый свет', 'C1', 'literary',
       source('Александр Блок', 'Alexander Blok', 'Alexander Blok', 'Ночь, улица, фонарь, аптека…', 1912, 'Night, Street, Lamp, Pharmacy…', 'Nacht, Straße, Laterne, Apotheke …'),
       pair('a dull light that makes the scene feel pointless', 'ein mattes Licht, das die Szene sinnlos wirken lässt'), pair('a meaningless and dim light', 'ein sinnloses und mattes Licht'),
@@ -109,7 +109,7 @@
       pair('An intimate, anxious description of happiness that feels hard to hold.', 'Eine intime, besorgte Beschreibung eines Glücks, das sich kaum festhalten lässt.'),
       'хр+упко', pair('short neuter adjective here, agreeing with счастье', 'hier neutrales Kurzadjektiv zu счастье'),
       [ex('П+осле сс+оры он всп+омнил, как Обл+омов обращ+ался к сч+астью: «[[Как ты хр+упко, как ненадёжно!]]»', 'After the argument he remembered how Oblomov addressed happiness: “How fragile you are, how precarious!”', 'Nach dem Streit erinnerte er sich daran, wie Oblomow das Glück ansprach: „Wie zerbrechlich du bist, wie unsicher!“'),
-        ex('Они нак+онец помир+ились, но он+а всё ещё ч+увствовала, [[как хр+упко их сч+астье]].', 'They finally made up, but she could still feel how fragile their happiness was.', 'Sie versöhnten sich endlich, doch sie spürte noch immer, wie zerbrechlich ihr Glück war.')]),
+        ex('Он+и након+ец помир+ились, но он+а всё ещё ч+увствовала, [[как хр+упко их сч+астье]].', 'They finally made up, but she could still feel how fragile their happiness was.', 'Sie versöhnten sich endlich, doch sie spürte noch immer, wie zerbrechlich ihr Glück war.')]),
     card('road-alone', 'Выхож+у од+ин я на дор+огу', 'B2', 'literary',
       source('Михаил Лермонтов', 'Mikhail Lermontov', 'Michail Lermontow', 'Выхожу один я на дорогу…', 1843, 'I Go Out Alone onto the Road', 'Allein tret’ ich auf den Weg hinaus'),
       pair('I step out onto the road alone', 'ich trete allein auf die Straße hinaus'), pair('I go out alone onto the road', 'Allein trete ich auf den Weg hinaus.'),
@@ -126,7 +126,7 @@
       pair('The narrator closes a comic feud that time has failed to resolve.', 'Der Erzähler beendet die Geschichte eines komischen Streits, den auch die Zeit nicht lösen konnte.'),
       pair('Wry and melancholy. Works after a long, pointless dispute.', 'Ironisch und melancholisch, etwa nach einem langen, sinnlosen Streit.'),
       'на +этом св+ете', pair('in this world, locative expression', 'auf dieser Welt, feste Ortsangabe'),
-      [ex('Они оп+ять сп+орили из-за одн+ой кн+опки. [[Ск+учно на +этом св+ете, господ+а!]]', 'They argued over a single button again. What a dreary world, ladies and gentlemen!', 'Sie stritten wieder über eine einzige Schaltfläche. Wie öde diese Welt ist, meine Damen und Herren!'),
+      [ex('Он+и оп+ять сп+орили из-за одн+ой кн+опки. [[Ск+учно на +этом св+ете, господ+а!]]', 'They argued over a single button again. What a dreary world, ladies and gentlemen!', 'Sie stritten wieder über eine einzige Schaltfläche. Wie öde diese Welt ist, meine Damen und Herren!'),
         ex('«[[Ск+учно, господ+а]]», — сказ+ал он, закр+ыв очередн+ую в+етку с одн+им и тем же сп+ором.', '“How dreary, folks,” he said, closing yet another thread with the same argument.', '„Wie öde, meine Damen und Herren“, sagte er und schloss den nächsten Thread mit demselben Streit.')])
   ]);
 
@@ -156,7 +156,7 @@
       pair('A recognisable landscape formula that can be playfully adapted to another river.', 'Eine bekannte Landschaftsformel, die sich spielerisch auf einen anderen Fluss übertragen lässt.'),
       'ч+уден', pair('short masculine form of чудный, wonderful', 'maskuline Kurzform von чудный, wunderbar'),
       [ex('На Днепр+е не б+ыло ни волн+ы. Я всп+омнил Г+оголя: «[[Ч+уден Днепр при т+ихой пог+оде]]».', 'There wasn’t a ripple on the Dnipro. I thought of Gogol: “Wonderful is the Dnipro in calm weather.”', 'Auf dem Dnipro war keine Welle zu sehen. Ich dachte an Gogol: „Wunderbar ist der Dnipro bei stillem Wetter.“'),
-        ex('«[[Ч+уден Рейн при т+ихой пог+оде]]», — нап+исала он+а под ф+ото.', '“Wonderful is the Rhine in calm weather,” she wrote under the photo.', '„Wunderbar ist der Rhein bei stillem Wetter“, schrieb sie unter das Foto.')]),
+        ex('«[[Ч+уден Рейн при т+ихой пог+оде]]», — напис+ала он+а под ф+ото.', '“Wonderful is the Rhine in calm weather,” she wrote under the photo.', '„Wunderbar ist der Rhein bei stillem Wetter“, schrieb sie unter das Foto.')]),
     card('heat', 'духот+а, толкотн+я', 'B2', 'neutral',
       source('Фёдор Достоевский', 'Fyodor Dostoevsky', 'Fjodor Dostojewski', 'Преступление и наказание', 1866, 'Crime and Punishment', 'Schuld und Sühne'),
       pair('stifling air and bodies jostling', 'stickige Luft und Gedränge'), pair('stuffiness, jostling', 'Stickigkeit, Gedränge'),
@@ -211,7 +211,7 @@
       pair('The wolf wants to eat the lamb and invents accusations to make it seem deserved.', 'Der Wolf will das Lamm fressen und erfindet Vorwürfe, damit es verdient aussieht.'),
       pair('A pointed comment when someone uses their authority to pass the blame downwards.', 'Ein treffender Kommentar, wenn jemand seine Macht benutzt, um die Schuld nach unten weiterzugeben.'),
       'бесс+ильный', pair('powerless or unable to defend oneself', 'machtlos oder wehrlos'),
-      [ex('Реш+ение прин+ял нач+альник, а в+ыговор получ+ил подчинённый. [[У с+ильного всегд+а бесс+ильный винов+ат]].', 'The boss made the decision, but his employee got the reprimand. Those in power always find a way to blame the weak.', 'Der Chef traf die Entscheidung, doch der Mitarbeiter bekam den Tadel. Die Mächtigen geben den Schwächeren immer die Schuld.'),
+      [ex('Реш+ение пр+инял нач+альник, а в+ыговор получ+ил подчинённый. [[У с+ильного всегд+а бесс+ильный винов+ат]].', 'The boss made the decision, but his employee got the reprimand. Those in power always find a way to blame the weak.', 'Der Chef traf die Entscheidung, doch der Mitarbeiter bekam den Tadel. Die Mächtigen geben den Schwächeren immer die Schuld.'),
         ex('В сп+оре с арендод+ателем он ч+увствовал себ+я [[бесс+ильным]].', 'He felt powerless in the dispute with his landlord.', 'Im Streit mit dem Vermieter fühlte er sich machtlos.')]),
     card('mixed', 'Всё смеш+алось в д+оме Обл+онских', 'B2', 'ironic',
       source('Лев Толстой', 'Leo Tolstoy', 'Leo Tolstoi', 'Анна Каренина', 1878, 'Anna Karenina', 'Anna Karenina'),
@@ -239,7 +239,7 @@
       pair('A little self-mockery after overlooking an obvious point.', 'Ein wenig Selbstironie, nachdem man etwas Offensichtliches übersehen hat.'),
       'прим+етить', pair('to notice, a slightly old-fashioned verb', 'bemerken, leicht altertümlich'),
       [ex('Пров+ерил все сс+ылки, а д+ату пропуст+ил. [[Слон+а-то я и не прим+етил]].', 'I checked all the links and missed the date. I overlooked the elephant.', 'Ich prüfte alle Links und übersah das Datum. Ausgerechnet den Elefanten habe ich nicht bemerkt.'),
-        ex('Пок+а спор+или о цв+ете кн+опки, [[слон+а-то и не прим+етили]]: пл+атёж не проход+ил.', 'While we argued about the button colour, we missed the big thing: the payment failed.', 'Während wir über die Farbe der Schaltfläche stritten, übersahen wir das Wesentliche: Die Zahlung schlug fehl.')])
+        ex('Пок+а сп+орили о цв+ете кн+опки, [[слон+а-то и не прим+етили]]: платёж не проход+ил.', 'While we argued about the button colour, we missed the big thing: the payment failed.', 'Während wir über die Farbe der Schaltfläche stritten, übersahen wir das Wesentliche: Die Zahlung schlug fehl.')])
   ]);
 
   add('fate', [
@@ -250,7 +250,7 @@
       pair('A familiar literary allusion, playful when a lost draft unexpectedly reappears.', 'Eine bekannte literarische Anspielung, spielerisch, wenn ein verlorener Entwurf wieder auftaucht.'),
       'р+укопись', pair('manuscript, literally something written by hand', 'Manuskript, wörtlich von Hand Geschriebenes'),
       [ex('Чистов+ик нашёлся в ст+аром письм+е. [[Р+укописи не гор+ят]].', 'The final draft turned up in an old email. Manuscripts don’t burn.', 'Die Reinschrift tauchte in einer alten E-Mail auf. Manuskripte brennen nicht.'),
-        ex('«[[Р+укописи не гор+ят]]», — улыбн+улась он+а, найд+я коп+ию тетр+ади.', '“Manuscripts don’t burn,” she smiled when she found a copy of the notebook.', '„Manuskripte brennen nicht“, sagte sie lächelnd, als sie eine Kopie des Hefts fand.')]),
+        ex('«[[Р+укописи не гор+ят]]», — улыбн+улась он+а, найд+я к+опию тетр+ади.', '“Manuscripts don’t burn,” she smiled when she found a copy of the notebook.', '„Manuskripte brennen nicht“, sagte sie lächelnd, als sie eine Kopie des Hefts fand.')]),
     card('silent', 'Нар+од безм+олвствует', 'C1', 'elevated',
       source('Александр Пушкин', 'Alexander Pushkin', 'Alexander Puschkin', 'Борис Годунов', 1831, 'Boris Godunov', 'Boris Godunow'),
       pair('the people respond with silence', 'das Volk antwortet mit Schweigen'), pair('the people remain wordless', 'Das Volk schweigt.'),
@@ -258,7 +258,7 @@
       pair('The crowd refuses to supply the expected acclamation at the play’s close.', 'Am Ende des Stücks bleibt der erwartete Beifall der Menge aus.'),
       pair('A solemn quotation that can read as dry irony after a request for applause or agreement.', 'Ein feierliches Zitat, das nach einer Aufforderung zum Beifall oder zur Zustimmung trocken ironisch wirken kann.'),
       'безм+олвствовать', pair('to remain silent, an elevated verb', 'schweigen, ein gehobenes Verb'),
-      [ex('Дир+ектор попрос+ил проголосов+ать за перен+ос отп+уска. [[Нар+од безм+олвствует]].', 'The director called for a vote on postponing the holidays. The people remained silent.', 'Der Direktor bat um eine Abstimmung über die Verschiebung des Urlaubs. Das Volk schwieg.'),
+      [ex('Дир+ектор попрос+ил проголосов+ать за перен+ос +отпуска. [[Нар+од безм+олвствует]].', 'The director called for a vote on postponing the holidays. The people remained silent.', 'Der Direktor bat um eine Abstimmung über die Verschiebung des Urlaubs. Das Volk schwieg.'),
         ex('Чат [[безм+олвствовал]], пок+а все пыт+ались перевар+ить н+овость.', 'The chat remained silent while everyone tried to digest the news.', 'Der Chat schwieg, während alle versuchten, die Nachricht zu verdauen.')]),
     card('compassion', 'Сострад+ание есть главн+ейший и, м+ожет быть, ед+инственный зак+он быти+я всег+о челов+ечества', 'C1', 'elevated',
       source('Фёдор Достоевский', 'Fyodor Dostoevsky', 'Fjodor Dostojewski', 'Идиот', 1869, 'The Idiot', 'Der Idiot'),
@@ -267,7 +267,7 @@
       pair('The novel links Myshkin’s view of human life to compassion. The full line qualifies the claim with a pause about it perhaps being the only law.', 'Der Roman verbindet Myschkins Blick auf das menschliche Leben mit dem Mitgefühl. Im vollständigen Satz wird erwogen, ob es sogar das einzige Gesetz sei.'),
       pair('A high-register moral observation suitable for a reflective essay.', 'Eine gehobene moralische Beobachtung für einen nachdenklichen Essay.'),
       'главн+ейший', pair('foremost, emphatic superlative of главный', 'oberster, betonter Superlativ von главный'),
-      [ex('В эт+ом ром+ане [[сострад+ание есть главн+ейший зак+он]] — д+аже для враг+ов.', 'In this novel compassion is the foremost law, even for enemies.', 'In diesem Roman ist Mitgefühl das oberste Gesetz, sogar gegenüber Feinden.'),
+      [ex('В +этом ром+ане [[сострад+ание есть главн+ейший зак+он]] — д+аже для враг+ов.', 'In this novel compassion is the foremost law, even for enemies.', 'In diesem Roman ist Mitgefühl das oberste Gesetz, sogar gegenüber Feinden.'),
         ex('Он предлож+ил счит+ать [[сострад+ание главн+ейшим зак+оном]] при люб+ом реш+ении.', 'He proposed making compassion the foremost rule in every decision.', 'Er schlug vor, bei jeder Entscheidung Mitgefühl zum obersten Gesetz zu machen.')]),
     card('doubt', 'Я любл+ю сомнев+аться во всём', 'B2', 'literary',
       source('Михаил Лермонтов', 'Mikhail Lermontov', 'Michail Lermontow', 'Герой нашего времени', 1840, 'A Hero of Our Time', 'Ein Held unserer Zeit'),
@@ -276,8 +276,8 @@
       pair('In “The Fatalist”, Pechorin reflects on doubt after a series of events raises the question of predestination.', 'Im „Fatalisten“ denkt Petschorin nach Ereignissen über Zweifel nach, die die Frage nach Vorbestimmung aufwerfen.'),
       pair('A compact profession of scepticism, often with an undertone of self-irony.', 'Ein knappes Bekenntnis zur Skepsis, oft mit einem Anflug von Selbstironie.'),
       'сомнев+аться в / во', pair('to doubt, takes the prepositional', 'zweifeln an, verlangt den Präpositiv'),
-      [ex('[[Я любл+ю сомнев+аться во всём]], д+аже в собств+енных прогн+озах.', 'I like to question everything, even my own forecasts.', 'Ich stelle gern alles infrage, selbst meine eigenen Prognosen.'),
-        ex('Он [[сомнев+ался во всём]], кром+е одн+ого: пор+а уезж+ать.', 'He doubted everything except one thing: it was time to leave.', 'Er zweifelte an allem außer an einem: Es war Zeit zu gehen.')]),
+      [ex('[[Я любл+ю сомнев+аться во всём]], д+аже в с+обственных прогн+озах.', 'I like to question everything, even my own forecasts.', 'Ich stelle gern alles infrage, selbst meine eigenen Prognosen.'),
+        ex('Он [[сомнев+ался во всём]], кр+оме одног+о: пор+а уезж+ать.', 'He doubted everything except one thing: it was time to leave.', 'Er zweifelte an allem außer an einem: Es war Zeit zu gehen.')]),
     card('boy', 'Да — был ли м+альчик-то?', 'B2', 'ironic',
       source('Максим Горький', 'Maxim Gorky', 'Maxim Gorki', 'Жизнь Клима Самгина', 1927, 'The Life of Klim Samgin', 'Das Leben des Klim Samgin'),
       pair('did the supposed event even happen?', 'hat das angebliche Ereignis überhaupt stattgefunden?'), pair('but was there a boy at all?', 'Aber gab es den Jungen überhaupt?'),
@@ -286,14 +286,14 @@
       pair('Often ironic today when the very premise of a dispute looks doubtful.', 'Heute oft ironisch, wenn schon die Grundlage eines Streits fraglich erscheint.'),
       'был ли', pair('was there, did it exist?', 'gab es das überhaupt?'),
       [ex('Все сс+ылаются на догов+ор, кот+орого никт+о не в+идел. [[А был ли м+альчик?]]', 'Everyone refers to an agreement nobody has seen. Did it even exist?', 'Alle berufen sich auf einen Vertrag, den keiner gesehen hat. Gab es ihn überhaupt?'),
-        ex('«Он обещ+ал позвон+ить». — «А [[был+о ли обещ+ание]]?»', '“He promised to call.” “Did he actually promise?”', '„Er hat versprochen anzurufen.“ – „Hat er das wirklich versprochen?“')]),
+        ex('«Он обещ+ал позвон+ить». — «А [[б+ыло ли обещ+ание]]?»', '“He promised to call.” “Did he actually promise?”', '„Er hat versprochen anzurufen.“ – „Hat er das wirklich versprochen?“')]),
     card('no-rider', 'сюд+а я б+ольше не езд+ок', 'C1', 'elevated', woe,
       pair('I won’t be coming back here', 'hierher komme ich nicht wieder'), pair('I am no longer a rider to this place', 'Ich bin kein Reisender mehr hierher.'),
       pair('Ездок is a person who rides or makes trips. With больше and the negative predicate it becomes a final refusal to return.', 'Ездок ist ein Reiter oder Reisender. Mit больше und dem verneinten Prädikat wird daraus die endgültige Weigerung, zurückzukehren.'),
       pair('Chatsky says this as he resolves to leave Moscow after the final confrontation.', 'Tschazki sagt dies, als er nach der letzten Auseinandersetzung beschließt, Moskau zu verlassen.'),
       pair('A consciously theatrical farewell, often humorous after a bad visit.', 'Ein bewusst theatralischer Abschied, nach einem misslungenen Besuch oft humorvoll.'),
       'не езд+ок', pair('someone who will not be riding or coming again', 'jemand, der nicht mehr wiederkommen wird'),
-      [ex('Тр+етий раз отм+енили бронь. [[Сюд+а я б+ольше не езд+ок]].', 'The booking was cancelled for the third time. I won’t be coming back here.', 'Die Buchung wurde zum dritten Mal storniert. Hierher komme ich nicht wieder.'),
+      [ex('Тр+етий раз отмен+или бронь. [[Сюд+а я б+ольше не езд+ок]].', 'The booking was cancelled for the third time. I won’t be coming back here.', 'Die Buchung wurde zum dritten Mal storniert. Hierher komme ich nicht wieder.'),
         ex('«[[Сюд+а я б+ольше не езд+ок]]», — сказ+ал он, когд+а в от+еле в тр+етий раз проп+ала гор+ячая вод+а.', '“I won’t be coming back here,” he said when the hotel lost its hot water for the third time.', '„Hierher komme ich nicht wieder“, sagte er, als im Hotel zum dritten Mal das Warmwasser ausfiel.')])
   ]);
 })();
@@ -326,8 +326,8 @@
       pair('Pushkin reflects on how love catches people of every generation off guard.', 'Puschkin bedenkt, wie die Liebe Menschen jeden Alters unerwartet trifft.'),
       pair('Warm, lightly playful quotation whenever someone falls in love later in life.', 'Ein herzliches, leicht augenzwinkerndes Zitat, wenn sich jemand später im Leben verliebt.'),
       'пок+орны (+ Dat.)', pair('short plural adjective: submissive/subject to', 'Kurzform Plural: jemandem untertan'),
-      [ex('Отец сн+ова влюб+ился в шестьдес+ят лет — прав был П+ушкин: [[любв+и все в+озрасты пок+орны]].', 'Father fell in love again at sixty — Pushkin was right: love knows no age.', 'Vater verliebte sich mit sechzig neu — Puschkin hatte recht: Liebe kennt kein Alter.'),
-        ex('[[Любв+и все в+озрасты пок+орны]], по+этому не ст+оит списывать со счетов новые встречи.', 'You can fall in love at any age, so don’t write off new encounters.', 'Liebe kennt kein Alter, deshalb sollte man neue Begegnungen nicht abschreiben.')]),
+      [ex('От+ец сн+ова влюб+ился в шестьдес+ят лет — прав был П+ушкин: [[любв+и все в+озрасты пок+орны]].', 'Father fell in love again at sixty — Pushkin was right: love knows no age.', 'Vater verliebte sich mit sechzig neu — Puschkin hatte recht: Liebe kennt kein Alter.'),
+        ex('[[Любв+и все в+озрасты пок+орны]], по+этому не ст+оит сп+исывать со счет+ов н+овые встр+ечи.', 'You can fall in love at any age, so don’t write off new encounters.', 'Liebe kennt kein Alter, deshalb sollte man neue Begegnungen nicht abschreiben.')]),
     card('o-doblestyah', 'О д+облестях, о п+одвигах, о сл+аве', 'C1', 'elevated',
       source('Александр Блок', 'Alexander Blok', 'Alexander Blok', 'О доблестях, о подвигах, о славе…', 1908, 'Of Valour, of Exploits, of Glory…', 'Von Tapferkeit, von Taten, von Ruhm …'),
       pair('in deep devotion or grief, worldly ambitions fade away', 'angesichts großer Liebe oder Enttäuschung verblassen Ruhm und Ehrgeiz'),
@@ -336,8 +336,8 @@
       pair('Blok looks at a portrait of his beloved and remembers how everything else faded beside her.', 'Blok blickt auf ein Porträt seiner Geliebten und erinnert sich, wie alles andere neben ihr verblasste.'),
       pair('Lyrical and solemn; instantly recognisable across Russian poetry.', 'Lyrisch und feierlich; eine der berühmtesten Anfangszeilen der russischen Lyrik.'),
       'о + Prep.', pair('about, concerning (prepositional case)', 'über, von (Präpositiv)'),
-      [ex('Когда она ушла, он повторял строку Блока: «[[О д+облестях, о п+одвигах, о сл+аве]] я забывал…»', 'When she left, he repeated Blok’s line: “Of valour, of exploits, of glory I forgot…”', 'Als sie ging, wiederholte er Bloks Zeile: „Von Tapferkeit, von Taten, von Ruhm vergaß ich …“'),
-        ex('В стихах часто пишут [[о д+облестях, о п+одвигах, о сл+аве]], но цепляют простые детали.', 'Poems often speak of valour and glory, yet it’s the simple details that stay with you.', 'Gedichte sprechen oft von Ruhm und Taten, doch einfache Details bleiben im Gedächtnis.')]),
+      [ex('Когд+а он+а ушл+а, он повтор+ял стр+оку Бл+ока: «[[О д+облестях, о п+одвигах, о сл+аве]] я забыв+ал…»', 'When she left, he repeated Blok’s line: “Of valour, of exploits, of glory I forgot…”', 'Als sie ging, wiederholte er Bloks Zeile: „Von Tapferkeit, von Taten, von Ruhm vergaß ich …“'),
+        ex('В стих+ах ч+асто п+ишут [[о д+облестях, о п+одвигах, о сл+аве]], но цепл+яют прост+ые дет+али.', 'Poems often speak of valour and glory, yet it’s the simple details that stay with you.', 'Gedichte sprechen oft von Ruhm und Taten, doch einfache Details bleiben im Gedächtnis.')]),
     card('vechnoy-lyubvi', 'Кто сказ+ал теб+е, что нет на св+ете насто+ящей, в+ерной, в+ечной любв+и?', 'B2', 'elevated', master,
       pair('true, lasting love really does exist', 'wahre, treue und ewige Liebe gibt es doch'),
       pair('who told you that there is no real, faithful, eternal love in the world?', 'Wer hat dir gesagt, dass es auf der Welt keine echte, treue, ewige Liebe gibt?'),
@@ -345,8 +345,8 @@
       pair('The narrator interrupts his story to defend the bond between the Master and Margarita.', 'Der Erzähler unterbricht seine Geschichte, um die Liebe zwischen Meister und Margarita zu verteidigen.'),
       pair('Passionate and iconic; immediately known to almost every Russian reader.', 'Leidenschaftlich und ikonisch; fast jedem russischen Leser sofort bekannt.'),
       'нет + Gen.', pair('there is no … (genitive of absence)', 'es gibt kein … (Genitiv)'),
-      [ex('П+осле пятидесяти лет вместе они смеются над скептиками: «[[Кто сказ+ал теб+е, что нет на св+ете насто+ящей, в+ерной, в+ечной любв+и?]]»', 'After fifty years together they laugh at sceptics: “Who told you there is no true, faithful, eternal love?”', 'Nach fünfzig Jahren zusammen lachen sie über Skeptiker: „Wer hat dir gesagt, dass es keine ewige Liebe gibt?“'),
-        ex('В этом письме он впервые написал о [[насто+ящей, в+ерной, в+ечной любв+и]].', 'In that letter he wrote for the first time of true, faithful, eternal love.', 'In diesem Brief schrieb er erstmals von wahrer, treuer, ewiger Liebe.')])
+      [ex('П+осле пятидесят+и лет вм+есте он+и сме+ются над ск+ептиками: «[[Кто сказ+ал теб+е, что нет на св+ете насто+ящей, в+ерной, в+ечной любв+и?]]»', 'After fifty years together they laugh at sceptics: “Who told you there is no true, faithful, eternal love?”', 'Nach fünfzig Jahren zusammen lachen sie über Skeptiker: „Wer hat dir gesagt, dass es keine ewige Liebe gibt?“'),
+        ex('В +этом письм+е он вперв+ые напис+ал о [[насто+ящей, в+ерной, в+ечной любв+и]].', 'In that letter he wrote for the first time of true, faithful, eternal love.', 'In diesem Brief schrieb er erstmals von wahrer, treuer, ewiger Liebe.')])
   ]);
 
   add('longing', [
@@ -358,8 +358,8 @@
       pair('Written when Lermontov was seventeen, it became Russia’s emblem of restlessness and inner storm.', 'Mit siebzehn Jahren geschrieben, wurde es zum Sinnbild von Fernweh und innerer Unruhe.'),
       pair('Every native Russian knows this line from school; used both seriously and lightly at sea.', 'Jeder Muttersprachler kennt diese Zeile aus der Schule; am Meer ernst wie heiter zitiert.'),
       'бел+еть', pair('to show / gleam white against a background', 'weiß schimmern, sich weiß abheben'),
-      [ex('На горизонте далеко в заливе [[бел+еет п+арус один+окий]].', 'Far out on the horizon in the bay, a lonely sail gleams white.', 'Weit am Horizont in der Bucht schimmert ein einsames Segel weiß.'),
-        ex('Глядя на пустой зимний пляж, он вспомнил Лермонтова: «[[Бел+еет п+арус один+окий]]».', 'Looking at the empty winter beach, he recalled Lermontov: “A lonely sail gleams white.”', 'Beim Blick auf den leeren Winterstrand dachte er an Lermontow: „Weiß schimmert ein einsames Segel.“')]),
+      [ex('На гориз+онте далек+о в зал+иве [[бел+еет п+арус один+окий]].', 'Far out on the horizon in the bay, a lonely sail gleams white.', 'Weit am Horizont in der Bucht schimmert ein einsames Segel weiß.'),
+        ex('Гл+ядя на пуст+ой з+имний пляж, он всп+омнил Л+ермонтова: «[[Бел+еет п+арус один+окий]]».', 'Looking at the empty winter beach, he recalled Lermontov: “A lonely sail gleams white.”', 'Beim Blick auf den leeren Winterstrand dachte er an Lermontow: „Weiß schimmert ein einsames Segel.“')]),
     card('ne-zhaleyu', 'Не жал+ею, не зов+у, не пл+ачу', 'B2', 'elevated',
       source('Сергей Есенин', 'Sergei Yesenin', 'Sergej Jessenin', 'Не жалею, не зову, не плачу…', 1921, 'I Have No Regrets, I Do Not Call, I Do Not Weep…', 'Ich bedaure nichts, ich rufe nicht, ich weine nicht …'),
       pair('quiet acceptance that a chapter of youth and life has passed', 'stilles Einverständnis damit, dass ein Lebensabschnitt vorüber ist'),
@@ -368,8 +368,8 @@
       pair('Yesenin accepts fading youth as naturally as white apple blossom falling in spring.', 'Jessenin nimmt das Vergehen der Jugend so gelassen hin wie fallende Apfelblüten.'),
       pair('Wistful yet dignified; often quoted when closing a long chapter without bitterness.', 'Wehmütig und doch gefasst; oft zitiert beim Abschied von einem Lebensabschnitt.'),
       'не жал+еть', pair('not to regret, to feel no sorrow for', 'nicht bedauern, nicht bereuen'),
-      [ex('Когда он продал старую дачу, сказал спокойно: «[[Не жал+ею, не зов+у, не пл+ачу]]».', 'When he sold the old summer cottage, he said calmly: “I have no regrets, I do not call, I do not weep.”', 'Als er die alte Datscha verkaufte, sagte er ruhig: „Ich bedaure nichts, ich rufe nicht, ich weine nicht.“'),
-        ex('О прошлых ошибках он говорит без горечи — [[не жал+еет и не пл+ачет]].', 'He speaks of past mistakes without bitterness — neither regretting nor weeping.', 'Über frühere Fehler spricht er ohne Bitterkeit — er bedauert nicht und weint nicht.')]),
+      [ex('Когд+а он пр+одал ст+арую д+ачу, сказ+ал спок+ойно: «[[Не жал+ею, не зов+у, не пл+ачу]]».', 'When he sold the old summer cottage, he said calmly: “I have no regrets, I do not call, I do not weep.”', 'Als er die alte Datscha verkaufte, sagte er ruhig: „Ich bedaure nichts, ich rufe nicht, ich weine nicht.“'),
+        ex('О пр+ошлых ош+ибках он говор+ит без г+оречи — [[не жал+еет и не пл+ачет]].', 'He speaks of past mistakes without bitterness — neither regretting nor weeping.', 'Über frühere Fehler spricht er ohne Bitterkeit — er bedauert nicht und weint nicht.')]),
     card('svecha-gorela', 'Свеч+а гор+ела на стол+е', 'B2', 'literary',
       source('Борис Пастернак', 'Boris Pasternak', 'Boris Pasternak', 'Зимняя ночь', 1946, 'Winter Night', 'Winternacht'),
       pair('a quiet pocket of warmth and intimacy amid a winter blizzard', 'eine kleine Insel aus Wärme und Nähe mitten im Wintersturm'),
@@ -378,8 +378,8 @@
       pair('Refrain of the poem from “Doctor Zhivago”, contrasting a blizzard outside with a lit room inside.', 'Refrain aus dem Gedicht in „Doktor Schiwago“, das den Schneesturm draußen mit dem warmen Zimmer kontrastiert.'),
       pair('Quiet, evocative shorthand for winter cosiness or fragile closeness.', 'Ruhig und bildhaft für winterliche Geborgenheit oder zerbrechliche Nähe.'),
       'гор+еть', pair('to burn, be lit (candle, light)', 'brennen, leuchten (Kerze)'),
-      [ex('За окном метель, а дома тихо — «[[свеч+а гор+ела на стол+е]]».', 'Outside there’s a blizzard, inside it’s quiet — “a candle was burning on the table”.', 'Draußen tobt der Schneesturm, drinnen ist es still — „eine Kerze brannte auf dem Tisch“.'),
-        ex('Всю ночь на подоконнике [[гор+ела]] маленькая [[свеч+а]].', 'All night long a small candle burned on the windowsill.', 'Die ganze Nacht brannte eine kleine Kerze auf dem Fensterbrett.')])
+      [ex('За окн+ом мет+ель, а д+ома т+ихо — «[[свеч+а гор+ела на стол+е]]».', 'Outside there’s a blizzard, inside it’s quiet — “a candle was burning on the table”.', 'Draußen tobt der Schneesturm, drinnen ist es still — „eine Kerze brannte auf dem Tisch“.'),
+        ex('Всю ночь на подок+оннике [[гор+ела]] м+аленькая [[свеч+а]].', 'All night long a small candle burned on the windowsill.', 'Die ganze Nacht brannte eine kleine Kerze auf dem Fensterbrett.')])
   ]);
 
   add('atmosphere', [
@@ -391,8 +391,8 @@
       pair('The famous opening of “Winter Evening”, where a storm howls outside an old cabin.', 'Der berühmte Beginn von „Winterabend“, während draußen der Schneesturm heult.'),
       pair('Instantly invoked whenever a sudden blizzard or heavy winter wind hits.', 'Wird sofort zitiert, sobald ein heftiger Wintersturm aufzieht.'),
       'мгл+ою', pair('poetic instrumental of мгла (haze, gloom)', 'poetischer Instrumental von мгла (Dunst, Düsternis)'),
-      [ex('Посмотрев в тёмное январское окно, он усмехнулся: «[[Б+уря мгл+ою н+ебо кр+оет]]».', 'Looking out the dark January window, he smiled: “The storm covers the sky with gloom.”', 'Als er aus dem dunklen Januarfenster sah, schmunzelte er: „Der Sturm hüllt den Himmel in Dunst.“'),
-        ex('С утра [[б+уря]] снежной [[мгл+ою кр+оет]] весь город.', 'Since morning the storm has covered the whole city in snowy haze.', 'Seit dem Morgen hüllt der Sturm die ganze Stadt in Schneedunst.')]),
+      [ex('Посмотр+ев в тёмное янв+арское окн+о, он усмехн+улся: «[[Б+уря мгл+ою н+ебо кр+оет]]».', 'Looking out the dark January window, he smiled: “The storm covers the sky with gloom.”', 'Als er aus dem dunklen Januarfenster sah, schmunzelte er: „Der Sturm hüllt den Himmel in Dunst.“'),
+        ex('С утр+а [[б+уря]] сн+ежной [[мгл+ою кр+оет]] весь г+ород.', 'Since morning the storm has covered the whole city in snowy haze.', 'Seit dem Morgen hüllt der Sturm die ganze Stadt in Schneedunst.')]),
     card('molchi-skryvaysya', 'Молч+и, скрыв+айся и та+и', 'C1', 'elevated',
       source('Фёдор Тютчев', 'Fyodor Tyutchev', 'Fjodor Tjutschew', 'Silentium!', 1830, 'Silentium!', 'Silentium!'),
       pair('keep your deepest feelings and thoughts guarded from noise', 'bewahre deine tiefsten Gedanken und Gefühle im Stillen'),
@@ -401,8 +401,8 @@
       pair('Opening line of “Silentium!”, which culminates in “a thought once spoken is a lie”.', 'Eröffnungszeile von „Silentium!“, das in „ein ausgesprochener Gedanke ist eine Lüge“ gipfelt.'),
       pair('Intense and philosophical; used for protecting privacy or creative work.', 'Eindringlich und philosophisch; passend für Schutz des Inneren oder stille Arbeit.'),
       'та+ить', pair('to conceal, keep secret', 'verbergen, geheim halten'),
-      [ex('Пока проект не доделан, лучше следовать Тютчеву: «[[Молч+и, скрыв+айся и та+и]]».', 'Until the project is finished, better follow Tyutchev: “Be silent, hide and conceal.”', 'Solange das Projekt nicht fertig ist, gilt Tjutschew: „Schweig, verbirg dich und halte geheim.“'),
-        ex('Он привык [[скрывать и та+ить]] свои сомнения до самого конца.', 'He was used to hiding and keeping his doubts to himself until the very end.', 'Er war es gewohnt, seine Zweifel bis zum Schluss zu verbergen.')]),
+      [ex('Пок+а про+ект не дод+елан, л+учше сл+едовать Т+ютчеву: «[[Молч+и, скрыв+айся и та+и]]».', 'Until the project is finished, better follow Tyutchev: “Be silent, hide and conceal.”', 'Solange das Projekt nicht fertig ist, gilt Tjutschew: „Schweig, verbirg dich und halte geheim.“'),
+        ex('Он прив+ык [[скрыв+ать и та+ить]] сво+и сомн+ения до с+амого конц+а.', 'He was used to hiding and keeping his doubts to himself until the very end.', 'Er war es gewohnt, seine Zweifel bis zum Schluss zu verbergen.')]),
     card('studenuyu-poru', 'Одн+ажды в студёную з+имнюю п+ору', 'B1', 'literary',
       source('Николай Некрасов', 'Nikolai Nekrasov', 'Nikolai Nekrassow', 'Крестьянские дети', 1861, 'Peasant Children', 'Bauernkinder'),
       pair('once on a bitter, freezing winter day', 'eines eisig kalten Wintertags'),
@@ -411,8 +411,8 @@
       pair('The famous narrative opening in which a boy meets a tiny peasant boy hauling firewood out of the forest.', 'Der berühmte Erzähleinstieg eines russischen Klassikers über einen Wintertag im Wald.'),
       pair('Half-playful, half-cozy winter opener known to every Russian speaker from childhood.', 'Halb scherzhaft, halb klassisch bei klirrendem Frost — in Russland von Kindheit an bekannt.'),
       'студёный', pair('icy cold, freezing', 'klirrend kalt, eisig'),
-      [ex('«[[Одн+ажды в студёную з+имнюю п+ору]]» мы решили пойти пешком вместо автобуса.', '“Once on a freezing winter day” we decided to walk instead of taking the bus.', '„Einst an einem eisig kalten Wintertag“ beschlossen wir, zu Fuß zu gehen.'),
-        ex('В такую [[студёную з+имнюю п+ору]] хорошо сидеть дома с горячим чаем.', 'In such freezing winter weather it’s good to sit at home with hot tea.', 'In solch klirrend kalter Winterzeit sitzt man gern mit heißem Tee zu Hause.')])
+      [ex('«[[Одн+ажды в студёную з+имнюю п+ору]]» мы реш+или пойт+и пешк+ом вм+есто авт+обуса.', '“Once on a freezing winter day” we decided to walk instead of taking the bus.', '„Einst an einem eisig kalten Wintertag“ beschlossen wir, zu Fuß zu gehen.'),
+        ex('В так+ую [[студёную з+имнюю п+ору]] хорош+о сид+еть д+ома с гор+ячим ч+аем.', 'In such freezing winter weather it’s good to sit at home with hot tea.', 'In solch klirrend kalter Winterzeit sitzt man gern mit heißem Tee zu Hause.')])
   ]);
 
   add('irony', [
@@ -424,8 +424,8 @@
       pair('The stagehand Mechnikov refuses to hand over the theatre chairs to Ostap Bender without prepayment.', 'Der Bühnenarbeiter Metschnikow weigert sich, Ostap Bender die Stühle ohne Vorkasse zu geben.'),
       pair('One of the most popular Russian humorous quotes for prepayment and firm conditions.', 'Einer der beliebtesten russischen Scherzsätze für Vorkasse und klare Bedingungen.'),
       'в+ечером', pair('in the evening (instrumental of time)', 'am Abend (Instrumental der Zeit)'),
-      [ex('Новым клиентам отгружаем только по предоплате — как говорится, «[[+утром д+еньги — в+ечером ст+улья]]».', 'We only ship to new clients on prepayment — as the saying goes, “money in the morning, chairs in the evening”.', 'An Neukunden liefern wir nur gegen Vorkasse — „morgens das Geld, abends die Stühle“.'),
-        ex('Он рассмеялся в ответ на просьбу об отсрочке: «[[+Утром д+еньги — в+ечером ст+улья]]!»', 'He laughed at the request for deferred payment: “Money first, chairs later!”', 'Auf die Bitte um Zahlungsaufschub lachte er: „Morgens das Geld, abends die Stühle!“')]),
+      [ex('Н+овым кли+ентам отгруж+аем т+олько по предопл+ате — как говор+ится, «[[+утром д+еньги — в+ечером ст+улья]]».', 'We only ship to new clients on prepayment — as the saying goes, “money in the morning, chairs in the evening”.', 'An Neukunden liefern wir nur gegen Vorkasse — „morgens das Geld, abends die Stühle“.'),
+        ex('Он рассме+ялся в отв+ет на пр+осьбу об отср+очке: «[[+Утром д+еньги — в+ечером ст+улья]]!»', 'He laughed at the request for deferred payment: “Money first, chairs later!”', 'Auf die Bitte um Zahlungsaufschub lachte er: „Morgens das Geld, abends die Stühle!“')]),
     card('kratkost-sestra', 'Кр+аткость — сестр+а тал+анта', 'B2', 'ironic',
       source('Антон Чехов', 'Anton Chekhov', 'Anton Tschechow', 'Письмо Александру Чехову', 1889, 'Letter to Alexander Chekhov', 'Brief an Alexander Tschechow'),
       pair('saying things concisely shows real skill', 'in der Kürze liegt die Würze / wahres Können'),
@@ -434,8 +434,8 @@
       pair('Chekhov gave this advice in a letter to his brother Alexander, urging him to cut wordy passages.', 'Tschechow gab diesen Rat in einem Brief an seinen Bruder Alexander, um Weitschweifigkeit zu kürzen.'),
       pair('The standard Russian phrasing when praising concise writing or gently trimming a long speech.', 'Der russische Standardsatz, um knappe Präzision zu loben oder lange Texte zu kürzen.'),
       'кр+аткость', pair('brevity, conciseness', 'die Kürze, Knappheit'),
-      [ex('Сократи вступление до трёх предложений: [[кр+аткость — сестр+а тал+анта]].', 'Trim the introduction to three sentences: brevity is the sister of talent.', 'Kürze die Einleitung auf drei Sätze: Kürze ist die Schwester des Talents.'),
-        ex('Чехов не зря напоминал брату, что [[кр+аткость — сестр+а тал+анта]].', 'Chekhov had good reason to remind his brother that brevity is the sister of talent.', 'Tschechow erinnerte seinen Bruder zu Recht daran, dass Kürze die Schwester des Talents ist.')]),
+      [ex('Сократ+и вступл+ение до трёх предлож+ений: [[кр+аткость — сестр+а тал+анта]].', 'Trim the introduction to three sentences: brevity is the sister of talent.', 'Kürze die Einleitung auf drei Sätze: Kürze ist die Schwester des Talents.'),
+        ex('Ч+ехов не зря напомин+ал бр+ату, что [[кр+аткость — сестр+а тал+анта]].', 'Chekhov had good reason to remind his brother that brevity is the sister of talent.', 'Tschechow erinnerte seinen Bruder zu Recht daran, dass Kürze die Schwester des Talents ist.')]),
     card('pervaya-svezhest', 'Св+ежесть быв+ает т+олько одн+а — п+ервая', 'C1', 'ironic', master,
       pair('quality is binary: something is either fresh/authentic or spoiled', 'Qualität ist nicht verhandelbar: entweder frisch oder verdorben'),
       pair('there is only one kind of freshness — the first one (and it is also the last)', 'Es gibt nur eine Frische — die erste.'),
@@ -443,8 +443,8 @@
       pair('Woland mocks the buffet manager’s claim that his sturgeon was “of the second freshness”.', 'Voland spottet über den Büfettleiter, der seinen Stör als „zweite Frische“ anpreist.'),
       pair('Sharp satire against euphemisms for shoddy goods or half-baked excuses.', 'Scharfe Satire auf Beschönigungen für mangelhafte Qualität.'),
       'быв+ает (+ Nom.)', pair('there is / exists (usually)', 'es gibt (gewöhnlich)'),
-      [ex('Не надо называть сырой релиз «почти готовым» — [[св+ежесть быв+ает т+олько одн+а — п+ервая]].', 'Don’t call a buggy release “nearly ready” — freshness only comes in first grade.', 'Nenn ein unfertiges Release nicht „fast fertig“ — es gibt nur eine Frische, die erste.'),
-        ex('Буфетчик оправдывался, но ему напомнили, что [[св+ежесть быв+ает т+олько одн+а]].', 'The manager made excuses, yet he was reminded there is only one kind of freshness.', 'Der Büfettleiter redete sich heraus, doch man erinnerte ihn an die einzige Frische.')])
+      [ex('Не н+адо назыв+ать сыр+ой рел+из «почт+и гот+овым» — [[св+ежесть быв+ает т+олько одн+а — п+ервая]].', 'Don’t call a buggy release “nearly ready” — freshness only comes in first grade.', 'Nenn ein unfertiges Release nicht „fast fertig“ — es gibt nur eine Frische, die erste.'),
+        ex('Буф+етчик опр+авдывался, но ем+у нап+омнили, что [[св+ежесть быв+ает т+олько одн+а]].', 'The manager made excuses, yet he was reminded there is only one kind of freshness.', 'Der Büfettleiter redete sich heraus, doch man erinnerte ihn an die einzige Frische.')])
   ]);
 
   add('fate', [
@@ -456,8 +456,8 @@
       pair('Quoted about Prince Myshkin in Dostoevsky’s “The Idiot” — both earnest and hotly debated.', 'In „Der Idiot“ Fürst Myschkin zugeschrieben — sowohl ernst als auch viel diskutiert.'),
       pair('One of the best-known sentences in Russian literature worldwide.', 'Einer der weltweit bekanntesten Sätze der russischen Literatur.'),
       'спасёт', pair('will save (3sg. future of спасти)', 'wird retten (3. Sg. Futur von спасти)'),
-      [ex('Любуясь отреставрированным фасадом, она улыбнулась: «Говорят же, что [[красот+а спасёт мир]]».', 'Admiring the restored facade, she smiled: “As they say, beauty will save the world.”', 'Beim Anblick der restaurierten Fassade lächelte sie: „Man sagt ja, Schönheit rettet die Welt.“'),
-        ex('Достоевский вложил мысль, что [[красот+а спасёт мир]], в споры вокруг князя Мышкина.', 'Dostoevsky placed the claim that beauty will save the world at the heart of debates around Myshkin.', 'Dostojewski stellte den Satz „Schönheit wird die Welt retten“ ins Zentrum des Romans.')]),
+      [ex('Люб+уясь отреставр+ированным фас+адом, он+а улыбн+улась: «Говор+ят же, что [[красот+а спасёт мир]]».', 'Admiring the restored facade, she smiled: “As they say, beauty will save the world.”', 'Beim Anblick der restaurierten Fassade lächelte sie: „Man sagt ja, Schönheit rettet die Welt.“'),
+        ex('Досто+евский влож+ил мысль, что [[красот+а спасёт мир]], в сп+оры вокр+уг кн+язя М+ышкина.', 'Dostoevsky placed the claim that beauty will save the world at the heart of debates around Myshkin.', 'Dostojewski stellte den Satz „Schönheit wird die Welt retten“ ins Zentrum des Romans.')]),
     card('porazheniya-pobedy', 'И пораж+енья от поб+еды ты сам не д+олжен отлич+ать', 'C1', 'elevated',
       source('Борис Пастернак', 'Boris Pasternak', 'Boris Pasternak', 'Быть знаменитым некрасиво…', 1956, 'It Is Unseemly to Be Famous…', 'Berühmt zu sein ist nicht schön …'),
       pair('stay true to your work regardless of success or failure', 'bleibe deiner Sache treu, ohne nach Sieg oder Niederlage zu schielen'),
@@ -466,8 +466,8 @@
       pair('Pasternak argues that an artist should live and work earnestly without chasing applause.', 'Pasternak plädiert dafür, ernsthaft zu arbeiten, ohne Beifall oder Erfolg hinterherzujagen.'),
       pair('Deeply respected line about inner integrity in creative work and life.', 'Hochgeschätzte Zeile über innere Integrität bei Arbeit und Berufung.'),
       'отлич+ать (+ Acc. от + Gen.)', pair('to distinguish A from B', 'A von B unterscheiden'),
-      [ex('После трудного года он вспоминал Пастернака: «[[И пораж+енья от поб+еды ты сам не д+олжен отлич+ать]]».', 'After a hard year he recalled Pasternak: “And defeat from victory you yourself must not distinguish.”', 'Nach einem schweren Jahr dachte er an Pasternak: „Und Niederlage vom Sieg darfst du selbst nicht unterscheiden.“'),
-        ex('В долгой работе важно [[не отлич+ать пораженья от поб+еды]], а продолжать идти вперёд.', 'In long-term work it matters not to obsess over defeat versus victory, but to keep going.', 'Bei langer Arbeit kommt es darauf an, weiterzugehen statt nur auf Sieg zu schauen.')]),
+      [ex('П+осле тр+удного г+ода он вспомин+ал Пастерн+ака: «[[И пораж+енья от поб+еды ты сам не д+олжен отлич+ать]]».', 'After a hard year he recalled Pasternak: “And defeat from victory you yourself must not distinguish.”', 'Nach einem schweren Jahr dachte er an Pasternak: „Und Niederlage vom Sieg darfst du selbst nicht unterscheiden.“'),
+        ex('В д+олгой раб+оте в+ажно [[не отлич+ать пораж+енья от поб+еды]], а продолж+ать идт+и вперёд.', 'In long-term work it matters not to obsess over defeat versus victory, but to keep going.', 'Bei langer Arbeit kommt es darauf an, weiterzugehen statt nur auf Sieg zu schauen.')]),
     card('annushka-maslo', 'Аннушка уж+е куп+ила подсолн+ечное м+асло', 'B2', 'ironic', master,
       pair('the chain of events has already been set in motion and cannot be stopped', 'die Kette der Ereignisse ist längst in Gang gesetzt und nicht mehr aufzuhalten'),
       pair('Annushka has already bought the sunflower oil (and even spilled it)', 'Annuschka hat das Sonnenblumenöl schon gekauft.'),
@@ -475,7 +475,7 @@
       pair('Woland predicts Berlioz’s fatal accident, naming the tiny ordinary detail that triggers fate.', 'Voland sagt Berlioz’ tödlichen Unfall voraus und nennt das banale Detail, das das Schicksal auslöst.'),
       pair('Wry shorthand among Russian speakers for an irreversible chain reaction already underway.', 'Ironische Redewendung dafür, dass eine unumkehrbare Kettenreaktion bereits läuft.'),
       'уж+е куп+ила', pair('already bought (completed trigger)', 'hat bereits gekauft (vollendeter Auslöser)'),
-      [ex('Решение о слиянии приняли ещё в мае — как у Булгакова, «[[Аннушка уж+е куп+ила подсолн+ечное м+асло]]».', 'The merger was decided back in May — as in Bulgakov, “Annushka has already bought the oil”.', 'Die Fusion wurde schon im Mai beschlossen — „Annuschka hat das Öl längst gekauft“.'),
-        ex('Когда письмо ушло не тому адресату, он вздохнул: кажется, [[Аннушка уже разлила масло]].', 'When the email went to the wrong recipient, he sighed: seems the oil is already spilled.', 'Als die Mail an den falschen Empfänger ging, seufzte er: Das Schicksal nimmt schon seinen Lauf.')])
+      [ex('Реш+ение о сли+янии пр+иняли ещё в м+ае — как у Булг+акова, «[[+Аннушка уж+е куп+ила подсолн+ечное м+асло]]».', 'The merger was decided back in May — as in Bulgakov, “Annushka has already bought the oil”.', 'Die Fusion wurde schon im Mai beschlossen — „Annuschka hat das Öl längst gekauft“.'),
+        ex('Когд+а письм+о ушл+о не том+у адрес+ату, он вздохн+ул: к+ажется, [[+Аннушка уж+е разлил+а м+асло]].', 'When the email went to the wrong recipient, he sighed: seems the oil is already spilled.', 'Als die Mail an den falschen Empfänger ging, seufzte er: Das Schicksal nimmt schon seinen Lauf.')])
   ]);
 })();

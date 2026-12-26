@@ -27,7 +27,7 @@ GT.registerRoot({
     { id: 'ru-r-pis-zapisyvatsya', core: true, pos: 'verb', aspect: 'impf', level: 'B1', prefix: 'за', t: 'зап+исываться', gov: 'к + Dat. / на + Acc.',
       forms: { praes: 'зап+исываюсь, зап+исываешься', praet: 'зап+исывался', perf: 'pf. запис+аться' },
       en: 'to sign up, to make an appointment, to enrol', de: 'sich anmelden, einen Termin machen',
-      examples: [{ t: 'Я [[записал+ась]] к врачу́ на понеде́льник.', en: 'I’ve made a doctor’s appointment for Monday.', de: 'Ich habe für Montag einen Arzttermin gemacht.' }],
+      examples: [{ t: 'Я [[запис+алась]] к врачу́ на понеде́льник.', en: 'I’ve made a doctor’s appointment for Monday.', de: 'Ich habe für Montag einen Arzttermin gemacht.' }],
       alsoIn: [['words', 'health']],
       prefixDrill: { ex: 0, meaning: 2, explain: { en: 'за- = being entered into a list: your name is fixed in the doctor’s schedule.', de: 'за- = in eine Liste eingetragen werden: dein Name steht im Terminplan.' } },
       transparency: 'transparent',
@@ -67,7 +67,7 @@ GT.registerRoot({
     { id: 'ru-r-pis-pripisyvat', pos: 'verb', aspect: 'impf', level: 'B2', prefix: 'при', t: 'прип+исывать',
       forms: { praes: 'прип+исываю, прип+исываешь', praet: 'прип+исывал', perf: 'pf. припис+ать' },
       en: 'to add (in writing); to attribute (to)', de: 'hinzuschreiben; zuschreiben',
-      examples: [{ t: '[[Припиш+и]] в конце́ ссы́лку на тике́т.', en: 'Add the ticket link at the end.', de: 'Schreib am Ende den Link zum Ticket dazu.' }],
+      examples: [{ t: '[[Припиш+и]] в конце́ ссы́лку на ти́кет.', en: 'Add the ticket link at the end.', de: 'Schreib am Ende den Link zum Ticket dazu.' }],
       prefixDrill: { ex: 0, meaning: 1, explain: { en: 'при- = adding, attaching: write something in addition.', de: 'при- = hinzufügen: etwas dazuschreiben.' } },
       transparency: 'transparent' },
     { id: 'ru-r-pis-pismo', pos: 'noun', gender: 'n', level: 'A2', t: 'письм+о', plural: 'п+исьма',
@@ -103,7 +103,7 @@ GT.registerRoot({
       note: { en: 'рас- “spreading out”: a schedule “written out” over time.', de: 'рас- „auseinander“: ein über die Zeit „verteilter“ Plan.' } },
     { id: 'ru-r-pis-podpischik', pos: 'noun', gender: 'm', level: 'B2', t: 'подп+исчик',
       en: 'subscriber, follower', de: 'der Abonnent, der Follower',
-      examples: [{ t: 'У ка́нала сто ты́сяч [[подп+исчиков]].', en: 'The channel has a hundred thousand subscribers.', de: 'Der Kanal hat hunderttausend Abonnenten.' }],
+      examples: [{ t: 'У кана́ла сто ты́сяч [[подп+исчиков]].', en: 'The channel has a hundred thousand subscribers.', de: 'Der Kanal hat hunderttausend Abonnenten.' }],
       alsoIn: [['words', 'b2_media']] }
   ]
 });

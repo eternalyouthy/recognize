@@ -147,8 +147,8 @@ GT.register({ tab: 'words', topic: 'food', items: [
   {
     id: 'ru-w-cena', pos: 'noun', level: 'A2', t: "цен+а", gender: 'f', plural: "ц+ены",
     en: "price", de: "der Preis",
-    examples: [{ t: "[[Цен+а]] указ+ана за килогр+амм.", en: "The price is per kilo.", de: "Der Preis gilt pro Kilo." }],
-    note: { en: "Stress shifts in Accusative singular and plural: за ц+ену / высок+ие ц+ены.", de: "Betonung springt auf e: в ц+ену (Akk.), ц+ены (Pl.), aber по цен+е (Dat.)." }
+    examples: [{ t: "[[Цен+а]] ук+азана за килогр+амм.", en: "The price is per kilo.", de: "Der Preis gilt pro Kilo." }],
+    note: { en: "Stress shifts in Accusative singular and plural: за ц+ену / выс+окие ц+ены.", de: "Betonung springt auf e: в ц+ену (Akk.), ц+ены (Pl.), aber по цен+е (Dat.)." }
   },
   {
     id: 'ru-w-kassa', pos: 'noun', level: 'A2', t: "к+асса", gender: 'f', plural: "к+ассы",

@@ -297,6 +297,7 @@ self.GT_PACKS = {
       'words_more_4.js',
       'words_dec26.js',
       'words_dec26b.js',
+      'words_core_1.js', 'words_core_2.js', 'words_core_3.js', 'words_core_4.js',
       'pro.js',
       'pro_more.js',
       'pro_more_2.js',

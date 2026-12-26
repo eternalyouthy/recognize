@@ -12,14 +12,14 @@ GT.registerGrammar({
       '<ul><li><b>нельз+я + perfective</b> = it is <b>impossible</b>: <em>Дверь заперт+а, нельз+я войт+и.</em> (You can’t get in.)</li>' +
       '<li><b>нельз+я + imperfective</b> = it is <b>forbidden</b>: <em>Туд+а нельз+я вход+ить.</em> (You mustn’t go in there.)</li>' +
       '<li><b>не н+адо / не н+ужно / не ст+оит + imperfective</b> = there’s no need, don’t: <em>Не н+адо звон+ить, я сам+а напиш+у.</em></li>' +
-      '<li><b>н+адо / н+ужно + perfective</b> = a concrete task to complete: <em>Н+адо позвон+ить вр+ачу.</em> <b>+ imperfective</b> = a regular duty or “time to start”: <em>Н+адо звон+ить мам+е ч+аще. Пор+а идт+и.</em></li>' +
+      '<li><b>н+адо / н+ужно + perfective</b> = a concrete task to complete: <em>Н+адо позвон+ить врач+у.</em> <b>+ imperfective</b> = a regular duty or “time to start”: <em>Н+адо звон+ить м+аме ч+аще. Пор+а идт+и.</em></li>' +
       '<li><b>не</b> + perfective infinitive often means “can’t / won’t manage”: <em>Тебе не пон+ять.</em> (You’ll never understand.) <b>Не + perfective</b> with a warning: <em>Смотр+и не упад+и!</em></li></ul>' +
       '<p>Rule of thumb: <b>negation pulls towards the imperfective</b> (no action at all), except when it means impossibility.</p>',
     de: '<p>Im Infinitiv ändert der Aspekt die <b>Bedeutung des Modalworts</b>:</p>' +
       '<ul><li><b>нельз+я + perfektiv</b> = es ist <b>unmöglich</b> (man kann nicht): <em>Дверь заперт+а, нельз+я войт+и.</em></li>' +
       '<li><b>нельз+я + imperfektiv</b> = es ist <b>verboten</b> (man darf nicht): <em>Туд+а нельз+я вход+ить.</em></li>' +
       '<li><b>не н+адо / не н+ужно / не ст+оит + imperfektiv</b> = nicht nötig, lass es: <em>Не н+адо звон+ить, я сам+а напиш+у.</em></li>' +
-      '<li><b>н+адо / н+ужно + perfektiv</b> = eine konkrete Aufgabe: <em>Н+адо позвон+ить вр+ачу.</em> <b>+ imperfektiv</b> = regelmäßige Pflicht oder „Zeit, anzufangen“: <em>Пор+а идт+и.</em></li>' +
+      '<li><b>н+адо / н+ужно + perfektiv</b> = eine konkrete Aufgabe: <em>Н+адо позвон+ить врач+у.</em> <b>+ imperfektiv</b> = regelmäßige Pflicht oder „Zeit, anzufangen“: <em>Пор+а идт+и.</em></li>' +
       '<li><b>не</b> + perfektiver Infinitiv bedeutet oft „nicht schaffen“: <em>Тебе не пон+ять.</em> (Du wirst es nie verstehen.)</li></ul>' +
       '<p>Faustregel: <b>Verneinung zieht zum imperfektiven Aspekt</b>, außer wenn sie Unmöglichkeit ausdrückt.</p>'
   },
@@ -33,7 +33,7 @@ GT.registerGrammar({
   examples: [
     { t: 'Здесь [[нельз+я кур+ить]].', en: 'Smoking is not allowed here.', de: 'Hier darf man nicht rauchen.' },
     { t: 'Без п+аспорта [[нельз+я получ+ить]] в+изу.', en: 'You can’t get a visa without a passport.', de: 'Ohne Pass kann man kein Visum bekommen.' },
-    { t: '[[Не н+адо извин+яться]], всё в п+орядке.', en: 'No need to apologise, it’s fine.', de: 'Du musst dich nicht entschuldigen, alles ist gut.' },
+    { t: '[[Не н+адо извин+яться]], всё в пор+ядке.', en: 'No need to apologise, it’s fine.', de: 'Du musst dich nicht entschuldigen, alles ist gut.' },
     { t: 'З+автра [[н+ужно отд+ать]] отчёт.', en: 'The report has to be handed in tomorrow.', de: 'Morgen muss der Bericht abgegeben werden.' }
   ],
   pitfalls: [
@@ -59,20 +59,20 @@ GT.registerGrammar({
     en: '<p>Many Russian verbs take a case or preposition that English and German speakers would not guess. Learn them as chunks:</p>' +
       '<ul><li><b>Genitive</b>: <em>бо+яться, избег+ать, доб+иться, достиг+ать</em>: <em>бо+юсь <b>соб+ак</b></em>, <em>доб+иться <b>усп+еха</b></em>.</li>' +
       '<li><b>Dative</b>: <em>пом+очь, меш+ать, звон+ить, сов+етовать, удивл+яться, р+адоваться, зав+идовать</em>: <em>удивл+яюсь <b>теб+е</b></em>, <em>р+адуюсь <b>встр+ече</b></em>.</li>' +
-      '<li><b>Instrumental</b>: <em>заним+аться, интерес+оваться, горд+иться, руковод+ить, вл+адеть, польз+оваться, восхищ+аться</em>: <em>горж+усь <b>сын+ом</b></em>, <em>руковож+у <b>отд+елом</b></em>.</li>' +
-      '<li><b>за + Acc</b>: <em>благодар+ить за, отвеч+ать за, голосов+ать за</em>; <b>на + Acc</b>: <em>жал+оваться на, серд+иться на, наде+яться на</em>; <b>по + Dat</b>: <em>скуч+ать по</em>; <b>в + Acc</b>: <em>в+ерить в</em>; <b>о + Prep</b>: <em>мечт+ать о, забот+иться о</em>.</li></ul>',
+      '<li><b>Instrumental</b>: <em>заним+аться, интерес+оваться, горд+иться, руковод+ить, вл+адеть, польз+оваться, восхищ+аться</em>: <em>горж+усь <b>с+ыном</b></em>, <em>руковож+у <b>отд+елом</b></em>.</li>' +
+      '<li><b>за + Acc</b>: <em>благодар+ить за, отвеч+ать за, голосов+ать за</em>; <b>на + Acc</b>: <em>ж+аловаться на, серд+иться на, над+еяться на</em>; <b>по + Dat</b>: <em>скуч+ать по</em>; <b>в + Acc</b>: <em>в+ерить в</em>; <b>о + Prep</b>: <em>мечт+ать о, забот+иться о</em>.</li></ul>',
     de: '<p>Viele russische Verben verlangen einen Kasus oder eine Präposition, die man nicht erraten kann — wie die deutschen Verben mit Präposition. Als Einheit lernen:</p>' +
       '<ul><li><b>Genitiv</b>: <em>бо+яться, избег+ать, доб+иться</em>: <em>бо+юсь <b>соб+ак</b></em> (ich habe Angst vor Hunden).</li>' +
       '<li><b>Dativ</b>: <em>пом+очь, меш+ать, звон+ить, сов+етовать, удивл+яться, р+адоваться</em>: <em>р+адуюсь <b>встр+ече</b></em> (ich freue mich über das Treffen).</li>' +
       '<li><b>Instrumental</b>: <em>заним+аться, интерес+оваться, горд+иться, руковод+ить, польз+оваться</em>: <em>интерес+уюсь <b>иск+усством</b></em> (ich interessiere mich für Kunst).</li>' +
-      '<li><b>за + Akk</b>: <em>благодар+ить за</em> (danken für); <b>на + Akk</b>: <em>жал+оваться на</em> (sich beschweren über), <em>серд+иться на</em>; <b>по + Dat</b>: <em>скуч+ать по</em> (vermissen); <b>в + Akk</b>: <em>в+ерить в</em> (glauben an); <b>о + Präp</b>: <em>мечт+ать о</em> (träumen von).</li></ul>'
+      '<li><b>за + Akk</b>: <em>благодар+ить за</em> (danken für); <b>на + Akk</b>: <em>ж+аловаться на</em> (sich beschweren über), <em>серд+иться на</em>; <b>по + Dat</b>: <em>скуч+ать по</em> (vermissen); <b>в + Akk</b>: <em>в+ерить в</em> (glauben an); <b>о + Präp</b>: <em>мечт+ать о</em> (träumen von).</li></ul>'
   },
   tables: [
     { caption: { en: 'Common verbs', de: 'Häufige Verben' },
       head: { en: ['Verb', 'Case', 'Example'], de: ['Verb', 'Kasus', 'Beispiel'] },
       deCols: [0, 2],
-      rows: { en: [['бо+яться', 'Gen.', 'бо+юсь темнот+ы'], ['пом+очь', 'Dat.', 'пом+очь сос+еду'], ['интерес+оваться', 'Instr.', 'интерес+уюсь ист+орией'], ['благодар+ить за', 'за + Acc.', 'спас+ибо за п+омощь'], ['жал+оваться на', 'на + Acc.', 'ж+алуется на ш+ум'], ['скуч+ать по', 'по + Dat.', 'скуч+аю по д+ому'], ['в+ерить в', 'в + Acc.', 'в+ерю в теб+я']],
-              de: [['бо+яться', 'Gen.', 'бо+юсь темнот+ы'], ['пом+очь', 'Dat.', 'пом+очь сос+еду'], ['интерес+оваться', 'Instr.', 'интерес+уюсь ист+орией'], ['благодар+ить за', 'за + Akk.', 'спас+ибо за п+омощь'], ['жал+оваться на', 'на + Akk.', 'ж+алуется на ш+ум'], ['скуч+ать по', 'по + Dat.', 'скуч+аю по д+ому'], ['в+ерить в', 'в + Akk.', 'в+ерю в теб+я']] } }
+      rows: { en: [['бо+яться', 'Gen.', 'бо+юсь темнот+ы'], ['пом+очь', 'Dat.', 'пом+очь сос+еду'], ['интерес+оваться', 'Instr.', 'интерес+уюсь ист+орией'], ['благодар+ить за', 'за + Acc.', 'спас+ибо за п+омощь'], ['ж+аловаться на', 'на + Acc.', 'ж+алуется на ш+ум'], ['скуч+ать по', 'по + Dat.', 'скуч+аю по д+ому'], ['в+ерить в', 'в + Acc.', 'в+ерю в теб+я']],
+              de: [['бо+яться', 'Gen.', 'бо+юсь темнот+ы'], ['пом+очь', 'Dat.', 'пом+очь сос+еду'], ['интерес+оваться', 'Instr.', 'интерес+уюсь ист+орией'], ['благодар+ить за', 'за + Akk.', 'спас+ибо за п+омощь'], ['ж+аловаться на', 'на + Akk.', 'ж+алуется на ш+ум'], ['скуч+ать по', 'по + Dat.', 'скуч+аю по д+ому'], ['в+ерить в', 'в + Akk.', 'в+ерю в теб+я']] } }
   ],
   examples: [
     { t: 'Я +очень скуч+аю [[по семь+е]].', en: 'I miss my family a lot.', de: 'Ich vermisse meine Familie sehr.' },
@@ -124,7 +124,7 @@ GT.registerGrammar({
   examples: [
     { t: 'Я разгов+аривал [[с трем+я]] кли+ентами.', en: 'I spoke with three clients.', de: 'Ich habe mit drei Kunden gesprochen.' },
     { t: 'Он+а жил+а [[в пят+и]] стр+анах.', en: 'She has lived in five countries.', de: 'Sie hat in fünf Ländern gelebt.' },
-    { t: 'Нас было [[+около двадцат+и]] челов+ек.', en: 'There were about twenty of us.', de: 'Wir waren etwa zwanzig Leute.' },
+    { t: 'Нас б+ыло [[+около двадцат+и]] челов+ек.', en: 'There were about twenty of us.', de: 'Wir waren etwa zwanzig Leute.' },
     { t: 'Ц+ены в+ыросли [[на сто]] рубл+ей.', en: 'Prices rose by a hundred roubles.', de: 'Die Preise stiegen um hundert Rubel.' }
   ],
   pitfalls: [
@@ -150,9 +150,9 @@ GT.registerGrammar({
   explanation: {
     en: '<p>Russian often expresses states and events <b>without a grammatical subject</b>. The person is in the <b>dative</b> (experiencer) or <b>accusative</b>; the verb is in the <b>3rd person singular</b> or <b>neuter past</b>.</p>' +
       '<ul><li><b>Dative + adverb</b> (state): <em>Мне х+олодно. Ем+у ск+учно. Нам пор+а.</em></li>' +
-      '<li><b>Dative + -ся verb</b> (involuntary feeling, “I don’t feel like”): <em>Мне не сп+ится.</em> (I can’t sleep.) <em>Ей не р+аботается.</em> <em>Х+очется ч+аю.</em></li>' +
+      '<li><b>Dative + -ся verb</b> (involuntary feeling, “I don’t feel like”): <em>Мне не сп+ится.</em> (I can’t sleep.) <em>Ей не раб+отается.</em> <em>Х+очется ч+аю.</em></li>' +
       '<li><b>Nature and time</b>: <em>Свет+ает. Темн+еет. Похолод+ало.</em></li>' +
-      '<li><b>Natural force + accusative</b>: <em>Ег+о ран+ило.</em> (He was wounded.) <em>Л+одку унесл+о в+етром.</em> <em>Д+орогу занесл+о сн+егом.</em></li>' +
+      '<li><b>Natural force + accusative</b>: <em>Ег+о ран+ило.</em> (He was wounded.) <em>Л+одку унесл+о в+етром.</em> <em>Дор+огу занесл+о сн+егом.</em></li>' +
       '<li><b>Modal words</b>: <em>мне н+адо / н+ужно / м+ожно / нельз+я / пор+а / прих+одится</em> + infinitive.</li>' +
       '<li><b>Negated existence + genitive</b>: <em>Ег+о нет д+ома. Не б+ыло вр+емени.</em></li></ul>' +
       '<p>English needs “it”, “I” or the passive; Russian does not: <em>Мне повезл+о</em> = I was lucky.</p>',
@@ -160,13 +160,13 @@ GT.registerGrammar({
       '<ul><li><b>Dativ + Adverb</b>: <em>Мне х+олодно</em> (mir ist kalt). <em>Ем+у ск+учно.</em></li>' +
       '<li><b>Dativ + -ся-Verb</b> (unwillkürliches Gefühl): <em>Мне не сп+ится.</em> (Ich kann nicht schlafen.) <em>Х+очется ч+аю.</em> (Ich hätte Lust auf Tee.)</li>' +
       '<li><b>Natur und Zeit</b>: <em>Свет+ает</em> (es dämmert). <em>Похолод+ало.</em></li>' +
-      '<li><b>Naturkraft + Akkusativ</b>: <em>Ег+о ран+ило.</em> (Er wurde verwundet.) <em>Д+орогу занесл+о сн+егом.</em></li>' +
+      '<li><b>Naturkraft + Akkusativ</b>: <em>Ег+о ран+ило.</em> (Er wurde verwundet.) <em>Дор+огу занесл+о сн+егом.</em></li>' +
       '<li><b>Modalwörter</b>: <em>мне н+адо / м+ожно / нельз+я / прих+одится</em> + Infinitiv.</li>' +
       '<li><b>Verneinte Existenz + Genitiv</b>: <em>Ег+о нет д+ома.</em></li></ul>' +
       '<p><em>Мне повезл+о</em> = ich hatte Glück.</p>'
   },
   examples: [
-    { t: '[[Мне]] сег+одня не р+аботается.', en: 'I just can’t get any work done today.', de: 'Heute will es mit der Arbeit einfach nicht klappen.' },
+    { t: '[[Мне]] сег+одня не раб+отается.', en: 'I just can’t get any work done today.', de: 'Heute will es mit der Arbeit einfach nicht klappen.' },
     { t: 'Н+очью [[похолод+ало]].', en: 'It got colder in the night.', de: 'In der Nacht ist es kälter geworden.' },
     { t: '[[Ем+у]] повезл+о с н+овой раб+отой.', en: 'He was lucky with his new job.', de: 'Er hatte Glück mit der neuen Arbeit.' },
     { t: '[[Нам]] пришл+ось ждать два час+а.', en: 'We had to wait two hours.', de: 'Wir mussten zwei Stunden warten.' }
@@ -213,7 +213,7 @@ GT.registerGrammar({
   ],
   examples: [
     { t: 'Зак+аз [[б+ыл отпр+авлен]] вчер+а.', en: 'The order was sent yesterday.', de: 'Die Bestellung wurde gestern verschickt.' },
-    { t: 'Т+акие вопр+осы [[реш+аются]] на совещ+ании.', en: 'Such questions are decided at the meeting.', de: 'Solche Fragen werden in der Besprechung entschieden.' },
+    { t: 'Так+ие вопр+осы [[реш+аются]] на совещ+ании.', en: 'Such questions are decided at the meeting.', de: 'Solche Fragen werden in der Besprechung entschieden.' },
     { t: '[[Говор+ят]], ск+оро откр+оют н+овую л+инию метр+о.', en: 'They say a new metro line will open soon.', de: 'Man sagt, bald wird eine neue U-Bahn-Linie eröffnet.' },
     { t: 'Карт+ина [[нап+исана]] изв+естным худ+ожником.', en: 'The painting was painted by a famous artist.', de: 'Das Bild wurde von einem bekannten Maler gemalt.' }
   ],
@@ -225,7 +225,7 @@ GT.registerGrammar({
   ],
   drills: [
     { id: 'ru-g-pas-1', kind: 'choice', q: 'Мост ___ в пр+ошлом год+у.', options: ['был постр+оен', 'стр+оился постр+оен', 'постр+оился'], answer: 0, explain: { en: 'Perfective, completed → был построен.', de: 'Perfektiv, abgeschlossen → был построен.' } },
-    { id: 'ru-g-pas-2', kind: 'choice', q: 'В +этом магаз+ине ___ св+ежий хлеб.', options: ['прод+аётся', 'пр+одан', 'продалс+я'], answer: 0, explain: { en: 'Regular process → imperfective -ся.', de: 'Regelmäßiger Vorgang → imperfektiv -ся.' } },
+    { id: 'ru-g-pas-2', kind: 'choice', q: 'В +этом магаз+ине ___ св+ежий хлеб.', options: ['продаётся', 'пр+одан', 'продалс+я'], answer: 0, explain: { en: 'Regular process → imperfective -ся.', de: 'Regelmäßiger Vorgang → imperfektiv -ся.' } },
     { id: 'ru-g-pas-3', kind: 'gap', q: 'Догов+ор подп+исан ___. (дир+ектор)', answer: 'дир+ектором', explain: { en: 'Doer in the instrumental.', de: 'Handelnder im Instrumental.' } },
     { id: 'ru-g-pas-4', kind: 'choice', q: { en: '“I was told to wait.” →', de: '„Mir wurde gesagt zu warten.“ →' }, options: ['Мне сказ+али подожд+ать.', 'Я был сказ+ан подожд+ать.', 'Я сказ+ался подожд+ать.'], answer: 0, explain: { en: 'Indefinite-personal: 3rd person plural without a subject.', de: 'Unbestimmt-persönlich: 3. Plural ohne Subjekt.' } }
   ]
@@ -300,8 +300,8 @@ GT.registerGrammar({
     examples: [
       { t: 'Ты [[же]] сам сказ+ал, что встр+еча в п+олдень!', en: 'You yourself said the meeting is at noon!', de: 'Du hast doch selbst gesagt, das Treffen sei mittags!' },
       { t: '[[Р+азве]] магаз+ин не раб+отает по воскрес+еньям?', en: 'Wait, isn’t the shop open on Sundays?', de: 'Hat der Laden sonntags etwa nicht geöffnet?' },
-      { t: '[[Неуж+ели]] вы прочитали всю кн+игу за одн+у ночь?', en: 'Can you really have read the whole book in one night?!', de: 'Haben Sie tatsächlich das ganze Buch in einer Nacht gelesen?!' },
-      { t: 'Пог+ода была плох+ая, но мы [[всё-таки]] пошл+и гул+ять.', en: 'The weather was bad, yet we went for a walk all the same.', de: 'Das Wetter war schlecht, aber wir sind trotzdem spazieren gegangen.' }
+      { t: '[[Неуж+ели]] вы прочит+али всю кн+игу за одн+у ночь?', en: 'Can you really have read the whole book in one night?!', de: 'Haben Sie tatsächlich das ganze Buch in einer Nacht gelesen?!' },
+      { t: 'Пог+ода был+а плох+ая, но мы [[всё-так+и]] пошл+и гул+ять.', en: 'The weather was bad, yet we went for a walk all the same.', de: 'Das Wetter war schlecht, aber wir sind trotzdem spazieren gegangen.' }
     ],
     pitfalls: [{
       title: { en: 'же cannot start a sentence', de: 'же steht nie ganz am Satzanfang' },
@@ -315,7 +315,7 @@ GT.registerGrammar({
       { id: 'ru-g-x27-part-2', kind: 'choice', q: '___ ты не видишь, что здесь ош+ибка? (недоумение, удивление)', options: ['Неуж+ели', 'Ведь', 'Вроде'], answer: 0, explain: { en: 'Strong disbelief in a question → неужели.', de: 'Starkes Staunen / Unverständnis → неужели.' } },
       { id: 'ru-g-x27-part-3', kind: 'gap', q: 'Он не хот+ел спорить, но ___ сказ+ал правду. (тем не менее / всё-таки)', answer: 'всё-таки', explain: { en: '“Did it in the end despite reluctance” → всё-таки.', de: '„am Ende doch“ → всё-таки.' } },
       { id: 'ru-g-x27-part-4', kind: 'choice', q: '___ завтра суббота? Я д+умал, сегодня четв+ерг!', options: ['Р+азве', 'Же', 'Ведь'], answer: 0, explain: { en: 'Surprised check of a fact (“is tomorrow really…?”) → Разве.', de: 'Zweifelnde Rückfrage („etwa?“) → Разве.' } },
-      { id: 'ru-g-x27-part-5', kind: 'choice', q: 'Не сто+ит спеш+ить: у нас ___ есть ещё полчас+а.', options: ['ведь', 'неужели', 'ли'], answer: 0, explain: { en: 'Explanatory reason (“after all / you know”) → ведь.', de: 'Begründung („schließlich / ja“) → ведь.' } },
+      { id: 'ru-g-x27-part-5', kind: 'choice', q: 'Не ст+оит спеш+ить: у нас ___ есть ещё полчас+а.', options: ['ведь', 'неужели', 'ли'], answer: 0, explain: { en: 'Explanatory reason (“after all / you know”) → ведь.', de: 'Begründung („schließlich / ja“) → ведь.' } },
       { id: 'ru-g-x27-part-6', kind: 'gap', q: 'Я спрос+ил, при+едет ___ он вовремя.', answer: 'ли', explain: { en: 'Yes/no indirect question uses ли right after the verb.', de: 'Indirekte Ja/Nein-Frage verwendet ли direkt nach dem Verb.' } },
       { id: 'ru-g-x27-part-7', kind: 'choice', q: 'Дор+ога ___ своб+одная — пр+обок пок+а не в+идно.', options: ['вр+оде', 'неуж+ели', 'же'], answer: 0, explain: { en: 'Tentative assessment (“seems / appears to be”) → вроде.', de: 'Vorsichtige Einschätzung („scheint so“) → вроде.' } },
       { id: 'ru-g-x27-part-8', kind: 'choice', q: { en: 'Which emphasises “this very thing / specifically that”?', de: 'Was betont „genau dieses“?' }, options: ['+Именно он всё нал+адил.', 'Разве он всё нал+адил.', 'Вр+оде он всё нал+адил.'], answer: 0, explain: { en: 'Именно pinpoints exact focus (“specifically / precisely he”).', de: 'Именно hebt präzise hervor („genau er“).' } }
@@ -364,10 +364,10 @@ GT.registerGrammar({
       }
     }],
     examples: [
-      { t: '[[Что бы ни]] случ+илось, мы найдём выход.', en: 'Whatever happens, we’ll find a way out.', de: 'Was auch immer geschieht, wir finden einen Ausweg.' },
-      { t: '[[Как бы]] п+оздно он [[ни]] при+ехал, дверь всегд+а открыта.', en: 'No matter how late he arrives, the door is always open.', de: 'Wie spät er auch ankommt, die Tür ist immer offen.' },
-      { t: '[[Ск+олько бы]] мы [[ни]] провер+яли текст, опечатку нашли т+олько +утром.', en: 'No matter how many times we checked the text, the typo showed up only in the morning.', de: 'So oft wir den Text auch prüften, den Tippfehler fanden wir erst morgens.' },
-      { t: '[[Кто бы ни]] в+ыиграл тендер, ср+оки оста+ются жёсткими.', en: 'Whoever wins the tender, the deadlines remain tight.', de: 'Wer auch immer die Ausschreibung gewinnt, die Fristen bleiben knapp.' }
+      { t: '[[Что бы ни]] случ+илось, мы найдём в+ыход.', en: 'Whatever happens, we’ll find a way out.', de: 'Was auch immer geschieht, wir finden einen Ausweg.' },
+      { t: '[[Как бы]] п+оздно он [[ни]] при+ехал, дверь всегд+а откр+ыта.', en: 'No matter how late he arrives, the door is always open.', de: 'Wie spät er auch ankommt, die Tür ist immer offen.' },
+      { t: '[[Ск+олько бы]] мы [[ни]] провер+яли текст, опеч+атку нашл+и т+олько +утром.', en: 'No matter how many times we checked the text, the typo showed up only in the morning.', de: 'So oft wir den Text auch prüften, den Tippfehler fanden wir erst morgens.' },
+      { t: '[[Кто бы ни]] в+ыиграл т+ендер, ср+оки оста+ются жёсткими.', en: 'Whoever wins the tender, the deadlines remain tight.', de: 'Wer auch immer die Ausschreibung gewinnt, die Fristen bleiben knapp.' }
     ],
     pitfalls: [{
       title: { en: 'ни vs. не', de: 'ни statt не' },
@@ -432,10 +432,10 @@ GT.registerGrammar({
       }
     }],
     examples: [
-      { t: '[[Благодар+я]] опытному врачу паци+ент б+ыстро попр+авился.', en: 'Thanks to an experienced doctor, the patient recovered quickly.', de: 'Dank eines erfahrenen Arztes erholte sich der Patient schnell.' },
-      { t: '[[Вопрек+и]] прогнозам, курс валюты ост+ался стаб+ильным.', en: 'Contrary to forecasts, the exchange rate stayed stable.', de: 'Entgegen den Prognosen blieb der Wechselkurs stabil.' },
-      { t: '[[Несмотр+я на]] пробки, мы усп+ели к нач+алу совещ+ания.', en: 'Despite the traffic jams, we arrived in time for the start of the meeting.', de: 'Trotz der Staus kamen wir rechtzeitig zu Beginn der Sitzung an.' },
-      { t: 'Ответ придёт [[в теч+ение]] трёх раб+очих дней.', en: 'The reply will arrive within three working days.', de: 'Die Antwort trifft innerhalb von drei Werktagen ein.' }
+      { t: '[[Благодар+я]] +опытному врач+у паци+ент б+ыстро попр+авился.', en: 'Thanks to an experienced doctor, the patient recovered quickly.', de: 'Dank eines erfahrenen Arztes erholte sich der Patient schnell.' },
+      { t: '[[Вопрек+и]] прогн+озам, курс вал+юты ост+ался стаб+ильным.', en: 'Contrary to forecasts, the exchange rate stayed stable.', de: 'Entgegen den Prognosen blieb der Wechselkurs stabil.' },
+      { t: '[[Несмотр+я на]] пр+обки, мы усп+ели к нач+алу совещ+ания.', en: 'Despite the traffic jams, we arrived in time for the start of the meeting.', de: 'Trotz der Staus kamen wir rechtzeitig zu Beginn der Sitzung an.' },
+      { t: 'Отв+ет придёт [[в теч+ение]] трёх раб+очих дней.', en: 'The reply will arrive within three working days.', de: 'Die Antwort trifft innerhalb von drei Werktagen ein.' }
     ],
     pitfalls: [{
       title: { en: 'благодаря requires Dative & positive outcome', de: 'благодаря steht mit Dativ & positiver Folge' },
@@ -496,10 +496,10 @@ GT.registerGrammar({
       }
     }],
     examples: [
-      { t: 'Кто [[брал]] мой маркер? Он лежал здесь, а теперь на другом столе.', en: 'Who took my marker (and put it back / moved it)?', de: 'Wer hatte meinen Marker (in der Hand)?' },
-      { t: 'В зал [[нельз+я занос+ить]] напитки — таковы пр+авила.', en: 'Drinks must not be brought into the hall — those are the rules.', de: 'Man darf keine Getränke in den Saal mitnehmen — das sind die Regeln.' },
-      { t: 'С+ейф заблокирован, его [[нельз+я откр+ыть]] без к+ода.', en: 'The safe is locked; it’s impossible to open it without the code.', de: 'Der Safe ist gesperrt, man kann ihn ohne Code nicht öffnen.' },
-      { t: 'Мы не [[дозвон+ились]] в +офис, хотя пр+обовали тр+ижды.', en: 'We failed to get through to the office, though we tried three times.', de: 'Wir haben das Büro nicht erreicht, obwohl wir es dreimal versucht haben.' }
+      { t: 'Кто [[брал]] мой м+аркер? Он леж+ал здесь, а теп+ерь на друг+ом стол+е.', en: 'Who took my marker (and put it back / moved it)?', de: 'Wer hatte meinen Marker (in der Hand)?' },
+      { t: 'В зал [[нельз+я занос+ить]] нап+итки — таков+ы пр+авила.', en: 'Drinks must not be brought into the hall — those are the rules.', de: 'Man darf keine Getränke in den Saal mitnehmen — das sind die Regeln.' },
+      { t: 'С+ейф заблок+ирован, ег+о [[нельз+я откр+ыть]] без к+ода.', en: 'The safe is locked; it’s impossible to open it without the code.', de: 'Der Safe ist gesperrt, man kann ihn ohne Code nicht öffnen.' },
+      { t: 'Мы не [[дозвон+ились]] в +офис, хот+я пр+обовали тр+ижды.', en: 'We failed to get through to the office, though we tried three times.', de: 'Wir haben das Büro nicht erreicht, obwohl wir es dreimal versucht haben.' }
     ],
     pitfalls: [{
       title: { en: 'не + impf. vs. не + perf. in excuses', de: 'не + ipf. vs. не + pf.' },
@@ -515,7 +515,7 @@ GT.registerGrammar({
       { id: 'ru-g-x27-asp-4', kind: 'choice', q: 'Пож+алуйста, не ___ мен+я, когд+а я объясн+яю (просьба об общем поведении).', options: ['перебив+айте', 'переб+ейте', 'переб+или'], answer: 0, explain: { en: 'General negation / polite request → imperfective imperative (не перебивайте).', de: 'Allgemeine Bitte / Unterlassung → Imperfektiv (не перебивайте).' } },
       { id: 'ru-g-x27-asp-5', kind: 'choice', q: 'Вчера ко мне ___ друг, но попил ч+аю и ушёл.', options: ['заход+ил', 'зашёл', 'придёт'], answer: 0, explain: { en: 'Came and left again (round-trip) → imperfective заходил.', de: 'Kam vorbei und ging wieder → Imperfektiv заходил.' } },
       { id: 'ru-g-x27-asp-6', kind: 'gap', q: 'Эту кр+ышку без отвёртки нельз+я ___. (невозможно — откр+ыть)', answer: 'откр+ыть', explain: { en: 'Physical impossibility → нельзя + perfective (открыть).', de: 'Physische Unmöglichkeit → нельзя + Perfektiv (открыть).' } },
-      { id: 'ru-g-x27-asp-7', kind: 'choice', q: 'Я д+олго искал докум+ент, но так и не ___.', options: ['нашёл', 'искал', 'нах+одил'], answer: 0, explain: { en: 'Failed to achieve expected result despite trying → так и не + perfective (нашёл).', de: 'Ausgebliebenes Ergebnis trotz Versuchs → так и не + Perfektiv (нашёл).' } },
+      { id: 'ru-g-x27-asp-7', kind: 'choice', q: 'Я д+олго искал докум+ент, но так и не ___.', options: ['нашёл', 'искал', 'наход+ил'], answer: 0, explain: { en: 'Failed to achieve expected result despite trying → так и не + perfective (нашёл).', de: 'Ausgebliebenes Ergebnis trotz Versuchs → так и не + Perfektiv (нашёл).' } },
       { id: 'ru-g-x27-asp-8', kind: 'choice', q: { en: 'Which means “the parcel is still here at reception right now”?', de: 'Welcher Satz zeigt, dass die Lieferung noch da ist?' }, options: ['Курь+ер принёс пос+ылку и ждёт в х+олле.', 'Курь+ер принос+ил пос+ылку +утром.', 'Пос+ылку унос+или вчер+а.'], answer: 0, explain: { en: 'Perfective принёс leaves the result active right now.', de: 'Perfektives принёс hält das Ergebnis bis jetzt aufrecht.' } }
     ]
   });
@@ -527,13 +527,13 @@ GT.registerGrammar({
     level: 'C1',
     title: { en: 'Participial & adverbial-participle syntax (причастный и деепричастный оборот)', de: 'Partizipial- und Gerundialkonstruktionen' },
     summary: {
-      en: 'Прочит+ав письм+о, он отв+етил… / Пр+очитанное письм+о… — replacing который cleanly and avoiding dangling деепричастия.',
-      de: 'Прочит+ав письм+о, он отв+етил… / Пр+очитанное письм+о… — elegante Ersetzung von который ohne Subjektfehler.'
+      en: 'Прочит+ав письм+о, он отв+етил… / Проч+итанное письм+о… — replacing который cleanly and avoiding dangling деепричастия.',
+      de: 'Прочит+ав письм+о, он отв+етил… / Проч+итанное письм+о… — elegante Ersetzung von который ohne Subjektfehler.'
     },
     explanation: {
       en: '<p>C1 Russian replaces heavy <em>который</em> and <em>когда/после того как</em> clauses with participial (<em>причастный</em>) and adverbial-participle (<em>деепричастный</em>) phrases — with strict agreement rules:</p>' +
         '<ul><li><b>Same-subject rule for деепричастие</b>: the doer of the main verb MUST be the same person doing the <em>-а/-я / -в</em> action! Wrong: <em>*Подъезж+ая к ст+анции, у мен+я слет+ела шл+япа</em> (the hat isn’t driving!).</li>' +
-        '<li><b>Comma rule for причастный оборот</b>: BEFORE the noun → NO comma (<em>пр+очитанный мной отчёт</em>); AFTER the noun → commas on both sides (<em>отчёт, пр+очитанный мной, лежит на стол+е</em>).</li>' +
+        '<li><b>Comma rule for причастный оборот</b>: BEFORE the noun → NO comma (<em>проч+итанный мной отчёт</em>); AFTER the noun → commas on both sides (<em>отчёт, проч+итанный мной, лежит на стол+е</em>).</li>' +
         '<li><b>Деепричастие is ALWAYS set off by commas</b>, no matter where it stands.</li></ul>',
       de: '<p>Auf C1 werden schwerfällige <em>который</em>- oder <em>когда</em>-Sätze durch Partizipien und Adverbialpartizipien (<em>деепричастия</em>) verkürzt:</p>' +
         '<ul><li><b>Subjektgleichheit beim деепричастие</b>: Das Subjekt des Hauptsatzes muss die Handlung des <em>-а/-я / -в</em>-Worts ausführen!</li>' +
@@ -558,10 +558,10 @@ GT.registerGrammar({
       }
     }],
     examples: [
-      { t: '[[Зак+ончив]] работу, колл+еги в+ыключили свет.', en: 'Having finished their work, the colleagues turned off the light.', de: 'Nachdem sie die Arbeit beendet hatten, machten die Kollegen das Licht aus.' },
+      { t: '[[Зак+ончив]] раб+оту, колл+еги в+ыключили свет.', en: 'Having finished their work, the colleagues turned off the light.', de: 'Nachdem sie die Arbeit beendet hatten, machten die Kollegen das Licht aus.' },
       { t: 'Отчёт, [[подгот+овленный]] вчер+а, уж+е у дир+ектора.', en: 'The report prepared yesterday is already with the director.', de: 'Der gestern vorbereitete Bericht liegt bereits beim Direktor.' },
       { t: 'Мы обсуд+или [[поступ+ившие]] сег+одня предлож+ения.', en: 'We discussed the proposals received today.', de: 'Wir haben die heute eingegangenen Vorschläge besprochen.' },
-      { t: '[[Сл+ушая]] докл+ад, она вел+а подр+обные з+аписи.', en: 'While listening to the talk, she took detailed notes.', de: 'Während sie dem Vortrag zuhörte, machte sie ausführliche Notizen.' }
+      { t: '[[Сл+ушая]] докл+ад, он+а вел+а подр+обные з+аписи.', en: 'While listening to the talk, she took detailed notes.', de: 'Während sie dem Vortrag zuhörte, machte sie ausführliche Notizen.' }
     ],
     pitfalls: [{
       title: { en: 'Dangling деепричастие in passive/impersonal clauses', de: 'Subjektfehler im деепричастный оборот' },
@@ -572,12 +572,12 @@ GT.registerGrammar({
     }],
     drills: [
       { id: 'ru-g-x27-ps-1', kind: 'choice', q: 'Какое предложение грамматически правильно?', options: ['Выйдя из метр+о, я сразу ув+идел вывеску.', 'Выйдя из метр+о, передо мной откр+ылся парк.', 'Выйдя из метр+о, мне позвон+ил друг.'], answer: 0, explain: { en: 'Only “я увидел” has the same nominative subject (“I”) who exited the metro.', de: 'Nur „я увидел“ teilt dasselbe Nominativsubjekt („ich“) mit вышел.' } },
-      { id: 'ru-g-x27-ps-2', kind: 'choice', q: 'Письм+о, ___ вчер+а, так и осталось без отв+ета.', options: ['отпр+авленное', 'отпр+авив', 'отпр+авляющее'], answer: 0, explain: { en: 'Passive participle agreeing with письм+о (neuter nom.) → отправленное.', de: 'Passivpartizip zu письм+о (Neutrum) → отправленное.' } },
+      { id: 'ru-g-x27-ps-2', kind: 'choice', q: 'Письм+о, ___ вчер+а, так и осталось без отв+ета.', options: ['отпр+авленное', 'отпр+авив', 'отправл+яющее'], answer: 0, explain: { en: 'Passive participle agreeing with письм+о (neuter nom.) → отправленное.', de: 'Passivpartizip zu письм+о (Neutrum) → отправленное.' } },
       { id: 'ru-g-x27-ps-3', kind: 'gap', q: '___ все дет+али догов+ора, мы подпис+али акт. (обсуд+ить, дееприч.)', answer: 'Обсуд+ив', explain: { en: 'Completed prior action → perfective adverbial participle Обсудив.', de: 'Abgeschlossene Vorhandlung → perfektives Adverbialpartizip Обсудив.' } },
       { id: 'ru-g-x27-ps-4', kind: 'choice', q: 'Где не нужна запятая при причастном обороте?', options: ['Подгот+овленный юр+истом про+ект одобрили ср+азу.', 'Про+ект, подгот+овленный юр+истом, одобрили ср+азу.', 'Юр+ист, подгот+овивший про+ект, ушёл.'], answer: 0, explain: { en: 'When the participial phrase stands BEFORE the noun (проект), no comma separates them.', de: 'Steht die Partizipgruppe VOR dem Nomen, entfällt das Komma.' } },
       { id: 'ru-g-x27-ps-5', kind: 'choice', q: 'Не ___ в +этом районе, он попрос+ил п+омощи у прох+ожего. (ориент+ироваться)', options: ['ориент+ируясь', 'ориент+ировав', 'ориент+ированный'], answer: 0, explain: { en: 'Simultaneous ongoing state → imperfective reflexive adverbial participle ориентируясь.', de: 'Gleichzeitiger Zustand → imperfektives reflexives Деепричастие ориентируясь.' } },
       { id: 'ru-g-x27-ps-6', kind: 'gap', q: 'Студ+енты, ___ экз+амен, получ+или сертификаты. (сдать, действит. прич. прош. вр.)', answer: 'сд+авшие', explain: { en: 'Plural active past participle modifying студенты → сдавшие.', de: 'Aktives Partizip Vergangenheit Plural → сдавшие.' } },
-      { id: 'ru-g-x27-ps-7', kind: 'choice', q: 'Исправьте деепричастный оборот в пассиве: «Прочитав статью, статья была сохранена».', options: ['Прочит+ав стать+ю, он сохран+ил её.', 'Прочит+ав стать+ю, ему сохран+или её.', 'Прочит+анная стать+я был сохранён.'], answer: 0, explain: { en: 'The reader (“он”) must be the grammatical subject of the main active clause.', de: 'Der Handelnde („он“) muss Nominativsubjekt im aktiven Hauptsatz sein.' } },
+      { id: 'ru-g-x27-ps-7', kind: 'choice', q: 'Исправьте деепричастный оборот в пассиве: «Прочитав статью, статья была сохранена».', options: ['Прочит+ав стать+ю, он сохран+ил её.', 'Прочит+ав стать+ю, ему сохран+или её.', 'Проч+итанная стать+я был сохранён.'], answer: 0, explain: { en: 'The reader (“он”) must be the grammatical subject of the main active clause.', de: 'Der Handelnde („он“) muss Nominativsubjekt im aktiven Hauptsatz sein.' } },
       { id: 'ru-g-x27-ps-8', kind: 'choice', q: { en: 'Which correctly replaces который in: «дом, который строят на углу»?', de: 'Welche Form ersetzt richtig: «дом, который строят на углу»?' }, options: ['дом, стр+оящийся на угл+у', 'дом, постр+оивший на угл+у', 'дом, стр+оя на угл+у'], answer: 0, explain: { en: 'Present passive-reflexive active form agreeing with дом → строящийся.', de: 'Gegenwärtiges Partizip zu строиться → строящийся.' } }
     ]
   });
@@ -623,9 +623,9 @@ GT.registerGrammar({
     }],
     examples: [
       { t: '[[Никт+о]] так и [[не]] отв+етил на моё письм+о.', en: 'Nobody ever replied to my email.', de: 'Niemand hat auf meine E-Mail geantwortet.' },
-      { t: 'Вчера на складе [[не б+ыло]] с+иней кр+аски.', en: 'Yesterday there was no blue paint in the warehouse.', de: 'Gestern gab es im Lager keine blaue Farbe.' },
-      { t: 'Мы [[ни о чём]] не спорили — всё реш+или б+ыстро.', en: 'We didn’t argue about anything — we settled everything fast.', de: 'Wir haben über nichts gestritten — alles war schnell geklärt.' },
-      { t: 'В +этом отд+еле сейчас [[н+екого]] спрос+ить про скидки.', en: 'There’s nobody to ask about discounts in this department right now.', de: 'In dieser Abteilung gibt es gerade niemanden, den man nach Rabatten fragen könnte.' }
+      { t: 'Вчер+а на скл+аде [[не б+ыло]] с+иней кр+аски.', en: 'Yesterday there was no blue paint in the warehouse.', de: 'Gestern gab es im Lager keine blaue Farbe.' },
+      { t: 'Мы [[ни о чём]] не сп+орили — всё реш+или б+ыстро.', en: 'We didn’t argue about anything — we settled everything fast.', de: 'Wir haben über nichts gestritten — alles war schnell geklärt.' },
+      { t: 'В +этом отд+еле сейч+ас [[н+екого]] спрос+ить про ск+идки.', en: 'There’s nobody to ask about discounts in this department right now.', de: 'In dieser Abteilung gibt es gerade niemanden, den man nach Rabatten fragen könnte.' }
     ],
     pitfalls: [{
       title: { en: 'не было never agrees in gender or number', de: 'не было bleibt immer sächlich Singular' },
@@ -690,10 +690,10 @@ GT.registerGrammar({
       }
     }],
     examples: [
-      { t: 'Письм+о уже [[гот+ово]], м+ожно отправлять.', en: 'The letter is already ready; you can send it.', de: 'Der Brief ist schon fertig, man kann ihn abschicken.' },
-      { t: '+Анна [[должн+а]] сд+ать ключи на рес+епшене.', en: 'Anna has to hand in the keys at reception.', de: 'Anna muss die Schlüssel an der Rezeption abgeben.' },
+      { t: 'Письм+о уж+е [[гот+ово]], м+ожно отправл+ять.', en: 'The letter is already ready; you can send it.', de: 'Der Brief ist schon fertig, man kann ihn abschicken.' },
+      { t: '+Анна [[должн+а]] сд+ать ключ+и на рес+епшене.', en: 'Anna has to hand in the keys at reception.', de: 'Anna muss die Schlüssel an der Rezeption abgeben.' },
       { t: 'Мы +очень [[р+ады]], что вы смогл+и при+ехать!', en: 'We are very glad you could come!', de: 'Wir freuen uns sehr, dass Sie kommen konnten!' },
-      { t: 'Для по+ездки вам [[нужн+ы]] уд+обные ботинки.', en: 'For the trip you need comfortable boots.', de: 'Für die Reise brauchen Sie bequeme Schuhe.' }
+      { t: 'Для по+ездки вам [[нужн+ы]] уд+обные бот+инки.', en: 'For the trip you need comfortable boots.', de: 'Für die Reise brauchen Sie bequeme Schuhe.' }
     ],
     pitfalls: [{
       title: { en: 'н+ужен agrees with the thing needed, not the person', de: 'н+ужен kongruiert mit der Sache, nicht mit der Person' },
@@ -756,10 +756,10 @@ GT.registerGrammar({
       }
     }],
     examples: [
-      { t: 'Только что [[кто-то]] в+ышел из приёмной.', en: 'Someone just walked out of the reception.', de: 'Gerade eben hat jemand den Empfang verlassen.' },
-      { t: 'Если [[чт+о-нибудь]] пойдёт не так, набер+и меня.', en: 'If anything goes wrong, call me.', de: 'Falls irgendetwas schiefgeht, ruf mich an.' },
-      { t: 'Мне нужно рассказать тебе [[кое о чём]] по секрету.', en: 'I need to tell you about something in confidence.', de: 'Ich muss dir unter vier Augen etwas erzählen.' },
-      { t: 'Запрещен+о передавать п+аспорт [[кому-либо]] третьему.', en: 'It is forbidden to hand the passport to any third party.', de: 'Es ist untersagt, den Pass an irgendeinen Dritten weiterzugeben.' }
+      { t: 'Т+олько что [[кто-то]] в+ышел из приёмной.', en: 'Someone just walked out of the reception.', de: 'Gerade eben hat jemand den Empfang verlassen.' },
+      { t: '+Если [[чт+о-нибудь]] пойдёт не так, набер+и мен+я.', en: 'If anything goes wrong, call me.', de: 'Falls irgendetwas schiefgeht, ruf mich an.' },
+      { t: 'Мне н+ужно рассказ+ать теб+е [[кое о чём]] по секр+ету.', en: 'I need to tell you about something in confidence.', de: 'Ich muss dir unter vier Augen etwas erzählen.' },
+      { t: 'Запрещен+о передав+ать п+аспорт [[ком+у-л+ибо]] тр+етьему.', en: 'It is forbidden to hand the passport to any third party.', de: 'Es ist untersagt, den Pass an irgendeinen Dritten weiterzugeben.' }
     ],
     pitfalls: [{
       title: { en: 'Don’t use -то for general “ever?” questions', de: 'Kein -то in allgemeinen „je?“-Fragen' },
@@ -823,10 +823,10 @@ GT.registerGrammar({
       }
     }],
     examples: [
-      { t: 'Мы не усп+ели на паром [[из-за тог+о, что]] закр+ыли мост.', en: 'We missed the ferry because the bridge was closed.', de: 'Wir haben die Fähre verpasst, weil die Brücke gesperrt war.' },
-      { t: '[[Благодар+я том+у что]] он знал немецкий, перегов+оры прошл+и легко.', en: 'Thanks to his knowing German, the talks went smoothly.', de: 'Dank der Tatsache, dass er Deutsch konnte, liefen die Gespräche leicht.' },
-      { t: '[[Несмотр+я на то что]] билеты дорогие, зал полон.', en: 'Even though the tickets are expensive, the hall is full.', de: 'Obwohl die Tickets teuer sind, ist der Saal voll.' },
-      { t: '[[Пр+ежде чем]] отправлять анкету, еще раз пров+ерьте телеф+он.', en: 'Before submitting the form, double-check your phone number.', de: 'Bevor du das Formular abschickst, prüfe nochmals deine Telefonnummer.' }
+      { t: 'Мы не усп+ели на пар+ом [[из-за тог+о, что]] закр+ыли мост.', en: 'We missed the ferry because the bridge was closed.', de: 'Wir haben die Fähre verpasst, weil die Brücke gesperrt war.' },
+      { t: '[[Благодар+я том+у что]] он знал нем+ецкий, перегов+оры прошл+и легк+о.', en: 'Thanks to his knowing German, the talks went smoothly.', de: 'Dank der Tatsache, dass er Deutsch konnte, liefen die Gespräche leicht.' },
+      { t: '[[Несмотр+я на то что]] бил+еты дорог+ие, зал п+олон.', en: 'Even though the tickets are expensive, the hall is full.', de: 'Obwohl die Tickets teuer sind, ist der Saal voll.' },
+      { t: '[[Пр+ежде чем]] отправл+ять анк+ету, ещё раз пров+ерьте телеф+он.', en: 'Before submitting the form, double-check your phone number.', de: 'Bevor du das Formular abschickst, prüfe nochmals deine Telefonnummer.' }
     ],
     pitfalls: [{
       title: { en: 'Match the case of то to the preposition!', de: 'Kasus von то an Präposition anpassen!' },
@@ -904,8 +904,8 @@ GT.registerGrammar({
     examples: [
       { t: '[[К сч+астью]], посл+едний п+оезд задерж+али на д+есять мин+ут.', en: 'Fortunately, the last train was delayed by ten minutes.', de: 'Zum Glück hatte der letzte Zug zehn Minuten Verspätung.' },
       { t: '[[По-в+идимому]], курь+ер ост+авил кор+обку у охр+аны.', en: 'Apparently, the courier left the box with security.', de: 'Offenbar hat der Kurier das Paket beim Pförtner abgegeben.' },
-      { t: '[[Во-п+ервых]], ср+оки горят, а [[во-втор+ых]], нет бюджета.', en: 'Firstly, deadlines are tight, and secondly, there is no budget.', de: 'Erstens drängen die Fristen, und zweitens fehlt das Budget.' },
-      { t: 'Билет дорогой; [[впр+очем]], перелёт экономит целый день.', en: 'The ticket is pricey; mind you, flying saves a whole day.', de: 'Das Ticket ist teuer; allerdings spart der Flug einen ganzen Tag.' }
+      { t: '[[Во-п+ервых]], ср+оки гор+ят, а [[во-втор+ых]], нет бюдж+ета.', en: 'Firstly, deadlines are tight, and secondly, there is no budget.', de: 'Erstens drängen die Fristen, und zweitens fehlt das Budget.' },
+      { t: 'Бил+ет дорог+ой; [[впр+очем]], перелёт экон+омит ц+елый день.', en: 'The ticket is pricey; mind you, flying saves a whole day.', de: 'Das Ticket ist teuer; allerdings spart der Flug einen ganzen Tag.' }
     ],
     pitfalls: [{
       title: { en: 'однако at the start vs. inside a sentence', de: 'однако am Satzanfang vs. im Satzinneren' },
@@ -967,8 +967,8 @@ GT.registerGrammar({
     }],
     examples: [
       { t: 'Мы жд+али отв+ета [[тр+ое с+уток]].', en: 'We waited for a reply for three days (72 hours).', de: 'Wir haben drei Tage lang auf Antwort gewartet.' },
-      { t: 'На встрече присутствовали [[ч+етверо]] инжен+еров и [[две]] дизайн+ерши.', en: 'Four male/mixed engineers and two female designers attended the meeting.', de: 'An der Sitzung nahmen vier Ingenieure und zwei Designerinnen teil.' },
-      { t: '[[+Обе]] комп+ании подпис+али соглаш+ение; у [[об+еих]] стор+он одинаковые пр+ава.', en: 'Both companies signed the agreement; both sides have equal rights.', de: 'Beide Unternehmen haben unterzeichnet; beide Seiten haben gleiche Rechte.' },
+      { t: 'На встр+ече прис+утствовали [[ч+етверо]] инжен+еров и [[две]] дизайн+ерши.', en: 'Four male/mixed engineers and two female designers attended the meeting.', de: 'An der Sitzung nahmen vier Ingenieure und zwei Designerinnen teil.' },
+      { t: '[[+Обе]] комп+ании подпис+али соглаш+ение; у [[об+еих]] стор+он одинак+овые пр+ава.', en: 'Both companies signed the agreement; both sides have equal rights.', de: 'Beide Unternehmen haben unterzeichnet; beide Seiten haben gleiche Rechte.' },
       { t: 'У [[об+оих]] вари+антов есть пл+юсы и м+инусы.', en: 'Both options have pros and cons.', de: 'Beide Varianten haben Vor- und Nachteile.' }
     ],
     pitfalls: [{
@@ -1034,10 +1034,10 @@ GT.registerGrammar({
       }
     }],
     examples: [
-      { t: 'На форуме выступали эксперты из более чем [[пятидесят+и]] стран.', en: 'Experts from more than fifty countries spoke at the forum.', de: 'Auf dem Forum sprachen Experten aus über fünfzig Ländern.' },
-      { t: 'Цех рассчитан на выпуск [[двухс+от]] деталей в смену.', en: 'The workshop is rated to produce two hundred parts per shift.', de: 'Die Werkhalle ist auf zweihundert Teile pro Schicht ausgelegt.' },
-      { t: 'В отчёте нет [[сорок+а]] обязательных страниц.', en: 'Forty required pages are missing from the report.', de: 'Im Bericht fehlen vierzig vorgeschriebene Seiten.' },
-      { t: 'Мы встретимся с [[тремя]] заказчиками до обеда.', en: 'We will meet with three clients before lunch.', de: 'Wir treffen uns vor dem Mittagessen mit drei Auftraggebern.' }
+      { t: 'На ф+оруме выступ+али эксп+ерты из б+олее чем [[пятидесят+и]] стран.', en: 'Experts from more than fifty countries spoke at the forum.', de: 'Auf dem Forum sprachen Experten aus über fünfzig Ländern.' },
+      { t: 'Цех рассч+итан на в+ыпуск [[двухс+от]] дет+алей в см+ену.', en: 'The workshop is rated to produce two hundred parts per shift.', de: 'Die Werkhalle ist auf zweihundert Teile pro Schicht ausgelegt.' },
+      { t: 'В отчёте нет [[сорок+а]] обяз+ательных стран+иц.', en: 'Forty required pages are missing from the report.', de: 'Im Bericht fehlen vierzig vorgeschriebene Seiten.' },
+      { t: 'Мы встр+етимся с [[трем+я]] зак+азчиками до об+еда.', en: 'We will meet with three clients before lunch.', de: 'Wir treffen uns vor dem Mittagessen mit drei Auftraggebern.' }
     ],
     pitfalls: [{
       title: { en: '*более ста метров, not *более сто метров', de: 'сорок+а / ста statt *сорок / *сто nach Präpositionen' },
@@ -1070,7 +1070,7 @@ GT.registerGrammar({
     },
     explanation: {
       en: '<p>Only a fraction of Russian <b>-ся / -сь</b> verbs mean doing something to yourself. At B2 you encounter four big non-reflexive groups:</p>' +
-        '<ul><li><b>Reciprocal (“each other”)</b>: <em>договор+иться с кем, встр+етиться с кем, посс+ориться, обним+аться, перед+аваться</em>.</li>' +
+        '<ul><li><b>Reciprocal (“each other”)</b>: <em>договор+иться с кем, встр+етиться с кем, посс+ориться, обним+аться, передав+аться</em>.</li>' +
         '<li><b>Impersonal state (Dative experiencer + 3rd sg. / neuter past)</b>: <em>мне не сп+ится</em> (I can’t sleep), <em>ему х+очется</em>, <em>к+ажется</em>, <em>мне не верится</em>.</li>' +
         '<li><b>Intransitive change / middle voice</b> (no direct object allowed!): <em>откр+ыть дверь → дверь откр+ылась</em>; <em>нач+ать курс → курс началс+я</em>.</li>' +
         '<li><b>Active propensity / trait</b>: <em>соб+ака кус+ается</em> (bites), <em>стекло бьётся</em> (breaks easily).</li></ul>',
@@ -1102,10 +1102,10 @@ GT.registerGrammar({
       }
     }],
     examples: [
-      { t: 'Мы [[договор+ились]] созвон+иться завтра после об+еда.', en: 'We agreed with each other to have a call tomorrow after lunch.', de: 'Wir haben vereinbart, morgen nach dem Mittagessen zu telefonieren.' },
-      { t: 'П+осле крепкого к+офе мне до полуночи [[не сп+алось]].', en: 'After strong coffee I couldn’t fall asleep until midnight.', de: 'Nach dem starken Kaffee konnte ich bis Mitternacht nicht einschlafen.' },
-      { t: 'Совещ+ание [[начал+ось]] ровно в д+есять.', en: 'The meeting began right at ten.', de: 'Die Sitzung begann pünktlich um zehn.' },
-      { t: 'Будь осторожен: острая бум+ага [[р+ежется]]!', en: 'Be careful: sharp paper cuts!', de: 'Vorsicht: scharfes Papier schneidet!' }
+      { t: 'Мы [[договор+ились]] созвон+иться з+автра п+осле об+еда.', en: 'We agreed with each other to have a call tomorrow after lunch.', de: 'Wir haben vereinbart, morgen nach dem Mittagessen zu telefonieren.' },
+      { t: 'П+осле кр+епкого к+офе мне до пол+уночи [[не сп+алось]].', en: 'After strong coffee I couldn’t fall asleep until midnight.', de: 'Nach dem starken Kaffee konnte ich bis Mitternacht nicht einschlafen.' },
+      { t: 'Совещ+ание [[начал+ось]] р+овно в д+есять.', en: 'The meeting began right at ten.', de: 'Die Sitzung begann pünktlich um zehn.' },
+      { t: 'Будь остор+ожен: +острая бум+ага [[р+ежется]]!', en: 'Be careful: sharp paper cuts!', de: 'Vorsicht: scharfes Papier schneidet!' }
     ],
     pitfalls: [{
       title: { en: 'Never put a direct object after a -ся verb!', de: 'Nie ein Akkusativobjekt nach einem -ся-Verb!' },
@@ -1170,10 +1170,10 @@ GT.registerGrammar({
       }
     }],
     examples: [
-      { t: 'Заказчик п+олностью [[дов+олен результ+атом]] работы.', en: 'The client is completely pleased with the result of the work.', de: 'Der Auftraggeber ist mit dem Ergebnis völlig zufrieden.' },
-      { t: 'К+аждый год растёт [[интер+ес к изуч+ению]] языков.', en: 'Every year interest in learning languages grows.', de: 'Jedes Jahr wächst das Interesse am Sprachenlernen.' },
-      { t: 'В+аша сх+ема очень [[пох+ожа на]] наш прошлый план.', en: 'Your diagram is very similar to our previous plan.', de: 'Ihr Schema ähnelt unserem früheren Plan sehr.' },
-      { t: 'В этом году высокий [[спрос на]] переводчиков.', en: 'There is high demand for translators this year.', de: 'Dieses Jahr gibt es eine hohe Nachfrage nach Übersetzern.' }
+      { t: 'Зак+азчик п+олностью [[дов+олен результ+атом]] раб+оты.', en: 'The client is completely pleased with the result of the work.', de: 'Der Auftraggeber ist mit dem Ergebnis völlig zufrieden.' },
+      { t: 'К+аждый год растёт [[интер+ес к изуч+ению]] язык+ов.', en: 'Every year interest in learning languages grows.', de: 'Jedes Jahr wächst das Interesse am Sprachenlernen.' },
+      { t: 'В+аша сх+ема +очень [[пох+ожа на]] наш пр+ошлый план.', en: 'Your diagram is very similar to our previous plan.', de: 'Ihr Schema ähnelt unserem früheren Plan sehr.' },
+      { t: 'В +этом год+у выс+окий [[спрос на]] перев+одчиков.', en: 'There is high demand for translators this year.', de: 'Dieses Jahr gibt es eine hohe Nachfrage nach Übersetzern.' }
     ],
     pitfalls: [{
       title: { en: 'интер+ес к (Dat.), never *интер+ес в / *на', de: 'интер+ес к (+ Dativ), nicht *в / *на' },

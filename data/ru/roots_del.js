@@ -12,7 +12,7 @@ GT.registerRoot({
     { id: 'ru-r-del-delat', base: true, core: true, pos: 'verb', aspect: 'impf', level: 'A1', t: 'д+елать',
       forms: { praes: 'д+елаю, д+елаешь', praet: 'д+елал', perf: 'pf. сд+елать' },
       en: 'to do, to make', de: 'machen, tun',
-      examples: [{ t: 'Что ты [[д+елаешь]] в в+ыходные?', en: 'What are you doing at the weekend?', de: 'Was machst du am Wochenende?' }] },
+      examples: [{ t: 'Что ты [[д+елаешь]] в выходн+ые?', en: 'What are you doing at the weekend?', de: 'Was machst du am Wochenende?' }] },
     { id: 'ru-r-del-peredelyvat', core: true, pos: 'verb', aspect: 'impf', level: 'B1', prefix: 'пере', t: 'перед+елывать',
       forms: { praes: 'перед+елываю, перед+елываешь', praet: 'перед+елывал', perf: 'pf. перед+елать' },
       en: 'to redo, to remake; to alter', de: 'umarbeiten, neu machen; ändern',

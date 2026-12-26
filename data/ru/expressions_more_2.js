@@ -109,7 +109,7 @@
     C('podtverdit-poluchenie', 'email', ['workcomm', 'authorities'], 'Прош+у подтверд+ить получ+ение письм+а.', 'formal', 'Please confirm receipt of this email.', 'Bitte bestätigen Sie den Erhalt dieser E-Mail.',
       ex('Докум+енты во влож+ении. [[Прош+у подтверд+ить получ+ение письм+а]].', 'Documents attached. Please confirm receipt of the email.', 'Unterlagen anbei. Bitte bestätigen Sie den Erhalt.')),
     C('zhdu-otveta', 'email', ['work', 'authorities'], 'Жду в+ашего отв+ета.', 'formal', 'I look forward to your reply.', 'Ich warte auf Ihre Antwort.',
-      ex('Спас+ибо заран+ее, [[жду в+ашего отв+ета]].', 'Thanks in advance, looking forward to your reply.', 'Vielen Dank im Voraus, ich freue mich auf Ihre Antwort.')),
+      ex('Спас+ибо зар+анее, [[жду в+ашего отв+ета]].', 'Thanks in advance, looking forward to your reply.', 'Vielen Dank im Voraus, ich freue mich auf Ihre Antwort.')),
     // smalltalk (2)
     C('kak-nedelya', 'smalltalk', ['everyday', 'workcomm'], 'Как прох+одит нед+еля?', 'informal', 'How’s your week going?', 'Wie läuft deine Woche?',
       ex('Прив+ет! [[Как прох+одит нед+еля]]? — Спок+ойно, спас+ибо.', 'Hi! How’s your week going? — Calm, thanks.', 'Hallo! Wie läuft die Woche? — Ruhig, danke.')),
@@ -124,7 +124,7 @@
     C('vyletaet-oshibka', 'it_bug', ['dev'], 'Вылет+ает ош+ибка к+аждый раз, когд+а я [X].', 'informal', 'An error pops up every time I [X].', 'Es kommt jedes Mal ein Fehler, wenn ich [X].',
       ex('[[Вылет+ает ош+ибка к+аждый раз, когд+а я]] загруж+аю файл б+ольше десят+и мегаб+айт.', 'An error pops up every time I upload a file over 10 MB.', 'Es erscheint ein Fehler, sobald ich eine Datei über 10 MB hochlade.')),
     C('shagi-vosproizvedeniya', 'it_bug', ['dev', 'workcomm'], 'Вот шаг+и для воспроизвед+ения: [X].', 'neutral', 'Here are the steps to reproduce: [X].', 'Hier sind die Schritte zum Reproduzieren: [X].',
-      ex('Я прикреп+ил л+оги — [[вот шаг+и для воспроизвед+ения]]: откр+ыть ф+орму и наж+ать «Сохр+анить».', 'I attached the logs — here are the steps to reproduce: open the form and click Save.', 'Ich habe die Logs angehängt — hier sind die Schritte: Formular öffnen und Speichern klicken.')),
+      ex('Я прикреп+ил л+оги — [[вот шаг+и для воспроизвед+ения]]: откр+ыть ф+орму и наж+ать «Сохран+ить».', 'I attached the logs — here are the steps to reproduce: open the form and click Save.', 'Ich habe die Logs angehängt — hier sind die Schritte: Formular öffnen und Speichern klicken.')),
     // it_help (2)
     C('para-minut', 'it_help', ['dev', 'workcomm'], 'У теб+я найдётся п+ара мин+ут?', 'informal', 'Could you spare a couple of minutes?', 'Hast du kurz ein paar Minuten?',
       ex('[[У теб+я найдётся п+ара мин+ут]]? Не поним+аю +этот конфл+икт.', 'Could you spare a couple of minutes? I don’t understand this conflict.', 'Hast du kurz zwei Minuten? Ich verstehe diesen Konflikt nicht.')),

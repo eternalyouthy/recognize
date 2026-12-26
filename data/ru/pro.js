@@ -7,7 +7,7 @@ GT.register({ tab: 'it', topic: 'workcomm', items: [
   note: { en: 'The standard word for a work meeting (NOT «митинг»). Informal: «встреча», online: «созвон».', de: 'Das Standardwort für eine Besprechung (NICHT «митинг»). Lockerer: «встреча», online: «созвон».' }
 },
 {
-  id: 'ru-pro-srok', pos: 'noun', level: 'B1', t: 'срок', gender: 'm', plural: 'срок+и',
+  id: 'ru-pro-srok', pos: 'noun', level: 'B1', t: 'срок', gender: 'm', plural: 'ср+оки',
   en: 'deadline; period, term', de: 'die Frist, der Termin; der Zeitraum',
   examples: [
     { sense: { en: 'deadline', de: 'Frist' }, t: 'Мы не успева́ем в [[срок]].', en: 'We won’t make the deadline.', de: 'Wir schaffen die Frist nicht.' },
@@ -27,7 +27,7 @@ GT.register({ tab: 'it', topic: 'workcomm', items: [
   id: 'ru-pro-soglasovyvat', pos: 'verb', level: 'B2', aspect: 'impf', t: 'соглас+овывать', gov: 'с + Instr.',
   forms: { praes: 'соглас+овываю, соглас+овываешь', praet: 'соглас+овывал', perf: 'pf. согласов+ать (соглас+ую)' },
   en: 'to coordinate, to get approval for', de: 'abstimmen, genehmigen lassen',
-  examples: [{ t: 'На́до [[согласов+ать]] сро́ки с заказчиком.', en: 'We need to agree the deadlines with the client.', de: 'Wir müssen die Fristen mit dem Kunden abstimmen.' }],
+  examples: [{ t: 'На́до [[согласов+ать]] сро́ки с зак+азчиком.', en: 'We need to agree the deadlines with the client.', de: 'Wir müssen die Fristen mit dem Kunden abstimmen.' }],
   note: { en: 'The key office verb: you «согласуете» a plan, budget or text with someone to get their OK. Noun: согласова́ние.', de: 'Das zentrale Büroverb: Plan, Budget oder Text mit jemandem abstimmen. Substantiv: согласова́ние.' }
 },
 {
@@ -76,14 +76,14 @@ GT.register({ tab: 'it', topic: 'dev', items: [
   id: 'ru-pro-testirovat', pos: 'verb', level: 'B1', aspect: 'impf', t: 'тест+ировать',
   forms: { praes: 'тест+ирую, тест+ируешь', praet: 'тест+ировал', perf: 'pf. протест+ировать' },
   en: 'to test', de: 'testen',
-  examples: [{ t: 'Сна́чала [[протест+ируем]] на стенде.', en: 'First we’ll test it on the staging environment.', de: 'Zuerst testen wir es auf der Testumgebung.' }],
+  examples: [{ t: 'Снача́ла [[протест+ируем]] на ст+енде.', en: 'First we’ll test it on the staging environment.', de: 'Zuerst testen wir es auf der Testumgebung.' }],
   note: { en: '«Стенд» is the usual word for a test environment in Russian IT.', de: '«Стенд» ist im russischen IT-Jargon die Testumgebung.' }
 },
 {
   id: 'ru-pro-vetka', pos: 'noun', level: 'B1', t: 'в+етка', gender: 'f', plural: 'в+етки',
   en: 'branch (of a tree, in Git); (metro) line; thread', de: 'der Zweig, der Branch; die (U-Bahn-)Linie; der Thread',
   examples: [
-    { sense: { en: 'Git branch', de: 'Git-Branch' }, t: 'Сде́лай но́вую [[в+етку]] от мастера.', en: 'Create a new branch from master.', de: 'Leg einen neuen Branch von master an.' },
+    { sense: { en: 'Git branch', de: 'Git-Branch' }, t: 'Сде́лай но́вую [[в+етку]] от мастер+а.', en: 'Create a new branch from master.', de: 'Leg einen neuen Branch von master an.' },
     { sense: { en: 'metro line', de: 'U-Bahn-Linie' }, t: 'Переходи́те на кра́сную [[в+етку]].', en: 'Change to the red line.', de: 'Steigen Sie in die rote Linie um.' }
   ],
   meaningType: 'polysemous',
@@ -97,7 +97,7 @@ GT.register({ tab: 'it', topic: 'infra', items: [
   id: 'ru-pro-server', pos: 'noun', level: 'B1', t: 'с+ервер', gender: 'm', plural: 'с+ерверы',
   en: 'server', de: 'der Server',
   examples: [{ t: '[[С+ервер]] не отвеча́ет.', en: 'The server is not responding.', de: 'Der Server antwortet nicht.' }],
-  note: { en: 'Both се́рвер and серве́р are heard; се́рвер is the common IT pronunciation.', de: 'Man hört се́рвер und серве́р; се́рвер ist die übliche Aussprache in der IT.' }
+  note: { en: 'Both се́рвер and се́рвер are heard; се́рвер is the common IT pronunciation.', de: 'Man hört се́рвер und се́рвер; се́рвер ist die übliche Aussprache in der IT.' }
 },
 {
   id: 'ru-pro-set', pos: 'noun', level: 'B1', t: 'сеть', gender: 'f', plural: 'с+ети',
@@ -108,7 +108,7 @@ GT.register({ tab: 'it', topic: 'infra', items: [
 {
   id: 'ru-pro-sboy', pos: 'noun', level: 'B2', t: 'сбой', gender: 'm', plural: 'сб+ои',
   en: 'failure, outage, glitch', de: 'die Störung, der Ausfall',
-  examples: [{ t: 'Из-за [[сб+оя]] сервис не рабо́тал два часа́.', en: 'Because of an outage the service was down for two hours.', de: 'Wegen einer Störung war der Dienst zwei Stunden ausgefallen.' }],
+  examples: [{ t: 'Из-за [[сб+оя]] с+ервис не рабо́тал два часа́.', en: 'Because of an outage the service was down for two hours.', de: 'Wegen einer Störung war der Dienst zwei Stunden ausgefallen.' }],
   note: { en: 'From сбиться (to go off track). «Технический сбой» — the standard phrase in user notifications.', de: 'Von сбиться (aus dem Takt geraten). «Технический сбой» — Standardformulierung in Störungsmeldungen.' }
 },
 {
@@ -126,15 +126,15 @@ GT.register({ tab: 'it', topic: 'infra', items: [
 {
   id: 'ru-pro-obnovlenie', pos: 'noun', level: 'B1', t: 'обновл+ение', gender: 'n',
   en: 'update', de: 'das Update, die Aktualisierung',
-  examples: [{ t: 'Устано́вите [[обновл+ение]] безопа́сности.', en: 'Install the security update.', de: 'Installieren Sie das Sicherheitsupdate.' }],
+  examples: [{ t: 'Установи́те [[обновл+ение]] безопа́сности.', en: 'Install the security update.', de: 'Installieren Sie das Sicherheitsupdate.' }],
   parts: [['об-', { en: 'around, fully', de: 'rundum' }], ['-нов-', { en: 'new', de: 'neu' }], ['-ление', { en: 'process noun', de: 'Vorgangssubstantiv' }]],
   transparency: 'transparent'
 },
 {
   id: 'ru-pro-upast', pos: 'verb', level: 'B1', aspect: 'pf', t: 'уп+асть',
-  forms: { praes: 'упад+у, упадёшь', praet: 'уп+ал', perf: 'impf. пад+ать' },
+  forms: { praes: 'упад+у, упадёшь', praet: 'уп+ал', perf: 'impf. п+адать' },
   en: 'to fall; (IT, colloquial) to crash, to go down', de: 'fallen; (IT, ugs.) abstürzen, ausfallen',
-  examples: [{ t: 'Ночью [[уп+ал]] почто́вый се́рвер.', en: 'The mail server went down at night.', de: 'In der Nacht ist der Mailserver ausgefallen.' }],
+  examples: [{ t: 'Н+очью [[уп+ал]] почто́вый се́рвер.', en: 'The mail server went down at night.', de: 'In der Nacht ist der Mailserver ausgefallen.' }],
   meaningType: 'figurative',
   meaningExplanation: { en: 'A system “falls” when it stops working: «сервер упал», «сайт лежит» (the site is down). Getting it back: «поднять сервер».', de: 'Ein System „fällt“, wenn es ausfällt: «сервер упал», «сайт лежит» (die Seite ist down). Wieder hochfahren: «поднять сервер».' },
   meaningExamples: [{ t: 'Сайт лежит.', en: 'The website is down.', de: 'Die Website ist down.' }, { t: 'подн+ять с+ервер', en: 'to bring the server back up', de: 'den Server wieder hochfahren' }]
@@ -187,7 +187,7 @@ GT.register({ tab: 'it', topic: 'security', items: [
 {
   id: 'ru-pro-zloumyshlennik', pos: 'noun', level: 'B2', t: 'злоум+ышленник', gender: 'm', plural: 'злоум+ышленники',
   en: 'attacker, intruder (lit. evil-plotter)', de: 'der Angreifer, der Täter',
-  examples: [{ t: '[[Злоум+ышленник]] получи́л доступ к по́чте.', en: 'The attacker gained access to the mailbox.', de: 'Der Angreifer hat Zugriff auf das Postfach erlangt.' }],
+  examples: [{ t: '[[Злоум+ышленник]] получи́л д+оступ к по́чте.', en: 'The attacker gained access to the mailbox.', de: 'Der Angreifer hat Zugriff auf das Postfach erlangt.' }],
   parts: [['зло-', { en: 'evil', de: 'böse' }], ['-умышл-', { en: 'intend (умысел)', de: 'beabsichtigen (умысел)' }], ['-енник', { en: 'person', de: 'Person' }]],
   transparency: 'transparent',
   note: { en: 'The standard word in reports and the press; «хакер» is more colloquial and not always negative.', de: 'Das Standardwort in Berichten und Presse; «хакер» ist umgangssprachlicher.' }

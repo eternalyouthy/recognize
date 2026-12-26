@@ -121,7 +121,7 @@
 
   reg('authorities', [
     N('poshlina', 'п+ошлина', 'f', 'B2', 'state fee, duty', 'die Gebühr, der Zoll',
-      ex('Перед под+ачей докум+ентов н+ужно оплат+ить [[п+ошлину]].', 'Before submitting the documents you need to pay the state fee.', 'Vor der Abgabe der Unterlagen muss man die Gebühr zahlen.'),
+      ex('П+еред под+ачей докум+ентов н+ужно оплат+ить [[п+ошлину]].', 'Before submitting the documents you need to pay the state fee.', 'Vor der Abgabe der Unterlagen muss man die Gebühr zahlen.'),
       ['Official fee for passports, visas, courts (госп+ошлина = state duty).', 'Amtliche Gebühr (госп+ошлина) für Pass, Gericht oder Zölle.']),
     N('vnzh', 'вид на ж+ительство', 'm', 'B2', 'residence permit', 'die Aufenthaltserlaubnis',
       ex('Срок д+ействия ег+о [[в+ида на ж+ительство]] зак+анчивается в м+ае.', 'His residence permit expires in May.', 'Seine Aufenthaltserlaubnis läuft im Mai ab.'),
@@ -162,7 +162,7 @@
       ['Compound of бл+аго (“good”) + твор+ить (“do”); preposition: на благотвор+ительность.', 'Aus бл+аго („Wohl“) + твор+ить („tun“); exakt wie dt. Wohl-tätigkeit.']),
     N('petitsiya', 'пет+иция', 'f', 'B2', 'petition', 'die Petition',
       ex('Т+ысячи ж+ителей подпис+али [[пет+ицию]] за н+овый сквер.', 'Thousands of residents signed the petition for a new park.', 'Tausende Anwohner unterschrieben die Petition für einen neuen Park.'),
-      ['Common verbs: подп+исать / созд+ать пет+ицию (за / пр+отив чего-то).', 'Verben: подп+исать (unterschreiben) / созд+ать (starten) пет+ицию.']),
+      ['Common verbs: подпис+ать / созд+ать пет+ицию (за / пр+отив чего-то).', 'Verben: подпис+ать (unterschreiben) / созд+ать (starten) пет+ицию.']),
     N('svoboda-slova', 'своб+ода сл+ова', 'f', 'B2', 'freedom of speech', 'die Meinungsfreiheit',
       ex('[[Своб+ода сл+ова]] закреплен+а в констит+уции.', 'Freedom of speech is enshrined in the constitution.', 'Die Meinungsfreiheit ist in der Verfassung verankert.'),
       ['Literally “freedom of the word” (Genitive сл+ова); adjective: своб+одный.', 'Wörtlich „Freiheit des Wortes“ (Genitiv сл+ова), entspricht Meinungsfreiheit.']),
@@ -183,7 +183,7 @@
       ex('П+осле рем+онта [[квартпл+ата]] в+ыросла на д+есять проц+ентов.', 'After the renovation, the monthly housing payment rose by ten per cent.', 'Nach der Renovierung stieg die Miete um zehn Prozent.'),
       ['Short for квартирная плата.', 'Kurz für квартирная плата.']),
     N('kapremont', 'капрем+онт', 'm', 'B2', 'major building overhaul', 'die Kernsanierung, Grundinstandsetzung',
-      ex('Л+етом в подъ+езде нач+ался [[капрем+онт]].', 'In summer a major overhaul began in the building.', 'Im Sommer begann im Haus eine Grundsanierung.'),
+      ex('Л+етом в подъ+езде началс+я [[капрем+онт]].', 'In summer a major overhaul began in the building.', 'Im Sommer begann im Haus eine Grundsanierung.'),
       ['Short for капитальный ремонт.', 'Kurz für капитальный ремонт.']),
     N('zvukoizolyatsiya', 'звукоизол+яция', 'f', 'B2', 'soundproofing', 'die Schalldämmung',
       ex('В ст+аром д+оме плох+ая [[звукоизол+яция]] — сл+ышно сос+едей.', 'The old building has poor soundproofing — you can hear the neighbours.', 'Im Altbau ist die Schalldämmung schlecht — man hört die Nachbarn.'),
@@ -225,11 +225,11 @@
 
   reg('b2_travel', [
     N('strahovka', 'страх+овка', 'f', 'B1', 'insurance', 'die Versicherung',
-      ex('Перед по+ездкой за гран+ицу оф+ормите медиц+инскую [[страх+овку]].', 'Take out medical insurance before travelling abroad.', 'Schließen Sie vor der Auslandsreise eine Krankenversicherung ab.'),
+      ex('П+еред по+ездкой за гран+ицу оф+ормите медиц+инскую [[страх+овку]].', 'Take out medical insurance before travelling abroad.', 'Schließen Sie vor der Auslandsreise eine Krankenversicherung ab.'),
       ['Derived from страх (“fear”) — literally protection against what you fear; formal: страхов+ание.', 'Historisch von страх („Angst“) abgeleitet; formeller auch страхов+ание.']),
     N('kompensatsiya', 'компенс+ация', 'f', 'B2', 'compensation', 'die Entschädigung',
       ex('При зад+ержке р+ейса пассаж+ир им+еет пр+аво на [[компенс+ацию]].', 'When a flight is delayed, a passenger is entitled to compensation.', 'Bei Flugverspätung hat der Passagier Anspruch auf Entschädigung.'),
-      ['Typical verb: выпл+атить / получ+ить компенс+ацию за + Accusative.', 'Verben: выпл+атить (auszahlen) / получ+ить (erhalten) компенс+ацию за + Akk.']),
+      ['Typical verb: в+ыплатить / получ+ить компенс+ацию за + Accusative.', 'Verben: в+ыплатить (auszahlen) / получ+ить (erhalten) компенс+ацию за + Akk.']),
     N('poterya-bagazha', 'пот+еря багаж+а', 'f', 'B2', 'loss of luggage', 'der Gepäckverlust',
       ex('При [[пот+ере багаж+а]] ср+азу обрат+итесь на ст+ойку в аэропорт+у.', 'If your luggage is lost, go straight to the desk at the airport.', 'Wenden Sie sich bei Gepäckverlust sofort an den Schalter am Flughafen.'),
       ['Notice preposition при + Prepositional (“in case of loss: при пот+ере”); багаж+а is Genitive.', 'Mit при + Präpositiv („im Falle des Verlusts: при пот+ере“); багаж+а = Genitiv.']),

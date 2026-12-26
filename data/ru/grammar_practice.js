@@ -201,9 +201,9 @@
     ],
     numerals_case: [
       { id: 'ru-g-x27-nc-1', kind: 'choice', q: 'В к+омнате остав+алось т+олько два ___. (стул)', options: ['ст+ула', 'ст+ульев', 'стул'], answer: 0, explain: { en: '2, 3, 4 take Genitive singular → два стула.', de: '2, 3, 4 stehen mit Genitiv Singular → два стула.' } },
-      { id: 'ru-g-x27-nc-2', kind: 'choice', q: 'На к+урсе уч+ится двадцать шесть ___. (студ+ент)', options: ['студ+ентов', 'студ+ента', 'студ+ент'], answer: 0, explain: { en: '26 ends in 6 → Genitive plural студентов.', de: '26 endet auf 6 → Genitiv Plural студентов.' } },
+      { id: 'ru-g-x27-nc-2', kind: 'choice', q: 'На к+урсе +учится двадцать шесть ___. (студ+ент)', options: ['студ+ентов', 'студ+ента', 'студ+ент'], answer: 0, explain: { en: '26 ends in 6 → Genitive plural студентов.', de: '26 endet auf 6 → Genitiv Plural студентов.' } },
       { id: 'ru-g-x27-nc-3', kind: 'gap', q: 'Цена поднял+ась на сорок одн+у ___. (тысяча)', answer: 'т+ысячу', explain: { en: 'Ending in 1 agrees with feminine noun in Accusative: сорок одну тысячу.', de: 'Auf 1 endend kongruiert im Akkusativ feminin: сорок одну тысячу.' } },
-      { id: 'ru-g-x27-nc-4', kind: 'choice', q: 'П+оезд придет через пять ___. (мин+ута)', options: ['мин+ут', 'мин+уты', 'мин+уту'], answer: 0, explain: { en: '5 uses Genitive plural минут (zero ending).', de: '5 verlangt Genitiv Plural минут.' } }
+      { id: 'ru-g-x27-nc-4', kind: 'choice', q: 'П+оезд придёт через пять ___. (мин+ута)', options: ['мин+ут', 'мин+уты', 'мин+уту'], answer: 0, explain: { en: '5 uses Genitive plural минут (zero ending).', de: '5 verlangt Genitiv Plural минут.' } }
     ],
     impersonal: [
       { id: 'ru-g-x27-imp-1', kind: 'choice', q: '___ не х+очется уход+ить так р+ано.', options: ['Мне', 'Я', 'Мен+я'], answer: 0, explain: { en: 'Impersonal desire/feeling uses Dative experiencer: Мне хочется.', de: 'Unpersönliches Empfinden steht mit Dativ: Мне хочется.' } },
@@ -214,7 +214,7 @@
     passive_ru: [
       { id: 'ru-g-x27-pas-1', kind: 'choice', q: 'Н+овые ст+анции метр+о сейчас активно ___. (процесс)', options: ['стр+оятся', 'постр+оены', 'постр+оились'], answer: 0, explain: { en: 'Ongoing passive process → imperfective -ся (строятся).', de: 'Laufender Vorgang → imperfektives Passiv (строятся).' } },
       { id: 'ru-g-x27-pas-2', kind: 'choice', q: 'Стать+я нап+исана ___ из нашего университ+ета. (проф+ессор)', options: ['проф+ессором', 'от проф+ессора', 'проф+ессору'], answer: 0, explain: { en: 'Agent in passive goes in Instrumental with no preposition.', de: 'Der Handelnde im Passiv steht präpositionslos im Instrumental.' } },
-      { id: 'ru-g-x27-pas-3', kind: 'gap', q: 'Вс+е окн+а в здании уже ___ к зим+е. (закр+ыть — кр. прич. мн. ч.)', answer: 'закр+ыты', explain: { en: 'Plural completed result → short passive participle закрыты.', de: 'Abgeschlossener Zustand Plural → Kurzpartizip закрыты.' } },
+      { id: 'ru-g-x27-pas-3', kind: 'gap', q: 'Вс+е +окна в здании уже ___ к зим+е. (закр+ыть — кр. прич. мн. ч.)', answer: 'закр+ыты', explain: { en: 'Plural completed result → short passive participle закрыты.', de: 'Abgeschlossener Zustand Plural → Kurzpartizip закрыты.' } },
       { id: 'ru-g-x27-pas-4', kind: 'choice', q: { en: 'Natural everyday speech for “My laptop was fixed”:', de: 'Alltäglich natürlich für „Mein Laptop wurde repariert“:' }, options: ['Мне почин+или ноутб+ук.', 'Ноутбук был почин+ен от мастеров.', 'Ноутбук почин+ился мной.'], answer: 0, explain: { en: 'Everyday speech prefers indefinite-personal 3rd plural (починили).', de: 'Alltagsrussisch bevorzugt die unbestimmt-persönliche 3. Plural (починили).' } }
     ],
     budushchee: [

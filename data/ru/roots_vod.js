@@ -30,7 +30,7 @@ GT.registerRoot({
       ],
       meaningType: 'polysemous',
       meaningExplanation: { en: 'пере- “across” + “lead”: to lead something over to another side — text into another language, money to another account, a clock to another time, a system to another mode.', de: 'пере- „hinüber“ + „führen“: etwas auf eine andere Seite führen — Text in eine andere Sprache, Geld auf ein anderes Konto, die Uhr auf eine andere Zeit, ein System in einen anderen Modus.' },
-      meaningExamples: [{ t: 'перевест+и час+ы', en: 'to change the clocks', de: 'die Uhren umstellen' }, { t: 'перевест+и в р+ежим обслу́живания', en: 'to put into maintenance mode', de: 'in den Wartungsmodus versetzen' }],
+      meaningExamples: [{ t: 'перевест+и час+ы', en: 'to change the clocks', de: 'die Uhren umstellen' }, { t: 'перевест+и в реж+им обслу́живания', en: 'to put into maintenance mode', de: 'in den Wartungsmodus versetzen' }],
       prefixDrill: [
         { ex: 0, meaning: 2, explain: { en: 'пере- = moving over to something else: the text goes into another language.', de: 'пере- = Übergang zu etwas anderem: der Text wechselt in eine andere Sprache.' } },
         { ex: 1, meaning: 2, explain: { en: 'пере- = transfer: money moves from one account to another.', de: 'пере- = Übertragung: Geld wandert von einem Konto aufs andere.' } }
@@ -45,7 +45,7 @@ GT.registerRoot({
       ],
       meaningType: 'polysemous',
       meaningExplanation: { en: 'Bring a person along, and figuratively “lead to” a result («привести к» + dative). Also «привести пример» — to give an example.', de: 'Jemanden mitbringen und übertragen „zu etwas führen“ («привести к» + Dativ). Dazu «привести пример» — ein Beispiel anführen.' },
-      meaningExamples: [{ t: 'привест+и прим+ер', en: 'to give an example', de: 'ein Beispiel anführen' }, { t: 'привест+и в п+орядок', en: 'to put in order', de: 'in Ordnung bringen' }],
+      meaningExamples: [{ t: 'привест+и прим+ер', en: 'to give an example', de: 'ein Beispiel anführen' }, { t: 'привест+и в пор+ядок', en: 'to put in order', de: 'in Ordnung bringen' }],
       prefixDrill: [
         { ex: 0, meaning: 0, explain: { en: 'при- = arrival: the colleague arrives with you.', de: 'при- = Ankunft: die Kollegin kommt mit dir an.' } },
         { ex: 1, meaning: 0, explain: { en: 'при- = reaching a point: the error “arrives” at an outage.', de: 'при- = an einen Punkt gelangen: der Fehler „kommt“ bei einem Ausfall an.' } }
@@ -61,8 +61,8 @@ GT.registerRoot({
       forms: { praes: 'завож+у, зав+одишь', praet: 'завод+ил', perf: 'pf. завест+и (завед+у, завёл)' },
       en: 'to start (an engine); to get (a pet); to create, to open (a ticket, account)', de: 'anlassen (Motor); sich anschaffen (Haustier); anlegen (Ticket, Konto)',
       examples: [
-        { sense: { en: 'to create a ticket', de: 'ein Ticket anlegen' }, t: '[[Завед+и]] тике́т на э́ту оши́бку.', en: 'Open a ticket for this bug.', de: 'Leg ein Ticket für diesen Fehler an.' },
-        { sense: { en: 'to start an engine', de: 'anlassen' }, t: 'Маши́на не [[завод+ится]].', en: 'The car won’t start.', de: 'Das Auto springt nicht an.' }
+        { sense: { en: 'to create a ticket', de: 'ein Ticket anlegen' }, t: '[[Завед+и]] ти́кет на э́ту оши́бку.', en: 'Open a ticket for this bug.', de: 'Leg ein Ticket für diesen Fehler an.' },
+        { sense: { en: 'to start an engine', de: 'anlassen' }, t: 'Маши́на не [[зав+одится]].', en: 'The car won’t start.', de: 'Das Auto springt nicht an.' }
       ],
       meaningType: 'polysemous',
       meaningExplanation: { en: 'за- “start”: setting something going — an engine, a clock, a habit, a pet, a ticket or a bank account. «Завести разговор» — to start a conversation.', de: 'за- „Beginn“: etwas in Gang setzen — Motor, Uhr, Gewohnheit, Haustier, Ticket oder Konto. «Завести разговор» — ein Gespräch anfangen.' },

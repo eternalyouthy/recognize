@@ -19,7 +19,7 @@
       [{ t: 'Сд+елку одобр+яет [[сов+ет директ+оров]].', en: 'The board of directors approves the transaction.', de: 'Der Verwaltungsrat genehmigt die Transaktion.' }]),
     w('ru-pbal-lco3', 'уст+авный капит+ал', 'm', 'noun', 'share capital / authorised capital', 'Stammkapital / Grundkapital',
       [{ t: 'Миним+альный [[уст+авный капит+ал]] внесён на счёт.', en: 'The minimum share capital has been paid into the account.', de: 'Das Mindeststammkapital wurde eingezahlt.' }]),
-    w('ru-pbal-lco4', 'юри+дический а́дрес'.replace('а́','+а').replace('+ди','д+и'), 'm', 'noun', 'registered business address', 'Geschäftssitz / ladungsfähige Anschrift',
+    w('ru-pbal-lco4', 'юрид+ический а́дрес'.replace('а́','+а').replace('+ди','д+и'), 'm', 'noun', 'registered business address', 'Geschäftssitz / ladungsfähige Anschrift',
       [{ t: 'Уведомл+ения прих+одят на [[юрид+ический +адрес]].', en: 'Official notices arrive at the registered address.', de: 'Amtliche Zustellungen gehen an den Geschäftssitz.' }]),
     w('ru-pbal-lco6', 'пр+аво п+одписи', 'n', 'noun', 'signing authority', 'Unterschriftsberechtigung',
       [{ t: 'Генер+альный дир+ектор им+еет [[пр+аво п+одписи]].', en: 'The CEO holds signing authority.', de: 'Der Geschäftsführer hat Zeichnungsberechtigung.' }])
@@ -57,7 +57,7 @@
     w('ru-pbal-mkt2', 'з+апуск прод+укта', 'm', 'noun', 'product launch', 'Produkteinführung',
       [{ t: 'Мы гот+овим [[з+апуск прод+укта]] к нач+алу +осени.', en: 'We are preparing the product launch for early autumn.', de: 'Wir bereiten die Produkteinführung für den Herbst vor.' }]),
     w('ru-pbal-mkt3', 'брендб+ук', 'm', 'noun', 'brand guidelines / brand book', 'Markenhandbuch / Brandbook',
-      [{ t: 'Цвет+а и шрифт+ы закреплен+ы в [[брендб+уке]].', en: 'Colours and fonts are specified in the brand book.', de: 'Farben und Schriften sind im Markenhandbuch festgelegt.' }]),
+      [{ t: 'Цвет+а и шр+ифты закреплен+ы в [[брендб+уке]].', en: 'Colours and fonts are specified in the brand book.', de: 'Farben und Schriften sind im Markenhandbuch festgelegt.' }]),
     w('ru-pbal-mkt4', 'рекл+амный бюдж+ет', 'm', 'noun', 'advertising budget', 'Werbebudget',
       [{ t: 'Распредел+ите [[рекл+амный бюдж+ет]] на три кан+ала.', en: 'Split the ad budget across three channels.', de: 'Verteilen Sie das Werbebudget auf drei Kanäle.' }]),
     w('ru-pbal-mkt6', 'ф+окус-гр+уппа', 'f', 'noun', 'focus group', 'Fokusgruppe',
@@ -66,11 +66,11 @@
 
   GT.register({ tab: 'it', topic: 'legal_labour', items: [
     w('ru-pbal-lab1', 'больн+ичный лист', 'm', 'noun', 'sick leave certificate / sick note', 'Arbeitsunfähigkeitsbescheinigung',
-      [{ t: 'Электр+онный [[больн+ичный лист]] прих+одит в бухг+алтерию сам.', en: 'The digital sick note goes directly to payroll.', de: 'Die digitale Krankmeldung geht direkt an die Buchhaltung.' }]),
+      [{ t: 'Электр+онный [[больн+ичный лист]] прих+одит в бухгалт+ерию сам.', en: 'The digital sick note goes directly to payroll.', de: 'Die digitale Krankmeldung geht direkt an die Buchhaltung.' }]),
     w('ru-pbal-lab2', 'сверхур+очная раб+ота', 'f', 'noun', 'overtime work', 'Überstunden',
       [{ t: '[[Сверхур+очная раб+ота]] опл+ачивается в пов+ышенном разм+ере.', en: 'Overtime work is paid at a higher rate.', de: 'Überstunden werden erhöht vergütet.' }]),
     w('ru-pbal-lab3', 'командир+овочные', 'pl', 'noun', 'business travel allowance / per diem', 'Reisekostenpauschale / Spesen',
-      [{ t: 'Бухг+алтерия переч+ислила [[командир+овочные]] до в+ылета.', en: 'Accounting transferred the travel allowance before departure.', de: 'Die Buchhaltung überwies die Spesen vor Abflug.' }]),
+      [{ t: 'Бухгалт+ерия переч+ислила [[командир+овочные]] до в+ылета.', en: 'Accounting transferred the travel allowance before departure.', de: 'Die Buchhaltung überwies die Spesen vor Abflug.' }]),
     w('ru-pbal-lab4', 'отпускн+ые', 'pl', 'noun', 'holiday pay', 'Urlaubsgeld',
       [{ t: '[[Отпускн+ые]] выпл+ачиваются за три дня до +отпуска.', en: 'Holiday pay is paid out three days before leave begins.', de: 'Das Urlaubsgeld wird drei Tage vor Urlaubsbeginn ausgezahlt.' }])
   ]});
@@ -182,7 +182,7 @@
   attach('ru-w-b2e-privivka', 'med_clinical',
     { t: 'Ежег+одная [[прив+ивка]] от гр+иппа д+елается +осенью.', en: 'The annual flu vaccination is given in autumn.', de: 'Die jährliche Grippeimpfung erfolgt im Herbst.' });
   attach('ru-w-davlenie', 'med_clinical',
-    { t: 'Медсестр+а изм+ерила [[давл+ение]] перед приёмом.', en: 'The nurse checked blood pressure before the appointment.', de: 'Die Pflegekraft maß vor der Sprechstunde den Blutdruck.' });
+    { t: 'Медсестр+а изм+ерила [[давл+ение]] п+еред приёмом.', en: 'The nurse checked blood pressure before the appointment.', de: 'Die Pflegekraft maß vor der Sprechstunde den Blutdruck.' });
   attach('ru-w3-profilaktika', 'med_clinical',
     { t: 'Гиги+ена сна — л+учшая [[профил+актика]] уст+алости.', en: 'Sleep hygiene is the best prevention against fatigue.', de: 'Schlafhygiene ist die beste Vorsorge gegen Erschöpfung.' });
   attach('ru-x27-otklik', 'fin_marketing',

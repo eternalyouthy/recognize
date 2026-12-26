@@ -55,7 +55,7 @@ GT.registerRoot({
       examples: [{ t: 'В+идео набр+ало милли+он [[просм+отров]].', en: 'The video got a million views.', de: 'Das Video hat eine Million Aufrufe erreicht.' }] },
     { id: 'ru-r-smotr-osmotr', pos: 'noun', gender: 'm', level: 'B1', t: 'осм+отр',
       en: 'examination, check-up; sightseeing', de: 'die Untersuchung; die Besichtigung',
-      examples: [{ t: 'Раз в год н+ужно прох+одить медиц+инский [[осм+отр]].', en: 'You need a medical check-up once a year.', de: 'Einmal im Jahr muss man zur ärztlichen Untersuchung.' }] },
+      examples: [{ t: 'Раз в год н+ужно проход+ить медиц+инский [[осм+отр]].', en: 'You need a medical check-up once a year.', de: 'Einmal im Jahr muss man zur ärztlichen Untersuchung.' }] },
     { id: 'ru-r-smotr-peresmotr', pos: 'noun', gender: 'm', level: 'B2', t: 'пересм+отр',
       en: 'revision, review', de: 'die Überprüfung, die Revision',
       examples: [{ t: 'Профсо+юз тр+ебует [[пересм+отра]] зарпл+ат.', en: 'The union is demanding a review of salaries.', de: 'Die Gewerkschaft fordert eine Überprüfung der Gehälter.' }] },
