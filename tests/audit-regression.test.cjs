@@ -910,7 +910,7 @@ async function testAppAndSW() {
   // 2) Reading & Audio passages (#/read, #/audio)
   const passages = l => Object.values(GT.packs[l].passages).flat();
   const short = l => passages(l).filter(ps => (!ps.questions || ps.short) && !ps.task).length, long = l => passages(l).filter(ps => ps.questions && !ps.short).length;
-  assert.deepEqual(['de', 'en', 'ru'].map(short), [119, 118, 16], 'short passages de / en / ru');
+  assert.deepEqual(['de', 'en', 'ru'].map(short), [119, 118, 70], 'short passages de / en / ru');
   assert.deepEqual(['de', 'en', 'ru'].map(long), [79, 80, 24], 'long texts de / en / ru');
   const cyrText = /[а-яё]/i;
   for (const l of ['de', 'en', 'ru']) for (const key of Object.keys(GT.packs[l].passages)) {

@@ -15,8 +15,8 @@
   GT.register({ tab: 'it', topic: 'legal_corporate', items: [
     w('ru-pbal-lco1', 'проток+ол собр+ания', 'm', 'noun', 'minutes of a meeting / resolution protocol', 'Sitzungsprotokoll',
       [{ t: 'Подпиш+ите [[проток+ол собр+ания]] уч+астников.', en: 'Sign the minutes of the shareholders’ meeting.', de: 'Unterschreiben Sie das Gesellschafterprotokoll.' }]),
-    w('ru-pbal-lco2', 'сов+ет директ+оров', 'm', 'noun', 'board of directors', 'Verwaltungsrat / Aufsichtsrat',
-      [{ t: 'Сд+елку одобр+яет [[сов+ет директ+оров]].', en: 'The board of directors approves the transaction.', de: 'Der Verwaltungsrat genehmigt die Transaktion.' }]),
+    w('ru-pbal-lco2', 'сов+ет директор+ов', 'm', 'noun', 'board of directors', 'Verwaltungsrat / Aufsichtsrat',
+      [{ t: 'Сд+елку одобр+яет [[сов+ет директор+ов]].', en: 'The board of directors approves the transaction.', de: 'Der Verwaltungsrat genehmigt die Transaktion.' }]),
     w('ru-pbal-lco3', 'уст+авный капит+ал', 'm', 'noun', 'share capital / authorised capital', 'Stammkapital / Grundkapital',
       [{ t: 'Миним+альный [[уст+авный капит+ал]] внесён на счёт.', en: 'The minimum share capital has been paid into the account.', de: 'Das Mindeststammkapital wurde eingezahlt.' }]),
     w('ru-pbal-lco4', 'юрид+ический а́дрес'.replace('а́','+а').replace('+ди','ди'), 'm', 'noun', 'registered business address', 'Geschäftssitz / ladungsfähige Anschrift',

@@ -150,8 +150,8 @@
     C('ozhidaemoe', 'it_bug', ['dev', 'workcomm'], 'Ожид+аемый результ+ат — [X], фактич+еский — [Y].', 'neutral', 'Expected result: [X], actual result: [Y].', 'Erwartet: [X], tatsächlich: [Y].',
       ex('[[Ожид+аемый результ+ат]] — окн+о вх+ода, [[фактич+еский]] — б+елый экр+ан.', 'Expected: the login window; actual: a blank white screen.', 'Erwartet: das Login-Fenster; tatsächlich: ein weißer Bildschirm.'),
       ['The standard bug-report formula in Russian teams.', 'Die Standardformel für Bugreports in russischen Teams.']),
-    C('u-menya-lokalno', 'it_bug', ['dev'], 'Л+окально всё раб+отает, а на [X] — нет.', 'informal', 'It works locally, but not on [X].', 'Lokal läuft alles, aber auf [X] nicht.',
-      ex('[[Л+окально всё раб+отает, а на]] ст+енде [[— нет]].', 'It works locally, but not on the test stand.', 'Lokal läuft alles, aber auf dem Testsystem nicht.'),
+    C('u-menya-lokalno', 'it_bug', ['dev'], 'Лок+ально всё раб+отает, а на [X] — нет.', 'informal', 'It works locally, but not on [X].', 'Lokal läuft alles, aber auf [X] nicht.',
+      ex('[[Лок+ально всё раб+отает, а на]] ст+енде [[— нет]].', 'It works locally, but not on the test stand.', 'Lokal läuft alles, aber auf dem Testsystem nicht.'),
       ['стенд — IT slang for a test environment.', 'стенд — IT-Jargon für eine Testumgebung.']),
     // it_help
     C('mozhesh-glyanut', 'it_help', ['dev', 'workcomm'], 'М+ожешь глян+уть [X]?', 'informal', 'Can you have a look at [X]?', 'Kannst du dir [X] mal anschauen?',
@@ -165,8 +165,8 @@
     // it_meeting
     C('predlagayu', 'it_meeting', ['workcomm', 'dev'], 'Предлаг+аю [X].', 'neutral', 'I suggest [X].', 'Ich schlage vor, [X].',
       ex('[[Предлаг+аю]] снач+ала закр+ыть крит+ические б+аги.', 'I suggest we close the critical bugs first.', 'Ich schlage vor, zuerst die kritischen Bugs zu schließen.')),
-    C('obsudim-otdelno', 'it_meeting', ['workcomm'], 'Дав+айте обсуд+им +это отд+ельно.', 'neutral', 'Let’s discuss this separately.', 'Lass uns das separat besprechen.',
-      ex('Т+ема в+ажная, но [[дав+айте обсуд+им +это отд+ельно]].', 'It’s an important topic, but let’s discuss it separately.', 'Das Thema ist wichtig, aber lass uns das separat besprechen.')),
+    C('obsudim-otdelno', 'it_meeting', ['workcomm'], 'Дав+айте обс+удим +это отд+ельно.', 'neutral', 'Let’s discuss this separately.', 'Lass uns das separat besprechen.',
+      ex('Т+ема в+ажная, но [[дав+айте обс+удим +это отд+ельно]].', 'It’s an important topic, but let’s discuss it separately.', 'Das Thema ist wichtig, aber lass uns das separat besprechen.')),
     C('podvedyom-itogi', 'it_meeting', ['workcomm'], 'Дав+айте подведём ит+оги.', 'neutral', 'Let’s sum up.', 'Fassen wir zusammen.',
       ex('[[Дав+айте подведём ит+оги]]: кто что д+елает до п+ятницы?', 'Let’s sum up: who does what by Friday?', 'Fassen wir zusammen: Wer macht was bis Freitag?'))
   ] });

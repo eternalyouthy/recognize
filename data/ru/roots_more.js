@@ -224,7 +224,7 @@
       { core: true, prefix: 'до', pair: 'дозв+аниваться', pairLabel: 'Imperfective', tr: 'transparent',
         pd: { ex: 0, meaning: 0, explain: { en: 'до- = reaching the other person on the line.', de: 'до- = das Ziel erreichen, durchkommen.' } } }),
     v('zvon-sozvonitsya', 'созвон+иться', 'pf', ['созвон+юсь, созвон+ишься', 'созвон+ился', 'impf. созв+аниваться'], 'to have a call together, arrange a call', 'miteinander telefonieren, einen Call vereinbaren',
-      ex('Дав+ай [[созвон+имся]] в четв+ерг +утром и обсуд+им мак+ет.', 'Let’s jump on a call on Thursday morning and discuss the mockup.', 'Lass uns am Donnerstagmorgen telefonieren und das Mockup besprechen.'),
+      ex('Дав+ай [[созвон+имся]] в четв+ерг +утром и обс+удим мак+ет.', 'Let’s jump on a call on Thursday morning and discuss the mockup.', 'Lass uns am Donnerstagmorgen telefonieren und das Mockup besprechen.'),
       { core: true, prefix: 'с', pair: 'созв+аниваться', pairLabel: 'Imperfective', tr: 'transparent',
         pd: { ex: 0, meaning: 0, explain: { en: 'со- + -ся = connecting together on a call.', de: 'со- + -ся = sich telefonisch zusammenschalten.' } } }),
     v('zvon-obzvonit', 'обзвон+ить', 'pf', ['обзвон+ю, обзвон+ишь', 'обзвон+ил', 'impf. обзв+анивать'], 'to phone round (a whole list of people/places)', 'der Reihe nach anrufen, abtelefonieren',

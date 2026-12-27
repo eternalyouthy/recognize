@@ -2547,7 +2547,7 @@ GT.register({
     N('proisshestvie', 'происш+ествие', 'n', 'происш+ествия', 'B2', 'incident, event', 'der Vorfall',
       ex('Ночн+ое [[происш+ествие]] на вокз+але з+аняли на к+амеру.', 'The night-time incident at the station was caught on camera.', 'Der nächtliche Vorfall am Bahnhof wurde von der Kamera aufgenommen.')),
     N('podrobnost', 'подр+обность', 'f', 'подр+обности', 'B1', 'detail', 'die Einzelheit',
-      ex('Дав+ай обсуд+им к+аждую [[подр+обность]] догов+ора з+автра.', 'Let’s discuss every detail of the contract tomorrow.', 'Lass uns morgen jede Einzelheit des Vertrags besprechen.')),
+      ex('Дав+ай обс+удим к+аждую [[подр+обность]] догов+ора з+автра.', 'Let’s discuss every detail of the contract tomorrow.', 'Lass uns morgen jede Einzelheit des Vertrags besprechen.')),
     A('srochnyy', 'adj', 'ср+очный', 'B1', 'urgent', 'dringend',
       ex('+Это [[ср+очный]] вопр+ос, отлож+ить ег+о до понед+ельника нельз+я.', 'This is an urgent matter; we can’t put it off until Monday.', 'Das ist eine dringende Sache, man kann sie nicht bis Montag aufschieben.'))
   ]);

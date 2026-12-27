@@ -236,6 +236,7 @@ GT.START_NOTES = {
     newsTitle: 'Latest updates',
     news: [
       { date: '27 Dec 2026', items: [
+        { h: 'Russian: 54 short dialogues', p: 'Every Russian topic in Words, Job and Chunks now has a short dialogue or text on its page. The 54 new ones come with three questions each and English and German translations.' },
         { h: 'Russian: 24 texts with questions', p: 'The Russian section has its first long texts: stories, reports, interviews, dialogues and letters from B1 to C1, each with four questions. Read them or listen first; English and German translations are included.' },
         { h: 'Russian: second examples in Job', p: '578 Russian Job cards now have a second example with English and German translations. Every Russian card now has at least two examples. Wrong and missing stress marks in older cards are corrected too.' }
       ] },

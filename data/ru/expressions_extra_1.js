@@ -126,7 +126,7 @@
     'ru-ex-ev-x27-podozhdi-sekundu': E('[[Подожд+и сек+унду]], т+олько над+ену втор+ой нос+ок.', 'Wait a second, I’m just putting on my other sock.', 'Warte kurz, ich ziehe nur noch die zweite Socke an.'),
     'ru-ex-ev-x27-ne-mozhet-byt': E('[[Не м+ожет быть!]] Ключ+и всё вр+емя б+ыли в холод+ильнике?', 'It can’t be! The keys were in the fridge the whole time?', 'Das kann nicht sein! Die Schlüssel waren die ganze Zeit im Kühlschrank?'),
     'ru-ex-ev-x27-kak-raz-vovremya': E('[[Как раз в+овремя!]] Пом+ожешь занест+и див+ан.', 'Just in time! You can help carry the sofa in.', 'Genau rechtzeitig! Du kannst helfen, das Sofa reinzutragen.'),
-    'ru-ex-ev-x27-kstati-govorya': E('[[Кст+ати говор+я]], у теб+я ф+утболка наизн+анку.', 'By the way, your T-shirt is inside out.', 'Übrigens, du hast dein T-Shirt links herum an.'),
+    'ru-ex-ev-x27-kstati-govorya': E('[[Кст+ати говор+я]], у теб+я футб+олка наизн+анку.', 'By the way, your T-shirt is inside out.', 'Übrigens, du hast dein T-Shirt links herum an.'),
     'ru-ex-ev-x27-slushayu-tebya': E('[[Я теб+я сл+ушаю]], пр+осто глаз+а закр+ыл.', 'I’m listening, I’ve just closed my eyes.', 'Ich höre dir zu, ich habe nur die Augen zugemacht.'),
     'ru-ex-ev-x27-na-moy-vzglyad': E('[[По моем+у мн+ению]], анан+ас п+ортит п+иццу.', 'In my opinion pineapple ruins a pizza.', 'Meiner Meinung nach verdirbt Ananas die Pizza.'),
     'ru-ex-ev-x27-polnostyu-soglasen': E('[[П+олностью согл+асна]]: в так+ую жар+у раб+отать нельз+я.', 'I completely agree: you can’t work in heat like this.', 'Ich bin völlig einverstanden: Bei dieser Hitze kann man nicht arbeiten.'),

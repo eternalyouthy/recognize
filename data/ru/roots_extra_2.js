@@ -98,7 +98,7 @@
     'ru-content26-root-razdumye': E('П+осле д+олгих [[разд+умий]] он куп+ил так+ие же бот+инки.', 'After long reflection he bought the same shoes again.', 'Nach langem Überlegen kaufte er wieder die gleichen Schuhe.'),
     'ru-content26-root-menyat': E('Он+а к+аждый м+есяц [[мен+яет]] цвет вол+ос.', 'She changes her hair colour every month.', 'Sie wechselt jeden Monat ihre Haarfarbe.'),
     'ru-content26-root-zamenyat': E('Сл+ивки м+ожно [[замен+ить]] йог+уртом.', 'You can replace the cream with yoghurt.', 'Die Sahne kann man durch Joghurt ersetzen.'),
-    'ru-content26-root-obmenivat': E('Он+а [[обмен+яла]] св+итер на разм+ер п+обольше.', 'She exchanged the jumper for a bigger size.', 'Sie hat den Pullover gegen einen größeren umgetauscht.'),
+    'ru-content26-root-obmenivat': E('Он+а [[обмен+яла]] св+итер на разм+ер поб+ольше.', 'She exchanged the jumper for a bigger size.', 'Sie hat den Pullover gegen einen größeren umgetauscht.'),
     'ru-content26-root-izmenyat': E('Рожд+ение д+очери [[измен+ило]] ег+о распис+ание сна.', 'The birth of his daughter changed his sleep schedule.', 'Die Geburt seiner Tochter hat seinen Schlafrhythmus verändert.'),
     'ru-content26-root-otmenyat': E('[[Отмен+и]] буд+ильник, з+автра выходн+ой.', 'Cancel the alarm, tomorrow’s a day off.', 'Stell den Wecker ab, morgen ist frei.'),
     'ru-content26-root-razmenivat': E('Вы не [[размен+яете]] сто +евро? Мне на к+офе.', 'Could you change a hundred euros? I need it for a coffee.', 'Können Sie hundert Euro wechseln? Ich brauche es für einen Kaffee.'),

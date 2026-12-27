@@ -7897,7 +7897,7 @@ GT.link([
   {"de":["it-sec-konfiguration","die Konfiguration"],"ru":["ru-pro5-konfiguratsiya","конфигур+ация"]},
   {"de":["it-sec-dienstleister","der Dienstleister"],"ru":["ru-pro4-podryadchik","подр+ядчик"]},
   {"de":["pro-office-prioritaet","die Priorität"],"ru":["ru-pro4-prioritet","приорит+ет"]},
-  {"de":["pro-office-protokoll","das Protokoll"],"ru":["ru-w2-protokol","прот+окол"]},
+  {"de":["pro-office-protokoll","das Protokoll"],"ru":["ru-w2-protokol","проток+ол"]},
   {"de":["it-dev-branch","der Branch"],"ru":["ru-pro-vetka","в+етка"]},
   {"de":["pro-new-schaubild","das Schaubild"],"ru":["ru-pro4-diagramma","диагр+амма"]},
   {"de":["pro-x27-abrechnung","die Abrechnung"],"ru":["ru-r29-schit-raschyot","расчёт"]},

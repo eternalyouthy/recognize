@@ -42,7 +42,7 @@
     { id: 'ru-w5-zabyvat', pos: 'verb', level: 'A2', t: 'забыв+ать', aspect: 'impf', forms: { praes: 'забыв+аю, забыв+аешь', praet: 'забыв+ал', perf: 'pf. заб+ыть (заб+уду, заб+удешь)' }, en: 'to forget; to leave behind', de: 'vergessen',
       examples: [
         { t: 'Д+едушка никогд+а не [[забыв+ает]] про об+ед.', en: 'Grandpa never forgets about lunch.', de: 'Opa vergisst das Mittagessen nie.' },
-        { t: 'Я [[забыл+а]] телеф+он в такс+и.', en: 'I left my phone in the taxi.', de: 'Ich habe mein Handy im Taxi vergessen.' }
+        { t: 'Я [[заб+ыла]] телеф+он в такс+и.', en: 'I left my phone in the taxi.', de: 'Ich habe mein Handy im Taxi vergessen.' }
       ] },
     { id: 'ru-w5-pomnit', pos: 'verb', level: 'A2', t: 'п+омнить', aspect: 'impf', forms: { praes: 'п+омню, п+омнишь', praet: 'п+омнил', perf: 'pf. всп+омнить (to recall)' }, en: 'to remember', de: 'sich erinnern (an), noch wissen',
       examples: [
