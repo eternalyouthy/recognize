@@ -109,12 +109,12 @@ GT.registerGrammar({
       '<ul><li><b>Imperfective → simultaneous</b>: они-form minus ending + <b>-я / -а</b>: <em>чит+ают → чит+ая, говор+ят → говор+я, сл+ышат → сл+ыша</em>. “While reading”.</li>' +
       '<li><b>Perfective → completed before</b>: past stem + <b>-в</b> (or -вшись for -ся verbs): <em>прочит+ал → прочит+ав, верн+улся → верн+увшись</em>. “Having read”.</li></ul>' +
       '<p>The verbal adverb has <b>no subject of its own</b>: it must be the same person as the main verb. It doesn’t change for gender, number or tense.</p>' +
-      '<p>Common fixed ones: <em>несмотр+я на</em> (despite), <em>суд+я по</em> (judging by), <em>честно говор+я</em> (honestly speaking).</p>',
+      '<p>Common fixed ones: <em>несмотр+я на</em> (despite), <em>с+удя по</em> (judging by), <em>честно говор+я</em> (honestly speaking).</p>',
     de: '<p>Das Adverbialpartizip (деепричастие) verkürzt eine Nebenhandlung — ähnlich wie deutsche Konstruktionen mit „indem / während / nachdem“ oder englisches <em>-ing</em>:</p>' +
       '<ul><li><b>Imperfektiv → gleichzeitig</b>: они-Form ohne Endung + <b>-я / -а</b>: <em>чит+ая, говор+я, сл+ыша</em>. „Beim Lesen“.</li>' +
       '<li><b>Perfektiv → vorzeitig</b>: Vergangenheitsstamm + <b>-в</b> (-вшись bei -ся-Verben): <em>прочит+ав, верн+увшись</em>. „Nachdem er gelesen hatte“.</li></ul>' +
       '<p>Das Adverbialpartizip hat <b>kein eigenes Subjekt</b>: es muss dieselbe Person sein wie beim Hauptverb. Es ist unveränderlich.</p>' +
-      '<p>Feste Wendungen: <em>несмотр+я на</em> (trotz), <em>суд+я по</em> (nach … zu urteilen), <em>честно говор+я</em> (ehrlich gesagt).</p>'
+      '<p>Feste Wendungen: <em>несмотр+я на</em> (trotz), <em>с+удя по</em> (nach … zu urteilen), <em>честно говор+я</em> (ehrlich gesagt).</p>'
   },
   tables: [
     { caption: { en: 'Formation', de: 'Bildung' },
@@ -136,7 +136,7 @@ GT.registerGrammar({
   drills: [
     { id: 'ru-g-ger-1', kind: 'choice', q: 'Он+а пьёт к+офе, ___ н+овости.', options: ['чит+ая', 'прочит+ав', 'проч+итанный'], answer: 0, explain: { en: 'Two actions at the same time → imperfective чит+ая.', de: 'Gleichzeitige Handlungen → imperfektiv чит+ая.' } },
     { id: 'ru-g-ger-2', kind: 'choice', q: '___ дом+ой, я снял к+уртку.', options: ['Прид+я', 'Приход+я', 'Пришедший'], answer: 0, explain: { en: 'First arrived, then took off → perfective придя.', de: 'Erst angekommen, dann ausgezogen → perfektiv придя.' } },
-    { id: 'ru-g-ger-3', kind: 'gap', q: '___ по пог+оде, з+автра б+удет снег. (суд+ить)', answer: 'Суд+я', explain: { en: 'Fixed phrase: суд+я по.', de: 'Feste Wendung: суд+я по.' } },
+    { id: 'ru-g-ger-3', kind: 'gap', q: '___ по пог+оде, з+автра б+удет снег. (суд+ить)', answer: 'Суд+я', explain: { en: 'Fixed phrase: с+удя по.', de: 'Feste Wendung: с+удя по.' } },
     { id: 'ru-g-ger-4', kind: 'gap', q: 'Он говор+ит по телеф+ону, ___ маш+ину. (вест+и)', answer: 'вед+я', explain: { en: 'вед+ут → вед+я (simultaneous).', de: 'вед+ут → вед+я (gleichzeitig).' } }
   ]
 });

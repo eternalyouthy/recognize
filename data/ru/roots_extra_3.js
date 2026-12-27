@@ -100,7 +100,7 @@
     'ru-r28-svet-osvetit': E('М+олния на сек+унду [[освет+ила]] весь сад.', 'Lightning lit up the whole garden for a second.', 'Ein Blitz erhellte für eine Sekunde den ganzen Garten.'),
     'ru-r28-svet-podsvetit': E('[[Подсвет+и]] телеф+оном, я урон+ил серёжку.', 'Give me some light with your phone, I’ve dropped an earring.', 'Leuchte mal mit dem Handy, ich habe einen Ohrring fallen lassen.'),
     'ru-r28-svet-vysvetit': E('Кр+изис [[в+ысветил]] сл+абые мест+а сист+емы здравоохран+ения.', 'The crisis exposed the weak points of the health system.', 'Die Krise machte die Schwachstellen des Gesundheitssystems sichtbar.'),
-    'ru-r28-svet-prosvetit': E('[[Просвет+и]] мен+я, как раб+отает +эта к+офеварка.', 'Enlighten me: how does this coffee maker work?', 'Klär mich auf: Wie funktioniert diese Kaffeemaschine?'),
+    'ru-r28-svet-prosvetit': E('[[Просвет+и]] мен+я, как раб+отает +эта кофев+арка.', 'Enlighten me: how does this coffee maker work?', 'Klär mich auf: Wie funktioniert diese Kaffeemaschine?'),
     'ru-r28-svet-svetlyy': E('Л+етом н+очи здесь [[св+етлые]].', 'The nights are light here in summer.', 'Im Sommer sind die Nächte hier hell.'),
     'ru-r29-beg-begat': E('Не [[б+егайте]] по л+естнице с н+ожницами!', 'Don’t run on the stairs with scissors!', 'Rennt nicht mit einer Schere auf der Treppe!'),
     'ru-r29-beg-pribezhat': E('На з+апах блин+ов [[прибеж+ал]] весь двор.', 'The whole yard came running at the smell of pancakes.', 'Beim Duft der Pfannkuchen kam der ganze Hof angelaufen.'),

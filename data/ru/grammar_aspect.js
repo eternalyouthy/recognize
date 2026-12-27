@@ -30,8 +30,8 @@ GT.registerGrammar({
       } }
   ],
   examples: [
-    { t: 'Я [[чита́л]] докуме́нтацию весь ве́чер.', en: 'I was reading the documentation all evening.', de: 'Ich habe den ganzen Abend die Doku gelesen.' },
-    { t: 'Я [[прочита́л]] докуме́нтацию и всё по́нял.', en: 'I read (through) the documentation and understood everything.', de: 'Ich habe die Doku durchgelesen und alles verstanden.' },
+    { t: 'Я [[чита́л]] документа́цию весь ве́чер.', en: 'I was reading the documentation all evening.', de: 'Ich habe den ganzen Abend die Doku gelesen.' },
+    { t: 'Я [[прочита́л]] документа́цию и всё по́нял.', en: 'I read (through) the documentation and understood everything.', de: 'Ich habe die Doku durchgelesen und alles verstanden.' },
     { t: 'За́втра я [[позвоню́]] вам.', en: 'I’ll call you tomorrow.', de: 'Ich rufe Sie morgen an.' }
   ],
   pitfalls: [

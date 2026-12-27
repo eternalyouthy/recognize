@@ -282,7 +282,7 @@
       ] },
     { id: 'ru-w5-bryuki', pos: 'noun', level: 'A2', t: 'бр+юки', gender: 'pl', en: 'trousers, pants', de: 'die Hose',
       examples: [
-        { t: 'Мо+и [[бр+юки]] ст+али м+еньше. Он+и сам+и, я ни при чём.', en: 'My trousers have got smaller. All by themselves, it’s nothing to do with me.', de: 'Meine Hose ist kleiner geworden. Ganz von selbst, ich kann nichts dafür.' },
+        { t: 'Мо+и [[бр+юки]] ст+али м+еньше. Он+и с+ами, я ни при чём.', en: 'My trousers have got smaller. All by themselves, it’s nothing to do with me.', de: 'Meine Hose ist kleiner geworden. Ganz von selbst, ich kann nichts dafür.' },
         { t: '+Эти [[бр+юки]] мне велик+и.', en: 'These trousers are too big for me.', de: 'Diese Hose ist mir zu groß.' }
       ] },
     { id: 'ru-w5-dzhinsy', pos: 'noun', level: 'A2', t: 'дж+инсы', gender: 'pl', en: 'jeans', de: 'die Jeans',

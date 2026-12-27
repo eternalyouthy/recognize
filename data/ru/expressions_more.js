@@ -16,10 +16,10 @@
   }
 
   GT.register({ tab: 'expressions', topic: 'idioms', type: 'chunk', items: [
-    I('zarubit', 'зарубить на нос+у', 'B2', 'informal', 'to remember once and for all', 'sich etwas hinter die Ohren schreiben',
+    I('zarubit', 'заруб+ить на нос+у', 'B2', 'informal', 'to remember once and for all', 'sich etwas hinter die Ohren schreiben',
       ex('[[Заруб+и себ+е на нос+у]]: пар+оли ником+у не сообщ+аем.', 'Get this into your head: we never share passwords with anyone.', 'Schreib dir hinter die Ohren: Passwörter geben wir niemandem.'),
       ['«Нос» here is an old word for a tally stick you notched to remember debts — not the nose.', '«Нос» ist hier ein altes Wort für ein Kerbholz, in das man Schulden einritzte — nicht die Nase.']),
-    I('vodit-za-nos', 'в+одить за нос', 'B2', 'informal', 'to string someone along, to lead by the nose', 'jemanden an der Nase herumführen',
+    I('vodit-za-nos', 'вод+ить за нос', 'B2', 'informal', 'to string someone along, to lead by the nose', 'jemanden an der Nase herumführen',
       ex('Он уж+е м+есяц [[в+одит нас за нос]] с +этим догов+ором.', 'He’s been stringing us along with this contract for a month.', 'Er führt uns mit diesem Vertrag schon einen Monat an der Nase herum.'),
       ['Same image as German an der Nase herumführen.', 'Dasselbe Bild wie im Deutschen.']),
     I('s-gusya-voda', 'как с г+уся вод+а', 'B2', 'informal', 'like water off a duck’s back', 'es perlt an ihm ab',
@@ -142,7 +142,7 @@
     C('vyhodnye', 'smalltalk', ['everyday', 'people'], 'Как провёл (провел+а) выходн+ые?', 'informal', 'How was your weekend?', 'Wie war dein Wochenende?',
       ex('[[Как провёл выходн+ые]]? — Отл+ично, б+ыли на д+аче.', 'How was your weekend? — Great, we were at the dacha.', 'Wie war dein Wochenende? — Super, wir waren auf der Datscha.'),
       ['The verb agrees with the person: провёл (m), провела (f).', 'Das Verb richtet sich nach der Person: провёл (m), провела (f).']),
-    C('pogoda', 'smalltalk', ['everyday'], 'Ну и погода сег+одня!', 'informal', 'What weather today!', 'Was für ein Wetter heute!',
+    C('pogoda', 'smalltalk', ['everyday'], 'Ну и пог+ода сег+одня!', 'informal', 'What weather today!', 'Was für ein Wetter heute!',
       ex('[[Ну и пог+ода сег+одня]]! Оп+ять дождь.', 'What weather today! Raining again.', 'Was für ein Wetter heute! Schon wieder Regen.')),
     // it_bug
     C('vosproizvodit', 'it_bug', ['dev', 'workcomm'], 'Баг воспроизв+одится, когд+а …', 'neutral', 'The bug reproduces when …', 'Der Bug tritt auf, wenn …',
@@ -165,9 +165,9 @@
     // it_meeting
     C('predlagayu', 'it_meeting', ['workcomm', 'dev'], 'Предлаг+аю [X].', 'neutral', 'I suggest [X].', 'Ich schlage vor, [X].',
       ex('[[Предлаг+аю]] снач+ала закр+ыть крит+ические б+аги.', 'I suggest we close the critical bugs first.', 'Ich schlage vor, zuerst die kritischen Bugs zu schließen.')),
-    C('obsudim-otdelno', 'it_meeting', ['workcomm'], 'Давайте обсуд+им +это отд+ельно.', 'neutral', 'Let’s discuss this separately.', 'Lass uns das separat besprechen.',
+    C('obsudim-otdelno', 'it_meeting', ['workcomm'], 'Дав+айте обсуд+им +это отд+ельно.', 'neutral', 'Let’s discuss this separately.', 'Lass uns das separat besprechen.',
       ex('Т+ема в+ажная, но [[дав+айте обсуд+им +это отд+ельно]].', 'It’s an important topic, but let’s discuss it separately.', 'Das Thema ist wichtig, aber lass uns das separat besprechen.')),
-    C('podvedyom-itogi', 'it_meeting', ['workcomm'], 'Давайте подведём ит+оги.', 'neutral', 'Let’s sum up.', 'Fassen wir zusammen.',
+    C('podvedyom-itogi', 'it_meeting', ['workcomm'], 'Дав+айте подведём ит+оги.', 'neutral', 'Let’s sum up.', 'Fassen wir zusammen.',
       ex('[[Дав+айте подведём ит+оги]]: кто что д+елает до п+ятницы?', 'Let’s sum up: who does what by Friday?', 'Fassen wir zusammen: Wer macht was bis Freitag?'))
   ] });
 })();

@@ -150,7 +150,7 @@
     'ru-w4-proiskhozhdenie': E('Никт+о не зн+ает [[происхожд+ения]] +этого пятн+а на потолк+е.', 'Nobody knows the origin of this stain on the ceiling.', 'Niemand kennt die Herkunft dieses Flecks an der Decke.'),
     'ru-w4-terpenie': E('Моё [[терп+ение]] зак+ончилось п+осле тр+етьего звонк+а.', 'My patience ran out after the third call.', 'Meine Geduld war nach dem dritten Anruf zu Ende.'),
     'ru-w4-chuvstvo-yumora': E('Без [[ч+увства +юмора]] в н+ашем отд+еле тр+удно.', 'It’s hard in our department without a sense of humour.', 'Ohne Humor hat man es in unserer Abteilung schwer.'),
-    'ru-w4-pochtovyy-yashchik': E('В [[почт+овом +ящике]] лежал+а одн+а рекл+ама.', 'There was nothing but ads in the letterbox.', 'Im Briefkasten lag nur Werbung.'),
+    'ru-w4-pochtovyy-yashchik': E('В [[почт+овом +ящике]] леж+ала одн+а рекл+ама.', 'There was nothing but ads in the letterbox.', 'Im Briefkasten lag nur Werbung.'),
     'ru-w4-truba': E('Зим+ой [[тр+убы]] в ст+аром д+оме замёрзли.', 'In winter the pipes in the old house froze.', 'Im Winter sind im alten Haus die Rohre eingefroren.'),
     'ru-w4-zamok': E('Ключ застр+ял в [[замк+е]].', 'The key got stuck in the lock.', 'Der Schlüssel ist im Schloss stecken geblieben.'),
     'ru-w4-musornyy-konteyner': E('Ен+от опрок+инул [[м+усорный конт+ейнер]].', 'A raccoon knocked over the wheelie bin.', 'Ein Waschbär hat die Mülltonne umgeworfen.'),

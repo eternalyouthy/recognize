@@ -94,7 +94,7 @@
     'ru-content26-root-peredumyvat': E('Я [[перед+умал]]: дав+ай л+учше п+иццу.', 'I’ve changed my mind: let’s have pizza instead.', 'Ich habe es mir anders überlegt: Nehmen wir lieber Pizza.'),
     'ru-content26-root-produmyvat': E('Поб+ег хомяк+а был [[прод+уман]] до мелоч+ей.', 'The hamster’s escape was thought through to the last detail.', 'Die Flucht des Hamsters war bis ins Detail durchdacht.'),
     'ru-content26-root-vydumyvat': E('Он [[в+ыдумал]] себ+е бр+ата в Австр+алии.', 'He invented a brother in Australia.', 'Er hat sich einen Bruder in Australien ausgedacht.'),
-    'ru-content26-root-zadumka': E('По н+ашей [[зад+умке]] г+ости сам+и пек+ут п+иццу.', 'Our idea is that the guests bake their own pizza.', 'Unsere Idee ist, dass die Gäste ihre Pizza selbst backen.'),
+    'ru-content26-root-zadumka': E('По н+ашей [[зад+умке]] г+ости с+ами пек+ут п+иццу.', 'Our idea is that the guests bake their own pizza.', 'Unsere Idee ist, dass die Gäste ihre Pizza selbst backen.'),
     'ru-content26-root-razdumye': E('П+осле д+олгих [[разд+умий]] он куп+ил так+ие же бот+инки.', 'After long reflection he bought the same shoes again.', 'Nach langem Überlegen kaufte er wieder die gleichen Schuhe.'),
     'ru-content26-root-menyat': E('Он+а к+аждый м+есяц [[мен+яет]] цвет вол+ос.', 'She changes her hair colour every month.', 'Sie wechselt jeden Monat ihre Haarfarbe.'),
     'ru-content26-root-zamenyat': E('Сл+ивки м+ожно [[замен+ить]] йог+уртом.', 'You can replace the cream with yoghurt.', 'Die Sahne kann man durch Joghurt ersetzen.'),

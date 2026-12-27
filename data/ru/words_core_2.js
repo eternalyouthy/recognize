@@ -87,7 +87,7 @@
     { id: 'ru-w5-dobryy', pos: 'adj', level: 'A2', t: 'д+обрый', en: 'kind, good-hearted', de: 'gutherzig, lieb',
       examples: [
         { t: 'Он так+ой [[д+обрый]], что извин+яется п+еред м+ухой.', en: 'He’s so kind that he apologises to flies.', de: 'Er ist so gutherzig, dass er sich bei Fliegen entschuldigt.' },
-        { t: 'Сп+асибо, вы +очень [[добр+ы]].', en: 'Thank you, you’re very kind.', de: 'Danke, das ist sehr nett von Ihnen.' }
+        { t: 'Спас+ибо, вы +очень [[добр+ы]].', en: 'Thank you, you’re very kind.', de: 'Danke, das ist sehr nett von Ihnen.' }
       ] },
     { id: 'ru-w5-zloy', pos: 'adj', level: 'A2', t: 'злой', en: 'angry; evil', de: 'böse, wütend',
       examples: [
@@ -149,7 +149,7 @@
       ] },
     { id: 'ru-w5-krovat', pos: 'noun', level: 'A2', t: 'кров+ать', gender: 'f', plural: 'кров+ати', en: 'bed', de: 'das Bett',
       examples: [
-        { t: 'Мо+я [[кров+ать]] утр+ом ос+обенно уд+обная.', en: 'My bed is especially comfortable in the morning.', de: 'Mein Bett ist morgens besonders bequem.' },
+        { t: 'Мо+я [[кров+ать]] +утром ос+обенно уд+обная.', en: 'My bed is especially comfortable in the morning.', de: 'Mein Bett ist morgens besonders bequem.' },
         { t: 'Под [[кров+атью]] он нашёл пульт и пр+ошлый год.', en: 'Under the bed he found the remote and most of last year.', de: 'Unter dem Bett fand er die Fernbedienung und das halbe letzte Jahr.' }
       ] },
     { id: 'ru-w5-divan', pos: 'noun', level: 'A2', t: 'див+ан', gender: 'm', plural: 'див+аны', en: 'sofa', de: 'das Sofa',
@@ -204,7 +204,7 @@
       ] },
     { id: 'ru-w5-vannaya', pos: 'noun', level: 'A2', t: 'в+анная', gender: 'f', plural: 'в+анные', en: 'bathroom', de: 'das Badezimmer',
       examples: [
-        { t: 'Утр+ом в [[в+анную]] ст+оит +очередь, как в муз+ей.', en: 'In the morning there’s a queue for the bathroom, like at a museum.', de: 'Morgens steht vor dem Bad eine Schlange wie vor einem Museum.' },
+        { t: '+Утром в [[в+анную]] ст+оит +очередь, как в муз+ей.', en: 'In the morning there’s a queue for the bathroom, like at a museum.', de: 'Morgens steht vor dem Bad eine Schlange wie vor einem Museum.' },
         { t: 'В [[в+анной]] протек+ает кран.', en: 'The tap in the bathroom is dripping.', de: 'Im Bad tropft der Wasserhahn.' }
       ] },
     { id: 'ru-w5-klyuch', pos: 'noun', level: 'A2', t: 'ключ', gender: 'm', plural: 'ключ+и', en: 'key', de: 'der Schlüssel',

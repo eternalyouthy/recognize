@@ -285,7 +285,7 @@
     { id: 'ru-w5-slozhnyy', pos: 'adj', level: 'A2', t: 'сл+ожный', en: 'difficult, complicated', de: 'schwierig, kompliziert',
       examples: [
         { t: 'С+амый [[сл+ожный]] в+ыбор дня: борщ +или пельм+ени.', en: 'The hardest choice of the day: borscht or dumplings.', de: 'Die schwierigste Wahl des Tages: Borschtsch oder Pelmeni.' },
-        { t: 'Инстр+укция так+ая [[сл+ожная]], что к ней н+ужна инстр+укция.', en: 'The manual is so complicated that it needs a manual.', de: 'Die Anleitung ist so kompliziert, dass man dafür eine Anleitung braucht.' }
+        { t: 'Инстр+укция так+ая [[сл+ожная]], что к ней нужн+а инстр+укция.', en: 'The manual is so complicated that it needs a manual.', de: 'Die Anleitung ist so kompliziert, dass man dafür eine Anleitung braucht.' }
       ] },
     { id: 'ru-w5-vazhnyy', pos: 'adj', level: 'A2', t: 'в+ажный', en: 'important', de: 'wichtig',
       examples: [

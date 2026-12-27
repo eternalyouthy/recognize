@@ -122,7 +122,7 @@
     { id: 'ru-w5-krov', pos: 'noun', level: 'B1', t: 'кровь', gender: 'f', en: 'blood', de: 'das Blut',
       examples: [
         { t: 'Он ув+идел к+аплю [[кр+ови]] и лёг на пол.', en: 'He saw a drop of blood and lay down on the floor.', de: 'Er sah einen Tropfen Blut und legte sich auf den Boden.' },
-        { t: 'З+автра утр+ом мне сдав+ать [[кровь]].', en: 'I’m having a blood test tomorrow morning.', de: 'Morgen früh wird mir Blut abgenommen.' }
+        { t: 'З+автра +утром мне сдав+ать [[кровь]].', en: 'I’m having a blood test tomorrow morning.', de: 'Morgen früh wird mir Blut abgenommen.' }
       ] }
   ] });
 
@@ -174,7 +174,7 @@
       ] },
     { id: 'ru-w5-puteshestvie', pos: 'noun', level: 'A2', t: 'путеш+ествие', gender: 'n', plural: 'путеш+ествия', en: 'journey, trip', de: 'die Reise',
       examples: [
-        { t: 'С+амое дл+инное [[путеш+ествие]] начин+ается с в+опроса: «А ут+юг в+ыключили?»', en: 'The longest journey begins with the question “Did we turn off the iron?”', de: 'Die längste Reise beginnt mit der Frage: „Haben wir das Bügeleisen ausgemacht?“' },
+        { t: 'С+амое дл+инное [[путеш+ествие]] начин+ается с вопр+оса: «А ут+юг в+ыключили?»', en: 'The longest journey begins with the question “Did we turn off the iron?”', de: 'Die längste Reise beginnt mit der Frage: „Haben wir das Bügeleisen ausgemacht?“' },
         { t: 'Он+и верн+улись из [[путеш+ествия]] по Сиб+ири.', en: 'They’ve come back from a trip around Siberia.', de: 'Sie sind von einer Reise durch Sibirien zurück.' }
       ] },
     { id: 'ru-w5-puteshestvovat', pos: 'verb', level: 'A2', t: 'путеш+ествовать', aspect: 'impf', forms: { praes: 'путеш+ествую, путеш+ествуешь', praet: 'путеш+ествовал' }, en: 'to travel', de: 'reisen',
@@ -316,7 +316,7 @@
     { id: 'ru-w5-igrat', pos: 'verb', level: 'A2', t: 'игр+ать', aspect: 'impf', forms: { praes: 'игр+аю, игр+аешь', praet: 'игр+ал', perf: 'pf. сыгр+ать' }, en: 'to play', de: 'spielen', gov: 'в + Вин. (в ш+ахматы); на + Пр. (на гит+аре)',
       examples: [
         { t: 'Он [[игр+ает]] на скр+ипке, а соб+ака ем+у подпев+ает.', en: 'He plays the violin, and the dog sings along.', de: 'Er spielt Geige, und der Hund singt mit.' },
-        { t: 'Д+ети [[игр+ают]] в ф+утбол во двор+е.', en: 'The children are playing football in the yard.', de: 'Die Kinder spielen im Hof Fußball.' }
+        { t: 'Д+ети [[игр+ают]] в футб+ол во двор+е.', en: 'The children are playing football in the yard.', de: 'Die Kinder spielen im Hof Fußball.' }
       ] },
     { id: 'ru-w5-tantsevat', pos: 'verb', level: 'A2', t: 'танцев+ать', aspect: 'impf', forms: { praes: 'танц+ую, танц+уешь', praet: 'танцев+ал', perf: 'pf. станцев+ать' }, en: 'to dance', de: 'tanzen',
       examples: [
@@ -383,7 +383,7 @@
       ] },
     { id: 'ru-w5-universitet', pos: 'noun', level: 'A2', t: 'университ+ет', gender: 'm', plural: 'университ+еты', en: 'university', de: 'die Universität',
       examples: [
-        { t: 'Он уч+ится в [[университ+ете]] дес+ятый год и зн+ает всех вахтёров.', en: 'He’s in his tenth year at university and knows all the porters.', de: 'Er studiert im zehnten Jahr und kennt alle Pförtner der Universität.' },
+        { t: 'Он +учится в [[университ+ете]] дес+ятый год и зн+ает всех вахтёров.', en: 'He’s in his tenth year at university and knows all the porters.', de: 'Er studiert im zehnten Jahr und kennt alle Pförtner der Universität.' },
         { t: '[[Университ+ет]] нах+одится в ц+ентре г+орода.', en: 'The university is in the city centre.', de: 'Die Universität liegt im Stadtzentrum.' }
       ] },
     { id: 'ru-w5-politsiya', pos: 'noun', level: 'A2', t: 'пол+иция', gender: 'f', en: 'police', de: 'die Polizei',

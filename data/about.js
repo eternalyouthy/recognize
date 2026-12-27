@@ -235,6 +235,9 @@ GT.START_NOTES = {
     ],
     newsTitle: 'Latest updates',
     news: [
+      { date: '27 Dec 2026', items: [
+        { h: 'Russian: second examples in Job', p: '578 Russian Job cards now have a second example with English and German translations. Every Russian card now has at least two examples. Wrong and missing stress marks in older cards are corrected too.' }
+      ] },
       { date: '26 Dec 2026', items: [
         { h: 'Russian: second examples in Chunks and Expressions', p: '350 Russian cards now have a second example with English and German translations: 178 in Chunks and 172 in Expressions. A few wrong stress marks in older cards are corrected too.' },
         { h: 'Russian: second examples in Roots', p: '400 Russian root cards now have a second example with English and German translations. Every card in Words and Roots now has at least two examples in all three languages.' },

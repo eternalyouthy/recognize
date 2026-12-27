@@ -352,7 +352,8 @@ self.GT_PACKS = {
       'memberships_dec26.js',
       'words_extra_1.js', 'words_extra_2.js', 'words_extra_3.js', 'words_extra_4.js', 'words_extra_5.js',
       'roots_extra_1.js', 'roots_extra_2.js', 'roots_extra_3.js',
-      'chunks_extra_1.js', 'expressions_extra_1.js'
+      'chunks_extra_1.js', 'expressions_extra_1.js',
+      'job_extra_1.js', 'job_extra_2.js', 'job_extra_3.js', 'job_extra_4.js'
     ]
   }
 };

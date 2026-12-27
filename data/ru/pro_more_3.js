@@ -1608,14 +1608,14 @@ GT.register({
     },
     {
       "id": "ru-content26-account-receivable",
-      "t": "деб+иторская зад+олженность",
+      "t": "дебит+орская зад+олженность",
       "level": "C1",
       "pos": "noun",
       "en": "accounts receivable",
       "de": "die Forderungen",
       "examples": [
         {
-          "t": "Проср+оченная [[деб+иторская зад+олженность]] возросл+а.",
+          "t": "Проср+оченная [[дебит+орская зад+олженность]] возросл+а.",
           "en": "Overdue accounts receivable have increased.",
           "de": "Die überfälligen Forderungen sind gestiegen."
         }
@@ -1628,14 +1628,14 @@ GT.register({
     },
     {
       "id": "ru-content26-account-payable",
-      "t": "кред+иторская зад+олженность",
+      "t": "кредит+орская зад+олженность",
       "level": "C1",
       "pos": "noun",
       "en": "accounts payable",
       "de": "die Verbindlichkeiten",
       "examples": [
         {
-          "t": "[[Кред+иторская зад+олженность]] включ+ает долг поставщик+ам.",
+          "t": "[[Кредит+орская зад+олженность]] включ+ает долг поставщик+ам.",
           "en": "Accounts payable include amounts owed to suppliers.",
           "de": "Die Verbindlichkeiten umfassen Schulden gegenüber Lieferanten."
         }
@@ -5078,7 +5078,7 @@ GT.register({
   reg('legal_contracts', [
     N('punkt-dogovora', 'пункт догов+ора', 'm', 'п+ункты догов+ора', 'B2', 'contract clause', 'die Vertragsklausel',
       ex('Перечит+айте седьм+ой [[пункт догов+ора]] п+еред подпис+анием.', 'Re-read the seventh contract clause before signing.', 'Lesen Sie die siebte Vertragsklausel vor der Unterschrift erneut.')),
-    N('storona-sdelki', 'сторона догов+ора', 'f', 'ст+ороны догов+ора', 'B2', 'contracting party', 'die Vertragspartei',
+    N('storona-sdelki', 'сторон+а догов+ора', 'f', 'ст+ороны догов+ора', 'B2', 'contracting party', 'die Vertragspartei',
       ex('К+аждая [[сторон+а догов+ора]] получ+ает од+ин подп+исанный экземпл+яр.', 'Each contracting party receives one signed copy.', 'Jede Vertragspartei erhält ein unterschriebenes Exemplar.')),
     N('rastorzhenie', 'расторж+ение догов+ора', 'n', '', 'C1', 'contract termination', 'die Vertragsauflösung',
       ex('Уведомл+ение о [[расторж+ении догов+ора]] направл+яется за тр+идцать дней.', 'Notice of contract termination is sent thirty days ahead.', 'Die Mitteilung zur Vertragsauflösung erfolgt dreißig Tage im Voraus.')),
@@ -5126,7 +5126,7 @@ GT.register({
       ex('Кор+обки с отм+еткой «[[хр+упкий груз]]» размещ+ают наверх+у.', 'Boxes marked “fragile cargo” are placed on top.', 'Kartons mit der Kennzeichnung „zerbrechliche Fracht“ stehen ganz oben.')),
     N('srok-khraneniya', 'срок реализ+ации', 'm', 'ср+оки реализ+ации', 'B2', 'sell-by period, shelf life', 'die Verkaufsfrist, Haltbarkeitsfrist',
       ex('Складск+ая прогр+амма отсл+еживает [[срок реализ+ации]] к+аждой п+артии.', 'Warehouse software tracks the sell-by period of every batch.', 'Die Lagersoftware überwacht die Verkaufsfrist jeder Charge.')),
-    N('vozvrat-tovara', 'возвр+атная логистика', 'f', '', 'C1', 'reverse logistics, returns handling', 'die Retourenabwicklung',
+    N('vozvrat-tovara', 'возвр+атная лог+истика', 'f', '', 'C1', 'reverse logistics, returns handling', 'die Retourenabwicklung',
       ex('Отд+ел [[возвр+атной лог+истики]] провер+яет сохр+анность возвращённой т+ехники.', 'Returns handling checks the condition of returned equipment.', 'Die Retourenabwicklung prüft den Zustand zurückgesandter Geräte.')),
     V('upakovyvat', 'упак+овывать', 'impf', 'B1', ['упак+овываю, упак+овываешь', 'упак+овывал', 'pf. упак+овать'], 'to pack, wrap', 'verpacken',
       ex('Стекл+о н+ужно [[упак+овывать]] в пл+отный пуз+ырчатый мат+ериал.', 'Glass needs to be packed in thick bubble wrap.', 'Glas muss in dicke Luftpolsterfolie verpackt werden.')),
@@ -5164,8 +5164,8 @@ GT.register({
 
   // 4. svc_gastro (+12 -> 22)
   reg('svc_gastro', [
-    N('zakaz-na-vynos', 'зак+аз навынос', 'm', 'зак+азы навынос', 'B1', 'takeaway order', 'die Bestellung zum Mitnehmen',
-      ex('Ст+ойка для [[зак+азов навын+ос]] располож+ена сл+ева от к+ассы.', 'The counter for takeaway orders sits to the left of the till.', 'Die Theke für Bestellungen zum Mitnehmen liegt links neben der Kasse.')),
+    N('zakaz-na-vynos', 'зак+аз нав+ынос', 'm', 'зак+азы нав+ынос', 'B1', 'takeaway order', 'die Bestellung zum Mitnehmen',
+      ex('Ст+ойка для [[зак+азов нав+ынос]] располож+ена сл+ева от к+ассы.', 'The counter for takeaway orders sits to the left of the till.', 'Die Theke für Bestellungen zum Mitnehmen liegt links neben der Kasse.')),
     N('sezonna-karta', 'сез+онное мен+ю', 'n', '', 'B2', 'seasonal menu', 'die Saisonkarte',
       ex('Весн+ой рестор+ан п+олностью обновл+яет [[сез+онное мен+ю]].', 'In spring the restaurant completely refreshes its seasonal menu.', 'Im Frühjahr erneuert das Restaurant seine Saisonkarte vollständig.')),
     N('napitki-karta', 'в+инная к+арта', 'f', 'в+инные к+арты', 'B2', 'wine list', 'die Weinkarte',
@@ -5212,8 +5212,8 @@ GT.register({
       ex('Отв+ет на [[офици+альный запр+ос]] гот+овится в десятидн+евный срок.', 'A reply to an official written enquiry is prepared within ten days.', 'Die Antwort auf eine amtliche Anfrage wird binnen zehn Tagen erstellt.')),
     V('podshivat', 'приобщ+ать к д+елу', 'impf', 'C1', ['приобщ+аю, приобщ+аешь', 'приобщ+ал', 'pf. приобщ+ить'], 'to place on file', 'zu den Akten nehmen',
       ex('Все прил+оженные спр+авки сотр+удники об+язаны [[приобщ+ать к д+елу]].', 'Staff must place all attached certificates on file.', 'Mitarbeitende müssen alle beigefügten Bescheinigungen zu den Akten nehmen.')),
-    A('deystvuyushchiy-obrazets', 'adj', 'установл+енного образц+а', 'C1', 'in prescribed official format', 'vorgeschriebener Form',
-      ex('Спр+авка должн+а быть оф+ормлена на бл+анке [[установл+енного образц+а]].', 'The certificate must be issued on a form in the prescribed official format.', 'Die Bescheinigung muss auf einem Vordruck in vorgeschriebener Form ausgestellt sein.'))
+    A('deystvuyushchiy-obrazets', 'adj', 'устан+овленного образц+а', 'C1', 'in prescribed official format', 'vorgeschriebener Form',
+      ex('Спр+авка должн+а быть оф+ормлена на бл+анке [[устан+овленного образц+а]].', 'The certificate must be issued on a form in the prescribed official format.', 'Die Bescheinigung muss auf einem Vordruck in vorgeschriebener Form ausgestellt sein.'))
   ]);
 
   // 6. legal_criminal (+11 -> 22)
@@ -5263,7 +5263,7 @@ GT.register({
     V('zashchishchat-prava', 'патентов+ать', 'impf', 'B2', ['патент+ую, патент+уешь', 'патентов+ал', 'pf. запатентов+ать'], 'to patent', 'patentieren lassen',
       ex('Старт+ап реш+ил [[патентов+ать]] ключев+ой алгор+итм сж+атия д+анных.', 'The startup decided to patent its core compression algorithm.', 'Das Start-up beschloss, den zentralen Kompressionsalgorithmus patentieren zu lassen.')),
     V('narushat-avtorskoe', 'присв+аивать', 'impf', 'C1', ['присв+аиваю, присв+аиваешь', 'присв+аивал', 'pf. присв+оить'], 'to misappropriate, claim credit falsely', 'sich aneignen',
-      ex('Недопуст+имо [[присв+аивать]] ч+ужие иллюстр+ации без разреш+ения.', 'It is unacceptable to misappropriate someone else’s artwork without permission.', 'Es ist unzulässig, sich fremde Illustrationen ohne Erlaubnis anzueignen.')),
+      ex('Недопуст+имо [[присв+аивать]] чуж+ие иллюстр+ации без разреш+ения.', 'It is unacceptable to misappropriate someone else’s artwork without permission.', 'Es ist unzulässig, sich fremde Illustrationen ohne Erlaubnis anzueignen.')),
     A('okhranyaemyy-zakonom', 'adj', 'проприет+арный', 'C1', 'proprietary, closed-source', 'proprietär',
       ex('Не загруж+айте [[проприет+арный]] код комп+ании в публ+ичные с+ервисы.', 'Do not upload the company’s proprietary code to public tools.', 'Laden Sie keinen proprietären Firmencode in öffentliche Dienste hoch.'))
   ]);
@@ -5284,8 +5284,8 @@ GT.register({
       ex('На [[перед+аче см+ены]] ночн+ой порть+е отмеч+ает все р+анние в+ыезды.', 'At shift handover, the night clerk notes all early departures.', 'Bei der Schichtübergabe vermerkt der Nachtportier alle Frühabreisen.')),
     N('rannee-zaselenie', 'р+анний за+езд', 'm', 'р+анние за+езды', 'B1', 'early check-in', 'der frühe Check-in',
       ex('[[Р+анний за+езд]] с девят+и утр+а возм+ожен при нал+ичии своб+одных номер+ов.', 'Early check-in from 9 a.m. is available subject to room readiness.', 'Früher Check-in ab neun Uhr ist je nach Verfügbarkeit möglich.')),
-    N('klyuch-karta', 'электронная к+арта-кл+юч', 'f', 'электронные к+арты-ключ+и', 'B1', 'keycard', 'die Schlüsselkarte',
-      ex('+Если [[электр+онная к+арта-кл+юч]] размагн+итилась, мы замен+им её на ст+ойке.', 'If a keycard gets demagnetised, we replace it at the front desk.', 'Wenn eine Schlüsselkarte entmagnetisiert ist, tauschen wir sie am Empfang.')),
+    N('klyuch-karta', 'электр+онная к+арта-ключ', 'f', 'электр+онные к+арты-ключ+и', 'B1', 'keycard', 'die Schlüsselkarte',
+      ex('+Если [[электр+онная к+арта-ключ]] размагн+итилась, мы замен+им её на ст+ойке.', 'If a keycard gets demagnetised, we replace it at the front desk.', 'Wenn eine Schlüsselkarte entmagnetisiert ist, tauschen wir sie am Empfang.')),
     N('minibar', 'мини-б+ар', 'm', 'мини-б+ары', 'B1', 'minibar', 'die Minibar',
       ex('Сотр+удники пополн+яют [[м+ини-б+ар]] во вр+емя дневн+ой уб+орки.', 'Staff restock the minibar during daytime housekeeping.', 'Mitarbeitende füllen die Minibar bei der täglichen Reinigung auf.')),
     N('zavtrak-shvedskiy-stol', 'шв+едский стол', 'm', '', 'B1', 'breakfast buffet', 'das Frühstücksbuffet',

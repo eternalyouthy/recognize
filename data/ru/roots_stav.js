@@ -89,7 +89,7 @@ GT.registerRoot({
       transparency: 'transparent' },
     { id: 'ru-r-stav-nastavnik', pos: 'noun', gender: 'm', level: 'B2', t: 'наст+авник',
       en: 'mentor', de: 'der Mentor',
-      examples: [{ t: 'У ка́ждого нови́чка есть [[наст+авник]].', en: 'Every newcomer has a mentor.', de: 'Jeder Neuling hat einen Mentor.' }],
+      examples: [{ t: 'У ка́ждого новичка́ есть [[наст+авник]].', en: 'Every newcomer has a mentor.', de: 'Jeder Neuling hat einen Mentor.' }],
       alsoIn: [['it', 'b2_work']],
       transparency: 'figurative',
       note: { en: 'From наставить “to guide, to set on the right path” + -ник (person).', de: 'Von наставить „anleiten, auf den rechten Weg bringen“ + -ник (Person).' } }

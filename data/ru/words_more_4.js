@@ -243,7 +243,7 @@
     N('verguetung', 'вознагражд+ение', 'n', 'B2', 'remuneration, reward', 'Vergütung',
       ex('До нач+ала раб+оты +обе сторон+ы согласов+али фикс+ированное [[вознагражд+ение]] за зак+аз.', 'Before work began, both parties agreed on a fixed amount of remuneration.', 'Vor Beginn des Auftrags vereinbarten beide Seiten eine feste Vergütung.')),
     A('eigeninitiativ', 'adj', 'инициат+ивный', 'B1', 'proactive, showing initiative', 'initiativ, engagiert',
-      ex('Для совм+естного про+екта ос+обенно [[инициат+ивные]] уч+астники сам+и +ищут подход+ящие ф+ирмы.', 'For the group project, particularly proactive participants look for suitable companies themselves.', 'Beim gemeinsamen Projekt suchen besonders engagierte Teilnehmer selbst nach passenden Betrieben.'))
+      ex('Для совм+естного про+екта ос+обенно [[инициат+ивные]] уч+астники с+ами +ищут подход+ящие ф+ирмы.', 'For the group project, particularly proactive participants look for suitable companies themselves.', 'Beim gemeinsamen Projekt suchen besonders engagierte Teilnehmer selbst nach passenden Betrieben.'))
   ]);
 
   reg('everyday', [
@@ -2663,7 +2663,7 @@ GT.register({
     N('trudnost', 'тр+удность', 'f', 'тр+удности', 'B1', 'difficulty', 'die Schwierigkeit',
       ex('При п+ервых [[тр+удностях]] не ст+оит ср+азу сдав+аться.', 'At the first difficulties, you shouldn’t give up right away.', 'Bei den ersten Schwierigkeiten sollte man nicht sofort aufgeben.')),
     N('udovletvorenie', 'удовлетвор+ение', 'n', '', 'B2', 'satisfaction', 'die Zufriedenheit, Genugtuung',
-      ex('Хорош+о сд+еланный про+ект принос+ит насто+ящее [[удовлетвор+ение]].', 'A well-done project brings genuine satisfaction.', 'Ein gut umgesetztes Projekt bringt echte Zufriedenheit.')),
+      ex('Хорош+о сд+еланный про+ект прин+осит насто+ящее [[удовлетвор+ение]].', 'A well-done project brings genuine satisfaction.', 'Ein gut umgesetztes Projekt bringt echte Zufriedenheit.')),
     N('svoboda', 'своб+ода', 'f', 'своб+оды', 'B1', 'freedom', 'die Freiheit',
       ex('[[Своб+ода]] сл+ова закреплен+а в констит+уции.', 'Freedom of speech is enshrined in the constitution.', 'Die Meinungsfreiheit ist in der Verfassung verankert.')),
     N('pravo', 'пр+аво', 'n', 'прав+а', 'B1', 'right; law', 'das Recht',
@@ -2675,7 +2675,7 @@ GT.register({
     N('solidarnost', 'солид+арность', 'f', '', 'B2', 'solidarity', 'die Solidarität',
       ex('Жильц+ы прояв+или [[солид+арность]] и помогл+и сос+едям п+осле ав+арии.', 'Residents showed solidarity and helped neighbours after the pipe burst.', 'Die Bewohner zeigten Solidarität und halfen den Nachbarn nach dem Rohrbruch.')),
     N('ekologiya', 'экол+огия', 'f', '', 'B1', 'ecology, environment', 'die Ökologie, Umwelt',
-      ex('З+абота об [[экол+огии]] начин+ается с прост+ых бытов+ых прив+ычек.', 'Caring for the environment starts with simple everyday habits.', 'Umweltschutz beginnt mit einfachen Alltagsgewohnheiten.')),
+      ex('Заб+ота об [[экол+огии]] начин+ается с прост+ых бытов+ых прив+ычек.', 'Caring for the environment starts with simple everyday habits.', 'Umweltschutz beginnt mit einfachen Alltagsgewohnheiten.')),
     N('golosovanie', 'голосов+ание', 'n', 'голосов+ания', 'B1', 'voting, ballot', 'die Abstimmung',
       ex('В +этом год+у [[голосов+ание]] в городск+ой сов+ет пройдёт в сентябр+е.', 'This year the vote for the city council will take place in September.', 'Dieses Jahr findet die Abstimmung zum Stadtrat im September statt.')),
     N('volonterstvo', 'волонтёрство', 'n', '', 'B2', 'volunteering', 'das Ehrenamt',

@@ -93,8 +93,8 @@
       [{ t: 'Кто живёт в стран+е б+ольше полуг+ода, стан+овится [[нал+оговым резид+ентом]].', en: 'Whoever lives in the country over half a year becomes a tax resident.', de: 'Wer über ein halbes Jahr im Land wohnt, wird Steuerinländer.' }]),
     w('ru-pbal-tax2', 'квит+анция об опл+ате', 'f', 'noun', 'payment receipt / proof of payment', 'Zahlungsbeleg / Quittung',
       [{ t: 'Прилож+ите [[квит+анцию об опл+ате]] госп+ошлины.', en: 'Attach proof of payment for the state fee.', de: 'Legen Sie den Zahlungsbeleg für die Gebühr bei.' }]),
-    w('ru-pbal-tax3', 'пен+я за проср+очку', 'f', 'noun', 'late-payment penalty / surcharge', 'Säumniszuschlag',
-      [{ t: 'П+осле десят+и дней начисл+яется [[пен+я за проср+очку]].', en: 'A late-payment surcharge accrues after ten days.', de: 'Nach zehn Tagen fällt ein Säumniszuschlag an.' }])
+    w('ru-pbal-tax3', 'п+еня за проср+очку', 'f', 'noun', 'late-payment penalty / surcharge', 'Säumniszuschlag',
+      [{ t: 'П+осле десят+и дней начисл+яется [[п+еня за проср+очку]].', en: 'A late-payment surcharge accrues after ten days.', de: 'Nach zehn Tagen fällt ein Säumniszuschlag an.' }])
   ]});
 
   GT.register({ tab: 'it', topic: 'fin_accounting', items: [
