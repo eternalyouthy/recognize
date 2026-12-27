@@ -65,7 +65,7 @@
     'ru-r-vod-voditel': E('[[Вод+итель]] такс+и всю дор+огу дав+ал мне сов+еты о любв+и.', 'The taxi driver gave me advice about love the whole way.', 'Der Taxifahrer gab mir die ganze Fahrt über Liebesratschläge.'),
     'ru-r-vod-rukovodstvo': E('В [[руков+одстве]] п+ользователя с+орок стран+иц и ни одн+ой карт+инки.', 'The user manual has forty pages and not one picture.', 'Die Bedienungsanleitung hat vierzig Seiten und kein einziges Bild.'),
     'ru-r-stav-dostavlyat': E('П+иццу [[дост+авили]] сос+едям, и он+и её съ+ели.', 'The pizza was delivered to the neighbours, and they ate it.', 'Die Pizza wurde den Nachbarn geliefert, und die haben sie gegessen.'),
-    'ru-r-stav-ostavlyat': E('Не [[оставл+яй]] соб+аку одн+у с торт+ом.', 'Don’t leave the dog alone with the cake.', 'Lass den Hund nicht mit der Torte allein.'),
+    'ru-r-stav-ostavlyat': E('Не [[оставл+яй]] соб+аку одн+у с т+ортом.', 'Don’t leave the dog alone with the cake.', 'Lass den Hund nicht mit der Torte allein.'),
     'ru-r-stav-zastavlyat': E('Дождь [[заст+авил]] нас верн+уться.', 'The rain forced us to go back.', 'Der Regen zwang uns umzukehren.'),
     'ru-r-stav-vystavlyat': E('Он+а [[выставл+яет]] сво+и карт+ины в каф+е.', 'She exhibits her paintings in a café.', 'Sie stellt ihre Bilder in einem Café aus.'),
     'ru-r-stav-perestavlyat': E('Кто-то [[перест+авил]] м+ебель, и я уд+арился в темнот+е.', 'Someone moved the furniture and I banged myself in the dark.', 'Jemand hat die Möbel umgestellt, und ich habe mich im Dunkeln gestoßen.'),

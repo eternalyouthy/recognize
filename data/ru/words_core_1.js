@@ -272,10 +272,10 @@
         { t: 'Он над+ел [[р+азные]] носк+и и сказ+ал, что так м+одно.', en: 'He put on odd socks and said it was the fashion.', de: 'Er zog zwei verschiedene Socken an und sagte, das sei modern.' },
         { t: 'У нас [[р+азные]] вк+усы: он+а л+юбит +оперу, а я тишин+у.', en: 'We have different tastes: she likes opera, I like silence.', de: 'Wir haben verschiedene Geschmäcker: Sie mag Oper, ich mag Stille.' }
       ] },
-    { id: 'ru-w5-odinakovyy', pos: 'adj', level: 'B1', t: 'одинак+овый', en: 'identical, the same', de: 'gleich',
+    { id: 'ru-w5-odinakovyy', pos: 'adj', level: 'B1', t: 'один+аковый', en: 'identical, the same', de: 'gleich',
       examples: [
-        { t: 'Близнец+ы пришл+и в [[одинак+овых]] св+итерах и мен+я зап+утали.', en: 'The twins came in identical jumpers and confused me.', de: 'Die Zwillinge kamen in gleichen Pullovern und verwirrten mich.' },
-        { t: '+Эти ключ+и [[одинак+овые]], но открыв+ает т+олько од+ин.', en: 'These keys are identical, but only one opens the door.', de: 'Diese Schlüssel sind gleich, aber nur einer schließt auf.' }
+        { t: 'Близнец+ы пришл+и в [[один+аковых]] св+итерах и мен+я зап+утали.', en: 'The twins came in identical jumpers and confused me.', de: 'Die Zwillinge kamen in gleichen Pullovern und verwirrten mich.' },
+        { t: '+Эти ключ+и [[один+аковые]], но открыв+ает т+олько од+ин.', en: 'These keys are identical, but only one opens the door.', de: 'Diese Schlüssel sind gleich, aber nur einer schließt auf.' }
       ] },
     { id: 'ru-w5-strannyy', pos: 'adj', level: 'A2', t: 'стр+анный', en: 'strange, odd', de: 'seltsam, merkwürdig',
       examples: [

@@ -21,7 +21,7 @@
     'ru-r27-kaz-zakazat': E('Я [[заказ+ал]] такс+и на пять утр+а.', 'I’ve booked a taxi for five in the morning.', 'Ich habe ein Taxi für fünf Uhr morgens bestellt.'),
     'ru-r27-kaz-otkaz': E('Самолёт благопол+учно сел п+осле [[отк+аза]] дв+игателя.', 'The plane landed safely after an engine failure.', 'Das Flugzeug landete nach einem Triebwerksausfall sicher.'),
     'ru-r27-vyaz-vyazat': E('Моряк+и ум+еют [[вяз+ать]] дв+адцать р+азных узл+ов.', 'Sailors can tie twenty different knots.', 'Seeleute können zwanzig verschiedene Knoten binden.'),
-    'ru-r27-vyaz-svyazat': E('Он [[связ+ал]] две пр+остыни и сп+устился с балк+она.', 'He tied two sheets together and climbed down from the balcony.', 'Er knotete zwei Laken zusammen und stieg vom Balkon.'),
+    'ru-r27-vyaz-svyazat': E('Он [[связ+ал]] две пр+остыни и спуст+ился с балк+она.', 'He tied two sheets together and climbed down from the balcony.', 'Er knotete zwei Laken zusammen und stieg vom Balkon.'),
     'ru-r27-vyaz-privyazat': E('Не заб+удь [[привяз+ать]] л+одку.', 'Don’t forget to tie up the boat.', 'Vergiss nicht, das Boot festzubinden.'),
     'ru-r27-vyaz-razvyazat': E('Он+а [[развяз+ала]] л+енточку и откр+ыла кор+обку.', 'She untied the ribbon and opened the box.', 'Sie löste das Band und öffnete die Schachtel.'),
     'ru-r27-vyaz-zavyazat': E('В +очереди он+и [[завяз+али]] разгов+ор, а ч+ерез год пожен+ились.', 'They struck up a conversation in a queue and got married a year later.', 'In der Schlange kamen sie ins Gespräch, und ein Jahr später heirateten sie.'),

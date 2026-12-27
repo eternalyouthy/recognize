@@ -911,7 +911,7 @@ async function testAppAndSW() {
   const passages = l => Object.values(GT.packs[l].passages).flat();
   const short = l => passages(l).filter(ps => (!ps.questions || ps.short) && !ps.task).length, long = l => passages(l).filter(ps => ps.questions && !ps.short).length;
   assert.deepEqual(['de', 'en', 'ru'].map(short), [119, 118, 16], 'short passages de / en / ru');
-  assert.deepEqual(['de', 'en', 'ru'].map(long), [79, 80, 0], 'long texts de / en / ru');
+  assert.deepEqual(['de', 'en', 'ru'].map(long), [79, 80, 24], 'long texts de / en / ru');
   const cyrText = /[а-яё]/i;
   for (const l of ['de', 'en', 'ru']) for (const key of Object.keys(GT.packs[l].passages)) {
     assert((GT.packs[l].members[key] || []).length, `passage for an empty topic: ${l} ${key}`);
@@ -920,15 +920,21 @@ async function testAppAndSW() {
       if (!ps.questions) continue;
       const other = l === 'de' ? 'en' : 'de', at = l + ' ' + ps.id;
       const words = ps.sentences.map(s => s.t.replace(/\{\{([^|}]+)\|[^}]+\}\}/g, '$1')).join(' ').split(/\s+/).length;
-      if (!ps.short) assert(words >= 190 && words <= 360, `${at}: ${words} words`);
+      // Russian has no articles: the same content takes fewer words
+      if (!ps.short) assert(words >= (l === 'ru' ? 155 : 190) && words <= 360, `${at}: ${words} words`);
       assert(ps.questions.length >= (ps.short ? 3 : 4), at + ': enough questions');
       if (!ps.short) assert(ps.title.ru && ps.title[other] && ps.title[l] && /^(B1|B2|C1)$/.test(ps.level), at + ': title in three languages, level');
+      if (l === 'ru') {
+        assert(ps.sentences.every(s => cyrText.test(s.t) && s.en && s.de && !cyrText.test(s.en + s.de)), at + ': Russian leaked or a translation is missing');
+        assert(ps.questions.every(q => [q.q].concat(q.options).every(x => cyrText.test(x) && !/[a-z+]/i.test(x))), at + ': questions must be in the learned language');
+        continue;
+      }
       assert(ps.sentences.every(s => cyrText.test(s.ru) && !cyrText.test(s.t + s[other])), at + ': Russian leaked or missing');
       assert(ps.questions.every(q => !cyrText.test(q.q + q.options.join(''))), at + ': questions must be in the learned language');
     }
   }
   // The right option must not be recognisable by its position or by being the longest one
-  for (const l of ['de', 'en']) {
+  for (const l of ['de', 'en', 'ru']) {
     const qs = passages(l).flatMap(ps => ps.questions || []);
     if (qs.length < 40) continue;
     for (let i = 0; i < 3; i++) assert(qs.filter(q => q.answer === i).length / qs.length > 0.2, l + ': answers cluster by position');

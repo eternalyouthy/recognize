@@ -41,9 +41,9 @@
   reg('b2_relations', [
     N('doverie', 'дов+ерие', 'n', 'B2', 'trust', 'das Vertrauen',
       ex('Без [[дов+ерия]] отнош+ения не раб+отают.', 'Relationships don’t work without trust.', 'Ohne Vertrauen funktionieren Beziehungen nicht.')),
-    V('ssoritsya', 'с+ориться', 'impf', 'B1', ['с+орюсь, с+оришься', 'с+орился', 'pf. посс+ориться'], 'to quarrel, to fall out', 'sich streiten',
-      ex('Он+и ч+асто [[с+орятся]] из-за д+енег.', 'They often argue about money.', 'Sie streiten sich oft wegen Geld.'),
-      ['With someone: ссориться с + Instr. (с братом).', 'Mit jemandem: ссориться с + Instr. (с братом).']),
+    V('ssoritsya', 'посс+ориться', 'pf', 'B1', ['посс+орюсь, посс+оришься', 'посс+орился', 'impf. сс+ориться'], 'to quarrel, to fall out (once)', 'sich streiten, sich zerstreiten',
+      ex('Он+и [[посс+орились]] из-за д+енег.', 'They fell out over money.', 'Sie haben sich wegen Geld zerstritten.'),
+      ['With someone: поссориться с + Instr. (с братом).', 'Mit jemandem: поссориться с + Instr. (с братом).']),
     V('miritsya', 'мир+иться', 'impf', 'B2', ['мир+юсь, мир+ишься', 'мир+ился', 'pf. помир+иться'], 'to make up, to make peace', 'sich versöhnen',
       ex('П+осле сс+оры он+и б+ыстро [[помир+ились]].', 'After the quarrel they quickly made up.', 'Nach dem Streit haben sie sich schnell versöhnt.'),
       ['From мир (peace). Second meaning: мириться с чем-то — to put up with something.', 'Von мир (Frieden). Zweite Bedeutung: мириться с чем-то — sich mit etwas abfinden.']),

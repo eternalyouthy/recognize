@@ -103,7 +103,7 @@
     'ru-telc26-buchungsbestaetigung': E('[[Подтвержд+ение брон+ирования]] пришл+о на п+очту в п+апку «Спам».', 'The booking confirmation landed in the spam folder.', 'Die Buchungsbestätigung ist im Spam-Ordner gelandet.'),
     'ru-telc26-fahrgemeinschaft': E('Благодар+я [[совм+естным по+ездкам на маш+ине]] мы сэкон+омили на бенз+ине и подруж+ились.', 'Thanks to carpooling we saved on petrol and became friends.', 'Dank der Fahrgemeinschaft haben wir Benzin gespart und uns angefreundet.'),
     'ru-telc26-belastbar': E('+Ищем [[стрессоуст+ойчивого]] воспит+ателя для гр+уппы из двадцат+и трёхлеток.', 'We’re looking for a stress-resistant carer for a group of twenty three-year-olds.', 'Wir suchen eine belastbare Erziehungskraft für eine Gruppe von zwanzig Dreijährigen.'),
-    'ru-telc26-angemessen': E('Ш+утка был+а не совс+ем [[ум+естной]], но смеял+ись все.', 'The joke wasn’t entirely appropriate, but everyone laughed.', 'Der Witz war nicht ganz angemessen, aber alle lachten.'),
+    'ru-telc26-angemessen': E('Ш+утка был+а не совс+ем [[ум+естной]], но сме+ялись все.', 'The joke wasn’t entirely appropriate, but everyone laughed.', 'Der Witz war nicht ganz angemessen, aber alle lachten.'),
     'ru-telc26-verallgemeinern': E('Не [[обобщ+ай]]: од+ин опозд+авший п+оезд — ещё не кр+изис.', 'Don’t generalise: one late train is not a crisis.', 'Verallgemeinere nicht: Ein verspäteter Zug ist noch keine Krise.')
   });
 })();

@@ -42,7 +42,7 @@ GT.registerGrammar({
   ],
   drills: [
     { id: 'ru-g-ai-1', kind: 'choice', q: 'Ключ слом+ался, дверь ___.', options: ['нельз+я откр+ыть', 'нельз+я открыв+ать'], answer: 0, explain: { en: 'Impossible → perfective.', de: 'Unmöglich → perfektiv.' } },
-    { id: 'ru-g-ai-2', kind: 'choice', q: 'Это ч+ужая п+очта, её ___.', options: ['нельз+я чит+ать', 'нельз+я прочит+ать'], answer: 0, explain: { en: 'Forbidden → imperfective.', de: 'Verboten → imperfektiv.' } },
+    { id: 'ru-g-ai-2', kind: 'choice', q: 'Это чуж+ая п+очта, её ___.', options: ['нельз+я чит+ать', 'нельз+я прочит+ать'], answer: 0, explain: { en: 'Forbidden → imperfective.', de: 'Verboten → imperfektiv.' } },
     { id: 'ru-g-ai-3', kind: 'choice', q: 'Не н+адо ___ мне +утром, я сам+а позвон+ю.', options: ['звон+ить', 'позвон+ить'], answer: 0, explain: { en: 'не надо + imperfective.', de: 'не надо + imperfektiv.' } },
     { id: 'ru-g-ai-4', kind: 'choice', q: 'Мне н+ужно ___ +этот докум+ент до п+ятницы.', options: ['подпис+ать', 'подп+исывать'], answer: 0, explain: { en: 'A concrete task with a deadline → perfective.', de: 'Konkrete Aufgabe mit Frist → perfektiv.' } },
     { id: 'ru-g-ai-5', kind: 'choice', q: 'Уж+е п+оздно, пор+а ___ дом+ой.', options: ['идт+и', 'пойт+и'], answer: 0, explain: { en: 'пора + imperfective = time to start doing it.', de: 'пора + imperfektiv = Zeit, damit anzufangen.' } }
@@ -968,7 +968,7 @@ GT.registerGrammar({
     examples: [
       { t: 'Мы жд+али отв+ета [[тр+ое с+уток]].', en: 'We waited for a reply for three days (72 hours).', de: 'Wir haben drei Tage lang auf Antwort gewartet.' },
       { t: 'На встр+ече прис+утствовали [[ч+етверо]] инжен+еров и [[две]] дизайн+ерши.', en: 'Four male/mixed engineers and two female designers attended the meeting.', de: 'An der Sitzung nahmen vier Ingenieure und zwei Designerinnen teil.' },
-      { t: '[[+Обе]] комп+ании подпис+али соглаш+ение; у [[об+еих]] стор+он одинак+овые пр+ава.', en: 'Both companies signed the agreement; both sides have equal rights.', de: 'Beide Unternehmen haben unterzeichnet; beide Seiten haben gleiche Rechte.' },
+      { t: '[[+Обе]] комп+ании подпис+али соглаш+ение; у [[об+еих]] стор+он один+аковые пр+ава.', en: 'Both companies signed the agreement; both sides have equal rights.', de: 'Beide Unternehmen haben unterzeichnet; beide Seiten haben gleiche Rechte.' },
       { t: 'У [[об+оих]] вари+антов есть пл+юсы и м+инусы.', en: 'Both options have pros and cons.', de: 'Beide Varianten haben Vor- und Nachteile.' }
     ],
     pitfalls: [{

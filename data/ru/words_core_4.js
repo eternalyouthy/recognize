@@ -239,7 +239,7 @@
       ] },
     { id: 'ru-w5-ptitsa', pos: 'noun', level: 'A2', t: 'пт+ица', gender: 'f', plural: 'пт+ицы', en: 'bird', de: 'der Vogel',
       examples: [
-        { t: 'Р+анняя [[пт+ица]] б+удит всех ост+альных.', en: 'The early bird wakes up everyone else.', de: 'Der frühe Vogel weckt alle anderen.' },
+        { t: 'Р+анняя [[пт+ица]] б+удит всех остальн+ых.', en: 'The early bird wakes up everyone else.', de: 'Der frühe Vogel weckt alle anderen.' },
         { t: 'Зим+ой мы к+ормим [[птиц]].', en: 'We feed the birds in winter.', de: 'Im Winter füttern wir die Vögel.' }
       ] },
     { id: 'ru-w5-zhivotnoe', pos: 'noun', level: 'A2', t: 'жив+отное', gender: 'n', plural: 'жив+отные', en: 'animal', de: 'das Tier',

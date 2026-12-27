@@ -10,7 +10,7 @@
     'ru-w-hotya': E('Он пришёл без под+арка, [[хот+я]] обещ+ал.', 'He came without a present, although he had promised one.', 'Er kam ohne Geschenk, obwohl er es versprochen hatte.'),
     'ru-w-poetomu': E('У нас нет л+ифта, [[по+этому]] все сос+еди в хор+ошей ф+орме.', 'We have no lift, that’s why all the neighbours are in good shape.', 'Wir haben keinen Aufzug, deshalb sind alle Nachbarn gut in Form.'),
     'ru-w-zanimatsya': E('Мо+я м+ама [[заним+ается]] й+огой по утр+ам.', 'My mum does yoga in the mornings.', 'Meine Mutter macht morgens Yoga.'),
-    'ru-w-poluchat': E('К+аждый год я [[получ+аю]] от тёти одинак+овые носк+и.', 'Every year I get the same socks from my aunt.', 'Jedes Jahr bekomme ich von meiner Tante die gleichen Socken.'),
+    'ru-w-poluchat': E('К+аждый год я [[получ+аю]] от тёти один+аковые носк+и.', 'Every year I get the same socks from my aunt.', 'Jedes Jahr bekomme ich von meiner Tante die gleichen Socken.'),
     'ru-w-mesto': E('В маш+ине б+ольше нет [[м+еста]].', 'There’s no more room in the car.', 'Im Auto ist kein Platz mehr.'),
     'ru-w-vremya': E('[[Вр+емя]] в +отпуске лет+ит +очень б+ыстро.', 'Time flies on holiday.', 'Im Urlaub vergeht die Zeit sehr schnell.'),
     'ru-w-drug': E('Мой л+учший [[друг]] живёт на друг+ом конц+е г+орода.', 'My best friend lives on the other side of the city.', 'Mein bester Freund wohnt am anderen Ende der Stadt.'),

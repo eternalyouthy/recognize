@@ -84,7 +84,7 @@
     N('rieltor', 'ри+елтор', 'm', 'B2', 'estate agent', 'der Makler',
       ex('[[Ри+елтор]] показ+ал нам пять кварт+ир за день.', 'The estate agent showed us five flats in one day.', 'Der Makler hat uns an einem Tag fünf Wohnungen gezeigt.')),
     N('zhilye-usloviya', 'жил+ищные усл+овия', 'pl', 'B2', 'housing conditions', 'die Wohnverhältnisse',
-      ex('Мол+одые с+емьи хот+ят улучш+ить [[жил+ищные усл+овия]].', 'Young families want to improve their housing conditions.', 'Junge Familien wollen ihre Wohnverhältnisse verbessern.'))
+      ex('Молод+ые с+емьи хот+ят улучш+ить [[жил+ищные усл+овия]].', 'Young families want to improve their housing conditions.', 'Junge Familien wollen ihre Wohnverhältnisse verbessern.'))
   ]);
 
   reg('words', 'b2_relations', [

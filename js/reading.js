@@ -84,8 +84,9 @@
   var KINDS = { dialogue: 'Dialogue', report: 'Report', opinion: 'Opinion', interview: 'Interview', work: 'At work', story: 'Story',
     email: 'Email', letter: 'Letter', complaint: 'Complaint', application: 'Application', essay: 'Essay', summary: 'Summary', chart: 'Chart' };
   function kindName(ps) { return KINDS[ps.kind] || 'Text'; }
+  /* \p{M}: the stress marks of Russian words must not split them. */
   function wordCount(ps) {
-    return ps.sentences.reduce(function (n, s) { return n + (stripTokens(s.t).match(/[\p{L}\p{N}][\p{L}\p{N}’'.,:-]*/gu) || []).length; }, 0);
+    return ps.sentences.reduce(function (n, s) { return n + (stripTokens(s.t).match(/[\p{L}\p{N}][\p{L}\p{M}\p{N}’'.,:-]*/gu) || []).length; }, 0);
   }
   function readHref(ps) { return '#/read/' + encodeURIComponent(ps.tab) + '/' + encodeURIComponent(ps.topic) + '/' + encodeURIComponent(ps.id); }
   /** All texts with questions (or, for `modelTexts`, all model texts) of the active pack, in the order of the menu. */

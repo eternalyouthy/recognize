@@ -132,7 +132,7 @@
     'ru-x27-kluch-ot-domofona': E('Кто-то испр+авил ош+ибки в [[объявл+ении в подъ+езде]].', 'Someone corrected the mistakes in the notice in the hallway.', 'Jemand hat die Fehler im Aushang im Treppenhaus korrigiert.'),
     'ru-x27-pravdopodobie': E('Для [[правдопод+обия]] он доб+авил в ист+орию соб+аку.', 'To make it more plausible he added a dog to the story.', 'Um der Glaubwürdigkeit willen baute er einen Hund in die Geschichte ein.'),
     'ru-x27-zabluzhdenie': E('Мы ввел+и вас в [[заблужд+ение]]: магаз+ин откр+ыт.', 'We misled you: the shop is open.', 'Wir haben Sie in die Irre geführt: Das Geschäft hat geöffnet.'),
-    'ru-x27-nesootvetstvie': E('Ег+о увол+или из-за [[несоотв+етствия]] д+олжности.', 'He was dismissed as unsuitable for the position.', 'Er wurde entlassen, weil er für die Stelle ungeeignet war.'),
+    'ru-x27-nesootvetstvie': E('Ег+о ув+олили из-за [[несоотв+етствия]] д+олжности.', 'He was dismissed as unsuitable for the position.', 'Er wurde entlassen, weil er für die Stelle ungeeignet war.'),
     'ru-x27-podkreplyat': E('Он [[подкрепл+яет]] к+аждый аргум+ент кулак+ом по стол+у.', 'He backs up every argument with a fist on the table.', 'Jedes Argument unterstreicht er mit einem Faustschlag auf den Tisch.'),
     'ru-x27-oprovergat': E('Он+а не ст+ала [[опроверг+ать]] сл+ухи о сво+ей св+адьбе.', 'She didn’t deny the rumours about her wedding.', 'Sie dementierte die Gerüchte über ihre Hochzeit nicht.'),
     'ru-x27-tonkiy': E('Он сказ+ал +это с [[т+онкой]] ир+онией.', 'He said it with subtle irony.', 'Er sagte das mit feiner Ironie.'),

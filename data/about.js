@@ -236,6 +236,7 @@ GT.START_NOTES = {
     newsTitle: 'Latest updates',
     news: [
       { date: '27 Dec 2026', items: [
+        { h: 'Russian: 24 texts with questions', p: 'The Russian section has its first long texts: stories, reports, interviews, dialogues and letters from B1 to C1, each with four questions. Read them or listen first; English and German translations are included.' },
         { h: 'Russian: second examples in Job', p: '578 Russian Job cards now have a second example with English and German translations. Every Russian card now has at least two examples. Wrong and missing stress marks in older cards are corrected too.' }
       ] },
       { date: '26 Dec 2026', items: [
