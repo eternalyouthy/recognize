@@ -3,7 +3,7 @@
  * (fresh when online, cached copy when offline); cache-first for the self-hosted fonts.
  * Bump VERSION when you want to force a clean cache. */
 var CACHE_PREFIX = 'etrnl-recognize-';
-var VERSION = CACHE_PREFIX + '294';
+var VERSION = CACHE_PREFIX + '295';
 var FONT_CACHE = CACHE_PREFIX + 'fonts';
 var BOOK_CACHE = CACHE_PREFIX + 'books';   // chapters the reader has opened; kept when the app updates
 importScripts('data/manifest.js');
