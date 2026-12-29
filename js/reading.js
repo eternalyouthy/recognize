@@ -22,7 +22,7 @@
   function gl(o) { return GT.gl ? GT.gl(o) : (o && (o[GT.know] || o.ru || o.en || o.de || '')) || ''; }
 
   /* ---------------- shared TTS helper ---------------- */
-  function speakText(text, lang, rate, onEnd) {
+  function speakText(text, lang, rate, onEnd, onWord) {
     if (typeof speechSynthesis === 'undefined' || typeof SpeechSynthesisUtterance === 'undefined') {
       if (onEnd) setTimeout(onEnd, 350);
       return;
@@ -40,6 +40,9 @@
     var finish = function () { if (!done) { done = true; if (onEnd) onEnd(); } };
     u.onend = finish;
     u.onerror = finish;
+    if (onWord) u.onboundary = function (e) { if (!e.name || e.name === 'word') onWord(e.charIndex); };
+    rd.utterance = u;   // Chrome may drop an utterance nobody holds, and its end is then never reported
+    GT.spoken = (GT.spoken || 0) + 1;
     speechSynthesis.speak(u);
   }
 
@@ -774,7 +777,7 @@
   }
 
   GT.reading = {
-    speak: function (text, lang) { speakText(text, lang, rd.rate); },
+    speak: function (text, lang, onEnd, rate, onWord) { speakText(text, lang, rate || rd.rate, onEnd, onWord); },
     topicBoxHTML: topicBoxHTML,
     renderRead: renderRead,
     renderAudio: renderAudio,

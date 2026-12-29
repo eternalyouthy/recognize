@@ -158,6 +158,7 @@
     if (voice) u.voice = voice;
     u.rate = Number(S.settings.speechRate) || 0.9;
     tts.cur = u;
+    GT.spoken = (GT.spoken || 0) + 1;
     if (el) {
       tts.activeEl = el;
       el.classList.add('speaking');
@@ -485,6 +486,8 @@
   $('#settingsBtn').innerHTML = icon('sliders');
   GT.speak = speak;
   GT.pickVoiceFor = pickVoiceFor;
+  GT.voiceKeyFor = voiceKeyFor;
+  GT.refreshVoice = function () { if (tts.ok) pickVoice(); };
   function openSidebar() { sideEl.classList.add('open'); scrimEl.classList.add('open'); }
   function closeSidebar() { sideEl.classList.remove('open'); scrimEl.classList.remove('open'); }
   $('#menuBtn').addEventListener('click', function () { sideEl.classList.contains('open') ? closeSidebar() : openSidebar(); });

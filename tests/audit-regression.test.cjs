@@ -158,7 +158,7 @@ function createHarness(opts = {}) {
     'js/core.js', 'js/i18n.js', 'js/topics.js', 'data/about.js', 'data/manifest.js',
     'data/links/cross.js', 'data/links/families.js', 'data/links/forms_cross.js', 'data/links/compare.js', 'data/links/false_friends_2.js', 'data/links/literature.js',
     'js/loader.js', 'js/validate.js', 'js/fsrs.js', 'js/store.js',
-    'js/progress-key.js', 'js/whichform.js', 'js/roulette.js', 'js/search.js', 'js/reading.js', 'js/books.js', 'js/compare.js', 'js/similar.js',
+    'js/progress-key.js', 'js/whichform.js', 'js/roulette.js', 'js/search.js', 'js/reading.js', 'js/books.js', 'js/film.js', 'js/compare.js', 'js/similar.js',
     'js/forms/de.js', 'js/forms/en.js', 'js/forms/ru.js'
   ];
   boot.forEach(run);
@@ -1023,12 +1023,50 @@ async function testAppAndSW() {
         }
         (s.words || []).forEach(w => assert(s.t.includes(w.w) && w.b, b.id + ' sentence ' + i + ': ' + w.w));
       });
+      // Film of the chapter: every cut is found in its sentence, every shot has a scene and comes in order
+      if (!b.films || !b.films[ci + 1]) return;
+      new Function('GT', fs.readFileSync(path.join(root, 'data/books/' + b.id + '/' + (ci + 1) + '.film.js'), 'utf8'))(GT);
+      const film = GT.film.get(b.id, ci + 1), flat = x => x.replace(/\s/g, '');
+      const cut = ch.sentences.slice(0, film.to + 1).map((s, i) => {
+        const p = GT.film.pieces(s.t, film.cuts[i]);
+        assert(p.length === (film.cuts[i] || []).length + 1 && flat(p.join('')) === flat(s.t), b.id + ' film: cuts of sentence ' + i);
+        p.forEach(x => assert(x.length <= 130, b.id + ' film: piece too long for a subtitle: ' + x));
+        return p.length;
+      });
+      assert(film.chapters[0][0] === 0 && film.chapters.every((c, j) => c[1] && c[0] <= film.to && (!j || c[0] > film.chapters[j - 1][0])), b.id + ' film: chapters');
+      // Recorded voices: a time for every word of every piece, in order, and the file itself (Cloudflare: 25 MiB at most)
+      const voicesFile = path.join(root, 'data/books/' + b.id + '/' + (ci + 1) + '.voices.js');
+      if (fs.existsSync(voicesFile)) {
+        new Function('GT', fs.readFileSync(voicesFile, 'utf8'))(GT);
+        GT.film.voices(b.id, ci + 1).forEach(v => {
+          assert(v.id && v.name && v.t.length === film.to + 1, b.id + ' voice ' + v.id + ': run tools/film-voices.py again');
+          let at = 0;
+          v.t.forEach((rows, i) => {
+            const p = GT.film.pieces(ch.sentences[i].t, film.cuts[i]);
+            assert(rows.length === p.length, b.id + ' voice ' + v.id + ': pieces of sentence ' + i + ', run tools/film-voices.py again');
+            rows.forEach((row, j) => {
+              assert(row.length === p[j].split(/\s+/).length + 1, b.id + ' voice ' + v.id + ': words of sentence ' + i + ', run tools/film-voices.py again');
+              row.forEach(x => { assert(x >= at, b.id + ' voice ' + v.id + ': time runs back in sentence ' + i); at = x; });
+            });
+          });
+          const size = fs.statSync(path.join(root, 'data/books/' + b.id + '/' + (ci + 1) + '.' + v.id + '.mp3')).size;
+          assert(size > 1e5 && size < 25 * 1024 * 1024, b.id + ' voice ' + v.id + ': size ' + size);
+        });
+      }
+      let last = -1;
+      film.shots.forEach(x => {
+        const at = x.s * 100 + (x.c || 0);
+        assert(film.scenes[x.scene] && x.cam.length === 2 && at > last && (x.c || 0) < cut[x.s], b.id + ' film: shot ' + at);
+        last = at;
+      });
+      assert(!/NaN|undefined/.test(JSON.stringify(film.scenes)), b.id + ' film: broken drawing');
     });
     await GT.setLanguages('learn', 'de'); await GT.setLanguages('know', 'en');
     triggerHash('#/read');
     assert(elements.main.innerHTML.includes('#/read/books/verwandlung'), 'books are listed with the texts');
     triggerHash('#/read/books/verwandlung/1');
     assert(elements.main.innerHTML.includes('data-s="274"') && elements.main.innerHTML.includes('Ungeziefer'), 'the chapter is rendered');
+    assert(elements.main.innerHTML.includes('data-bk="film"'), 'the chapter offers its film');
     triggerHash('#/read/books/verwandlung/3');
     assert(elements.main.innerHTML.includes('data-s="236"') && elements.main.innerHTML.includes('The end.'), 'the last chapter ends the book');
     assert(!elements.main.innerHTML.includes('translated into English only'));
