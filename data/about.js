@@ -133,7 +133,7 @@ GT.START_NOTES = {
     newsTitle: 'Последние обновления',
     news: [
       { date: '29.12.2026', items: [
-        { h: 'Книги', p: 'Первая книга: «Die Verwandlung» Кафки, глава I. Нажмите на предложение, и под ним откроются перевод (русский или английский) и значения трудных слов именно в этой фразе. Наведите на часть перевода, и та же часть подсветится в оригинале. Книги находятся в Practice → Books.' }
+        { h: 'Книги', p: 'Две книги целиком: «Die Verwandlung» Кафки на немецком, все три главы, и «The Happy Prince» Оскара Уайльда на английском. Нажмите на предложение, и под ним откроются перевод (у немецкой книги русский или английский, у английской русский или немецкий) и значения трудных слов именно в этой фразе. Наведите на часть перевода, и та же часть подсветится в оригинале. Книги находятся в Practice → Books.' }
       ] },
       { date: '26.12.2026', items: [
         { h: 'Русский: вторые примеры в Chunks и Expressions', p: '350 русских карточек получили второй пример с переводом на английский и немецкий: 178 в Chunks и 172 в Expressions. Исправлены и несколько неверных ударений в старых карточках.' },
@@ -239,7 +239,7 @@ GT.START_NOTES = {
     newsTitle: 'Latest updates',
     news: [
       { date: '29.12.2026', items: [
-        { h: 'Books', p: 'The first book: Kafka’s Die Verwandlung, chapter I. Click a sentence to see its translation (English or Russian) and what the hard words mean in that very sentence. Point at a part of the translation and the same part lights up in the original. You will find it under Practice → Books.' }
+        { h: 'Books', p: 'Two complete books: Kafka’s Die Verwandlung in German, all three chapters, and Oscar Wilde’s The Happy Prince in English. Click a sentence to see its translation (English or Russian for the German book, Russian or German for the English one) and what the hard words mean in that very sentence. Point at a part of the translation and the same part lights up in the original. You will find it under Practice → Books.' }
       ] },
       { date: '27 Dec 2026', items: [
         { h: 'Russian: 54 short dialogues', p: 'Every Russian topic in Words, Job and Chunks now has a short dialogue or text on its page. The 54 new ones come with three questions each and English and German translations.' },
@@ -350,7 +350,7 @@ GT.START_NOTES = {
     newsTitle: 'Letzte Updates',
     news: [
       { date: '29.12.2026', items: [
-        { h: 'Bücher', p: 'Das erste Buch: Kafkas „Die Verwandlung“, Kapitel I. Ein Klick auf einen Satz zeigt die Übersetzung (Englisch oder Russisch) und was die schwierigen Wörter genau in diesem Satz bedeuten. Zeigt man auf einen Teil der Übersetzung, leuchtet derselbe Teil im Original auf. Zu finden unter Practice → Books.' }
+        { h: 'Bücher', p: 'Zwei vollständige Bücher: Kafkas „Die Verwandlung“ auf Deutsch, alle drei Kapitel, und Oscar Wildes „The Happy Prince“ auf Englisch. Ein Klick auf einen Satz zeigt die Übersetzung (Englisch oder Russisch beim deutschen Buch, Russisch oder Deutsch beim englischen) und was die schwierigen Wörter genau in diesem Satz bedeuten. Zeigt man auf einen Teil der Übersetzung, leuchtet derselbe Teil im Original auf. Zu finden unter Practice → Books.' }
       ] },
       { date: '26.12.2026', items: [
         { h: 'Russisch: zweite Beispiele in Chunks und Expressions', p: '350 russische Karten haben jetzt ein zweites Beispiel mit englischer und deutscher Übersetzung: 178 in Chunks und 172 in Expressions. Außerdem sind einige falsche Betonungszeichen in älteren Karten korrigiert.' },

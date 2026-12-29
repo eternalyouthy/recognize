@@ -10,9 +10,12 @@
 
   /* chapters: names of the chapters that exist here; total: chapters of the whole book. */
   GT.BOOKS = [
-    { id: 'verwandlung', lang: 'de', title: 'Die Verwandlung', author: 'Franz Kafka', year: 1915, level: 'C1', chapters: ['I'], total: 3, minutes: [35],
+    { id: 'verwandlung', lang: 'de', title: 'Die Verwandlung', author: 'Franz Kafka', year: 1915, level: 'C1', chapters: ['I', 'II', 'III'], total: 3, minutes: [35, 35, 35],
       about: 'Gregor Samsa wakes up one morning as an enormous insect, and his first worry is that he has missed his train.',
-      note: 'Original spelling of 1915: daß, muß, Schloß = today dass, muss, Schloss.' }
+      note: 'Original spelling of 1915: daß, muß, Schloß = today dass, muss, Schloss.' },
+    { id: 'happy-prince', lang: 'en', title: 'The Happy Prince', author: 'Oscar Wilde', year: 1888, level: 'B2', chapters: ['I'], total: 1, minutes: [18],
+      about: 'A golden statue sees the misery of its city and asks a swallow on its way to Egypt for help. A complete short tale.',
+      note: 'Spelling of the original edition: to-night, to-morrow, some one.' }
   ];
   var chapters = {};   // '<id>/<n>' -> { sentences }
   var loading = {};
@@ -57,7 +60,7 @@
       var m = mark(b), pct = m && m.of ? Math.round((m.s + 1) / m.of * 100) : 0;
       return '<a class="tile bk-tile" href="' + href(b, m && m.ch) + '"><div class="tile-top"><span>' + esc(b.level) + '</span><span class="ct">Book</span></div>' +
         '<h4 lang="' + b.lang + '">' + esc(b.title) + '</h4><p>' + esc(b.author) + '</p>' +
-        '<p class="rd-meta">' + (m ? 'Continue · chapter ' + b.chapters[m.ch - 1] + ' · ' + pct + '%' : 'Chapter ' + b.chapters.join(', ') + ' of ' + b.total) + '</p></a>';
+        '<p class="rd-meta">' + (m ? 'Continue' + (b.total > 1 ? ' · chapter ' + b.chapters[m.ch - 1] : '') + ' · ' + pct + '%' : b.total === 1 ? 'Complete tale' : b.chapters.length === b.total ? b.total + ' chapters, complete' : 'Chapter ' + b.chapters.join(', ') + ' of ' + b.total) + '</p></a>';
     }).join('') + '</div>';
   }
 
@@ -256,7 +259,7 @@
     var show = function (d) {
       if (token !== st.drawn || !/^#\/read\/books\//.test(location.hash)) return;   // the reader has left meanwhile
       draw('<p class="rd-hint">Click a sentence for its translation and the hard words.' + (d.sentences[0][GT.know] ? '' : ' This book is translated into English only.') + ' ' + esc(b.note || '') + '</p>' +
-        '<h2 class="bk-ch">' + esc(b.chapters[n - 1]) + '</h2>' + textHTML(d) +
+        (b.total > 1 ? '<h2 class="bk-ch">' + esc(b.chapters[n - 1]) + '</h2>' : '') + textHTML(d) +
         '<div class="bk-end">' + (b.chapters[n] ? '<a class="btn primary" href="' + href(b, n + 1) + '">Chapter ' + esc(b.chapters[n]) + ' →</a>'
           : '<p class="rd-hint">' + (b.chapters.length < b.total ? 'End of chapter ' + esc(b.chapters[n - 1]) + '. The next chapters are not here yet.' : 'The end.') + '</p>') + '</div>');
       if (m && m.ch === n && m.s > 2) setTimeout(function () {

@@ -2761,6 +2761,7 @@ a.ff-side:hover .ff-word { color: var(--ice); }
 .bk-bar { position: fixed; left: 0; right: 0; top: var(--topbar-h); height: 2px; z-index: 30; pointer-events: none; }
 .bk-bar i { display: block; height: 100%; background: var(--ice); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.25s ease-out; }
 .bk-ch { margin: 34px 0 18px; text-align: center; font-family: var(--font-display); font-size: 24px; font-weight: 500; }
+.rd-hint + #bkText { margin-top: 24px; }
 .bk-wait { margin: 40px 0; color: var(--muted); }
 .bk-text { max-width: 68ch; margin: 0 auto; font-size: 18.5px; line-height: 1.85; overflow-wrap: break-word; overflow-anchor: none; }
 .bk-p { margin: 0 0 1.1em; }

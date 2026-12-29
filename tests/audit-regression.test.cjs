@@ -1010,8 +1010,9 @@ async function testAppAndSW() {
     for (const b of GT.BOOKS) b.chapters.forEach((_, ci) => {
       let ch = null; const reg = GT.registerChapter;
       new Function('GT', fs.readFileSync(path.join(root, 'data/books/' + b.id + '/' + (ci + 1) + '.js'), 'utf8'))({ registerChapter: (id, n, d) => { assert.equal(id + n, b.id + (ci + 1)); ch = d; reg(id, n, d); } });
+      const tl = ['de', 'en', 'ru'].filter(l => l !== b.lang && (l !== 'en' || b.lang === 'de') && (l !== 'de' || b.lang === 'en')); // de: en+ru, en: de+ru
       ch.sentences.forEach((s, i) => {
-        assert(s.t && s.en && s.ru && (s.words || []).every(w => w.ru), b.id + ' sentence ' + i + ' needs text and translation');
+        assert(s.t && tl.every(l => s[l]) && (s.words || []).every(w => tl.every(l => w[l])), b.id + ' sentence ' + i + ' needs text and translation');
         if (s.parts) {
           const sets = Object.keys(s.parts).map(l => {
             const cuts = s.parts[l], text = s[l];
@@ -1020,7 +1021,7 @@ async function testAppAndSW() {
           });
           assert(new Set(sets).size === 1, b.id + ' sentence ' + i + ': every part needs its counterpart');
         }
-        (s.words || []).forEach(w => assert(s.t.includes(w.w) && w.b && w.en, b.id + ' sentence ' + i + ': ' + w.w));
+        (s.words || []).forEach(w => assert(s.t.includes(w.w) && w.b, b.id + ' sentence ' + i + ': ' + w.w));
       });
     });
     await GT.setLanguages('learn', 'de'); await GT.setLanguages('know', 'en');
@@ -1028,6 +1029,16 @@ async function testAppAndSW() {
     assert(elements.main.innerHTML.includes('#/read/books/verwandlung'), 'books are listed with the texts');
     triggerHash('#/read/books/verwandlung/1');
     assert(elements.main.innerHTML.includes('data-s="274"') && elements.main.innerHTML.includes('Ungeziefer'), 'the chapter is rendered');
+    triggerHash('#/read/books/verwandlung/3');
+    assert(elements.main.innerHTML.includes('data-s="236"') && elements.main.innerHTML.includes('The end.'), 'the last chapter ends the book');
+    assert(!elements.main.innerHTML.includes('translated into English only'));
+    await GT.setLanguages('learn', 'en'); await GT.setLanguages('know', 'de');
+    triggerHash('#/read');
+    assert(elements.main.innerHTML.includes('#/read/books/happy-prince') && !elements.main.innerHTML.includes('#/read/books/verwandlung'), 'every language lists its own books');
+    triggerHash('#/read/books/happy-prince/1');
+    assert(elements.main.innerHTML.includes('data-s="204"'), 'the English tale is rendered');
+    assert(!elements.main.innerHTML.includes('translated into English only'));
+    await GT.setLanguages('learn', 'de'); await GT.setLanguages('know', 'en');
     triggerHash('#/read/books/nope');
     assert(elements.main.innerHTML.includes('This book is not here'));
   }
