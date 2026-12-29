@@ -17,7 +17,7 @@
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function calm() { return !!(self.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
-  function prefs() { var p = { tr: false, sound: true }; try { Object.assign(p, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {} return p; }
+  function prefs() { var p = { tr: false, sound: true, vol: 1, mute: false }; try { Object.assign(p, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {} return p; }
   function savePrefs(p) { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) {} }
 
   /** The sentence cut into the pieces that are spoken and shown one after another; starts: the first words of pieces 2, 3 … */
@@ -35,6 +35,9 @@
   function rate() { var s = GT.store && GT.store.settings; return Math.min(1.1, Math.max(0.6, Number(s && s.speechRate) || 0.9)); }
   /** Rough speaking time in ms. Letters, not words: German words are long. */
   function guess(text) { return 350 + text.length * 68 / rate(); }
+
+  /** Volume of the voice and, with it, of everything else: 0 … 1. */
+  function loud() { return P.prefs.mute ? 0 : Math.max(0, Math.min(1, Number(P.prefs.vol) || 0)); }
 
   /** Speaking time of a piece: exact for a recording, guessed for a browser voice. */
   function span(s, c) {
@@ -177,15 +180,23 @@
     if (l.scroll) body = '<div class="flm-roll" style="animation-duration:' + l.scroll + 's">' + body + body + '</div>';
     return '<div class="flm-l' + (l.soft ? ' soft' : '') + '" data-d="' + l.d + '">' + body + '</div>';
   }
+  function icon(d) { return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="' + d + '"/></svg>'; }
+  var ICON = {
+    loud: icon('M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11'), mute: icon('M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5'),
+    mini: icon('M3.5 5h17v14h-17zM12.5 12.5h6v4.5h-6z'), page: icon('M3.5 5h17v14h-17zM15 15.5L8 9M8 13V9h4'), full: icon('M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'), unfull: icon('M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5'),
+    close: icon('M6 6l12 12M18 6L6 18')
+  };
   /** Controls: the time line cut into chapters, and the buttons. Shown when the mouse moves and when the film stands still. */
   function barHTML(f) {
     function b(a, label, text, more) { return '<button type="button" data-flm="' + a + '" aria-label="' + label + '" title="' + label + '"' + (more || '') + '>' + text + '</button>'; }
     return '<div class="flm-bar" role="group" aria-label="Film controls"><div class="flm-line">' +
       (f.chapters || [[0, 'Film']]).map(function (c, i) { return '<button type="button" class="flm-ch" data-flm="ch" data-n="' + i + '" aria-label="Go to: ' + esc(c[1]) + '"><i></i><span>' + esc(c[1]) + '</span></button>'; }).join('') + '</div>' +
       '<div class="flm-row">' + b('toggle', 'Pause', '❚❚', ' class="flm-play"') + b('prev', 'Previous sentence', '←') + b('next', 'Next sentence', '→') +
+      '<span class="flm-vol">' + b('mute', 'Mute', ICON.loud) + '<input type="range" min="0" max="100" step="5" aria-label="Volume"></span>' +
       '<span class="flm-time"></span><span class="flm-name"></span><span class="flm-gap"></span>' +
-      '<select class="flm-voice" aria-label="Voice"></select><select class="flm-rate" aria-label="Speed of the voice"><option value="0.75">Slow</option><option value="0.9">Normal</option><option value="1">Fast</option></select>' +
-      b('tr', 'Translation under the text', 'Translation') + b('sound', 'Rain and music', 'Music') + '</div><p class="flm-tip" hidden>These voices sound robotic. Microsoft Edge has natural ones, free: open this page there.</p></div>';
+      '<label class="flm-pick"><span>Voice</span><select class="flm-voice"></select></label><label class="flm-pick"><span>Speed</span><select class="flm-rate"><option value="0.75">Slow</option><option value="0.9">Normal</option><option value="1">Fast</option></select></label>' +
+      b('tr', 'Translation under the text', 'Translation') + b('sound', 'Rain and music', 'Music') +
+      b('mini', 'Small window: read the book meanwhile, drag it anywhere', ICON.mini) + b('full', 'Full screen', ICON.full) + '</div><p class="flm-tip" hidden>These voices sound robotic. Microsoft Edge has natural ones, free: open this page there.</p></div>';
   }
   function shellHTML(f, o) {
     return '<style>' + (f.css || '') + '</style><div class="flm-stage" aria-hidden="true">' +
@@ -194,7 +205,10 @@
       '<div class="flm-card on"><p>' + esc(o.book.author) + '</p><h2 lang="' + o.book.lang + '">' + esc(o.book.title) + '</h2><p>' + esc(o.book.chapters[o.chapter - 1]) + '</p></div>' +
       '<div class="flm-sub"><p class="flm-t" lang="' + o.book.lang + '"></p><p class="flm-tr"></p></div>' +
       '<p class="flm-load" role="status">Loading the voice…</p><p class="flm-hint"><span class="k">Space</span><span class="t">Tap</span> stops the film and explains the sentence</p>' +
-      '<div class="flm-pause" hidden></div><button type="button" class="flm-x" data-flm="exit">← Exit</button>' + barHTML(f);
+      '<div class="flm-pause" hidden></div><button type="button" class="flm-x" data-flm="exit">← Exit</button>' + barHTML(f) +
+      '<div class="flm-mb"><button type="button" class="flm-mplay" data-flm="toggle" aria-label="Pause">❚❚</button><button type="button" data-flm="expand" aria-label="Back to the large player" title="Back to the large player">' + ICON.page + '</button>' +
+      '<button type="button" data-flm="full" aria-label="Full screen" title="Full screen">' + ICON.full + '</button>' +
+      '<button type="button" data-flm="exit" aria-label="Close the film" title="Close the film">' + ICON.close + '</button></div>';
   }
 
   /** Transform of a layer for a camera [x, y, zoom, roll]; x, y in % of the picture. Deeper layers move less. */
@@ -219,7 +233,7 @@
     }
     return ms;
   }
-  function show(shot, again) {
+  function show(shot, again, quietly) {
     if (P.shot === shot && !again) return;
     var scene = P.root.querySelector('[data-scene="' + shot.scene + '"]'), ms = shotTime(shot) * 1.12 + 900;
     var cam = calm() ? [shot.cam[0], shot.cam[0]] : shot.cam;
@@ -231,16 +245,18 @@
     P.stage.dataset.fx = shot.fx || '';
     scene.querySelectorAll('.flm-l').forEach(function (l) {
       var d = Number(l.dataset.d);
+      var was = quietly && l.camera ? l.camera.currentTime : 0;
       if (l.camera) l.camera.cancel();
       l.style.transform = lens(cam[1], d);
       l.camera = l.animate ? l.animate([{ transform: lens(cam[0], d) }, { transform: lens(cam[1], d) }], { duration: ms, easing: 'cubic-bezier(0.35, 0, 0.45, 1)', fill: 'both' }) : null;
+      if (was) l.camera.currentTime = was;
     });
     var cv = scene.querySelector('canvas');
     P.weather = cv && (cv.paint || (cv.paint = makeWeather(cv, cv.dataset.weather)));
     if (P.weather) P.weather(0, 0);
     if (P.sound) {
       P.sound.mix(shot.sound, P.sound.ctx.currentTime);
-      if (shot.hit && !P.paused) P.sound.hit(shot.hit, P.sound.ctx.currentTime + 0.1);
+      if (shot.hit && !P.paused && !quietly) P.sound.hit(shot.hit, P.sound.ctx.currentTime + 0.1);
     }
   }
 
@@ -294,7 +310,7 @@
     fetchVoice(v).then(function (url) {
       if (gone()) return;
       if (a.src !== url) a.src = url;
-      a.playbackRate = speed();
+      a.playbackRate = speed(); a.volume = loud();
       // The next piece of a sentence simply plays on; everything else is a jump.
       if (a.paused || Math.abs(a.currentTime - from) > 0.35) a.currentTime = from;
       return a.play();
@@ -328,7 +344,7 @@
     }
     if (GT.pickVoiceFor && !GT.pickVoiceFor(P.o.book.lang)) { wait(g, done); return; }
     wait(g * 2.4 + 5000, end);
-    GT.reading.speak(text, P.o.book.lang, end, rate(), function (at) { if (P && turn === k) P.word = at; });
+    GT.reading.speak(text, P.o.book.lang, end, rate(), function (at) { if (P && turn === k) P.word = at; }, loud());
   }
   /** Where in the piece the voice is now: the beginning of a word. Voices that do not report their words: a guess, one word early. */
   function spot() {
@@ -371,11 +387,31 @@
     P.root.querySelector('.flm-time').textContent = clock(t) + ' / ' + clock(P.all);
     P.root.querySelector('.flm-name').textContent = now.name;
   }
+  function put(a, html, label) {
+    var b = P.root.querySelector('.flm-bar [data-flm="' + a + '"]');
+    if (b.title === label) return;
+    b.innerHTML = html; b.title = label; b.setAttribute('aria-label', label);
+  }
+  /** The volume while something is playing; a browser voice takes it with its next piece. */
+  function setVolume(v, mute) {
+    P.prefs.vol = v; P.prefs.mute = mute;
+    savePrefs(P.prefs);
+    P.audio.volume = loud();
+    if (P.sound && !P.paused && P.prefs.sound) P.sound.volume(0.55 * loud(), P.sound.ctx.currentTime, 0.1);
+    drawBar();
+  }
   /** Buttons and lists of the bar as things stand now. */
   function drawBar() {
     var play = P.root.querySelector('.flm-play'), S = GT.store.settings, name = P.paused ? 'Continue' : 'Pause';
     play.textContent = P.paused ? '▶' : '❚❚';
     play.title = name; play.setAttribute('aria-label', name);
+    var mplay = P.root.querySelector('.flm-mplay'), v = P.root.querySelector('.flm-vol input');
+    mplay.textContent = P.paused || P.ended ? '▶' : '❚❚';
+    mplay.setAttribute('aria-label', P.ended ? 'Watch again' : name);
+    v.value = Math.round(loud() * 100);
+    v.style.setProperty('--v', v.value + '%');
+    put('mute', loud() ? ICON.loud : ICON.mute, loud() ? 'Mute' : 'Sound on');
+    put('full', document.fullscreenElement ? ICON.unfull : ICON.full, document.fullscreenElement ? 'Leave full screen' : 'Full screen');
     ['tr', 'sound'].forEach(function (a) { P.root.querySelector('.flm-bar [data-flm="' + a + '"]').setAttribute('aria-pressed', String(P.prefs[a])); });
     P.root.querySelector('.flm-bar [data-flm="prev"]').disabled = !P.s;
     P.root.querySelector('.flm-bar [data-flm="next"]').disabled = P.s >= P.film.to;
@@ -429,6 +465,7 @@
     show(shot);
     P.said = 0;
     P.root.classList.add('talk');
+    tell(P.s);
     subtitle(); drawTime(); drawBar();
     // A recording runs on inside a sentence, whatever the picture does.
     wait(fresh && !(P.voice && P.c) ? shot.lead || 250 : 0, function () {
@@ -452,7 +489,7 @@
   function soundOn(on) {
     var s = P.sound; if (!s) return;
     clearTimeout(P.soundTimer);
-    if (on && P.prefs.sound) { s.ctx.resume(); s.volume(0.55, s.ctx.currentTime, 0.8); }
+    if (on && P.prefs.sound) { s.ctx.resume(); s.volume(0.55 * loud(), s.ctx.currentTime, 0.8); }
     else { s.volume(0, s.ctx.currentTime, 0.2); P.soundTimer = setTimeout(function () { s.ctx.suspend(); }, 260); }
   }
   function startSound() {
@@ -473,8 +510,10 @@
     P.box.hidden = false;
     P.box.scrollTop = 0;
     drawBar(); drawTime();
-    if (!P.root.contains(document.activeElement) || document.activeElement.disabled) P.root.focus({ preventScroll: true });
+    if (!P.root.contains(document.activeElement) || document.activeElement.disabled) focusRoot();
   }
+  /** The small window never takes the keyboard away from the page. */
+  function focusRoot() { if (!P.mini) P.root.focus({ preventScroll: true }); }
   function pause() {
     if (P.paused || P.ended) return;
     P.from = spot(); P.said = 0;
@@ -492,13 +531,14 @@
     P.paused = false;
     P.root.classList.remove('paused');
     P.box.hidden = true;
-    P.root.focus({ preventScroll: true });
+    focusRoot();
     startSound(); soundOn(true); freeze(false); onMove();
     P.went = Date.now();
     quiet(step);   // from the word where it stopped
   }
   /** Space, a tap, the play button. The second of two quick ones after a pause starts the scene over. */
   function toggle() {
+    if (P.ended) { begin(); return; }
     if (P.paused) { resume(); return; }
     if (P.went && Date.now() - P.went < 400) {
       var s = P.ch[0].s;
@@ -523,6 +563,66 @@
     show(shotAt(s, 0), true); freeze(true); subtitle(); drawPause();
   }
 
+  /** The page marks the sentence that is being read. */
+  function tell(s) { if (P.o.onSentence) P.o.onSentence(s); }
+
+  /** Small window in the corner: the film goes on, the page under it can be read and used. */
+  function setMini(on) {
+    if (!!P.mini === on) return;
+    P.mini = on;
+    if (on && document.fullscreenElement) document.exitFullscreen().catch(function () {});
+    P.root.classList.toggle('mini', on);
+    P.root.classList.remove('awake');
+    document.documentElement.classList.toggle('flm-open', !on);
+    if (on) { P.root.removeAttribute('aria-modal'); if (document.activeElement && P.root.contains(document.activeElement)) document.activeElement.blur(); if (P.o.onMini) P.o.onMini(P.s); }
+    else { P.root.setAttribute('aria-modal', 'true'); focusRoot(); onMove(); }
+    if (P.shot) show(P.shot, true, true);   // the frame has another shape now
+    if (P.paused) freeze(true);
+    onResize();
+    drawBar();
+  }
+  /** The whole monitor. Whoever comes from the small window gets back to it afterwards. */
+  function setFull() {
+    if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
+    else if (P.root.requestFullscreen) {
+      var p = P;
+      P.back = !!P.mini;
+      setMini(false);
+      P.root.requestFullscreen({ navigationUI: 'hide' }).catch(function () { p.back = false; });
+    } else setMini(false);   // iPhone: only videos may fill the screen there
+    focusRoot();
+  }
+
+  /** Moves the small window, dx and dy away from its corner, but never off the screen, under the top bar or the bottom menu. */
+  function place(dx, dy) {
+    if (!P || !P.mini) return;
+    var r = P.root.getBoundingClientRect(), x0 = r.left - (P.dx || 0), y0 = r.top - (P.dy || 0);
+    var bar = document.querySelector('.topbar'), top = (bar ? Math.max(0, bar.getBoundingClientRect().bottom) : 0) + 8;
+    P.dx = Math.round(Math.max(8 - x0, Math.min(0, dx)));
+    P.dy = Math.round(Math.max(Math.min(0, top - y0), Math.min(0, dy)));
+    P.root.style.setProperty('--dx', P.dx + 'px');
+    P.root.style.setProperty('--dy', P.dy + 'px');
+  }
+  function onResize() { if (P) place(P.dx || 0, P.dy || 0); }
+  function onGrab(e) {
+    if (!P || !P.mini || e.button || e.target.closest('button')) return;
+    var root = P.root, id = e.pointerId, x = e.clientX - (P.dx || 0), y = e.clientY - (P.dy || 0), sx = e.clientX, sy = e.clientY, moved = false;
+    P.dragged = false;
+    function move(ev) {
+      if (ev.pointerId !== id || !P || P.root !== root || !P.mini) return;
+      if (!moved && Math.abs(ev.clientX - sx) + Math.abs(ev.clientY - sy) < 6) return;
+      if (!moved) { moved = P.dragged = true; root.classList.add('drag'); try { root.setPointerCapture(id); } catch (x) {} }
+      place(ev.clientX - x, ev.clientY - y);
+    }
+    function drop(ev) {
+      if (ev.pointerId !== id) return;
+      self.removeEventListener('pointermove', move); self.removeEventListener('pointerup', drop); self.removeEventListener('pointercancel', drop);
+      root.classList.remove('drag');
+      if (moved) setTimeout(function () { if (P && P.root === root) P.dragged = false; }, 0);   // after the click that ends the drag
+    }
+    self.addEventListener('pointermove', move); self.addEventListener('pointerup', drop); self.addEventListener('pointercancel', drop);
+  }
+
   /** A click on the time line: the sentence that is spoken at this moment; from the keyboard: the beginning of the chapter. */
   function seek(b, e) {
     var c = P.ch[Number(b.dataset.n)], r = b.getBoundingClientRect(), s = c.s;
@@ -541,7 +641,8 @@
     P.box.innerHTML = '<div class="flm-box flm-end"><h2>To be continued</h2><p>The film ends here for now. The chapter goes on in the text.</p>' +
       '<div class="bk-acts"><button type="button" class="btn primary small" data-flm="read">Read on</button><button type="button" class="btn small" data-flm="again">Watch again</button></div></div>';
     P.box.hidden = false;
-    P.box.querySelector('button').focus({ preventScroll: true });
+    if (!P.mini) P.box.querySelector('button').focus({ preventScroll: true });
+    drawBar(); tell(-1);
   }
   function begin() {
     P.ended = false; P.paused = false; P.s = 0; P.c = 0; P.from = 0; P.shot = null; P.said = 0; turn++;
@@ -550,9 +651,10 @@
     shush();
     P.root.classList.remove('ended', 'talk', 'paused', 'waits');
     P.root.classList.add('intro');
+    drawBar();
     P.card.classList.add('on');
     P.stage.querySelectorAll('.flm-scene').forEach(function (x) { x.classList.remove('on'); });
-    P.root.focus({ preventScroll: true });
+    focusRoot();
     startSound(); soundOn(true);
     if (P.sound) P.sound.mix(P.film.shots[0].sound, P.sound.ctx.currentTime);
     wait(3800, function () { P.card.classList.remove('on'); show(shotAt(0, 0)); wait(1500, function () { P.root.classList.remove('intro'); step(); }); });
@@ -571,19 +673,25 @@
     document.removeEventListener('keydown', onKey, true);
     document.removeEventListener('fullscreenchange', onFull);
     document.removeEventListener('visibilitychange', onHide);
+    self.removeEventListener('resize', onResize);
     self.removeEventListener('hashchange', onHash);
     self.removeEventListener('pagehide', onHash);
     if (self.speechSynthesis && speechSynthesis.removeEventListener) speechSynthesis.removeEventListener('voiceschanged', onVoices);
     if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
     document.documentElement.classList.remove('flm-open');
     p.root.remove();
-    if (p.o.onExit) p.o.onExit(s);
+    if (p.o.onSentence) p.o.onSentence(-1);
+    if (p.o.onExit) p.o.onExit(s, p.mini);
   }
 
   function onVoices() { if (P) drawBar(); }
   function act(a, b, e) {
     if (a === 'exit') exit();
     else if (a === 'toggle') toggle();
+    else if (a === 'mini') setMini(true);
+    else if (a === 'expand') setMini(false);
+    else if (a === 'full') setFull();
+    else if (a === 'mute') setVolume(P.prefs.mute || P.prefs.vol ? P.prefs.vol : 1, !P.prefs.mute && !!P.prefs.vol);
     else if (a === 'ch') seek(b, e);
     else if (a === 'prev') jump(-1);
     else if (a === 'next') jump(1);
@@ -592,27 +700,37 @@
     else if (a === 'tr' || a === 'sound') { P.prefs[a] = !P.prefs[a]; savePrefs(P.prefs); subtitle(); drawBar(); if (a === 'sound' && !P.paused) { startSound(); soundOn(true); } }
   }
   function onKey(e) {
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || P.mini) return;
     e.stopPropagation();   // the page under the film has its own shortcuts
+    if (e.target.type === 'range' && /^Arrow/.test(e.key)) return;
     if (e.target.tagName === 'SELECT' && e.key !== 'Escape' && e.key !== 'Tab') return;
     if (e.key === 'Escape') { e.preventDefault(); exit(); }
     else if (e.key === ' ' && !P.ended) { e.preventDefault(); if (!e.repeat) toggle(); }
     else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); jump(e.key === 'ArrowLeft' ? -1 : 1); }
     else if ((e.key === 't' || e.key === 'T') && !P.ended) act('tr');
+    else if (e.key === 'm' || e.key === 'M') { act('mute'); onMove(); }
+    else if (e.key === 'f' || e.key === 'F') setFull();
+    else if (e.key === 'i' || e.key === 'I') setMini(true);
+    else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); setVolume(Math.max(0, Math.min(1, Math.round((loud() + (e.key === 'ArrowUp' ? 0.1 : -0.1)) * 10) / 10)), false); onMove(); }
     else if (e.key === 'Tab') {
-      var all = Array.prototype.filter.call(P.root.querySelectorAll('button, select, a[href]'), function (x) { return !x.disabled && x.getClientRects().length; });
+      var all = Array.prototype.filter.call(P.root.querySelectorAll('button, select, input, a[href]'), function (x) { return !x.disabled && x.getClientRects().length; });
       var i = all.indexOf(document.activeElement);
       e.preventDefault(); onMove();
       if (all.length) all[(i + (e.shiftKey ? (i < 0 ? 0 : -1) : 1) + all.length) % all.length].focus();
     }
   }
-  function onFull() { if (P && P.full && !document.fullscreenElement) exit(); else if (document.fullscreenElement) P.full = true; }
+  function onFull() {
+    if (!P) return;
+    if (!document.fullscreenElement && P.back) { P.back = false; setMini(true); }
+    drawBar();
+  }   // Esc in full screen: back to the window; Esc once more closes the film
   function onHide() { if (P && document.hidden) pause(); }
-  function onHash() { exit(); }
+  function onHash(e) { if (P && P.mini && e.type === 'hashchange') return; exit(); }   // the small window stays while the reader walks through the site
   function onClick(e) {
     var b = e.target.closest('[data-flm]');
     if (b) { act(b.dataset.flm, b, e); return; }
-    if (P.ended || e.target.closest('.flm-box, .flm-bar')) return;
+    if (P.dragged || e.target.closest('.flm-box, .flm-bar, .flm-mb')) return;
+    if (P.ended && !P.mini) return;
     toggle();
   }
   function onMove() {
@@ -622,7 +740,7 @@
       if (!P) return;
       var a = document.activeElement;
       // Not while a list is open, the mouse rests on the controls, or somebody walks through them with the keyboard.
-      if (P.root.querySelector('.flm-bar:hover, .flm-x:hover') || (a && a.closest && a.closest('.flm-bar') && (a.tagName === 'SELECT' || a.matches(':focus-visible')))) { onMove(); return; }
+      if (P.root.querySelector('.flm-bar:hover, .flm-x:hover') || (a && a.closest && a.closest('.flm-bar') && (a.tagName === 'SELECT' || a.type === 'range' && P.root.querySelector('.flm-bar:hover') || a.matches(':focus-visible')))) { onMove(); return; }
       P.root.classList.remove('awake');
     }, 2200);
   }
@@ -643,10 +761,13 @@
     P.stage = root.querySelector('.flm-stage'); P.card = root.querySelector('.flm-card'); P.box = root.querySelector('.flm-pause');
     P.sub = root.querySelector('.flm-t'); P.tr = root.querySelector('.flm-tr');
     root.addEventListener('click', onClick);
-    root.addEventListener('pointermove', function (e) { if (P && e.pointerType === 'mouse') onMove(); });
+    root.addEventListener('pointerdown', onGrab);
+    root.addEventListener('pointermove', function (e) { if (P && !P.mini && e.pointerType === 'mouse') onMove(); });
+    root.addEventListener('input', function (e) { if (P && e.target.type === 'range') setVolume(e.target.value / 100, false); });
     document.addEventListener('keydown', onKey, true);
     document.addEventListener('fullscreenchange', onFull);
     document.addEventListener('visibilitychange', onHide);
+    self.addEventListener('resize', onResize);
     self.addEventListener('hashchange', onHash);
     self.addEventListener('pagehide', onHash);
     if (self.speechSynthesis && speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', onVoices);
@@ -672,5 +793,9 @@
     begin();
   }
 
-  GT.film = { play: play, get: function (id, n) { return films[id + '/' + n]; }, voices: function (id, n) { return recorded[id + '/' + n]; }, pieces: pieces, makeSound: makeSound, exit: exit };
+  GT.film = { play: play, get: function (id, n) { return films[id + '/' + n]; }, voices: function (id, n) { return recorded[id + '/' + n]; }, pieces: pieces, makeSound: makeSound, exit: exit,
+    /** Is a film speaking right now? The page then leaves the browser voice alone. */
+    /** The page was drawn again: mark the sentence once more. */
+    mark: function () { if (P && !P.paused && !P.ended) tell(P.s); },
+    playing: function () { return !!P && !P.paused && !P.ended; }, pause: function () { if (P) pause(); } };
 })();

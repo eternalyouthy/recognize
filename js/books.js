@@ -180,7 +180,7 @@
   }
 
   function el(i) { return document.querySelector('.bk-s[data-s="' + i + '"]'); }
-  function hush() { try { if (self.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} }
+  function hush() { if (GT.film && GT.film.playing()) return; try { if (self.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} }
 
   function close(animate) {
     var i = st.open, s = el(i), panel = document.querySelector('.bk-panel:not(.off)');
@@ -249,9 +249,12 @@
       return;
     }
     close(false);
-    GT.film.play({ book: b, chapter: n, sentences: data().sentences, film: film, onExit: function (i) {
+    GT.film.play({ book: b, chapter: n, sentences: data().sentences, film: film, onSentence: function (i) {
+      document.querySelectorAll('.bk-s.spoken').forEach(function (x) { x.classList.remove('spoken'); });
+      if (st.book === b && st.n === n && el(i)) el(i).classList.add('spoken');
+    }, onMini: function (i) { if (st.book === b && st.n === n) goTo(i); }, onExit: function (i, mini) {
       var s = el(i);
-      if (!s) return;   // the reader went to another page
+      if (!s || mini || st.book !== b || st.n !== n) return;   // the reader is on another page, or reading here already
       saveMark(i);
       goTo(i);
       s.focus({ preventScroll: true });
@@ -311,6 +314,7 @@
         (b.total > 1 ? '<h2 class="bk-ch">' + esc(b.chapters[n - 1]) + '</h2>' : '') + textHTML(d) +
         '<div class="bk-end">' + (b.chapters[n] ? '<a class="btn primary" href="' + href(b, n + 1) + '">Chapter ' + esc(b.chapters[n]) + ' →</a>'
           : '<p class="rd-hint">' + (b.chapters.length < b.total ? 'End of chapter ' + esc(b.chapters[n - 1]) + '. The next chapters are not here yet.' : 'The end.') + '</p>') + '</div>');
+      if (GT.film && GT.film.mark) GT.film.mark();
       if (m && m.ch === n && m.s > 2) setTimeout(function () {
         if (token === st.drawn) goTo(m.s);
       }, 60);
@@ -334,7 +338,8 @@
         else if (a === 'add') addCard(btn);
         else if (a === 'film' && data()) playFilm();
         else if (a === 'retry' && st.retry) st.retry();
-        else if (a === 'say' && data() && GT.reading) GT.reading.speak(data().sentences[st.open].t, st.book.lang);
+        else if (a === 'say' && GT.film) GT.film.pause();
+        if (a === 'say' && data() && GT.reading) GT.reading.speak(data().sentences[st.open].t, st.book.lang);
         return;
       }
       // Touch: a tap on a part of the translation (or of the open sentence) shows its counterpart; the mouse only has to point.
