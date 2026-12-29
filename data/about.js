@@ -132,6 +132,9 @@ GT.START_NOTES = {
     ],
     newsTitle: 'Последние обновления',
     news: [
+      { date: '29.12.2026', items: [
+        { h: 'Книги', p: 'Первая книга: «Die Verwandlung» Кафки, глава I. Нажмите на предложение, и под ним откроются перевод на английский и значения трудных слов именно в этой фразе. Книги находятся в Practice → Books.' }
+      ] },
       { date: '26.12.2026', items: [
         { h: 'Русский: вторые примеры в Chunks и Expressions', p: '350 русских карточек получили второй пример с переводом на английский и немецкий: 178 в Chunks и 172 в Expressions. Исправлены и несколько неверных ударений в старых карточках.' },
         { h: 'Русский: вторые примеры в разделе Roots', p: 'У 400 русских карточек с корнями появился второй пример с переводом на английский и немецкий. Теперь хотя бы по два примера есть у каждой карточки разделов Words и Roots во всех трёх языках.' },
@@ -235,6 +238,9 @@ GT.START_NOTES = {
     ],
     newsTitle: 'Latest updates',
     news: [
+      { date: '29.12.2026', items: [
+        { h: 'Books', p: 'The first book: Kafka’s Die Verwandlung, chapter I. Click a sentence to see its translation and what the hard words mean in that very sentence. You will find it under Practice → Books.' }
+      ] },
       { date: '27 Dec 2026', items: [
         { h: 'Russian: 54 short dialogues', p: 'Every Russian topic in Words, Job and Chunks now has a short dialogue or text on its page. The 54 new ones come with three questions each and English and German translations.' },
         { h: 'Russian: 24 texts with questions', p: 'The Russian section has its first long texts: stories, reports, interviews, dialogues and letters from B1 to C1, each with four questions. Read them or listen first; English and German translations are included.' },
@@ -343,6 +349,9 @@ GT.START_NOTES = {
     ],
     newsTitle: 'Letzte Updates',
     news: [
+      { date: '29.12.2026', items: [
+        { h: 'Bücher', p: 'Das erste Buch: Kafkas „Die Verwandlung“, Kapitel I. Ein Klick auf einen Satz zeigt die englische Übersetzung und was die schwierigen Wörter genau in diesem Satz bedeuten. Zu finden unter Practice → Books.' }
+      ] },
       { date: '26.12.2026', items: [
         { h: 'Russisch: zweite Beispiele in Chunks und Expressions', p: '350 russische Karten haben jetzt ein zweites Beispiel mit englischer und deutscher Übersetzung: 178 in Chunks und 172 in Expressions. Außerdem sind einige falsche Betonungszeichen in älteren Karten korrigiert.' },
         { h: 'Russisch: zweite Beispiele unter Roots', p: '400 russische Wurzelkarten haben jetzt ein zweites Beispiel mit englischer und deutscher Übersetzung. Damit hat jede Karte unter Words und Roots in allen drei Sprachen mindestens zwei Beispiele.' },

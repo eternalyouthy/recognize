@@ -5004,6 +5004,14 @@
         desc: 'Reports, interviews, stories and short dialogues to read, or to listen to first with the text hidden, with comprehension questions.'
       });
     }
+    if (GT.books && GT.books.list().length) {
+      games.push({
+        href: '#/read',
+        tag: 'Reading',
+        title: 'Books',
+        desc: 'Classic literature in the original. Click any sentence for its translation and the hard words in it.'
+      });
+    }
     if (GT.reading && GT.reading.modelTexts && GT.reading.modelTexts().length) {
       games.push({
         href: '#/read/models',

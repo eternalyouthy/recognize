@@ -62,6 +62,10 @@ A third set (SW v272) adds 20 per language in `data/texts_de_3.js` and `data/en/
 
 **Listen first** (SW v264): a button on every text and dialogue except model texts, hidden when the browser has no speech synthesis. Three stages in js/reading.js (`rd.stage`): `listen` (audio, text and title hidden) → `ask` (questions, still without the text or quotes from it) → `text`. A text without questions goes straight from `listen` to `text`. While the text is hidden the speakers are listed and the current one is shown next to the counter, because the questions use names the audio does not say.
 
+**Books** (SW v292): `js/books.js`, chapters in `data/books/<id>/<n>.js`. First book: Kafka, *Die Verwandlung*, chapter I (275 sentences, English translation only). A chapter is loaded when opened: it is in no pack, bundle or manifest, and the service worker keeps opened chapters in its own cache (`…books`), so books do not make the app heavier.
+`GT.registerChapter('<id>', <n>, { sentences: [{ t, en, ru?, de?, para?, words?: [{ w, b, en, ru? }] }] })`: `w` is the exact form in the sentence, `b` the dictionary form ("der Umfang", linked to a card with that headword if there is one), the gloss is the meaning **in this sentence**. A missing `ru` / `de` falls back to English. A new chapter also goes into `chapters` of its `GT.BOOKS` entry.
+Only books in the public domain in both the EU (author died 70+ years ago) and the US (published 95+ years ago); never someone else's translation: translations are written for this project.
+
 **Second examples and collocations** (SW v254, extended in v260): `data/practice_de.js` (507 cards) and `data/en/practice_en.js` (515 cards) add a second example with another structure, tense or sense and 2–5 collocations to the most useful B2–C1 verbs, nouns and adjectives, through `GT.enrich`. An example that shows another sense carries `sense`; `GT.enrich` then gives the older examples the card's gloss as their sense, so recall and recognition ask for the right meaning. Both files load last in their pack. The collocations were compared with Wiktionary and doubtful ones with Wikipedia; DWDS and Google Books do not allow AI crawlers, so do not query them.
 
 **Productive grammar** (SW v255): `data/grammar_practice_2.js` (145 drills, 45 lessons) and `data/en/grammar_practice_2.js` (203 drills, 59 lessons) bring every B2–C1 lesson to at least 12 drills (the audit test checks this). All new ones are `gap` or `reorder`; ids `de-g2-<lesson>-<n>` / `en-g2-<lesson>-<n>`. `accepted` lists every other correct answer or word order.
@@ -104,6 +108,7 @@ js/fsrs.js            FSRS-5 scheduler (shared)
 js/store.js           progress per learned language + global settings, export/import
 js/app.js             all views (language-neutral), router, language switching, themes, Practice Studio, User page
 js/search.js          global Search / command palette (Ctrl+K, Cmd+K, /) across all sections, optionally all 3 packs
+js/books.js           books: catalogue GT.BOOKS, reader (#/read/books/<id>[/<n>]), bookmark (etrnl.books.v1)
 js/reading.js         reading passages (#/read/<tab>/<topic>[/<passage id>]), long texts with questions (index: #/read) + hands-free audio / shadowing player (#/audio[/<scope>])
 js/compare.js         Compare hubs: #/compare, #/roots/compare, #/compare/prefixes, #/false-friends, #/tenses
                       (data in data/links/compare.js, data/links/false_friends_2.js, data/links/families.js)

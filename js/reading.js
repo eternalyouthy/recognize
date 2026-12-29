@@ -4,6 +4,7 @@
  *   #/read/models          list of the model texts for writing (passages with a task)
  *   #/read/<tab>/<topic>   dedicated topic passage reader (or example sentences fallback)
  *   #/read/<tab>/<topic>/<id>  one passage of a topic that has several
+ *   #/read/books/<id>[/<n>]  a book chapter (js/books.js)
  *   #/audio                hands-free shadowing player (default: due cards or deck)
  *   #/audio/<scope>        hands-free player for a specific scope (due | deck | topic:<tab>.<id> | root:<id>)
  * Also provides inline passage box for viewTopic(tab, id) via GT.reading.topicBoxHTML(tab, id). */
@@ -397,6 +398,7 @@
     var h = api.crumbs('<a href="#/practice">Practice</a>') + '<header class="page-head rd-ph">' +
       (models ? '<h1>Model texts</h1><p class="lead">A writing task, phrases that help, a model answer and notes on how it is built.</p></header>'
         : '<h1>Texts &amp; dialogues</h1><p class="lead">Read or listen first, then answer the questions. Every highlighted word opens its card.</p></header>');
+    if (!models && GT.books) h += GT.books.indexHTML();
     if (!all.length) h += '<div class="empty-state"><h3>No long texts yet</h3><p>Every topic page has a short passage or example sentences to read.</p></div>';
     Object.keys(out).forEach(function (g) {
       h += '<h3 class="section-title">' + g + '</h3><div class="grid">' + out[g].map(function (ps) {
@@ -410,6 +412,7 @@
 
   function renderRead(tab, topic, api, id) {
     stopAudioPlayer();
+    if (tab === 'books' && topic) { stopPassagePlay(); GT.books.render(topic, api, id); return; }
     if (!tab || !topic) { stopPassagePlay(); renderReadIndex(api, tab === 'models'); return; }
     var ps = passageFor(tab, topic, id) || fallbackPassage(tab, topic);
     activate(ps);
@@ -771,6 +774,7 @@
   }
 
   GT.reading = {
+    speak: function (text, lang) { speakText(text, lang, rd.rate); },
     topicBoxHTML: topicBoxHTML,
     renderRead: renderRead,
     renderAudio: renderAudio,

@@ -3,13 +3,14 @@
  * (fresh when online, cached copy when offline); cache-first for the self-hosted fonts.
  * Bump VERSION when you want to force a clean cache. */
 var CACHE_PREFIX = 'etrnl-recognize-';
-var VERSION = CACHE_PREFIX + '291';
+var VERSION = CACHE_PREFIX + '292';
 var FONT_CACHE = CACHE_PREFIX + 'fonts';
+var BOOK_CACHE = CACHE_PREFIX + 'books';   // chapters the reader has opened; kept when the app updates
 importScripts('data/manifest.js');
 
 var SHELL = [
   './', 'css/fonts.css', 'css/app.css',
-  'js/core.js', 'js/i18n.js', 'js/topics.js', 'js/loader.js', 'js/validate.js', 'js/fsrs.js', 'js/store.js', 'js/whichform.js', 'js/roulette.js', 'js/search.js', 'js/reading.js', 'js/compare.js', 'js/similar.js', 'js/forms/de.js', 'js/forms/en.js', 'js/forms/ru.js', 'js/app.js',
+  'js/core.js', 'js/i18n.js', 'js/topics.js', 'js/loader.js', 'js/validate.js', 'js/fsrs.js', 'js/store.js', 'js/whichform.js', 'js/roulette.js', 'js/search.js', 'js/reading.js', 'js/books.js', 'js/compare.js', 'js/similar.js', 'js/forms/de.js', 'js/forms/en.js', 'js/forms/ru.js', 'js/app.js',
   'js/progress-key.js', 'data/about.js', 'data/manifest.js', 'manifest.webmanifest',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'
 ];
@@ -40,7 +41,7 @@ self.addEventListener('install', function (e) {
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (keys) {
     return Promise.all(keys.filter(function (k) {
-      return k.startsWith(CACHE_PREFIX) && k !== VERSION && k !== FONT_CACHE;
+      return k.startsWith(CACHE_PREFIX) && k !== VERSION && k !== FONT_CACHE && k !== BOOK_CACHE;
     }).map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }));
 });
@@ -56,6 +57,14 @@ self.addEventListener('fetch', function (e) {
       return cache.match(req).then(function (hit) {
         return hit || fetch(req).then(function (res) { if (res && res.status === 200) cache.put(req, res.clone()); return res; });
       });
+    }));
+    return;
+  }
+  // Book chapters are not precached: network first, and every opened chapter stays available offline.
+  if (url.href.indexOf(self.registration.scope + 'data/books/') === 0) {
+    e.respondWith(caches.open(BOOK_CACHE).then(function (cache) {
+      return fetch(req, { cache: 'no-cache' }).then(function (res) { if (res && res.status === 200) cache.put(req, res.clone()); return res; })
+        .catch(function () { return cache.match(req).then(function (hit) { return hit || Response.error(); }); });
     }));
     return;
   }

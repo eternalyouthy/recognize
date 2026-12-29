@@ -158,7 +158,7 @@ function createHarness(opts = {}) {
     'js/core.js', 'js/i18n.js', 'js/topics.js', 'data/about.js', 'data/manifest.js',
     'data/links/cross.js', 'data/links/families.js', 'data/links/forms_cross.js', 'data/links/compare.js', 'data/links/false_friends_2.js', 'data/links/literature.js',
     'js/loader.js', 'js/validate.js', 'js/fsrs.js', 'js/store.js',
-    'js/progress-key.js', 'js/whichform.js', 'js/roulette.js', 'js/search.js', 'js/reading.js', 'js/compare.js', 'js/similar.js',
+    'js/progress-key.js', 'js/whichform.js', 'js/roulette.js', 'js/search.js', 'js/reading.js', 'js/books.js', 'js/compare.js', 'js/similar.js',
     'js/forms/de.js', 'js/forms/en.js', 'js/forms/ru.js'
   ];
   boot.forEach(run);
@@ -1003,6 +1003,25 @@ async function testAppAndSW() {
       if (/^(B2|C1)/.test(pg.level || '')) assert(pg.drills.length >= 12, l + ' grammar ' + pg.id + ': ' + pg.drills.length + ' drills');
       for (const d of pg.drills) if (d.kind === 'reorder') for (const x of [d.answer].concat(d.accepted || [])) assert.equal(words(x), words(d.tokens.join(' ')), d.id + ': ' + x);
     }
+  }
+
+  // Books: every chapter has translated sentences, and every explained word occurs in its sentence
+  {
+    for (const b of GT.BOOKS) b.chapters.forEach((_, ci) => {
+      let ch = null; const reg = GT.registerChapter;
+      new Function('GT', fs.readFileSync(path.join(root, 'data/books/' + b.id + '/' + (ci + 1) + '.js'), 'utf8'))({ registerChapter: (id, n, d) => { assert.equal(id + n, b.id + (ci + 1)); ch = d; reg(id, n, d); } });
+      ch.sentences.forEach((s, i) => {
+        assert(s.t && s.en, b.id + ' sentence ' + i + ' needs text and translation');
+        (s.words || []).forEach(w => assert(s.t.includes(w.w) && w.b && w.en, b.id + ' sentence ' + i + ': ' + w.w));
+      });
+    });
+    await GT.setLanguages('learn', 'de'); await GT.setLanguages('know', 'en');
+    triggerHash('#/read');
+    assert(elements.main.innerHTML.includes('#/read/books/verwandlung'), 'books are listed with the texts');
+    triggerHash('#/read/books/verwandlung/1');
+    assert(elements.main.innerHTML.includes('data-s="274"') && elements.main.innerHTML.includes('Ungeziefer'), 'the chapter is rendered');
+    triggerHash('#/read/books/nope');
+    assert(elements.main.innerHTML.includes('This book is not here'));
   }
 
   // Long text: own page, links from the topic page, questions answered once with the proving sentence, text hidden for listening

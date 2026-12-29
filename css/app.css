@@ -2756,3 +2756,47 @@ a.ff-side:hover .ff-word { color: var(--ice); }
 .about-article .day-goal-due { color: var(--ice); text-decoration: none; }
 .about-article .day-goal-due:hover { text-decoration: underline; }
 .day-goal .track-lg { margin-top: 10px; }
+
+/* ---------- Books (js/books.js): running text, every sentence is a button ---------- */
+.bk-bar { position: fixed; left: 0; right: 0; top: var(--topbar-h); height: 2px; z-index: 30; pointer-events: none; }
+.bk-bar i { display: block; height: 100%; background: var(--ice); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.25s ease-out; }
+.bk-ch { margin: 34px 0 18px; text-align: center; font-family: var(--font-display); font-size: 24px; font-weight: 500; }
+.bk-wait { margin: 40px 0; color: var(--muted); }
+.bk-text { max-width: 68ch; margin: 0 auto; font-size: 18.5px; line-height: 1.85; overflow-wrap: break-word; overflow-anchor: none; }
+.bk-p { margin: 0 0 1.1em; }
+/* The highlight runs through the sentence from its first word to its last, line by line. */
+.bk-s {
+  cursor: pointer; outline: none; padding: 0.14em 0;
+  background: linear-gradient(var(--ice-soft), var(--ice-soft)) no-repeat 0 0 / 0% 100%;
+  transition: background-size 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.25s ease;
+}
+.bk-s.open, .bk-s.here, .bk-s:focus-visible { background-size: 100% 100%; }
+.bk-s:focus-visible { text-decoration: underline; text-decoration-color: var(--ice); text-underline-offset: 5px; }
+.bk-text:has(.bk-s.open) .bk-s:not(.open) { color: var(--muted); }
+@media (hover: hover) {
+  .bk-s:hover { background-size: 100% 100%; }
+  .bk-text:has(.bk-s:hover) .bk-s:not(:hover):not(.open) { color: var(--muted); }
+  .bk-text .bk-s:not(.open):hover { color: var(--text); }
+}
+.bk-w {
+  background: linear-gradient(var(--ice), var(--ice)) no-repeat 0 100% / 0% 1px; animation: bk-line 0.35s ease-out forwards;
+  animation-delay: calc(120ms + var(--i) * 70ms); transition: color 0.15s ease;
+}
+.bk-w.lit { color: var(--ice); }
+@keyframes bk-line { to { background-size: 100% 1px; } }
+.bk-panel { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.25s ease; }
+.bk-panel.on { grid-template-rows: 1fr; opacity: 1; }
+.bk-clip { overflow: hidden; min-height: 0; }
+.bk-in { margin: 8px 0 14px; padding: 14px 16px; border: 1px solid var(--line-ice); background: var(--bg); font-size: 16px; line-height: 1.55; }
+.bk-tr { margin: 0; }
+.bk-words { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.bk-words li { padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.45; animation: bk-in 0.3s ease-out backwards; animation-delay: calc(120ms + var(--i) * 70ms); }
+.bk-words b { font-weight: 600; margin-right: 8px; transition: color 0.15s ease; }
+.bk-words span { color: var(--muted); }
+.bk-words a { white-space: nowrap; font-size: 13px; margin-left: 6px; }
+.bk-words li.lit b { color: var(--ice); }
+@keyframes bk-in { from { opacity: 0; transform: translateY(6px); } }
+.bk-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.bk-end { max-width: 68ch; margin: 28px auto 0; }
+@media (max-width: 560px) { .bk-text { font-size: 17.5px; line-height: 1.75; } .bk-in { padding: 12px; } }
+@media (prefers-reduced-motion: reduce) { .bk-w { background-size: 100% 1px; } }
