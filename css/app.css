@@ -2783,9 +2783,13 @@ a.ff-side:hover .ff-word { color: var(--ice); }
   animation-delay: calc(120ms + var(--i) * 70ms); transition: color 0.15s ease;
 }
 .bk-w.lit { color: var(--ice); }
+/* Parts that say the same in the sentence and in the translation. */
+.bk-c { transition: background-color 0.2s ease, box-shadow 0.2s ease; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.bk-c.lit { background-color: color-mix(in srgb, var(--ice) 26%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--ice) 26%, transparent); }
+.bk-tr .bk-c { cursor: pointer; }
 @keyframes bk-line { to { background-size: 100% 1px; } }
-.bk-panel { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.25s ease; }
-.bk-panel.on { grid-template-rows: 1fr; opacity: 1; }
+.bk-panel, .bk-card { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.25s ease; }
+.bk-panel.on, .bk-card.on { grid-template-rows: 1fr; opacity: 1; }
 .bk-clip { overflow: hidden; min-height: 0; }
 .bk-in { margin: 8px 0 14px; padding: 14px 16px; border: 1px solid var(--line-ice); background: var(--bg); font-size: 16px; line-height: 1.55; }
 .bk-tr { margin: 0; }
@@ -2793,10 +2797,19 @@ a.ff-side:hover .ff-word { color: var(--ice); }
 .bk-words li { padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.45; animation: bk-in 0.3s ease-out backwards; animation-delay: calc(120ms + var(--i) * 70ms); }
 .bk-words b { font-weight: 600; margin-right: 8px; transition: color 0.15s ease; }
 .bk-words span { color: var(--muted); }
-.bk-words a { white-space: nowrap; font-size: 13px; margin-left: 6px; }
+.bk-more {
+  margin-left: 6px; padding: 2px 9px; border: 1px solid var(--line-ice); background: none; color: var(--ice); font: inherit; font-size: 13px;
+  white-space: nowrap; cursor: pointer; transition: background 0.15s ease;
+}
+.bk-more:hover, .bk-more[aria-expanded="true"] { background: var(--ice-soft); }
 .bk-words li.lit b { color: var(--ice); }
 @keyframes bk-in { from { opacity: 0; transform: translateY(6px); } }
-.bk-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.bk-ci { margin: 8px 0 6px; padding: 2px 0 2px 14px; border-left: 2px solid var(--ice); }
+.bk-ci p { margin: 0 0 8px; }
+.bk-gov { font-family: var(--font-mono); font-size: 13px; color: var(--ice); }
+.bk-words .bk-ex span { display: block; color: var(--text); }
+.bk-ex small { display: block; font-size: 13.5px; color: var(--muted); }
+.bk-acts { align-items: center; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .bk-end { max-width: 68ch; margin: 28px auto 0; }
 @media (max-width: 560px) { .bk-text { font-size: 17.5px; line-height: 1.75; } .bk-in { padding: 12px; } }
 @media (prefers-reduced-motion: reduce) { .bk-w { background-size: 100% 1px; } }

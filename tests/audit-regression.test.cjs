@@ -1012,6 +1012,14 @@ async function testAppAndSW() {
       new Function('GT', fs.readFileSync(path.join(root, 'data/books/' + b.id + '/' + (ci + 1) + '.js'), 'utf8'))({ registerChapter: (id, n, d) => { assert.equal(id + n, b.id + (ci + 1)); ch = d; reg(id, n, d); } });
       ch.sentences.forEach((s, i) => {
         assert(s.t && s.en, b.id + ' sentence ' + i + ' needs text and translation');
+        if (s.parts) {
+          const sets = Object.keys(s.parts).map(l => {
+            const cuts = s.parts[l], text = s[l];
+            assert(cuts[0][0] === 0 && cuts.every((c, j) => c[0] < text.length && (!j || c[0] > cuts[j - 1][0])), b.id + ' sentence ' + i + ' parts ' + l);
+            return [...new Set(cuts.map(c => c[1]))].sort().join();
+          });
+          assert(new Set(sets).size === 1, b.id + ' sentence ' + i + ': every part needs its counterpart');
+        }
         (s.words || []).forEach(w => assert(s.t.includes(w.w) && w.b && w.en, b.id + ' sentence ' + i + ': ' + w.w));
       });
     });

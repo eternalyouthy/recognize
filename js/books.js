@@ -62,11 +62,27 @@
   }
 
   /* ---------------- reader ---------------- */
-  /** The sentence; when open, its explained words are marked. */
+  /** Text cut into its parts (cuts: [[start, part number]…]) with the explained words (hits) marked inside them. */
+  function piecesHTML(t, cuts, hits) {
+    return (cuts || [[0, null]]).map(function (c, ci, all) {
+      var end = all[ci + 1] ? all[ci + 1][0] : t.length, stop = c[0] + t.slice(c[0], end).replace(/\s+$/, '').length, at = c[0], out = '';
+      (hits || []).forEach(function (h) {
+        var a = Math.max(h.at, c[0]), b = Math.min(h.end, stop);
+        if (a >= b) return;
+        out += esc(t.slice(at, a)) + '<span class="bk-w" data-w="' + h.i + '" style="--i:' + h.i + '">' + esc(t.slice(a, b)) + '</span>';
+        at = b;
+      });
+      out += esc(t.slice(at, stop));
+      return (c[1] == null ? out : '<span class="bk-c" data-c="' + c[1] + '">' + out + '</span>') + esc(t.slice(stop, end));
+    }).join('');
+  }
+  /** Parts of the translation shown now; null when this language has none. */
+  function partsFor(s) { return s.parts && s.parts[tr(s).lang] ? s.parts : null; }
+  /** The sentence; when open, its explained words and its parts are marked. */
   function sentHTML(s, open) {
-    if (!open || !s.words) return esc(s.t);
-    var hits = [];
-    s.words.forEach(function (w, i) {
+    if (!open) return esc(s.t);
+    var hits = [], p = partsFor(s);
+    (s.words || []).forEach(function (w, i) {
       var from = 0, at;
       while ((at = s.t.indexOf(w.w, from)) >= 0) {
         var end = at + w.w.length, letter = /\p{L}/u;
@@ -76,12 +92,11 @@
       }
     });
     hits.sort(function (a, b) { return a.at - b.at; });
-    var out = '', last = 0;
-    hits.forEach(function (h) {
-      out += esc(s.t.slice(last, h.at)) + '<span class="bk-w" data-w="' + h.i + '" style="--i:' + h.i + '">' + esc(s.t.slice(h.at, h.end)) + '</span>';
-      last = h.end;
-    });
-    return out + esc(s.t.slice(last));
+    return piecesHTML(s.t, p && p.t, hits);
+  }
+  /** Light up one part in the sentence and in its translation; null: none. */
+  function lightPart(k) {
+    document.querySelectorAll('.bk-s.open .bk-c, .bk-tr .bk-c').forEach(function (x) { x.classList.toggle('lit', x.dataset.c === k); });
   }
 
   var heads = null, headsOf = null;
@@ -101,15 +116,51 @@
 
   function panelHTML(s, i) {
     var t = tr(s);
-    return '<div class="bk-clip"><div class="bk-in"><p class="bk-tr" lang="' + t.lang + '">' + esc(t.t) + '</p>' +
+    return '<div class="bk-clip"><div class="bk-in"><p class="bk-tr" lang="' + t.lang + '">' + piecesHTML(t.t, s.parts && s.parts[t.lang]) + '</p>' +
       (s.words ? '<ul class="bk-words">' + s.words.map(function (w, wi) {
         var g = tr(w), id = cardFor(w.b);
         return '<li data-w="' + wi + '" style="--i:' + wi + '"><b lang="' + st.book.lang + '">' + esc(w.b) + '</b> <span lang="' + g.lang + '">' + esc(g.t) + '</span>' +
-          (id ? ' <a href="#/item/' + encodeURIComponent(id) + '" aria-label="Open the card ' + esc(w.b) + '">Card →</a>' : '') + '</li>';
+          (id ? ' <button type="button" class="bk-more" data-bk="card" data-id="' + esc(id) + '" aria-expanded="false" aria-label="Card: ' + esc(w.b) + '">Card</button>' : '') + '</li>';
       }).join('') + '</ul>' : '') +
       '<div class="bk-acts"><button type="button" class="btn small" data-bk="say">Listen</button>' +
       (i + 1 < data().sentences.length ? '<button type="button" class="btn small" data-bk="next">Next sentence →</button>' : '') +
       '<button type="button" class="btn ghost small" data-bk="close">Close</button></div></div></div>';
+  }
+
+  function plain(s) { return String(s || '').replace(/\[\[|\]\]/g, '').replace(/\[([^\[\]]+?)\]/g, '…'); }
+  /** The card itself, opened under the word: the reader stays on the page. */
+  function cardHTML(id) {
+    var it = GT.byId[id], S = GT.store, inDeck = !!(S && S.hasAnyCard && S.hasAnyCard(id));
+    return '<div class="bk-clip"><div class="bk-ci"><p class="bk-cm" lang="' + esc(GT.know) + '">' + esc(plain(GT.gl(it))) + '</p>' +
+      (it.gov ? '<p class="bk-gov">' + esc(GT.lx(it, 'gov')) + '</p>' : '') +
+      (it.examples || []).slice(0, 2).map(function (ex) {
+        return '<p class="bk-ex"><span lang="' + st.book.lang + '">' + esc(plain(ex.t)) + '</span><small lang="' + esc(GT.know) + '">' + esc(plain(GT.gl(ex))) + '</small></p>';
+      }).join('') +
+      '<div class="bk-acts">' + (inDeck ? '<span class="tag outline">In deck</span>' : '<button type="button" class="btn small" data-bk="add" data-id="' + esc(id) + '">+ Review</button>') +
+      '<a class="btn ghost small" href="#/item/' + encodeURIComponent(id) + '">Full card →</a></div></div></div>';
+  }
+  function toggleCard(btn) {
+    var li = btn.closest('li'), box = li.querySelector('.bk-card:not(.off)');
+    btn.setAttribute('aria-expanded', String(!box));
+    if (box) { box.classList.add('off'); box.classList.remove('on'); setTimeout(function () { box.remove(); }, 260); return; }
+    box = document.createElement('div');
+    box.className = 'bk-card';
+    box.innerHTML = cardHTML(btn.dataset.id);
+    li.appendChild(box);
+    void box.offsetHeight;
+    box.classList.add('on');
+  }
+  function addCard(btn) {
+    var S = GT.store, id = btn.dataset.id;
+    if (!S || !S.addItemToReview) return;
+    var had = S.hasAnyCard(id);
+    S.addItemToReview(id, GT.now ? GT.now() : Date.now());
+    if (!had && S.logActivity) S.logActivity('learned');
+    if (GT.toast) GT.toast('Added to Review');
+    var tag = document.createElement('span');
+    tag.className = 'tag outline'; tag.textContent = 'In deck'; tag.tabIndex = -1;
+    btn.replaceWith(tag);
+    tag.focus({ preventScroll: true });
   }
 
   function textHTML(d) {
@@ -231,10 +282,15 @@
         var a = btn.dataset.bk;
         if (a === 'close') { var was = el(st.open); close(true); if (was) was.focus({ preventScroll: true }); }
         else if (a === 'next') next();
+        else if (a === 'card') toggleCard(btn);
+        else if (a === 'add') addCard(btn);
         else if (a === 'retry' && st.retry) st.retry();
         else if (a === 'say' && data() && GT.reading) GT.reading.speak(data().sentences[st.open].t, st.book.lang);
         return;
       }
+      // Touch: a tap on a part of the translation (or of the open sentence) shows its counterpart; the mouse only has to point.
+      var c = e.target.closest('.bk-tr .bk-c') || (self.matchMedia && matchMedia('(hover: none)').matches && e.target.closest('.bk-s.open .bk-c'));
+      if (c) { lightPart(c.dataset.c); return; }
       var s = e.target.closest('.bk-s');
       if (!s || !data()) return;
       var sel = self.getSelection && String(getSelection());
@@ -254,6 +310,8 @@
     // A word in the sentence and its explanation light up together.
     document.addEventListener('mouseover', function (e) {
       if (st.open < 0 || !e.target.closest) return;
+      var c = e.target.closest('.bk-s.open .bk-c, .bk-tr .bk-c');
+      lightPart(c ? c.dataset.c : null);
       var w = e.target.closest('.bk-s.open [data-w], .bk-words [data-w]'), k = w ? w.dataset.w : null;
       document.querySelectorAll('.bk-s.open [data-w], .bk-words [data-w]').forEach(function (x) { x.classList.toggle('lit', x.dataset.w === k); });
     });
