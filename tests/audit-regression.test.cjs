@@ -1011,7 +1011,7 @@ async function testAppAndSW() {
       let ch = null; const reg = GT.registerChapter;
       new Function('GT', fs.readFileSync(path.join(root, 'data/books/' + b.id + '/' + (ci + 1) + '.js'), 'utf8'))({ registerChapter: (id, n, d) => { assert.equal(id + n, b.id + (ci + 1)); ch = d; reg(id, n, d); } });
       ch.sentences.forEach((s, i) => {
-        assert(s.t && s.en, b.id + ' sentence ' + i + ' needs text and translation');
+        assert(s.t && s.en && s.ru && (s.words || []).every(w => w.ru), b.id + ' sentence ' + i + ' needs text and translation');
         if (s.parts) {
           const sets = Object.keys(s.parts).map(l => {
             const cuts = s.parts[l], text = s[l];
