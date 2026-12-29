@@ -3,20 +3,18 @@
   "configurations": [
     {
       "name": "wortschatz",
-      "runtimeExecutable": "C:\\Users\\rando\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+      "runtimeExecutable": "node",
       "runtimeArgs": [
-        "-m",
-        "http.server",
+        "tools/serve.cjs",
         "8765"
       ],
       "port": 8765
     },
     {
       "name": "wortschatz-2",
-      "runtimeExecutable": "C:\\Users\\rando\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+      "runtimeExecutable": "node",
       "runtimeArgs": [
-        "-m",
-        "http.server",
+        "tools/serve.cjs",
         "8775"
       ],
       "port": 8775,
@@ -24,10 +22,9 @@
     },
     {
       "name": "wortschatz-3",
-      "runtimeExecutable": "C:\\Users\\rando\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+      "runtimeExecutable": "node",
       "runtimeArgs": [
-        "-m",
-        "http.server",
+        "tools/serve.cjs",
         "8785"
       ],
       "port": 8785,
@@ -35,10 +32,9 @@
     },
     {
       "name": "wortschatz-4",
-      "runtimeExecutable": "C:\\Users\\rando\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+      "runtimeExecutable": "node",
       "runtimeArgs": [
-        "-m",
-        "http.server",
+        "tools/serve.cjs",
         "8795"
       ],
       "port": 8795,

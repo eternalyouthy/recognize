@@ -16,7 +16,7 @@ Arguments: `$ARGUMENTS` — optional word `deploy`, optional commit message text
 4. **Commit.** Stage the changed files by name (never `.env`, `deploy.ps1`, `deploy.cmd`, `!WORTS/`).
    Message: the given text, or a short summary of the diff in English, ending with ` (SW vNNN)`.
    Follow the repo's commit attribution rules.
-5. **Deploy (only if `deploy` was given).**
+5. **Deploy (only if `deploy` was given; works only on the owner's computer, where `deploy.cmd` exists — elsewhere stop after the push).**
    - `git push`
    - Run `deploy.cmd` with a message: `cmd //c deploy.cmd -Message "<commit subject>"` from the repo root
      (it mirrors this folder into `public/recognize` of the website repo, commits and pushes there).

@@ -26,4 +26,6 @@ structural or content work. The user writes in Russian; the app interface is alw
 - `/release` — bump SW, run tests, commit `(SW vNNN)`; `/release deploy` also publishes the site.
 - "Push the site" = commit + push this repo, then run `deploy.cmd` (mirrors into the website repo).
 - Skill `content-authoring` — entry format and per-pack rules; agent `content-reviewer` — linguistic review of new entries.
-- Python is at `C:/Users/rando/AppData/Local/Programs/Python/Python314/python.exe` (`python` is the Store stub).
+- New computer or new contributor: `CONTRIBUTING.md` (what to install, how to run, how films and voices are made, what not to touch).
+- `.env`, `deploy.ps1`, `deploy.cmd` and the website repo exist only on the owner's computer; everyone else stops at push / pull request.
+- This repository is public: no personal paths, names, addresses or keys in committed files.

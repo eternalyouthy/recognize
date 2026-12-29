@@ -67,6 +67,10 @@ I started RECGZ mainly for myself, but decided to make it available to anyone wh
 
 *Don't just memorize words. Try to understand how they work.*
 
+## Contributing
+
+How to run the project on your computer and what to know before changing it: [CONTRIBUTING.md](CONTRIBUTING.md) (in Russian). For AI assistants: [AGENTS.md](AGENTS.md).
+
 ## License
 
 RECGZ is free software under the [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0). You may use, change and share it, but any product built on this code — including one offered as a website or online service — must be released under the same licence with its full source code available to its users.

@@ -114,6 +114,7 @@ js/app.js             all views (language-neutral), router, language switching, 
 js/search.js          global Search / command palette (Ctrl+K, Cmd+K, /) across all sections, optionally all 3 packs
 js/books.js           books: catalogue GT.BOOKS, reader (#/read/books/<id>[/<n>]), bookmark (etrnl.books.v1)
 js/film.js            films of book passages: player, sound, weather (scenes in data/books/<id>/<n>.film.js)
+tools/serve.cjs       local server: node tools/serve.cjs [port]
 tools/film-voices.py  records the voices of a film with Piper
 js/reading.js         reading passages (#/read/<tab>/<topic>[/<passage id>]), long texts with questions (index: #/read) + hands-free audio / shadowing player (#/audio[/<scope>])
 js/compare.js         Compare hubs: #/compare, #/roots/compare, #/compare/prefixes, #/false-friends, #/tenses
@@ -263,7 +264,7 @@ and push this repo, then run `deploy.cmd` (wrapper for the git-ignored `deploy.p
 - `node tests/audit-regression.test.cjs [part …]` — without arguments all parts run; the parts (core, studio, roulette, app, collocations, fixes …, see `PARTS`) are independent, so they can run in parallel processes. No dependencies; Progress Key, FSRS, store, all 3 packs, WhichForm in all 6 pairs, routes, SW manifest completeness. Run it after every change.
 - `node tests/progress-key.test.cjs` — browser test, needs Playwright + Chrome (`npm i -g playwright` is enough; the test finds the global install).
 
-Serve the workspace root with a local static server such as `py -m http.server 8765` if Python is installed. Open `http://localhost:8765/`. Check **Settings → Data** or inspect `GT.pack.validation`, `GT.loadErrors`, and `GT.pack.duplicates` in the console. `GT.setLanguages('learn', 'ru')` switches to Russian.
+Serve the workspace root with `node tools/serve.cjs` (port 8765). Open `http://localhost:8765/`. Check **Settings → Data** or inspect `GT.pack.validation`, `GT.loadErrors`, and `GT.pack.duplicates` in the console. `GT.setLanguages('learn', 'ru')` switches to Russian.
 
 ## Keyboard (desktop)
 Anywhere: `Ctrl+K` / `/` search
@@ -285,7 +286,7 @@ Review: `Space` show answer · `1–4` Again / Hard / Good / Easy
 - Speech: keep `pickVoice()` and its `/natural|online|google|premium|enhanced/i` heuristic so cloud voices win.
 
 ## Working environment (Windows)
-- Python: `C:/Users/rando/AppData/Local/Programs/Python/Python314/python.exe` (`python` hits the Store stub). Node.js is installed (`node`), used for tests and tools/og-cards.cjs.
+- Setting up on a new computer: `CONTRIBUTING.md`. Node.js runs the site, the tests and the tools; Python is needed only for `tools/film-voices.py` (on Windows call it with `py`, plain `python` may open the Store).
 - Preview server: `wortschatz` in `.claude/launch.json` (port 8765).
 - Read the current `VERSION` in `sw.js` before bumping (a parallel session may have bumped it); tell the user to press Ctrl+F5.
 - Git-ignored local files: `!WORTS/` (source word-list PDFs: Goethe B1 etc.), `HANDOFF_REACT_MIGRATION (postponed).md` (planned React + Vite migration — postponed, don't start it unless asked).
