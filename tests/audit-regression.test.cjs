@@ -1069,7 +1069,7 @@ async function testAppAndSW() {
     triggerHash('#/films');
     assert(elements.main.innerHTML.includes('data-film="verwandlung/1"'), 'the film is on the Films page');
     assert(GT.books.explainHTML({ t: 'Der Hund bellt.', en: 'The dog barks.', ru: 'Собака лает.', words: [{ w: 'bellt', b: 'bellen', en: 'barks', ru: 'лает' }] }).includes('bellen'), 'a film explains sentences without an open book');
-    { const f = GT.film.get('verwandlung', 1); f.shots.forEach((x, i) => { const pic = GT.film.still(f, x); assert(pic.startsWith('<svg') && !/NaN|undefined/.test(pic), 'still of shot ' + i); }); }
+    for (const id of ['verwandlung', 'hans-im-glueck']) { const f = GT.film.get(id, 1); f.shots.forEach((x, i) => { const pic = GT.film.still(f, x); assert(pic.startsWith('<svg') && !/NaN|undefined/.test(pic), 'still of shot ' + i); }); }
     // Dictation: words are aligned, punctuation and ß / ss do not count, capitals are a small slip
     {
       const kinds = (a, b) => GT.dictation.compare(a, b).map(r => r.k).join(' ');
