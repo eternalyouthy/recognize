@@ -3,9 +3,9 @@
  *   node tools/film-reading.cjs <recording.mp3> <book> <chapter> <voice id> "<name in the list>" [seconds to search, default 900]
  *
  * Windows only, nothing to install: Windows itself decodes the mp3, and its voice for the language of the book (German: Microsoft
- * Hedda, English: Zira) reads the same text into a file. It reports when each word begins; the two recordings are laid over each other (MFCC + dynamic time warping)
+ * Hedda, English: David) reads the same text into a file. It reports when each word begins; the two recordings are laid over each other (MFCC + dynamic time warping)
  * and the times carried over. That voice never gets into the project. Checked against a recording with known times: half of the words
- * are less than 0.02 s off, 97 % less than 0.11 s.
+ * are at most 0.01 s off, 97 % at most 0.05 s.
  *
  * The recording must read the same text from the first sentence on; an announcement before it is skipped.
  * Writes data/books/<book>/<chapter>.<id>.mp3 (the passage of the film, cut without re-encoding) and <chapter>.voices.js.
@@ -15,7 +15,7 @@ const fs = require('fs'), os = require('os'), path = require('path'), vm = requi
 const [, , MP3, BOOK, CHAPTER, ID, NAME, SEARCH] = process.argv;
 if (!NAME) { console.log('node tools/film-reading.cjs <recording.mp3> <book> <chapter> <voice id> "<name>" [seconds to search]'); process.exit(1); }
 const ROOT = path.resolve(__dirname, '..'), DIR = path.join(ROOT, 'data/books', BOOK), TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'reading-'));
-const SR = 16000, N = 512, HOP = 160, NB = 26, NC = 13, DIM = NC * 2, JUMP = 0.6;
+const SR = 16000, N = 512, HOP = 160, NB = 26, NC = 13, DIM = NC * 2;
 
 /* ---------- the text, cut like the subtitles ---------- */
 const ctx = vm.createContext({ self: null, GT: {} });
@@ -23,7 +23,7 @@ ctx.self = ctx;
 const run = f => vm.runInContext(fs.readFileSync(f, 'utf8'), ctx, { filename: f });
 run(path.join(ROOT, 'js/film.js'));
 const LANG = (fs.readFileSync(path.join(ROOT, 'js/books.js'), 'utf8').match(new RegExp("id: '" + BOOK + "', lang: '(\\w+)'")) || [])[1];
-const VOICE = { de: 'Microsoft Hedda Desktop', en: 'Microsoft Zira Desktop', ru: 'Microsoft Irina Desktop' }[LANG];
+const VOICE = { de: 'Microsoft Hedda Desktop', en: 'Microsoft David Desktop', ru: 'Microsoft Irina Desktop' }[LANG];
 if (!VOICE) { console.log('No language for this book in GT.BOOKS (js/books.js): ' + BOOK); process.exit(1); }
 let chapter;
 ctx.GT.registerChapter = (b, n, d) => { chapter = d; };
@@ -126,35 +126,46 @@ function pool(f, k) {
   for (let t = 0; t < T; t++) for (let c = 0; c < DIM; c++) { for (let i = 0; i < k; i++) F[t * DIM + c] += f.F[(t * k + i) * DIM + c] / k; }
   return { T, F };
 }
-/** The cheapest way through both recordings. It may begin and end anywhere in B; band(i): the part of B that is looked at. */
+/** Is frame t silent? For pooled features: most of its parts. */
+function silence(f, k, T) { return Uint8Array.from({ length: T }, (_, t) => { let n = 0; for (let i = 0; i < k; i++) n += f.E[t * k + i] < f.quiet; return n * 2 > k ? 1 : 0; }); }
+/** The cheapest way through both recordings. It may begin and end anywhere in B; band(i): the part of B that is looked at.
+ * Nobody reads more than twice as fast or slow as the other voice: only a pause may be longer or missing. Without this limit the way
+ * runs through unlike voices far too fast and ends up in the wrong place. */
 function warp(A, B, band) {
-  const back = [], way = [];
-  let prev = null, pl = 0;
+  const back = [], rows = [], FAST = 0.8, SLOW = 0.3, NOPAUSE = 1.2, PAUSE = 0.15, EXTRA = 4;
+  const at = (r, j) => r && j >= r.lo && j < r.hi ? r.v[j - r.lo] : 1e30;
   for (let i = 0; i < A.T; i++) {
-    const [lo, hi] = band(i), cur = new Float32Array(hi - lo).fill(1e30), bp = new Uint8Array(hi - lo);
+    const [lo, hi] = band(i), d = new Float32Array(hi - lo), v = new Float32Array(hi - lo).fill(1e30), bp = new Uint8Array(hi - lo);
+    for (let j = lo; j < hi; j++) { let q = 0; for (let c = 0; c < DIM; c++) q += (A.F[i * DIM + c] - B.F[j * DIM + c]) ** 2; d[j - lo] = Math.sqrt(q); }
+    const r1 = rows[i - 1], r2 = rows[i - 2], dist1 = r1 && { lo: r1.lo, hi: r1.hi, v: r1.d };
     for (let j = lo; j < hi; j++) {
-      let d = 0, best = i ? 1e30 : 0, w = 0;
-      for (let c = 0; c < DIM; c++) { const q = A.F[i * DIM + c] - B.F[j * DIM + c]; d += q * q; }
+      const here = d[j - lo];
+      let best = i ? 1e30 : here, w = 0;
       if (i) {
-        const p = j - pl, a = p > 0 && p <= prev.length ? prev[p - 1] : 1e30, b = p >= 0 && p < prev.length ? prev[p] + JUMP : 1e30, c = j > lo ? cur[j - 1 - lo] + JUMP : 1e30;
-        best = a; if (b < best) { best = b; w = 1; } if (c < best) { best = c; w = 2; }
+        const ways = [at(r1, j - 1) + here, at(r2, j - 1) + at(dist1, j) + here + FAST, j > lo ? at(r1, j - 2) + (d[j - 1 - lo] + here) / 2 + SLOW : 1e30, A.still[i] ? at(r1, j) + NOPAUSE : 1e30, j > lo ? v[j - 1 - lo] + (B.still[j] ? PAUSE : EXTRA) : 1e30];
+        for (let k = 0; k < 5; k++) if (ways[k] < best) { best = ways[k]; w = k; }
       }
-      if (best < 1e30) cur[j - lo] = best + Math.sqrt(d);
-      bp[j - lo] = w;
+      v[j - lo] = best; bp[j - lo] = w;
     }
-    back.push([lo, bp]); prev = cur; pl = lo;
+    rows[i] = { lo, hi, v, d }; if (i > 1) rows[i - 2] = null;
+    back.push([lo, bp]);
   }
-  let j = pl + prev.indexOf(prev.reduce((a, b) => Math.min(a, b))), i = A.T - 1;
-  const first = new Int32Array(A.T).fill(1e9), last = new Int32Array(A.T), cost = prev[j - pl] / A.T;
+  const end = rows[A.T - 1];
+  let j = end.lo + end.v.indexOf(end.v.reduce((a, b) => Math.min(a, b))), i = A.T - 1;
+  const first = new Int32Array(A.T).fill(1e9), last = new Int32Array(A.T), cost = at(end, j) / A.T;
+  const put = (i, j) => { first[i] = Math.min(first[i], j); last[i] = Math.max(last[i], j); };
   while (i >= 0 && j >= 0) {
-    first[i] = Math.min(first[i], j); last[i] = Math.max(last[i], j);
+    put(i, j);
+    if (!i) break;
     const w = back[i][1][j - back[i][0]];
-    if (w !== 2) i--;
-    if (w !== 1 && i >= 0) j--;
+    if (w === 1) put(i - 1, j);
+    if (w === 2) put(i, j - 1);
+    i -= [1, 2, 1, 1, 0][w]; j -= [1, 1, 2, 0, 1][w];
   }
   return { first, last, cost };
 }
 const A = features(readWav(file('ref.wav'))), B = features(readWav(file('rec.wav'))), K = 6, a = pool(A, K), b = pool(B, K);
+A.still = silence(A, 1, A.T); B.still = silence(B, 1, B.T); a.still = silence(A, K, a.T); b.still = silence(B, K, b.T);
 const rough = warp(a, b, () => [0, b.T]);
 const fine = warp(A, B, i => {
   let lo = 1e9, hi = 0;

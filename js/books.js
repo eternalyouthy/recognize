@@ -17,10 +17,10 @@
     { id: 'hans-im-glueck', lang: 'de', title: 'Hans im Glück', author: 'Brüder Grimm', year: 1857, level: 'B2', chapters: ['I'], total: 1, minutes: [14], films: { 1: 'the complete tale' }, reader: 'Oliver Lucas',
       about: 'Hans gets a lump of gold for seven years of work and keeps swapping it on his way home, happier each time. A complete short tale.',
       note: 'Spelling as used today. Ihr / Euch is the old polite form of Sie; ward = wurde.' },
-    { id: 'happy-prince', lang: 'en', title: 'The Happy Prince', author: 'Oscar Wilde', year: 1888, level: 'B2', chapters: ['I'], total: 1, minutes: [18], films: { 1: 'from the statue to the first good deed' },
+    { id: 'happy-prince', lang: 'en', title: 'The Happy Prince', author: 'Oscar Wilde', year: 1888, level: 'B2', chapters: ['I'], total: 1, minutes: [18], films: { 1: 'from the statue to the first good deed' }, reader: 'Phil Chenevert',
       about: 'A golden statue sees the misery of its city and asks a swallow on its way to Egypt for help. A complete short tale.',
       note: 'Spelling of the original edition: to-night, to-morrow, some one.' },
-    { id: 'selfish-giant', lang: 'en', title: 'The Selfish Giant', author: 'Oscar Wilde', year: 1888, level: 'B1', chapters: ['I'], total: 1, minutes: [9], films: { 1: 'the complete tale' },
+    { id: 'selfish-giant', lang: 'en', title: 'The Selfish Giant', author: 'Oscar Wilde', year: 1888, level: 'B1', chapters: ['I'], total: 1, minutes: [9], films: { 1: 'the complete tale' }, reader: 'Phil Chenevert',
       about: 'A giant builds a wall round his garden so that no child can play in it, and then the spring stops coming. A complete short tale.',
       note: 'Spelling of the original edition: to-morrow, to-day, any one. Old words in the last scene: hath = has, thee = you, art thou = are you, nay = no.' }
   ];
