@@ -1066,6 +1066,10 @@ async function testAppAndSW() {
     triggerHash('#/read');
     assert(elements.main.innerHTML.includes('#/read/books/verwandlung'), 'books are listed with the texts');
     // The Films page: every film, its stills, and the explanation of a sentence while no book is open
+    {
+      const f = GT.film.get('hans-im-glueck', 1), v = GT.film.voices('hans-im-glueck', 1)[0];
+      f.skip.split(' ').forEach(x => { const [s, c] = x.split('.'); assert(v.t[s] && v.t[s][c], 'hans-im-glueck: skip ' + x); });
+    }
     triggerHash('#/films');
     assert(elements.main.innerHTML.includes('data-film="verwandlung/1"'), 'the film is on the Films page');
     assert(GT.books.explainHTML({ t: 'Der Hund bellt.', en: 'The dog barks.', ru: 'Собака лает.', words: [{ w: 'bellt', b: 'bellen', en: 'barks', ru: 'лает' }] }).includes('bellen'), 'a film explains sentences without an open book');

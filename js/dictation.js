@@ -66,10 +66,11 @@
     if (f) return GT.books.filmData(f.b, f.n).then(function (d) {
       var v = (GT.film.voices(f.b.id, f.n) || [])[0], list = [];
       if (!v) throw new Error('no recording');
+      var skip = (d.film.skip || '').split(' ');   // '<sentence>.<piece>': the reader says another word than the text
       d.sentences.slice(0, d.film.to + 1).forEach(function (s, i) {
         var tr = GT.books.tr(s);
         GT.film.pieces(s.t, d.film.cuts && d.film.cuts[i]).forEach(function (p, c) {
-          if (usable(p)) list.push({ t: p, tr: tr.t, trLang: tr.lang, sample: GT.film.sample(f.b.id, f.n, i, c) });
+          if (usable(p) && skip.indexOf(i + '.' + c) < 0) list.push({ t: p, tr: tr.t, trLang: tr.lang, sample: GT.film.sample(f.b.id, f.n, i, c) });
         });
       });
       return { name: f.b.title, list: list };

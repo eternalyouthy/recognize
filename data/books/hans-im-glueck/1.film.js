@@ -335,6 +335,8 @@
     to: 88,
     css: css,
     poster: 12,
+    // Pieces that are not offered for dictation: the reader says another word there (so groß als, angst und bange), or it could not be confirmed.
+    skip: '0.1 0.2 1.2 4.0 5.1 6.0 7.1 7.2 7.3 8.0 8.1 9.0 10.2 10.3 12.1 13.2 14.1 16.2 16.3 16.4 17.0 19.1 22.0 22.2 26.1 28.0 29.1 37.0 38.0 46.0 47.0 50.0 51.0 53.0 53.1 53.2 54.0 54.1 57.1 57.2 57.3 57.4 58.0 59.1 60.2 66.0 67.0 68.0 69.0 70.0 73.0 73.2 73.3 75.1 75.2 76.1 77.0 77.1 77.2 77.3 78.1 78.2 79.0 81.1 82.0 82.1 85.1 85.2 86.1 86.5',
     chapters: [[0, 'Seven years’ wages', 1], [3, 'The horse', 11], [13, 'The ditch', 16], [19, 'The cow', 22], [24, 'At the inn'], [26, 'On the heath', 29], [31, 'The butcher', 34], [42, 'The pig'], [43, 'The goose', 46], [50, 'A bad rumour', 53], [56, 'A goose under his arm', 57], [59, 'The grinder'], [64, 'And the gold?', 70], [75, 'Two stones', 78], [81, 'The well', 84], [86, 'The luckiest man', 87]],
     cuts: {
       0: ['„Herr,', 'gebt mir'], 1: ['wie der Dienst', 'und gab ihm'], 2: ['setzte ihn auf'], 3: ['kam ihm ein', 'der frisch'],

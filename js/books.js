@@ -14,7 +14,7 @@
     { id: 'verwandlung', lang: 'de', title: 'Die Verwandlung', author: 'Franz Kafka', year: 1915, level: 'C1', chapters: ['I', 'II', 'III'], total: 3, minutes: [35, 35, 35], films: { 1: 'from waking up to the three doors' }, reader: 'Markus Wachenheim',
       about: 'Gregor Samsa wakes up one morning as an enormous insect, and his first worry is that he has missed his train.',
       note: 'Original spelling of 1915: daß, muß, Schloß = today dass, muss, Schloss.' },
-    { id: 'hans-im-glueck', lang: 'de', title: 'Hans im Glück', author: 'Brüder Grimm', year: 1857, level: 'B2', chapters: ['I'], total: 1, minutes: [14], films: { 1: 'the complete tale' },
+    { id: 'hans-im-glueck', lang: 'de', title: 'Hans im Glück', author: 'Brüder Grimm', year: 1857, level: 'B2', chapters: ['I'], total: 1, minutes: [14], films: { 1: 'the complete tale' }, reader: 'Oliver Lucas',
       about: 'Hans gets a lump of gold for seven years of work and keeps swapping it on his way home, happier each time. A complete short tale.',
       note: 'Spelling as used today. Ihr / Euch is the old polite form of Sie; ward = wurde.' },
     { id: 'happy-prince', lang: 'en', title: 'The Happy Prince', author: 'Oscar Wilde', year: 1888, level: 'B2', chapters: ['I'], total: 1, minutes: [18], films: { 1: 'from the statue to the first good deed' },
