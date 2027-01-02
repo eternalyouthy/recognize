@@ -912,7 +912,7 @@ async function testAppAndSW() {
   const passages = l => Object.values(GT.packs[l].passages).flat();
   const short = l => passages(l).filter(ps => (!ps.questions || ps.short) && !ps.task).length, long = l => passages(l).filter(ps => ps.questions && !ps.short).length;
   assert.deepEqual(['de', 'en', 'ru'].map(short), [119, 118, 70], 'short passages de / en / ru');
-  assert.deepEqual(['de', 'en', 'ru'].map(long), [95, 80, 24], 'long texts de / en / ru');
+  assert.deepEqual(['de', 'en', 'ru'].map(long), [95, 98, 24], 'long texts de / en / ru');
   const cyrText = /[а-яё]/i;
   for (const l of ['de', 'en', 'ru']) for (const key of Object.keys(GT.packs[l].passages)) {
     assert((GT.packs[l].members[key] || []).length, `passage for an empty topic: ${l} ${key}`);

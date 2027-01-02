@@ -271,7 +271,7 @@ self.GT_PACKS = {
       'data/en/words_b2_core.js', 'data/en/words_b2_core_2.js', 'data/en/words_b2_core_3.js',
       'data/en/words_b1_core.js', 'data/en/words_b1_core_2.js',
        'data/en/words_b2_everyday_3.js', 'data/en/words_b2_everyday_4.js',
-      'data/en/texts_en.js', 'data/en/texts_en_2.js', 'data/en/texts_en_3.js', 'data/en/models_en.js',
+      'data/en/texts_en.js', 'data/en/texts_en_2.js', 'data/en/texts_en_3.js', 'data/en/texts_en_4.js', 'data/en/models_en.js',
       'data/en/job_extra_1.js', 'data/en/job_extra_2.js', 'data/en/job_extra_3.js', 'data/en/job_extra_4.js',
       'data/en/words_extra_1.js', 'data/en/words_extra_2.js', 'data/en/words_extra_3.js',
       'data/en/words_extra_4.js', 'data/en/words_extra_5.js', 'data/en/words_extra_6.js', 'data/en/words_extra_7.js', 'data/en/words_extra_8.js', 'data/en/words_extra_9.js', 'data/en/words_extra_10.js',

@@ -668,13 +668,15 @@
     goTo(s);
   }
 
+  /** Does the film tell the whole book, to its last sentence? */
+  function whole() { return P.film.to >= P.o.sentences.length - 1 && P.o.chapter >= P.o.book.total; }
   function finish() {
     P.ended = true;
     P.said = 0; drawTime();
     P.root.classList.add('ended');
     if (P.sound) P.sound.mix({ music: 0.5, rain: 0.25 }, P.sound.ctx.currentTime, 4);
-    P.box.innerHTML = '<div class="flm-box flm-end"><h2>To be continued</h2><p>The film ends here for now. The chapter goes on in the text.</p>' +
-      '<div class="bk-acts"><button type="button" class="btn primary small" data-flm="read">Read on</button><button type="button" class="btn small" data-flm="again">Watch again</button></div></div>';
+    P.box.innerHTML = '<div class="flm-box flm-end">' + (whole() ? '<h2>The end</h2><p>That was the whole tale. You can read it at your own pace in the text.</p>' : '<h2>To be continued</h2><p>The film ends here for now. The chapter goes on in the text.</p>') +
+      '<div class="bk-acts"><button type="button" class="btn primary small" data-flm="read">' + (whole() ? 'Read the text' : 'Read on') + '</button><button type="button" class="btn small" data-flm="again">Watch again</button></div></div>';
     P.box.hidden = false;
     if (!P.mini) P.box.querySelector('button').focus({ preventScroll: true });
     drawBar(); tell(-1);
@@ -739,7 +741,7 @@
     else if (a === 'prev') jump(-1);
     else if (a === 'next') jump(1);
     else if (a === 'again') begin();
-    else if (a === 'read') exit(Math.min(P.film.to + 1, P.o.sentences.length - 1), true);
+    else if (a === 'read') exit(whole() ? 0 : Math.min(P.film.to + 1, P.o.sentences.length - 1), true);
     else if (a === 'tr' || a === 'sound') { P.prefs[a] = !P.prefs[a]; savePrefs(P.prefs); subtitle(); drawBar(); if (a === 'sound' && !P.paused) { startSound(); soundOn(true); } }
   }
   function onKey(e) {
