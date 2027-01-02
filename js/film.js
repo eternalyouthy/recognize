@@ -833,9 +833,10 @@
     begin(o.from);
   }
 
-  /** The recorded voice for one whole sentence of a film: { src, from, to } in seconds, or null. */
-  function sample(id, n, s) {
+  /** The recorded voice for a sentence of a film, or for piece c of it: { src, from, to } in seconds, or null. */
+  function sample(id, n, s, c) {
     var v = (recorded[id + '/' + n] || [])[0], rows = v && v.t[s];
+    if (rows && c != null) rows = rows.slice(c, c + 1);
     return rows ? { src: 'data/books/' + id + '/' + n + '.' + v.id + '.mp3', from: Math.max(0, rows[0][0] / 100 - 0.05), to: rows[rows.length - 1].slice(-1)[0] / 100 + 0.08 } : null;
   }
   GT.film = { play: play, sample: sample, get: function (id, n) { return films[id + '/' + n]; }, voices: function (id, n) { return recorded[id + '/' + n]; }, pieces: pieces, makeSound: makeSound, exit: exit,

@@ -1,6 +1,6 @@
 /* Record yourself and compare (js/record.js): say a sentence, hear the model and then your own recording.
  *   GT.record.html(text, lang, sample)   the buttons for one sentence ('' where the browser cannot record)
- *   GT.record.model(text, lang, sample, done)   the model: a human recording if there is one, else the browser voice
+ *   GT.record.model(text, lang, sample, done, rate)   the model: a human recording if there is one, else the browser voice
  * sample: { src, from, to } in seconds, a piece of a recorded voice (GT.film.sample). One recording at a time; it stays in the
  * memory of the page, is never stored or sent, and is gone when another sentence is recorded or the page is closed. */
 (function () {
@@ -41,8 +41,10 @@
     if (audio) { audio.pause(); audio = null; }
     if (typeof speechSynthesis !== 'undefined') try { speechSynthesis.cancel(); } catch (e) {}
   }
-  function play(src, from, to, done, failed) {
+  function play(src, from, to, done, failed, rate) {
     var a = audio = new Audio(src), me = run, over = false;
+    a.preservesPitch = true;
+    a.defaultPlaybackRate = a.playbackRate = rate || 1;
     function end(ok) { if (over) return; over = true; a.pause(); if (me !== run) return; audio = null; if (ok) { if (done) done(); } else if (failed) failed(); }
     a.onended = function () { end(true); };
     a.onerror = function () { end(false); };
@@ -50,10 +52,11 @@
     if (to) (function watch() { if (over || me !== run) return; if (a.currentTime >= to) end(true); else setTimeout(watch, 30); })();
     a.play().catch(function () { end(false); });
   }
-  function model(text, lang, sample, done) {
+  /** rate: 1 as recorded (the browser voice: the speed of the settings). */
+  function model(text, lang, sample, done, rate) {
     hush();
-    function voice() { if (GT.reading) GT.reading.speak(text, lang, done); }
-    if (sample) play(sample.src, sample.from, sample.to, done, voice); else voice();
+    function voice() { if (GT.reading) GT.reading.speak(text, lang, done, rate && rate < 1 ? rate * 0.9 : undefined); }
+    if (sample) play(sample.src, sample.from, sample.to, done, voice, rate); else voice();
   }
 
   function release() {

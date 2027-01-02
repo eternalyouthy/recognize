@@ -158,7 +158,7 @@ function createHarness(opts = {}) {
     'js/core.js', 'js/i18n.js', 'js/topics.js', 'data/about.js', 'data/manifest.js',
     'data/links/cross.js', 'data/links/families.js', 'data/links/forms_cross.js', 'data/links/compare.js', 'data/links/false_friends_2.js', 'data/links/literature.js',
     'js/loader.js', 'js/validate.js', 'js/fsrs.js', 'js/store.js',
-    'js/progress-key.js', 'js/whichform.js', 'js/roulette.js', 'js/search.js', 'js/reading.js', 'js/record.js', 'js/books.js', 'js/film.js', 'js/compare.js', 'js/similar.js',
+    'js/progress-key.js', 'js/whichform.js', 'js/roulette.js', 'js/search.js', 'js/reading.js', 'js/record.js', 'js/books.js', 'js/film.js', 'js/dictation.js', 'js/compare.js', 'js/similar.js',
     'js/forms/de.js', 'js/forms/en.js', 'js/forms/ru.js'
   ];
   boot.forEach(run);
@@ -1070,6 +1070,17 @@ async function testAppAndSW() {
     assert(elements.main.innerHTML.includes('data-film="verwandlung/1"'), 'the film is on the Films page');
     assert(GT.books.explainHTML({ t: 'Der Hund bellt.', en: 'The dog barks.', ru: 'Собака лает.', words: [{ w: 'bellt', b: 'bellen', en: 'barks', ru: 'лает' }] }).includes('bellen'), 'a film explains sentences without an open book');
     { const f = GT.film.get('verwandlung', 1); f.shots.forEach((x, i) => { const pic = GT.film.still(f, x); assert(pic.startsWith('<svg') && !/NaN|undefined/.test(pic), 'still of shot ' + i); }); }
+    // Dictation: words are aligned, punctuation and ß / ss do not count, capitals are a small slip
+    {
+      const kinds = (a, b) => GT.dictation.compare(a, b).map(r => r.k).join(' ');
+      assert.equal(kinds('»Was ist mit mir geschehen?« dachte er.', 'was ist mit mir geschehen dachte er'), 'case ok ok ok ok ok ok');
+      assert.equal(kinds('Er muß heute gehen.', 'Er muss gehen'), 'ok ok missing ok');
+      assert.equal(kinds('Die Tür ist offen.', 'Die Tuer ist ganz ofen'), 'ok ok ok extra near');
+      assert.equal(kinds('Er kam nach Hause.', 'Er geht nach Hause'), 'ok wrong ok ok');
+      triggerHash('#/dictation/text%3Ade-lt-leiter');
+      assert(elements.main.innerHTML.includes('value="text:de-lt-leiter" selected') && elements.main.innerHTML.includes('value="film:verwandlung/1"'), 'dictation offers texts and the recorded film');
+      for (const x of GT.reading.longTexts()) assert(x.sentences.some(s => GT.dictation.usable(s.t.replace(/\{\{([^|{}]+)\|[^{}]+\}\}/g, '$1'))), x.id + ': no sentence short enough for dictation');
+    }
     triggerHash('#/read/books/verwandlung/1');
     assert(elements.main.innerHTML.includes('data-s="274"') && elements.main.innerHTML.includes('Ungeziefer'), 'the chapter is rendered');
     assert(elements.main.innerHTML.includes('data-bk="film"'), 'the chapter offers its film');

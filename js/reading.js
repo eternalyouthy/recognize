@@ -225,7 +225,8 @@
       (rd.playing ? '<button type="button" class="btn ghost small" data-rd="stop-play">Stop</button>' : '') +
       '<button type="button" class="btn small" data-rd="toggle-tr">' + (showTr ? 'Hide translation' : 'Show translation') + '</button>' +
       (GT.record && GT.record.can() ? '<button type="button" class="btn small" data-rd="toggle-rec" aria-pressed="' + rd.showRec + '">Record yourself</button>' : '') +
-      (!model && canListen() ? '<button type="button" class="btn small" data-rd="listen-first">Listen first</button>' : '') + rateHTML() +
+      (!model && canListen() ? '<button type="button" class="btn small" data-rd="listen-first">Listen first</button>' : '') +
+      (!model && long && GT.dictation && canListen() ? '<a class="btn small" href="' + GT.dictation.href('text:' + ps.id) + '">Dictation</a>' : '') + rateHTML() +
       (long ? '' : '<a class="btn ghost small" href="#/audio/topic:' + encodeURIComponent(ps.tab + '.' + ps.topic) + '">Shadowing audio →</a>') +
     '</div>' +
     '<div class="rd-sents' + (long ? ' rd-long' : '') + '">' + sents + '</div>' +

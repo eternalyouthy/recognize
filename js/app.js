@@ -518,6 +518,7 @@
     if (p[0] === 'item' && GT.byId[p[1]] && (GT.byId[p[1]].tab === 'it' || proSubFor(GT.byId[p[1]].tab, GT.byId[p[1]].topic))) return 'professional';
     if (tab === 'expressions' || tab === 'chunks' || tab === 'literature') return 'expressions';
     if (tab === 'practice' || tab === 'films') return tab;
+    if (tab === 'dictation') return 'practice';
     if (tab === 'start' || tab === 'about' || tab === 'today') return 'start';
     if (tab === 'review' || tab === 'stats') return 'review';
     if (tab === 'user') return 'user';
@@ -5038,6 +5039,14 @@
       title: 'My mistakes',
       desc: 'Questions you got wrong, saved for another try. An entry goes after correct answers on two different days.'
     });
+    if (GT.dictation && GT.dictation.has()) {
+      games.push({
+        href: '#/dictation',
+        tag: 'Listening',
+        title: 'Sentence dictation',
+        desc: 'Listen to a sentence, type all of it and see every word that differs.'
+      });
+    }
     games.push({
       href: '#/audio',
       tag: 'Audio',
@@ -5883,6 +5892,7 @@
         else location.replace('#/words');
         break;
       case 'films': GT.books.renderFilms({ page: page }); break;
+      case 'dictation': GT.dictation.render(p[1] || '', { page: page, crumbs: crumbsHTML }); break;
       case 'audio':
         if (GT.reading) GT.reading.renderAudio(p[1] || params.scope || '', { page: page, esc: esc, crumbs: crumbsHTML });
         else location.replace('#/practice');

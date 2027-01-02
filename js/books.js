@@ -8,9 +8,10 @@
   var GT = (self.GT = self.GT || {});
   var KEY = 'etrnl.books.v1';
 
-  /* chapters: names of the chapters that exist here; total: chapters of the whole book; films: chapters with a film (js/film.js). */
+  /* chapters: names of the chapters that exist here; total: chapters of the whole book; films: chapters with a film (js/film.js);
+   * reader: a person recorded the film (then it is offered for dictation). */
   GT.BOOKS = [
-    { id: 'verwandlung', lang: 'de', title: 'Die Verwandlung', author: 'Franz Kafka', year: 1915, level: 'C1', chapters: ['I', 'II', 'III'], total: 3, minutes: [35, 35, 35], films: { 1: 'from waking up to the three doors' },
+    { id: 'verwandlung', lang: 'de', title: 'Die Verwandlung', author: 'Franz Kafka', year: 1915, level: 'C1', chapters: ['I', 'II', 'III'], total: 3, minutes: [35, 35, 35], films: { 1: 'from waking up to the three doors' }, reader: 'Markus Wachenheim',
       about: 'Gregor Samsa wakes up one morning as an enormous insect, and his first worry is that he has missed his train.',
       note: 'Original spelling of 1915: daß, muß, Schloß = today dass, muss, Schloss.' },
     { id: 'hans-im-glueck', lang: 'de', title: 'Hans im Glück', author: 'Brüder Grimm', year: 1857, level: 'B2', chapters: ['I'], total: 1, minutes: [14],
@@ -284,7 +285,8 @@
     return '<section class="fl" data-film="' + b.id + '/' + n + '" aria-labelledby="fl' + i + '"><button type="button" class="fl-poster" data-fl="play" aria-label="Watch: ' + esc(b.title) + '"><span class="fl-pic"></span><span class="fl-play" aria-hidden="true">▶</span></button>' +
       '<div class="fl-info"><p class="fl-k">' + esc(b.author + ' · ' + b.year) + '</p><h2 id="fl' + i + '" lang="' + b.lang + '">' + esc(b.title) + (b.total > 1 ? ' <small>' + esc(b.chapters[n - 1]) + '</small>' : '') + '</h2>' +
       '<p>' + esc(b.about) + '</p><p class="rd-meta fl-meta">' + esc(b.level) + '</p>' +
-      '<div class="fl-acts"><button type="button" class="btn primary" data-fl="play">Watch</button><button type="button" class="btn" data-fl="on" hidden></button><a class="btn ghost" href="' + href(b, n) + '">Read the text</a></div></div>' +
+      '<div class="fl-acts"><button type="button" class="btn primary" data-fl="play">Watch</button><button type="button" class="btn" data-fl="on" hidden></button><a class="btn ghost" href="' + href(b, n) + '">Read the text</a>' +
+        (b.reader && GT.dictation ? '<a class="btn ghost" href="' + GT.dictation.href('film:' + b.id + '/' + n) + '">Dictation</a>' : '') + '</div></div>' +
       '<div class="fl-scenes" role="group" aria-label="Scenes"></div></section>';
   }
   function renderFilms(api) {
@@ -447,5 +449,7 @@
     if (self.addEventListener) self.addEventListener('scroll', onScroll, { passive: true });
   }
 
-  GT.books = { films: films, renderFilms: renderFilms, list: list, render: render, indexHTML: indexHTML, load: load, tr: tr, explainHTML: explainHTML, sentHTML: function (s) { return sentHTML(s, true); } };
+  /** Chapter and film together: { sentences, film }. */
+  function filmData(b, n) { return Promise.all([load(b, n), loadFilm(b, n)]).then(function (r) { return { sentences: r[0].sentences, film: GT.film.get(b.id, n) }; }); }
+  GT.books = { films: films, filmData: filmData, renderFilms: renderFilms, list: list, render: render, indexHTML: indexHTML, load: load, tr: tr, explainHTML: explainHTML, sentHTML: function (s) { return sentHTML(s, true); } };
 })();
