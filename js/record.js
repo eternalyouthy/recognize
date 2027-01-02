@@ -8,7 +8,7 @@
   var GT = (self.GT = self.GT || {});
   var LIMIT = 40;   // seconds
   var R = { key: null, state: 'idle', url: null, note: '' };   // idle | wait | on | done
-  var rec = null, stream = null, timer = null, audio = null, run = 0;
+  var rec = null, stream = null, timer = null, player = null, talking = false, run = 0;
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function can() { return typeof MediaRecorder !== 'undefined' && !!(self.navigator && navigator.mediaDevices && navigator.mediaDevices.getUserMedia); }
@@ -17,7 +17,7 @@
     var s = R.key === key ? R.state : 'idle';
     function b(act, text, cls) { return '<button type="button" class="btn small' + (cls || '') + '" data-rec="' + act + '">' + text + '</button>'; }
     return (s === 'on' ? b('stop', '<i class="rec-dot" aria-hidden="true"></i>Stop', ' rec-on')
-      : s === 'wait' ? '<button type="button" class="btn small" disabled>Microphone…</button>'
+      : s === 'wait' ? b('none', 'Microphone…')   // not disabled: it would lose the keyboard focus
       : s === 'done' ? b('both', 'Compare') + b('mine', 'My recording', ' ghost') + b('start', 'Record again', ' ghost')
       : b('start', '<i class="rec-dot" aria-hidden="true"></i>Record yourself')) +
       '<span class="rec-note" role="status">' + esc(R.key === key ? R.note : '') + '</span>';
@@ -35,28 +35,48 @@
     });
   }
 
-  /** Silence everything that plays from here. */
+  /** Silence what plays from here; the voice of a film or of a text is not touched. */
   function hush() {
     run++;
-    if (audio) { audio.pause(); audio = null; }
-    if (typeof speechSynthesis !== 'undefined') try { speechSynthesis.cancel(); } catch (e) {}
+    if (player) player.pause();
+    if (talking) { talking = false; try { speechSynthesis.cancel(); } catch (e) {} }
   }
+  /** Sound from an address, or from a promise of one. */
   function play(src, from, to, done, failed, rate) {
-    var a = audio = new Audio(src), me = run, over = false;
-    a.preservesPitch = true;
-    a.defaultPlaybackRate = a.playbackRate = rate || 1;
-    function end(ok) { if (over) return; over = true; a.pause(); if (me !== run) return; audio = null; if (ok) { if (done) done(); } else if (failed) failed(); }
-    a.onended = function () { end(true); };
-    a.onerror = function () { end(false); };
-    if (from) a.currentTime = from;
-    if (to) (function watch() { if (over || me !== run) return; if (a.currentTime >= to) end(true); else setTimeout(watch, 30); })();
-    a.play().catch(function () { end(false); });
+    var me = run, a = player = player || new Audio();
+    function end(ok) { if (me !== run) return; run++; a.pause(); if (ok) { if (done) done(); } else if (failed) failed(); }
+    function begin(url) {
+      if (me !== run) return;
+      a.onended = function () { end(true); };
+      a.onerror = function () { end(false); };
+      a.src = url;
+      a.preservesPitch = true;
+      a.defaultPlaybackRate = a.playbackRate = rate || 1;
+      if (from) a.currentTime = from;
+      a.play().then(function () {
+        if (to) (function watch() { if (me !== run) return; if (a.currentTime >= to) end(true); else setTimeout(watch, 30); })();
+      }, function () { end(false); });
+    }
+    if (typeof src === 'string') { begin(src); return; }
+    // A phone lets the page play after loading only if this element has played during the click: a moment of silence does it.
+    a.onended = a.onerror = null;
+    a.src = GT.film.SILENCE;
+    a.play().catch(function () {});
+    src.then(begin, function () { end(false); });
   }
   /** rate: 1 as recorded (the browser voice: the speed of the settings). */
   function model(text, lang, sample, done, rate) {
+    drop();
     hush();
-    function voice() { if (GT.reading) GT.reading.speak(text, lang, done, rate && rate < 1 ? rate * 0.9 : undefined); }
-    if (sample) play(sample.src, sample.from, sample.to, done, voice, rate); else voice();
+    function voice() {
+      if (!GT.reading) return;
+      var me = run;
+      talking = true;
+      // A cancelled voice reports its end as well.
+      GT.reading.speak(text, lang, function () { if (me !== run) return; talking = false; if (done) done(); }, rate && rate < 1 ? rate * 0.9 : undefined);
+    }
+    // A local copy can be entered at any place; a server or the offline cache may only send the file from its beginning.
+    if (sample) play(GT.film.local(sample.src), sample.from, sample.to, done, voice, rate); else voice();
   }
 
   function release() {
@@ -66,7 +86,7 @@
   }
   function start(key) {
     hush();
-    if (rec) stop(true);
+    drop();
     if (R.url) URL.revokeObjectURL(R.url);
     var me = R = { key: key, state: 'wait', url: null, note: '' };
     draw();
@@ -88,7 +108,7 @@
       // Ends by itself after a while, and when its sentence is closed.
       var until = Date.now() + LIMIT * 1000;
       timer = setInterval(function () {
-        if (![].some.call(document.querySelectorAll('[data-rec-key]'), function (el) { return el.dataset.recKey === key; })) stop(true);
+        if (![].some.call(document.querySelectorAll('[data-rec-key]'), function (el) { return el.dataset.recKey === key; })) drop();
         else if (Date.now() > until) stop();
       }, 400);
       draw();
@@ -100,11 +120,15 @@
       draw();
     });
   }
-  /** drop: throw the recording away. */
-  function stop(drop) {
+  function stop() { if (rec && rec.state !== 'inactive') rec.stop(); }
+  /** Microphone off at once, also while the browser still asks for it; what was being recorded is thrown away. */
+  function drop() {
+    if (R.state !== 'on' && R.state !== 'wait') return;
     var r = rec;
-    if (drop) { R = { key: null, state: 'idle', url: R.url, note: '' }; release(); }
+    R = { key: null, state: 'idle', url: null, note: '' };
+    release();
     if (r && r.state !== 'inactive') r.stop();
+    draw();
   }
 
   if (typeof document !== 'undefined' && document.addEventListener) {
@@ -112,6 +136,7 @@
       var b = e.target.closest && e.target.closest('[data-rec]'), box = b && b.closest('[data-rec-key]');
       if (!box) return;
       var act = b.dataset.rec, key = box.dataset.recKey, sample = box.dataset.recSample && JSON.parse(box.dataset.recSample);
+      if (act === 'none') return;
       if (act !== 'stop') { if (GT.film) GT.film.pause(); if (GT.reading) GT.reading.quiet(); }
       if (act === 'start') start(key);
       else if (act === 'stop') stop();
@@ -119,8 +144,8 @@
       else if (act === 'both') model(key, box.dataset.recLang, sample, function () { var me = run; setTimeout(function () { if (me === run && R.url) play(R.url); }, 350); });
     });
     // Leaving the page: microphone off, silence.
-    if (self.addEventListener) self.addEventListener('hashchange', function () { if (rec) { stop(true); } if (audio) hush(); });
+    if (self.addEventListener) self.addEventListener('hashchange', function () { drop(); hush(); });
   }
 
-  GT.record = { html: html, model: model, hush: function () { if (rec) { stop(true); draw(); } hush(); }, can: can };
+  GT.record = { html: html, model: model, hush: function () { drop(); hush(); }, can: can };
 })();

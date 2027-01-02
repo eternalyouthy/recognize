@@ -693,12 +693,13 @@
         }
         else if (act === 'reset-q') { rd.answers = {}; refreshReader(); }
         else if (act === 'toggle-play') {
+          if (GT.record) GT.record.hush();
           if (!rd.playing) playSentenceAt(rd.sentIdx >= 0 ? rd.sentIdx : 0);
           else if (rd.paused) { playSentenceAt(rd.sentIdx >= 0 ? rd.sentIdx : 0); }
           else { rd.paused = true; rd.seqToken++; if (typeof speechSynthesis !== 'undefined') try { speechSynthesis.cancel(); } catch (err) {} refreshReader(); }
         }
         else if (act === 'stop-play') { stopPassagePlay(); refreshReader(); }
-        else if (act === 'play-from') { playSentenceAt(Number(rBtn.dataset.idx) || 0); }
+        else if (act === 'play-from') { if (GT.record) GT.record.hush(); playSentenceAt(Number(rBtn.dataset.idx) || 0); }
         else if (act === 'tok') {
           if (e.ctrlKey || e.metaKey || e.shiftKey) return;   // new tab: the full card
           e.preventDefault();

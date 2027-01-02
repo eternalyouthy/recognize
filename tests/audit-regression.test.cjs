@@ -1951,6 +1951,41 @@ async function testToday() {
   }
 }
 
+// js/record.js alone: the microphone goes off at once, also while the browser still asks; nothing plays after a cancel
+async function testRecord() {
+  const on = {}, tracks = [], started = [], tick = () => new Promise(r => setTimeout(r, 5));
+  let grant, key = null;
+  const box = { dataset: { recKey: 'Hallo', recLang: 'de' }, innerHTML: '', contains: () => false, querySelector: () => null };
+  const press = act => on.click({ target: { closest: () => ({ dataset: { rec: act }, closest: () => box }) } });
+  function Recorder() { this.state = 'inactive'; this.start = () => { this.state = 'recording'; }; this.stop = () => { this.state = 'inactive'; setTimeout(() => { this.ondataavailable({ data: { size: 1, type: 'a' } }); this.onstop(); }, 0); }; }
+  const speech = { cancel: () => { const d = key; key = null; if (d) setTimeout(d, 0); } };   // like Chrome: a cancelled voice reports its end
+  const ctx = {
+    document: { addEventListener: (t, f) => { on[t] = f; }, querySelectorAll: () => [box], activeElement: null }, addEventListener: (t, f) => { on[t] = f; },
+    navigator: { mediaDevices: { getUserMedia: () => new Promise(r => { grant = () => { const t = { live: true, stop() { this.live = false; } }; tracks.push(t); r({ getTracks: () => [t] }); }; }) } },
+    MediaRecorder: Recorder, Blob: function () {}, URL: { createObjectURL: () => 'blob:mine', revokeObjectURL() {} }, speechSynthesis: speech,
+    Audio: function () { this.play = () => { started.push(this.src); return Promise.resolve(); }; this.pause = () => {}; },
+    setTimeout: (f, ms) => setTimeout(f, Math.min(ms || 0, 1)), setInterval: () => 0, clearInterval() {}, Date, Promise, JSON, String, Math
+  };
+  ctx.self = ctx;
+  ctx.GT = { reading: { quiet() {}, speak: (t, l, done) => { key = done; } } };
+  vm.runInNewContext(fs.readFileSync(path.join(root, 'js/record.js'), 'utf8'), ctx);
+  const rec = ctx.GT.record;
+  press('start'); rec.hush(); grant(); await tick();
+  assert(tracks.length === 1 && !tracks[0].live, 'cancelled while the browser asks: the microphone is given back');
+  press('start'); grant(); await tick();
+  assert(tracks[1].live && box.innerHTML.includes('data-rec="stop"'), 'recording');
+  rec.model('Hallo', 'de');
+  assert(!tracks[1].live, 'the model voice is never recorded');
+  press('start'); grant(); await tick(); press('stop'); await tick();
+  assert(!tracks[2].live && box.innerHTML.includes('data-rec="both"'), 'stopped: compare is offered');
+  press('both'); rec.hush(); await tick(); await tick();
+  assert.deepEqual(started, [], 'nothing plays after a cancel');
+  press('both'); key(); await tick(); await tick();
+  assert.deepEqual(started, ['blob:mine'], 'after the model comes the recording, once');
+  press('start'); grant(); await tick(); on.hashchange();
+  assert(!tracks[3].live, 'leaving the page turns the microphone off');
+}
+
 const PARTS = {
   core: async () => { await testProgressKey(); testFSRS(); await testStore(); testPacksAndWhichForm(); },
   studio: testStudio,
@@ -1961,7 +1996,7 @@ const PARTS = {
   mistakes: testMistakes,
   similar: testSimilar,
   today: testToday,
-  fixes: testAuditFixes
+  fixes: async () => { await testAuditFixes(); await testRecord(); }
 };
 if (require.main === module) (async () => {
   const asked = process.argv.slice(2), unknown = asked.filter(a => !PARTS[a]);

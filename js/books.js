@@ -123,12 +123,12 @@
 
   /** Translation and hard words of a sentence; the pause of a film shows the same. */
   /** Also used by a film started on #/films, where no book is open (st.book is null). */
-  function explainHTML(s) {
-    var t = tr(s);
+  function explainHTML(s, lang) {
+    var t = tr(s), here = !lang || lang === GT.learn;   // a film in the small window may outlive a change of the language
     return '<p class="bk-tr" lang="' + t.lang + '">' + piecesHTML(t.t, s.parts && s.parts[t.lang]) + '</p>' +
       (s.words ? '<ul class="bk-words">' + s.words.map(function (w, wi) {
-        var g = tr(w), id = cardFor(w.b);
-        return '<li data-w="' + wi + '" style="--i:' + wi + '"><b lang="' + GT.learn + '">' + esc(w.b) + '</b> <span lang="' + g.lang + '">' + esc(g.t) + '</span>' +
+        var g = tr(w), id = here ? cardFor(w.b) : null;
+        return '<li data-w="' + wi + '" style="--i:' + wi + '"><b lang="' + (lang || GT.learn) + '">' + esc(w.b) + '</b> <span lang="' + g.lang + '">' + esc(g.t) + '</span>' +
           (id ? ' <button type="button" class="bk-more" data-bk="card" data-id="' + esc(id) + '" aria-expanded="false" aria-label="Card: ' + esc(w.b) + '">Card</button>' : '') + '</li>';
       }).join('') + '</ul>' : '');
   }
@@ -188,7 +188,7 @@
   }
 
   function el(i) { return document.querySelector('.bk-s[data-s="' + i + '"]'); }
-  function hush() { if (GT.film && GT.film.playing()) return; try { if (self.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} }
+  function hush() { if (GT.record) GT.record.hush(); if (GT.film && GT.film.playing()) return; try { if (self.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} }
 
   function close(animate) {
     var i = st.open, s = el(i), panel = document.querySelector('.bk-panel:not(.off)');
@@ -249,6 +249,13 @@
     return loading[k] || (loading[k] = get(b.id + '/' + n + '.voices').catch(function () {}).then(function () { return get(k); })
       .then(function () { delete loading[k]; }, function (e) { delete loading[k]; throw e; }));
   }
+  /** Marks the sentence the film is reading, if its chapter is open. */
+  function marker(b, n) {
+    return function (i) {
+      document.querySelectorAll('.bk-s.spoken').forEach(function (x) { x.classList.remove('spoken'); });
+      if (st.book === b && st.n === n && el(i)) el(i).classList.add('spoken');
+    };
+  }
   function playFilm() {
     var b = st.book, n = st.n, film = GT.film.get(b.id, n);
     if (!film) {
@@ -257,10 +264,7 @@
       return;
     }
     close(false);
-    GT.film.play({ book: b, chapter: n, sentences: data().sentences, film: film, onSentence: function (i) {
-      document.querySelectorAll('.bk-s.spoken').forEach(function (x) { x.classList.remove('spoken'); });
-      if (st.book === b && st.n === n && el(i)) el(i).classList.add('spoken');
-    }, onMini: function (i) { if (st.book === b && st.n === n) goTo(i); }, onExit: function (i, mini) {
+    GT.film.play({ book: b, chapter: n, sentences: data().sentences, film: film, onSentence: marker(b, n), onMini: function (i) { if (st.book === b && st.n === n) goTo(i); }, onExit: function (i, mini) {
       var s = el(i);
       if (!s || mini || st.book !== b || st.n !== n) return;   // the reader is on another page, or reading here already
       saveMark(i);
@@ -322,12 +326,12 @@
   function watch(b, n, from) {
     var film = GT.film.get(b.id, n), d = chapters[b.id + '/' + n];
     if (!film || !d) { if (GT.toast) GT.toast('The film is still loading. Try again in a moment.'); return; }
-    GT.film.play({ book: b, chapter: n, sentences: d.sentences, film: film, from: from, onExit: function (i, mini, read) {
+    GT.film.play({ book: b, chapter: n, sentences: d.sentences, film: film, from: from, onSentence: marker(b, n), onExit: function (i, mini, read) {
       if (!read) { goOn(b, n); return; }
       var m = marks();
       m[b.id] = { ch: n, s: i, of: d.sentences.length };
       try { localStorage.setItem(KEY, JSON.stringify(m)); } catch (e) {}
-      location.hash = href(b, n);
+      if (location.hash === href(b, n)) goTo(i); else location.hash = href(b, n);
     } });
   }
 

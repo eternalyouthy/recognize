@@ -310,8 +310,8 @@
 
   /* ---------------- recorded voices ---------------- */
   var files = {};   // url -> promise of a local copy, kept while the page is open: a local copy can be entered at any word
-  function fetchVoice(v) {
-    var url = 'data/books/' + P.o.book.id + '/' + P.o.chapter + '.' + v.id + '.mp3';
+  function fetchVoice(v) { return local('data/books/' + P.o.book.id + '/' + P.o.chapter + '.' + v.id + '.mp3'); }
+  function local(url) {
     return files[url] || (files[url] = fetch(url).then(function (r) {
       if (!r.ok) throw new Error(url);
       return r.blob();
@@ -479,7 +479,7 @@
     measure(); drawBar();
     x.blur(); P.root.focus({ preventScroll: true }); onMove();
     if (P.ended) return;
-    if (P.root.classList.contains('intro')) { begin(); return; }   // nothing has been said yet
+    if (P.root.classList.contains('intro')) { begin(P.s); return; }   // nothing has been said yet
     P.from = at;
     if (!P.paused) { quiet(step); return; }
     quiet(function () { if (P.voice || GT.pickVoiceFor(P.o.book.lang)) say(P.cut[P.s][P.c], shush); });
@@ -532,7 +532,7 @@
 
   function pauseHTML() {
     var s = P.o.sentences[P.s];
-    return '<div class="flm-box" role="document"><p class="flm-s" lang="' + P.o.book.lang + '">' + GT.books.sentHTML(s) + '</p>' + GT.books.explainHTML(s) +
+    return '<div class="flm-box" role="document"><p class="flm-s" lang="' + P.o.book.lang + '">' + GT.books.sentHTML(s) + '</p>' + GT.books.explainHTML(s, P.o.book.lang) +
       (GT.record ? GT.record.html(s.t, P.o.book.lang, sample(P.o.book.id, P.o.chapter, P.s)) : '') +
       '<p class="flm-keys"><span class="k">Space: go on. Twice: this scene from the beginning.</span><span class="t">Tap outside: go on. Twice: this scene from the beginning.</span></p>' +
       '</div>';
@@ -587,6 +587,7 @@
     goTo(Math.max(0, P.s + by));
   }
   function goTo(s) {
+    if (GT.record) GT.record.hush();
     turn++; clearTimeout(P.timer); hush(); shush();
     P.said = 0;
     P.s = s; P.c = 0; P.from = 0;
@@ -602,6 +603,7 @@
   /** Small window in the corner: the film goes on, the page under it can be read and used. */
   function setMini(on) {
     if (!!P.mini === on) return;
+    if (on && GT.record) GT.record.hush();   // its Stop button is not visible there
     P.mini = on;
     if (on && document.fullscreenElement) document.exitFullscreen().catch(function () {});
     P.root.classList.toggle('mini', on);
@@ -720,6 +722,8 @@
     document.documentElement.classList.remove('flm-open');
     p.root.remove();
     if (p.o.onSentence) p.o.onSentence(-1);
+    // Back to the button that started the film, unless the reader has been using the page or onExit knows a better place.
+    if (!p.mini && p.opener && p.opener.isConnected && p.opener.focus) p.opener.focus({ preventScroll: true });
     if (p.o.onExit) p.o.onExit(s, p.mini, read);
   }
 
@@ -787,7 +791,8 @@
 
   function play(o) {
     if (P) exit();
-    var root = document.createElement('div'), f = o.film;
+    if (GT.record) GT.record.hush();
+    var opener = document.activeElement, root = document.createElement('div'), f = o.film;
     root.className = 'flm';
     root.tabIndex = -1;
     root.lang = 'en';
@@ -797,7 +802,7 @@
     root.innerHTML = shellHTML(f, o);
     document.body.appendChild(root);
     document.documentElement.classList.add('flm-open');
-    P = { o: o, film: f, root: root, s: 0, c: 0, prefs: prefs(), cut: o.sentences.map(function (s, i) { return pieces(s.t, f.cuts && f.cuts[i]); }) };
+    P = { o: o, film: f, root: root, opener: opener, s: 0, c: 0, prefs: prefs(), cut: o.sentences.map(function (s, i) { return pieces(s.t, f.cuts && f.cuts[i]); }) };
     P.stage = root.querySelector('.flm-stage'); P.card = root.querySelector('.flm-card'); P.box = root.querySelector('.flm-pause');
     P.sub = root.querySelector('.flm-t'); P.tr = root.querySelector('.flm-tr');
     root.addEventListener('click', onClick);
@@ -839,7 +844,7 @@
     if (rows && c != null) rows = rows.slice(c, c + 1);
     return rows ? { src: 'data/books/' + id + '/' + n + '.' + v.id + '.mp3', from: Math.max(0, rows[0][0] / 100 - 0.05), to: rows[rows.length - 1].slice(-1)[0] / 100 + 0.08 } : null;
   }
-  GT.film = { play: play, sample: sample, get: function (id, n) { return films[id + '/' + n]; }, voices: function (id, n) { return recorded[id + '/' + n]; }, pieces: pieces, makeSound: makeSound, exit: exit,
+  GT.film = { play: play, sample: sample, local: local, SILENCE: SILENCE, get: function (id, n) { return films[id + '/' + n]; }, voices: function (id, n) { return recorded[id + '/' + n]; }, pieces: pieces, makeSound: makeSound, exit: exit,
     still: still, minutes: minutes, seen: function (id, n) { return (prefs().seen || {})[id + '/' + n] || 0; },
     /** Is a film speaking right now? The page then leaves the browser voice alone. */
     /** The page was drawn again: mark the sentence once more. */
