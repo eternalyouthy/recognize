@@ -15,6 +15,11 @@ try {
   const { packs } = readManifest(root);
   const copy = f => { const to = path.join(site, f); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(path.join(root, f), to); };
   copy('data/manifest.js');
+  // a made-up known language: a bundle of its own, nothing of it in the pack
+  const extra = 'data/i18n/de.xx.js', extraCode = "GT.localize('xx', {});";
+  fs.mkdirSync(path.join(site, 'data/i18n'), { recursive: true });
+  fs.writeFileSync(path.join(site, extra), extraCode);
+  fs.appendFileSync(path.join(site, 'data/manifest.js'), "\nself.GT_KNOW_FILES.de.xx = ['" + extra + "'];\n");
   for (const lang of Object.keys(packs)) for (const f of packs[lang].files) copy((packs[lang].dir || '') + f);
 
   const hashes = build(site);
@@ -23,6 +28,10 @@ try {
   assert.equal(manifest.split(MARK).length, 2, 'GT_BUNDLES must be added exactly once');
   const mctx = { self: {} }; vm.createContext(mctx); vm.runInContext(manifest, mctx);
   assert.deepEqual({ ...mctx.self.GT_BUNDLES }, hashes);
+
+  assert.match(hashes['de.xx'], /^[0-9a-f]{10}$/);
+  assert(fs.readFileSync(path.join(site, 'bundles/de.xx.js'), 'utf8').includes(JSON.stringify(extraCode + '\n//# sourceURL=' + extra)));
+  assert(!fs.readFileSync(path.join(site, 'bundles/de.js'), 'utf8').includes(extra));
 
   for (const lang of Object.keys(packs)) {
     assert.match(hashes[lang], /^[0-9a-f]{10}$/);
@@ -36,7 +45,7 @@ try {
       assert.equal(ran[i], fs.readFileSync(path.join(root, f), 'utf8') + '\n//# sourceURL=' + f, lang + ': ' + f);
     });
   }
-  console.log('PASS — bundles (' + Object.keys(hashes).map(l => l + ' ' + packs[l].files.length + ' files').join(', ') + ')');
+  console.log('PASS — bundles (' + Object.keys(packs).map(l => l + ' ' + packs[l].files.length + ' files').join(', ') + ')');
 } finally {
   fs.rmSync(site, { recursive: true, force: true });
 }

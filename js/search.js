@@ -19,12 +19,15 @@
   function fold(s) {
     return norm(s).replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
   }
+  /** Fallback of an added known language (none for the built-in ones). */
+  function added() { return GT.LANGS[GT.know] && GT.LANGS[GT.know].fallback; }
   function gl(o, lang) {
     if (!o) return '';
     if (o[GT.know] && GT.know !== lang) return o[GT.know];
-    var base = (GT.packs[lang] && GT.packs[lang].config.baseKnown) || 'ru';
+    var base = (GT.packs[lang] && GT.packs[lang].config.baseKnown) || 'ru', fb = added();
+    if (fb && fb !== lang && o[fb]) return o[fb];
     if (base !== lang && o[base]) return o[base];
-    var order = ['ru', 'en', 'de'];
+    var order = GT.LANG_CODES;
     for (var i = 0; i < order.length; i++) if (order[i] !== lang && o[order[i]]) return o[order[i]];
     return '';
   }
@@ -33,9 +36,11 @@
     var v = o[field];
     if (v && typeof v === 'object' && !Array.isArray(v)) {
       var base = (GT.packs[lang] && GT.packs[lang].config.baseKnown) || 'ru';
-      return v[GT.know] || v[base] || v[Object.keys(v)[0]] || '';
+      return v[GT.know] || v[added()] || v[base] || v[Object.keys(v)[0]] || '';
     }
     if (o.i18n && o.i18n[GT.know] && o.i18n[GT.know][field] != null) return o.i18n[GT.know][field];
+    var fb = added();
+    if (fb && o.i18n && o.i18n[fb] && o.i18n[fb][field] != null) return o.i18n[fb][field];
     return typeof v === 'string' ? v : '';
   }
 

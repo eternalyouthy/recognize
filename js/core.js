@@ -19,7 +19,7 @@
 (function () {
   'use strict';
   var GT = (self.GT = self.GT || {});
-  var LANG_CODES = ['ru', 'en', 'de'];
+  var LANG_CODES = GT.LANG_CODES = ['ru', 'en', 'de'];   // js/i18n.js adds every further language of GT.LANGS
 
   GT.packs = {};
   GT.learn = 'de';   // language being learned (active pack)
@@ -209,6 +209,17 @@
         it.tab = 'roots';
         it.topic = it.rootId || it.topic;
       }
+    });
+  };
+  /** Categories of expressions take the topic text of their section. GT.setupExpressions does it for what the pack brings;
+   *  translations loaded later (GT_KNOW_FILES) need it once more. */
+  GT.inheritTopicTexts = function (p, know) {
+    var list = p.config.TOPICS && p.config.TOPICS.expressions || [];
+    list.forEach(function (t) {
+      var sec = t.parent && list.find(function (x) { return x.id === t.parent; }), from = sec && sec.i18n && sec.i18n[know];
+      if (!from || t.scenario !== sec.scenario) return;
+      t.i18n = Object.assign({}, t.i18n);
+      t.i18n[know] = Object.assign({}, from, t.i18n[know]);
     });
   };
   GT.setupExpressions = function (p) {
@@ -539,11 +550,17 @@
 
   /* ---------- localisation helpers ---------- */
   function baseKnown() { return (GT.pack && GT.pack.config.baseKnown) || 'ru'; }
-  /** Which known language a gloss on `o` resolves to (K, else base, else any non-target language). */
+  /** Language shown when a text is missing in `know`: an added language names it in GT.LANGS (`fallback`), the built-in ones use the base of the pack. */
+  function fallback() { return (GT.LANGS && GT.LANGS[GT.know] && GT.LANGS[GT.know].fallback) || baseKnown(); }
+  GT.knowFallback = fallback;
+  /** Entry of a { ru, en, de, … } map for the known language. */
+  GT.pickKnow = function (map) { return map[GT.know] || map[fallback()] || map.ru; };
+  /** Which known language a gloss on `o` resolves to (K, else its fallback, else base, else any non-target language). */
   GT.glLang = function (o) {
     if (!o) return GT.know;
     if (o[GT.know]) return GT.know;
-    var b = baseKnown();
+    var f = fallback(), b = baseKnown();
+    if (f !== GT.learn && o[f]) return f;
     if (b !== GT.learn && o[b]) return b;
     for (var i = 0; i < LANG_CODES.length; i++) if (LANG_CODES[i] !== GT.learn && o[LANG_CODES[i]]) return LANG_CODES[i];
     return GT.know;
@@ -560,20 +577,20 @@
   GT.lxLang = function (o, field) {
     if (!o) return GT.know;
     var v = o[field];
-    if (isLangMap(v)) return v[GT.know] != null ? GT.know : v[baseKnown()] != null ? baseKnown() : Object.keys(v)[0];
-    if (GT.know === baseKnown()) return GT.know;
+    var f = fallback(), b = baseKnown();
+    if (isLangMap(v)) return v[GT.know] != null ? GT.know : v[f] != null ? f : v[b] != null ? b : Object.keys(v)[0];
+    if (GT.know === b) return GT.know;
     if (o.i18n && o.i18n[GT.know] && o.i18n[GT.know][field] != null) return GT.know;
-    return baseKnown();
+    return f !== b && o.i18n && o.i18n[f] && o.i18n[f][field] != null ? f : b;
   };
   /** Explanation field `field` of `o` in the known language (object map, i18n overlay, or base-language fallback). */
   GT.lx = function (o, field) {
     if (!o) return '';
     var v = o[field];
     if (v == null) return v === undefined ? undefined : null;
-    if (isLangMap(v)) return v[GT.know] != null ? v[GT.know] : v[baseKnown()] != null ? v[baseKnown()] : v[Object.keys(v)[0]];
-    if (GT.know === baseKnown()) return v;
-    var tr = o.i18n && o.i18n[GT.know] && o.i18n[GT.know][field];
-    return tr != null ? tr : v;
+    var l = GT.lxLang(o, field);
+    if (isLangMap(v)) return v[l];
+    return o.i18n && l !== baseKnown() ? o.i18n[l][field] : v;
   };
 
   /** Split review key helpers: words & chunks have <id>#rec and <id>#prod; grammar drills use <id>. */
@@ -610,8 +627,8 @@
     en: { label: 'Meaning drifted', heading: 'Why “meaning drifted”?', summary: 'The modern meaning cannot be derived directly from the base word of the family (even if the historical link remains).' },
     de: { label: 'Bedeutung verblasst', heading: 'Warum „Bedeutung verblasst“?', summary: 'Die heutige Bedeutung lässt sich nicht direkt aus dem Grundwort der Familie ableiten (auch wenn der historische Zusammenhang besteht).' }
   };
-  Object.defineProperty(GT, 'MEANING_CATEGORIES', { configurable: true, get: function () { return GT.MEANING_CATEGORIES_I18N[GT.know] || GT.MEANING_CATEGORIES_I18N.ru; } });
-  Object.defineProperty(GT, 'OPAQUE_ROOT_META', { configurable: true, get: function () { return GT.OPAQUE_ROOT_META_I18N[GT.know] || GT.OPAQUE_ROOT_META_I18N.ru; } });
+  Object.defineProperty(GT, 'MEANING_CATEGORIES', { configurable: true, get: function () { return GT.pickKnow(GT.MEANING_CATEGORIES_I18N); } });
+  Object.defineProperty(GT, 'OPAQUE_ROOT_META', { configurable: true, get: function () { return GT.pickKnow(GT.OPAQUE_ROOT_META_I18N); } });
 
   /** Returns curated meaning-category badge metadata for an item, or null if absent/incomplete. */
   GT.meaningInfo = function (it) {

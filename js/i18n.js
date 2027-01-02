@@ -26,6 +26,9 @@
       nameIn: { ru: 'немецкий', en: 'German' }, adjIn: { ru: 'немецкий', en: 'German', de: 'Deutsch' }
     }
   };
+  /* A language that is only "known" (translations in GT_KNOW_FILES) needs `fallback`: what to show where it has no text yet,
+   * e.g. tr: { code: 'tr', name: 'Turkish', …, fallback: 'en' }. It goes into KNOW_ORDER, not into LEARN_ORDER. */
+  Object.keys(GT.LANGS).forEach(function (l) { if (GT.LANG_CODES.indexOf(l) < 0) GT.LANG_CODES.push(l); });
   GT.KNOW_ORDER = ['ru', 'en', 'de'];
   GT.LEARN_ORDER = ['de', 'en', 'ru'];
 
@@ -329,12 +332,12 @@
 
   /** Hint text in the known language with placeholders filled. */
   GT.hint = function (path, vars) {
-    var src = GT.HINTS[GT.know] || GT.HINTS.ru;
+    var src = GT.pickKnow(GT.HINTS);
     var v = path.split('.').reduce(function (o, k) { return o && o[k]; }, src);
     if (v == null) v = path.split('.').reduce(function (o, k) { return o && o[k]; }, GT.HINTS.en);
     if (typeof v !== 'string') return v;
     var L = GT.LANGS[GT.learn], K = GT.LANGS[GT.know];
-    var base = { L: (L.nameIn && L.nameIn[GT.know]) || L.name, LS: L.short, KS: K.short, LN: L.native, ADJ: (L.adjIn && L.adjIn[GT.know]) || L.name };
+    var base = { L: (L.nameIn && (L.nameIn[GT.know] || L.nameIn[GT.knowFallback()])) || L.name, LS: L.short, KS: K.short, LN: L.native, ADJ: (L.adjIn && (L.adjIn[GT.know] || L.adjIn[GT.knowFallback()])) || L.name };
     vars = Object.assign(base, vars || {});
     return v.replace(/\{(\w+)\}/g, function (m, k) { return vars[k] != null ? vars[k] : m; });
   };

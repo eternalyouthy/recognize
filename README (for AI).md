@@ -242,7 +242,7 @@ Each language is owned by its files; agents working on different languages never
 - **German content:** `data/*.js` + `GT_DATA_FILES` in `data/manifest.js` (workflow unchanged).
 - **English content:** `english/data/*.js` (workflow unchanged); mapping lives in `js/packs/en.js`.
 - **Russian content:** `data/ru/*.js` + `GT_PACKS.ru.files`.
-- **Translations for another known language:** `data/i18n/<learn>.<know>.js` with `GT.localize(lang, {...})`.
+- **Translations for another known language:** `data/i18n/<learn>.<know>.js` with `GT.localize(lang, {...})`; a new language is listed in `GT_KNOW_FILES`, see "Add a known language".
 - **Cross-language links:** `data/links/*.js` with `GT.link([{ de: [id, text], en: [id, text], ru: [id, text], note? }, ...])`.
 - **Engine/UI:** `js/*.js`, `css/app.css` — one agent at a time.
 Always bump `VERSION` in `sw.js` after changing files (e.g. `CACHE_PREFIX + '197'` → `'198'`; commit messages end with `(SW vNNN)`), and check Settings → Data (validation warnings).
@@ -260,8 +260,25 @@ and push this repo, then run `deploy.cmd` (wrapper for the git-ignored `deploy.p
 3. Content files with `GT.register / registerRoot / registerPrefix / registerSuffix / registerClassical / registerGrammar`.
 4. List them in `GT_PACKS.fr` in `data/manifest.js`; bump `sw.js`.
 
+## Add a known language (translations only, e.g. Turkish → German)
+Ready since SW v300; no such language exists yet. The texts are **not** part of the pack: `js/loader.js` loads them after it, only for readers
+who chose the language, and the service worker keeps them offline for these readers only. Nobody else downloads anything.
+Russian, English and German stay inside the packs, because the packs are built on them.
+1. `js/i18n.js`: `GT.LANGS.tr` with `fallback: 'en'` (shown wherever a text is missing; without it German and English cards would fall back to
+   Russian) and `'tr'` in `KNOW_ORDER`. **Not** in `LEARN_ORDER`: that is for languages with lessons. Add `tr` to `nameIn` / `adjIn` of the others.
+2. `data/i18n/de.tr.js` (any number of files, e.g. `de.tr.notes1.js`): `GT.localize('tr', { '<id>': { gloss, examples, note … } }, { 'words.health': { scenario } })`;
+   grammar pages like `de.en.grammar.js`. Hints: `GT.HINTS.tr = { … }` in the same file; missing ones are shown in English.
+3. `data/manifest.js`: `GT_KNOW_FILES.de.tr = ['data/i18n/de.tr.js', …]` (paths from the site root). Nothing in `GT_PACKS`, `sw.js` or `index.html`.
+4. Bump `sw.js`. The deploy makes `bundles/de.tr.js` by itself and stops if any bundle is over 20 MiB (the host allows 25).
+
+It may grow in parts: the language menu shows how many entries are translated, `GT.validatePack` does not demand completeness from a language
+with a `fallback`. Books carry their translations in the chapter files (`tr` next to `ru` / `en`), otherwise English is shown.
+Not prepared: right-to-left scripts (Arabic, Persian) and scripts our fonts lack (they have Latin, Cyrillic and Greek).
+Tested with a made-up language: part `know` of the audit test and `tests/bundles.test.cjs`.
+
 ## Checks
-- `node tests/audit-regression.test.cjs [part …]` — without arguments all parts run; the parts (core, studio, roulette, app, collocations, fixes …, see `PARTS`) are independent, so they can run in parallel processes. No dependencies; Progress Key, FSRS, store, all 3 packs, WhichForm in all 6 pairs, routes, SW manifest completeness. Run it after every change.
+- `node tests/bundles.test.cjs` — the bundles of the deployed site; run it after changes in `js/loader.js`, `data/manifest.js` or `tools/build-bundles.cjs`.
+- `node tests/audit-regression.test.cjs [part …]` — without arguments all parts run; the parts (core, studio, roulette, app, collocations, fixes, know …, see `PARTS`) are independent, so they can run in parallel processes. No dependencies; Progress Key, FSRS, store, all 3 packs, WhichForm in all 6 pairs, routes, SW manifest completeness. Run it after every change.
 - `node tests/progress-key.test.cjs` — browser test, needs Playwright + Chrome (`npm i -g playwright` is enough; the test finds the global install).
 
 Serve the workspace root with `node tools/serve.cjs` (port 8765). Open `http://localhost:8765/`. Check **Settings → Data** or inspect `GT.pack.validation`, `GT.loadErrors`, and `GT.pack.duplicates` in the console. `GT.setLanguages('learn', 'ru')` switches to Russian.

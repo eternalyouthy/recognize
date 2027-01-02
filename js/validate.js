@@ -8,6 +8,8 @@
     var L = 'A-Za-zÄÖÜäöüßéèêàçñ-', esc = String(gap).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     return (' ' + text + ' ').split(new RegExp('(?:^|[^' + L + '])' + esc + '(?![' + L + '])')).map(function (s) { return s.trim(); });
   };
+  /** Languages that must be complete. An added known language may have gaps: it has a fallback. */
+  function builtIn(lang) { return Object.keys(GT.LANGS).filter(function (l) { return l !== lang && !GT.LANGS[l].fallback; }); }
   GT.validatePack = function (p) {
     var errs = [], cfg = p.config, base = cfg.baseKnown || 'ru', lang = p.lang;
     function e(id, msg) { errs.push(id + ': ' + msg); }
@@ -35,7 +37,7 @@
           if (!has(ct) || /\[\[|\]\]/.test(ct)) e(id, 'colloc ' + i + ' needs plain target text');
           if (seenC[ct.toLowerCase()]) e(id, 'colloc ' + i + ' repeated');
           seenC[ct.toLowerCase()] = 1;
-          Object.keys(GT.LANGS).filter(function (l) { return l !== lang; }).forEach(function (l) {
+          builtIn(lang).forEach(function (l) {
             if (!has(c[l])) e(id, 'colloc ' + i + ' without ' + l + ' translation');
             else if (l !== 'ru' && /[а-яё]/i.test(c[l])) e(id, 'colloc ' + i + ': Russian in the ' + l + ' translation');
           });
@@ -63,7 +65,7 @@
           var examples = it.examples || [], parts = it.parts || [];
           if (examples.length !== 2) e(id, 'literature item needs two examples');
           if (!parts.length) e(id, 'literature item needs grammar notes');
-          Object.keys(GT.LANGS).filter(function (l) { return l !== lang; }).forEach(function (l) {
+          builtIn(lang).forEach(function (l) {
             ['author', 'work', 'literal', 'breakdown', 'context', 'tone'].forEach(function (f) {
               if (!L[f] || !has(L[f][l])) e(id, 'literature item missing ' + l + ' ' + f);
             });
@@ -81,7 +83,7 @@
     });
     (cfg.ROOT_PLAN || []).forEach(function (r) { if (!p.roots[r]) errs.push('root plan: ' + r + ' not loaded (shown as "soon")'); });
     (p.similar || []).forEach(function (g) {
-      var know = Object.keys(GT.LANGS).filter(function (l) { return l !== lang; });
+      var know = builtIn(lang);
       var glossed = function (o, at) { know.forEach(function (l) { if (!has(o[l])) errs.push(at + ': missing ' + l); else if (l !== 'ru' && /[а-яё]/i.test(o[l])) errs.push(at + ': Russian in ' + l); }); };
       if (['B1', 'B2', 'C1'].indexOf(g.level) < 0 || (g.words || []).length < 2 || (g.gaps || []).length < 3) errs.push(g.id + ': needs a level, 2+ words and 3+ gaps');
       (g.words || []).forEach(function (w) {
@@ -102,7 +104,7 @@
         var at = 'passage ' + pk + '/' + ps.id;
         if (!Array.isArray(ps.sentences) || !ps.sentences.length) { errs.push(at + ': empty sentences'); return; }
         // Texts with questions and model texts need the translation in every known language; short passages only in the base one.
-        var need = ps.questions || ps.task ? Object.keys(GT.LANGS).filter(function (l) { return l !== lang; }) : [base];
+        var need = ps.questions || ps.task ? builtIn(lang) : [base];
         ps.sentences.forEach(function (s, idx) {
           if (!has(s.t)) errs.push(at + '[' + idx + ']: missing t');
           need.forEach(function (l) { if (!has(s[l])) errs.push(at + '[' + idx + ']: missing ' + l + ' translation'); });

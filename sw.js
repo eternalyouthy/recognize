@@ -3,7 +3,7 @@
  * (fresh when online, cached copy when offline); cache-first for the self-hosted fonts.
  * Bump VERSION when you want to force a clean cache. */
 var CACHE_PREFIX = 'etrnl-recognize-';
-var VERSION = CACHE_PREFIX + '299';
+var VERSION = CACHE_PREFIX + '300';
 var FONT_CACHE = CACHE_PREFIX + 'fonts';
 var BOOK_CACHE = CACHE_PREFIX + 'books';   // chapters the reader has opened; kept when the app updates
 importScripts('data/manifest.js');
@@ -24,6 +24,17 @@ Object.keys(self.GT_PACKS || {}).forEach(function (lang) {
   (p.files || []).forEach(function (f) { SHELL.push((p.dir || '') + f); });
 });
 
+/* Translations into further known languages are not precached: most readers need none of them. The ones a reader has used
+ * are in the cache of the previous version (the fetch handler puts them there), and the update takes them along. */
+var KNOW = [];
+Object.keys(self.GT_KNOW_FILES || {}).forEach(function (learn) {
+  Object.keys(self.GT_KNOW_FILES[learn]).forEach(function (know) {
+    var hash = (self.GT_BUNDLES || {})[learn + '.' + know];
+    if (hash) KNOW.push('bundles/' + learn + '.' + know + '.js?v=' + hash);
+    else self.GT_KNOW_FILES[learn][know].forEach(function (f) { KNOW.push(f); });
+  });
+});
+
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) {
     // Add individually so one missing file doesn't break the install. A file that fails to download is taken from the
@@ -31,10 +42,16 @@ self.addEventListener('install', function (e) {
     function fromOld(u) {
       return caches.match(u).then(function (hit) { return hit ? c.put(u, hit).then(function () { return true; }) : false; }).catch(function () { return false; });
     }
-    return Promise.all(SHELL.map(function (u) {
+    function keep(u) {
+      return caches.match(u, { ignoreSearch: true }).then(function (old) {
+        if (!old) return;   // never used here
+        return c.add(u).catch(function () { return c.put(u, old); });
+      }).catch(function () {});
+    }
+    return Promise.all(KNOW.map(keep).concat(SHELL.map(function (u) {
       var add = function () { return c.add(u).then(function () { return true; }); };
       return u.indexOf('?v=') > 0 ? fromOld(u).then(function (ok) { return ok || add().catch(function () {}); }) : add().catch(function () { return fromOld(u); });
-    }));
+    })));
   }).then(function () { return self.skipWaiting(); }));
 });
 

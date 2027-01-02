@@ -3,6 +3,7 @@
  * GT_DATA_FILES  — the German pack (files in data/). Add new German batches here, as before.
  * GT_PACKS       — every learnable language: { dir, files } in load order. A pack is loaded on demand
  *                  when the learner picks it under "I learn" (js/loader.js); the service worker precaches all.
+ * GT_KNOW_FILES  — translations into further known languages, loaded only when the reader picks that language.
  * Adding a language = a new GT_PACKS entry + GT.LANGS / GT.HINTS entries in js/i18n.js (see README.md). */
 self.GT_DATA_FILES = [
   // Words: B1 (Goethe list)
@@ -359,6 +360,13 @@ self.GT_PACKS = {
     ]
   }
 };
+
+/* Translations into further known languages: GT_KNOW_FILES[learn][know] = files (paths from the site root).
+ * They are NOT part of the pack: js/loader.js loads them after the pack, and only for readers who chose that language,
+ * so a new language costs the others nothing. Russian, English and German stay inside the packs (the packs build on them).
+ * Example:  de: { tr: ['data/i18n/de.tr.js', 'data/i18n/de.tr.grammar.js'] }
+ * How to add one: README (for AI).md, "Add a known language". */
+self.GT_KNOW_FILES = { de: {}, en: {}, ru: {} };
 
 // Always-loaded cross-language sense links (small; carry display text so other packs stay lazy).
 self.GT_LINK_FILES = [

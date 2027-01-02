@@ -180,6 +180,7 @@ function createHarness(opts = {}) {
     }
     GT.loadPack = lang => Promise.resolve(GT.packs[lang]);
   }
+  if (opts.prepare) opts.prepare(ctx, run);
   if (opts.loadApp) run('js/app.js');
 
   return { ctx, GT: ctx.GT, elements, winListeners, localStorage, run };
@@ -1357,6 +1358,79 @@ async function testAppAndSW() {
   for (const f of fontFiles) assert(fs.existsSync(path.join(root, f)), 'Missing font file: ' + f);
   assert(swCtx.SHELL.includes('css/fonts.css'));
   for (const s of scriptTags) assert(swCtx.SHELL.includes(s), 'index.html script missing from SW SHELL: ' + s);
+  // Translations loaded on demand: every file is there, nobody downloads them in advance, and the language is set up
+  const know = swCtx.GT_KNOW_FILES, listed = Object.values(swCtx.GT_PACKS).flatMap(p => p.files.map(f => (p.dir || '') + f));
+  for (const learn of Object.keys(know)) for (const k of Object.keys(know[learn])) {
+    assert(GT.KNOW_ORDER.includes(k) && GT.LANGS[k] && GT.KNOW_ORDER.includes(GT.LANGS[k].fallback), 'GT_KNOW_FILES: set up "' + k + '" in js/i18n.js, with a fallback');
+    for (const f of know[learn][k]) {
+      assert(fs.existsSync(path.join(root, f)), 'Missing file of GT_KNOW_FILES: ' + f);
+      assert(!swCtx.SHELL.includes(f) && !listed.includes(f), f + ' must not be loaded for everybody');
+      assert(swCtx.KNOW.includes(f));
+    }
+  }
+}
+
+/* A further known language (made up: "xx"), loaded by the real js/loader.js only when it is chosen. */
+async function testKnowFiles() {
+  const requested = [], fail = new Set();
+  const { ctx, GT, elements, localStorage } = createHarness({
+    loadApp: true,
+    prepare(c, run) {
+      const G = c.GT;
+      c.document.body.appendChild = s => {
+        if (!s.src) return s;
+        requested.push(s.src);
+        if (fail.has(s.src)) { s.onerror(); return s; }
+        if (s.src === 'data/i18n/de.xx.js') {
+          vm.runInContext("GT.localize('xx', { 'b1-everyday-obwohl': { gloss: 'XX-gloss', note: 'XX-note', examples: ['XX-example'] } }, { 'expressions.idioms': { scenario: 'XX-scenario' } });", c);
+        } else run(s.src);
+        s.onload();
+        return s;
+      };
+      G.LANGS.xx = { code: 'xx', name: 'Xish', native: 'Xish', short: 'XX', brand: 'XISH', speech: 'xx-XX', voiceLang: /^xx/i, voiceRegion: /^xx/i, nameIn: {}, adjIn: {}, fallback: 'en' };
+      G.LANG_CODES.push('xx'); G.KNOW_ORDER.push('xx');
+      c.GT_KNOW_FILES.de.xx = ['data/i18n/de.xx.js'];
+    }
+  });
+  await GT.loadPack('de');
+  const own = f => requested.filter(x => x === f).length, file = 'data/i18n/de.xx.js', it = GT.packs.de.byId['b1-everyday-obwohl'];
+  assert.equal(own(file), 0, 'nobody else downloads the added language');
+  assert(!GT.knowPending('de', 'en') && GT.knowPending('de', 'xx'));
+
+  // Offline: the fallback shows, and the next attempt loads the file
+  fail.add(file);
+  await GT.setLanguages('know', 'xx');
+  assert.equal(GT.gl(it), 'although'); assert.equal(GT.glLang(it), 'en');
+  assert(GT.knowPending('de', 'xx'));
+  fail.clear();
+  await GT.setLanguages('know', 'ru');
+  await GT.setLanguages('know', 'xx');
+  assert.equal(own(file), 2);
+  assert.equal(GT.gl(it), 'XX-gloss'); assert.equal(GT.lx(it, 'note'), 'XX-note'); assert.equal(GT.gl(it.examples[0]), 'XX-example');
+  await Promise.all([GT.loadPack('de'), GT.loadPack('de')]);
+  assert.equal(own(file), 2, 'loaded once');
+
+  // What is not translated yet: English, never Russian
+  const rest = GT.packs.de.items.filter(x => x !== it && x.en && x.ru);
+  assert(rest.length > 1000 && rest.every(x => GT.gl(x) === x.en));
+  const noted = rest.find(x => typeof x.note === 'string' && x.i18n && x.i18n.en && x.i18n.en.note);
+  assert.equal(GT.lx(noted, 'note'), noted.i18n.en.note); assert.equal(GT.lxLang(noted, 'note'), 'en');
+  assert.equal(GT.hint('pickMeaning'), GT.HINTS.en.pickMeaning);
+  assert.equal(GT.MEANING_CATEGORIES, GT.MEANING_CATEGORIES_I18N.en);
+  // A category of expressions takes the topic text of its section
+  const T = GT.packs.de.config.TOPICS.expressions, sec = T.find(t => t.id === 'idioms');
+  for (const t of T.filter(t => t.parent === 'idioms' && t.scenario === sec.scenario)) assert.equal(t.i18n.xx.scenario, 'XX-scenario', t.id);
+  assert.deepEqual(unrealm(GT.validatePack(GT.packs.de)), [], 'an added language may have gaps');
+
+  // Settings keep the choice; an added language has no lessons, so it can never become the learned one
+  assert.equal(GT.store.settings.knowLang, 'xx');
+  assert.equal(GT.store.sanitizeSettings ? GT.store.sanitizeSettings({ learnLang: 'xx' }).learnLang : undefined, undefined);
+  await GT.setLanguages('know', 'de');
+  assert.equal(GT.know, 'de'); assert.equal(GT.learn, 'en');
+  await GT.setLanguages('know', 'xx');
+  assert.equal(GT.gl(GT.packs.en.items[0]), GT.packs.en.items[0].ru || GT.packs.en.items[0].de, 'a pair without any translations still works');
+  await GT.setLanguages('learn', 'de');
+  assert.equal(GT.gl(it), 'XX-gloss'); assert.equal(own(file), 2);
 }
 
 /* Audit of 2026-12: answer checking, several tabs, damaged storage, language leaks, duplicate cards. */
@@ -1866,6 +1940,7 @@ const PARTS = {
   studio: testStudio,
   roulette: testRoulette,
   app: testAppAndSW,
+  know: testKnowFiles,
   collocations: testCollocations,
   mistakes: testMistakes,
   similar: testSimilar,

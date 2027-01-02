@@ -7,6 +7,9 @@
  * `self.GT_BUNDLES = { de: '<hash>', … }` to <siteRoot>/data/manifest.js. js/loader.js loads the bundle when
  * GT_BUNDLES names it (one request instead of ~140), otherwise the individual files as before.
  *
+ * Translations into further known languages (GT_KNOW_FILES) get a bundle of their own, <siteRoot>/bundles/<learn>.<know>.js,
+ * listed in GT_BUNDLES as '<learn>.<know>'; js/loader.js requests it only for readers who chose that language.
+ *
  * Each file runs through an indirect eval in its own try/catch: top-level declarations stay global (as with
  * separate <script> tags) and one failing file does not stop the rest. `//# sourceURL` keeps the original file
  * names in DevTools and stack traces. */
@@ -26,7 +29,7 @@ function readManifest(root) {
   const ctx = { self: {} };
   vm.createContext(ctx);
   vm.runInContext(src, ctx, { filename: 'data/manifest.js' });
-  return { file, src, packs: ctx.self.GT_PACKS || {} };
+  return { file, src, packs: ctx.self.GT_PACKS || {}, know: ctx.self.GT_KNOW_FILES || {} };
 }
 
 function bundleSource(root, lang, pack) {
@@ -50,12 +53,16 @@ function bundleSource(root, lang, pack) {
 }
 
 function build(root) {
-  const { file, src, packs } = readManifest(root);
+  const { file, src, packs, know } = readManifest(root);
+  const all = { ...packs };
+  for (const learn of Object.keys(know)) for (const k of Object.keys(know[learn])) if (know[learn][k].length) all[learn + '.' + k] = { files: know[learn][k] };
   const outDir = path.join(root, 'bundles');
   fs.mkdirSync(outDir, { recursive: true });
   const hashes = {};
-  for (const lang of Object.keys(packs)) {
-    const code = bundleSource(root, lang, packs[lang]);
+  for (const lang of Object.keys(all)) {
+    const code = bundleSource(root, lang, all[lang]);
+    // Cloudflare takes files up to 25 MiB (js/loader.js would fall back to the single files): say so well before that.
+    if (Buffer.byteLength(code) > 20 * 1048576) throw new Error('bundles/' + lang + '.js is over 20 MiB (limit of the host: 25). Move translations into GT_KNOW_FILES or split the pack.');
     hashes[lang] = crypto.createHash('sha1').update(code).digest('hex').slice(0, 10);
     fs.writeFileSync(path.join(outDir, lang + '.js'), code);
   }

@@ -366,7 +366,8 @@
     return d;
   }
 
-  var SAFE_LANGS = { de: 1, en: 1, ru: 1 };
+  function canLearn(l) { return GT.LEARN_ORDER.indexOf(l) >= 0; }
+  function canKnow(l) { return GT.KNOW_ORDER.indexOf(l) >= 0; }
   function sanitizeSettings(src) {
     var out = {};
     if (!src || typeof src !== 'object') return out;
@@ -384,7 +385,7 @@
     if (src.reviewModes === 'mix' || src.reviewModes === 'meaning' || src.reviewModes === 'cloze') out.reviewModes = src.reviewModes;
     if (src.reviewDirection === 'both' || src.reviewDirection === 'rec' || src.reviewDirection === 'prod') out.reviewDirection = src.reviewDirection;
     // Languages mixed into one Review session (the learned languages with cards); empty / missing = all of them.
-    if (Array.isArray(src.reviewLangs)) out.reviewLangs = src.reviewLangs.filter(function (l, i, a) { return SAFE_LANGS[l] && a.indexOf(l) === i; });
+    if (Array.isArray(src.reviewLangs)) out.reviewLangs = src.reviewLangs.filter(function (l, i, a) { return canLearn(l) && a.indexOf(l) === i; });
     if (src.retention != null) {
       var ret = Number(src.retention);
       if (Number.isFinite(ret)) out.retention = Math.max(0.7, Math.min(0.99, ret));
@@ -398,10 +399,10 @@
     }
     if (typeof src.speechVoice === 'string' && src.speechVoice.length <= 200) out.speechVoice = src.speechVoice;
     Object.keys(src).forEach(function (k) {
-      if (/^speechVoice_(de|en|ru)$/.test(k) && typeof src[k] === 'string' && src[k].length <= 200) out[k] = src[k];
+      if (/^speechVoice_[a-z]{2}$/.test(k) && (canKnow(k.slice(12)) || canLearn(k.slice(12))) && typeof src[k] === 'string' && src[k].length <= 200) out[k] = src[k];
     });
-    if (SAFE_LANGS[src.knowLang]) out.knowLang = src.knowLang;
-    if (SAFE_LANGS[src.learnLang]) out.learnLang = src.learnLang;
+    if (canKnow(src.knowLang)) out.knowLang = src.knowLang;
+    if (canLearn(src.learnLang)) out.learnLang = src.learnLang;
     if (out.knowLang && out.learnLang && out.knowLang === out.learnLang) { delete out.knowLang; delete out.learnLang; }
     return out;
   }

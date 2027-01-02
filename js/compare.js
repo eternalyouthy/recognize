@@ -20,7 +20,7 @@
   function lx(obj) {
     if (!obj) return '';
     if (typeof obj === 'string') return stress(obj);
-    return stress(obj[GT.know] || obj.ru || obj.en || obj.de || '');
+    return stress(GT.pickKnow(obj) || obj.en || obj.de || '');
   }
 
   var COMPARE_TABS = [

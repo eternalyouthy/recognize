@@ -1317,7 +1317,7 @@
     }).join(' ');
   }
   function glossText(v) {
-    if (v && typeof v === 'object' && !Array.isArray(v)) return v[GT.know] || v[GT.cfg('baseKnown', 'ru')] || '';
+    if (v && typeof v === 'object' && !Array.isArray(v)) return v[GT.know] || v[GT.knowFallback()] || v[GT.cfg('baseKnown', 'ru')] || '';
     return v || '';
   }
   var GENDER_TAG = { m: ['der', 'm.'], f: ['die', 'f.'], n: ['das', 'n.'], pl: ['outline', 'pl.'] };
@@ -3188,7 +3188,7 @@
           if (!GT.LANGS[impLearn]) impLearn = GT.learn;
           if (GT.LANGS[impKnow] && impKnow !== impLearn) GT.know = impKnow;
           applyTheme();
-          (impLearn !== GT.learn ? switchLearn(impLearn) : Promise.resolve(route()))
+          (impLearn !== GT.learn ? switchLearn(impLearn) : whenKnown(function () { route(); }))
             .then(function () { GT.toast(msg); });
         } catch (err) { alert('Import failed: ' + err.message); }
       };
@@ -5944,7 +5944,7 @@
       S.settings.knowLang = st.know;
       S.settings.learnLang = st.learn;
       S.saveSettings();
-      var done = st.learn !== GT.learn ? switchLearn(st.learn, location.hash) : Promise.resolve(knowChanged ? route() : null);
+      var done = st.learn !== GT.learn ? switchLearn(st.learn, location.hash) : knowChanged ? whenKnown(function () { return route(); }) : Promise.resolve(null);
       done.then(function () { GT.toast(GT.LANGS[GT.know].name + ' → ' + GT.LANGS[GT.learn].name); });
       return;
     }
@@ -6131,7 +6131,7 @@
   function renderLangPop() {
     var pop = $('#langPop');
     if (!pop) return;
-    var cov = glossCoverage(), base = GT.cfg('baseKnown', 'ru');
+    var cov = glossCoverage(), base = GT.knowFallback();
     var note = '';
     if (GT.pack && GT.pack.loaded && cov < 0.995) {
       note = '<p class="lang-note">' + Math.round(cov * 100) + '% of ' + esc(langMeta().name) + ' entries have ' + esc(GT.LANGS[GT.know].name) + ' meanings so far. Missing ones fall back to ' + esc(GT.LANGS[base].name) + ', marked <span class="fb-tag">' + esc(GT.LANGS[base].short) + '</span>.</p>';
@@ -6380,11 +6380,27 @@
       if (settingsOpen) openSettings();
     });
   }
+  /** Run fn when the translations of the known language are there. Built-in languages are part of the pack: fn runs at once. */
+  function whenKnown(fn) {
+    if (!GT.knowPending(GT.learn, GT.know)) return Promise.resolve(fn());
+    var loading = $('#langLoading');
+    if (loading) loading.hidden = false;
+    document.body.classList.add('pack-loading');
+    return GT.loadPack(GT.learn).then(function () {
+      document.body.classList.remove('pack-loading');
+      if (loading) loading.hidden = true;
+      return fn();
+    });
+  }
   /** Apply a new language pair. Either side may change; equal languages are swapped automatically. */
   function setLanguages(which, value, targetHash) {
     if (revHome) { leaveReviewPack(); if (rev && rev.multi) rev = null; }
     var know = GT.know, learnL = GT.learn;
-    if (which === 'know') { if (value === learnL) learnL = know; know = value; }
+    if (which === 'know') {
+      // The two sides swap; a language without lessons cannot be learned, so the first other one takes its place.
+      if (value === learnL) learnL = GT.LEARN_ORDER.indexOf(know) >= 0 ? know : GT.LEARN_ORDER.filter(function (l) { return l !== value; })[0];
+      know = value;
+    }
     else { if (value === know) know = learnL; learnL = value; }
     var knowChanged = know !== GT.know;
     GT.know = know;
@@ -6396,7 +6412,7 @@
     S.settings.learnLang = learnL;
     S.saveSettings();
     var done = learnL !== GT.learn ? switchLearn(learnL, targetHash)
-      : Promise.resolve(targetHash ? (location.hash !== targetHash ? (location.hash = targetHash, route()) : route()) : (knowChanged ? redrawInPlace() : null));
+      : whenKnown(function () { return targetHash ? (location.hash !== targetHash ? (location.hash = targetHash, route()) : route()) : (knowChanged ? redrawInPlace() : null); });
     return done.then(function () {
       var pop = $('#langPop');
       if (pop && !pop.hidden) {
@@ -6470,7 +6486,7 @@
   /* ---------------- start ---------------- */
   (function start() {
     var s = S.settings;
-    var learnL = GT.LANGS[s.learnLang] ? s.learnLang : 'de';
+    var learnL = GT.LEARN_ORDER.indexOf(s.learnLang) >= 0 ? s.learnLang : 'de';
     var knowL = GT.LANGS[s.knowLang] && s.knowLang !== learnL ? s.knowLang : (learnL === 'ru' ? 'en' : 'ru');
     GT.know = knowL;
     applyTheme();
