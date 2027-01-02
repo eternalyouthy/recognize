@@ -27,6 +27,7 @@
     info: '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
     help: '<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3m.1 4h.01"/>',
     x: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+    film: '<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M7.5 4v16M16.5 4v16M3 9.3h4.5M3 14.7h4.5M16.5 9.3H21M16.5 14.7H21"/>',
     spark: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
     chev: '<polyline points="6 9 12 15 18 9"/>',
     globe: '<circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.6 2.7 3.9 5.9 3.9 9.5s-1.3 6.8-3.9 9.5c-2.6-2.7-3.9-5.9-3.9-9.5S9.4 5.2 12 2.5z"/>',
@@ -516,7 +517,7 @@
     if (tab === 'professional' || tab === 'it' || proSubFor(tab, p[1])) return 'professional';
     if (p[0] === 'item' && GT.byId[p[1]] && (GT.byId[p[1]].tab === 'it' || proSubFor(GT.byId[p[1]].tab, GT.byId[p[1]].topic))) return 'professional';
     if (tab === 'expressions' || tab === 'chunks' || tab === 'literature') return 'expressions';
-    if (tab === 'practice') return 'practice';
+    if (tab === 'practice' || tab === 'films') return tab;
     if (tab === 'start' || tab === 'about' || tab === 'today') return 'start';
     if (tab === 'review' || tab === 'stats') return 'review';
     if (tab === 'user') return 'user';
@@ -647,7 +648,7 @@
     var brand = $('.brand');
     if (group === 'start') brand.setAttribute('aria-current', 'page'); else brand.removeAttribute('aria-current');
     // User lives in the top-bar icon only; never draw it as a tab, whatever a pack config says.
-    var NAV = GT.NAV.filter(function (g) { return g.id !== 'user'; });
+    var NAV = GT.NAV.filter(function (g) { return g.id !== 'user' && (g.id !== 'films' || (GT.books && GT.books.films().length)); });
     $('#tabs').innerHTML = NAV.map(function (g, i) {
       var actCls = g.id === group ? ' active' : '';
       var items = navItemsFor(g);
@@ -5881,6 +5882,7 @@
         if (GT.reading) GT.reading.renderRead(p[1], p[2], { page: page, esc: esc, crumbs: crumbsHTML, foot: params.today && todayStep('text') ? todayTextFoot() : '' }, p[3]);
         else location.replace('#/words');
         break;
+      case 'films': GT.books.renderFilms({ page: page }); break;
       case 'audio':
         if (GT.reading) GT.reading.renderAudio(p[1] || params.scope || '', { page: page, esc: esc, crumbs: crumbsHTML });
         else location.replace('#/practice');

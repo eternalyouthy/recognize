@@ -186,7 +186,7 @@ self.GT_DATA_FILES = [
   'words_b2_core.js', 'words_b2_core_2.js', 'words_b2_core_3.js',
   'words_b1_core.js', 'words_b1_core_2.js',
   'words_b2_everyday_3.js', 'words_b2_everyday_4.js',
-  'texts_de.js', 'texts_de_2.js', 'texts_de_3.js', 'models_de.js',
+  'texts_de.js', 'texts_de_2.js', 'texts_de_3.js', 'texts_de_4.js', 'models_de.js',
   'job_extra_1.js', 'job_extra_2.js', 'job_extra_3.js', 'job_extra_4.js',
   'words_extra_1.js', 'words_extra_2.js', 'words_extra_3.js', 'words_extra_4.js', 'words_extra_5.js',
   'words_extra_6.js', 'words_extra_7.js', 'words_extra_8.js', 'words_extra_9.js', 'words_extra_10.js',

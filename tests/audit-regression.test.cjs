@@ -158,7 +158,7 @@ function createHarness(opts = {}) {
     'js/core.js', 'js/i18n.js', 'js/topics.js', 'data/about.js', 'data/manifest.js',
     'data/links/cross.js', 'data/links/families.js', 'data/links/forms_cross.js', 'data/links/compare.js', 'data/links/false_friends_2.js', 'data/links/literature.js',
     'js/loader.js', 'js/validate.js', 'js/fsrs.js', 'js/store.js',
-    'js/progress-key.js', 'js/whichform.js', 'js/roulette.js', 'js/search.js', 'js/reading.js', 'js/books.js', 'js/film.js', 'js/compare.js', 'js/similar.js',
+    'js/progress-key.js', 'js/whichform.js', 'js/roulette.js', 'js/search.js', 'js/reading.js', 'js/record.js', 'js/books.js', 'js/film.js', 'js/compare.js', 'js/similar.js',
     'js/forms/de.js', 'js/forms/en.js', 'js/forms/ru.js'
   ];
   boot.forEach(run);
@@ -912,7 +912,7 @@ async function testAppAndSW() {
   const passages = l => Object.values(GT.packs[l].passages).flat();
   const short = l => passages(l).filter(ps => (!ps.questions || ps.short) && !ps.task).length, long = l => passages(l).filter(ps => ps.questions && !ps.short).length;
   assert.deepEqual(['de', 'en', 'ru'].map(short), [119, 118, 70], 'short passages de / en / ru');
-  assert.deepEqual(['de', 'en', 'ru'].map(long), [79, 80, 24], 'long texts de / en / ru');
+  assert.deepEqual(['de', 'en', 'ru'].map(long), [95, 80, 24], 'long texts de / en / ru');
   const cyrText = /[а-яё]/i;
   for (const l of ['de', 'en', 'ru']) for (const key of Object.keys(GT.packs[l].passages)) {
     assert((GT.packs[l].members[key] || []).length, `passage for an empty topic: ${l} ${key}`);
@@ -1040,13 +1040,13 @@ async function testAppAndSW() {
       if (fs.existsSync(voicesFile)) {
         new Function('GT', fs.readFileSync(voicesFile, 'utf8'))(GT);
         GT.film.voices(b.id, ci + 1).forEach(v => {
-          assert(v.id && v.name && v.t.length === film.to + 1, b.id + ' voice ' + v.id + ': run tools/film-voices.py again');
+          assert(v.id && v.name && v.t.length === film.to + 1, b.id + ' voice ' + v.id + ': run the tool that made it again (see the first line of the voices file)');
           let at = 0;
           v.t.forEach((rows, i) => {
             const p = GT.film.pieces(ch.sentences[i].t, film.cuts[i]);
-            assert(rows.length === p.length, b.id + ' voice ' + v.id + ': pieces of sentence ' + i + ', run tools/film-voices.py again');
+            assert(rows.length === p.length, b.id + ' voice ' + v.id + ': pieces of sentence ' + i + ', run the tool that made it again (see the first line of the voices file)');
             rows.forEach((row, j) => {
-              assert(row.length === p[j].split(/\s+/).length + 1, b.id + ' voice ' + v.id + ': words of sentence ' + i + ', run tools/film-voices.py again');
+              assert(row.length === p[j].split(/\s+/).length + 1, b.id + ' voice ' + v.id + ': words of sentence ' + i + ', run the tool that made it again (see the first line of the voices file)');
               row.forEach(x => { assert(x >= at, b.id + ' voice ' + v.id + ': time runs back in sentence ' + i); at = x; });
             });
           });
@@ -1065,6 +1065,11 @@ async function testAppAndSW() {
     await GT.setLanguages('learn', 'de'); await GT.setLanguages('know', 'en');
     triggerHash('#/read');
     assert(elements.main.innerHTML.includes('#/read/books/verwandlung'), 'books are listed with the texts');
+    // The Films page: every film, its stills, and the explanation of a sentence while no book is open
+    triggerHash('#/films');
+    assert(elements.main.innerHTML.includes('data-film="verwandlung/1"'), 'the film is on the Films page');
+    assert(GT.books.explainHTML({ t: 'Der Hund bellt.', en: 'The dog barks.', ru: 'Собака лает.', words: [{ w: 'bellt', b: 'bellen', en: 'barks', ru: 'лает' }] }).includes('bellen'), 'a film explains sentences without an open book');
+    { const f = GT.film.get('verwandlung', 1); f.shots.forEach((x, i) => { const pic = GT.film.still(f, x); assert(pic.startsWith('<svg') && !/NaN|undefined/.test(pic), 'still of shot ' + i); }); }
     triggerHash('#/read/books/verwandlung/1');
     assert(elements.main.innerHTML.includes('data-s="274"') && elements.main.innerHTML.includes('Ungeziefer'), 'the chapter is rendered');
     assert(elements.main.innerHTML.includes('data-bk="film"'), 'the chapter offers its film');

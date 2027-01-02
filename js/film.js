@@ -3,7 +3,7 @@
  *   GT.film.play({ book, chapter, sentences, film, onExit })
  * Nothing interrupts the film. Space (or a tap) stops it and explains the sentence; Space again goes on
  * from the same word, Space twice starts the scene (a part of the time line) over.
- * Voices: recordings with the time of every word (data/books/<id>/<n>.<voice>.mp3 and <n>.voices.js, made by tools/film-voices.py),
+ * Voices: recordings with the time of every word (data/books/<id>/<n>.<voice>.mp3 and <n>.voices.js, made by tools/film-reading.cjs or film-voices.py),
  * and the browser's speech synthesis. Rain, train and music are synthesised here.
  * Preferences (translation, background sound) are stored in etrnl.film.v1. */
 (function () {
@@ -31,6 +31,21 @@
     });
     out.push(text.slice(from).trim());
     return out;
+  }
+  /** One moment of the film as a picture of its own (an SVG document): the scene as the camera of this shot sees it at the end. */
+  function still(f, shot) {
+    var DEFS = /<defs>[\s\S]*?<\/defs>/g, all = Object.keys(f.scenes).map(function (k) { return f.scenes[k].map(function (l) { return l.svg || ''; }).join(''); }).join('');
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="960" height="540" data-cue="' + (shot.cue || '') + '"><style>' + (f.css || '').replace(/&/g, '&amp;').replace(/</g, '&lt;') + '\n*{animation:none!important;transition:none!important}</style>' +
+      (all.match(DEFS) || []).join('') + f.scenes[shot.scene].filter(function (l) { return l.svg; }).map(function (l) {
+        var m = eye(shot.cam[1], l.d);
+        return '<g transform="translate(' + (800 + m.x * 18.56).toFixed(1) + ' ' + (450 + m.y * 10.44).toFixed(1) + ') rotate(' + m.roll + ') scale(' + (m.z * 1.16).toFixed(4) + ') translate(-800 -450)">' + l.svg.replace(DEFS, '') + '</g>';
+      }).join('') + '</svg>';
+  }
+  /** Length in minutes: the first recording, else a guess. */
+  function minutes(id, n, sentences) {
+    var f = films[id + '/' + n], v = (recorded[id + '/' + n] || [])[0], ms = 0;
+    for (var s = 0; s <= f.to; s++) ms += 350 + (v ? (v.t[s][v.t[s].length - 1].slice(-1)[0] - v.t[s][0][0]) * 10 : guess(sentences[s].t));
+    return Math.max(1, Math.round(ms / 60000));
   }
   function rate() { var s = GT.store && GT.store.settings; return Math.min(1.1, Math.max(0.6, Number(s && s.speechRate) || 0.9)); }
   /** Rough speaking time in ms. Letters, not words: German words are long. */
@@ -121,6 +136,18 @@
       legs: function (t) { for (var i = 0; i < 46; i++) puff(out, t + i * 0.1 + Math.random() * 0.07, 2600 + Math.random() * 1800, 5, 0.09, 0.025); },
       thunder: function (t) { puff(out, t + 0.5, 95, 0, 1.3, 4.2, 'lowpass'); puff(out, t + 0.9, 60, 0, 1.1, 5, 'lowpass'); },
       heart: function (t) { [0, 1.1, 2.2].forEach(function (d) { note(out, t + d, 48, 0.4, 0.3); note(out, t + d + 0.24, 43, 0.3, 0.3); }); },
+      knock: function (t) { [0, 0.26, 0.52].forEach(function (d) { puff(out, t + d, 260, 2.5, 1.5, 0.09); puff(out, t + d, 900, 3, 0.3, 0.03); }); },
+      fist: function (t) { [0, 0.42, 0.8].forEach(function (d) { puff(out, t + d, 120, 1.2, 2.4, 0.2, 'lowpass'); puff(out, t + d, 420, 2, 0.5, 0.05); }); },
+      bell: function (t) { for (var i = 0; i < 46; i++) { var f = i % 2 ? 2093 : 2349; note(out, t + i * 0.065, f, 0.045, 0.22); note(out, t + i * 0.065, f * 1.5, 0.014, 0.12); } },
+      chime: function (t) { [0, 1.1, 2.2].forEach(function (d) { note(music, t + d, 523.3, 0.16, 2.6); note(out, t + d, 1318, 0.03, 1.2); }); },
+      steam: function (t) { puff(out, t, 3400, 0.5, 0.34, 2.6); [0.5, 1.3, 2, 2.6].forEach(function (d) { puff(out, t + d, 1500, 0.6, 0.4, 0.5); }); },
+      coins: function (t) { for (var i = 0; i < 9; i++) note(out, t + i * 0.17 + Math.random() * 0.05, 2600 + Math.random() * 1500, 0.035, 0.3); },
+      cups: function (t) { [0, 0.7, 0.86, 2.1].forEach(function (d, i) { note(out, t + d, 1900 + i * 310, 0.03, 0.35); }); },
+      cut: function (t) { puff(out, t + 0.5, 5200, 3, 0.6, 0.16); puff(out, t + 0.72, 3600, 4, 0.8, 0.1); },
+      fall: function (t) { puff(out, t + 1.9, 90, 0, 2.4, 0.9, 'lowpass'); puff(out, t + 1.9, 380, 1.5, 0.8, 0.14); },
+      steps: function (t) { for (var i = 0; i < 7; i++) puff(out, t + i * 0.55, 700, 1.2, 0.34 * (1 - i / 8), 0.24); },
+      squeak: function (t) { [0, 0.35, 0.6, 1.3, 1.5].forEach(function (d, i) { note(out, t + d, 2700 + (i % 3) * 420, 0.022, 0.12); }); },
+      lock: function (t) { puff(out, t, 2400, 7, 0.7, 0.04); puff(out, t + 0.16, 1300, 6, 0.9, 0.07); },
       creak: function (t) { [0, 0.9, 1.9, 2.8].forEach(function (d) { puff(out, t + d, 520, 14, 0.35, 0.34); puff(out, t + d + 0.12, 690, 16, 0.22, 0.25); }); }
     };
     return {
@@ -211,11 +238,15 @@
       '<button type="button" data-flm="exit" aria-label="Close the film" title="Close the film">' + ICON.close + '</button></div>';
   }
 
-  /** Transform of a layer for a camera [x, y, zoom, roll]; x, y in % of the picture. Deeper layers move less. */
-  function lens(c, d) {
+  /** What a camera [x, y, zoom, roll] does to a layer; x, y in % of the picture. Deeper layers move less. */
+  function eye(c, d) {
     var z = 1 + (c[2] - 1) * d, room = Math.max(0, 50 * z - 44.2 - Math.abs(c[3] || 0));
     function lim(v) { return Math.max(-room, Math.min(room, -v * d)); }
-    return 'translate(-50%,-50%) translate(' + lim(c[0]).toFixed(2) + '%,' + lim(c[1]).toFixed(2) + '%) scale(' + z.toFixed(4) + ') rotate(' + (c[3] || 0) + 'deg)';
+    return { x: lim(c[0]), y: lim(c[1]), z: z, roll: c[3] || 0 };
+  }
+  function lens(c, d) {
+    var m = eye(c, d);
+    return 'translate(-50%,-50%) translate(' + m.x.toFixed(2) + '%,' + m.y.toFixed(2) + '%) scale(' + m.z.toFixed(4) + ') rotate(' + m.roll + 'deg)';
   }
   function order(s, c) { return s * 100 + c; }
   function shotAt(s, c) {
@@ -502,6 +533,7 @@
   function pauseHTML() {
     var s = P.o.sentences[P.s];
     return '<div class="flm-box" role="document"><p class="flm-s" lang="' + P.o.book.lang + '">' + GT.books.sentHTML(s) + '</p>' + GT.books.explainHTML(s) +
+      (GT.record ? GT.record.html(s.t, P.o.book.lang, sample(P.o.book.id, P.o.chapter, P.s)) : '') +
       '<p class="flm-keys"><span class="k">Space: go on. Twice: this scene from the beginning.</span><span class="t">Tap outside: go on. Twice: this scene from the beginning.</span></p>' +
       '</div>';
   }
@@ -527,6 +559,7 @@
   }
   function resume() {
     if (!P.paused) return;
+    if (GT.record) GT.record.hush();
     turn++; hush(); shush();
     P.paused = false;
     P.root.classList.remove('paused');
@@ -644,8 +677,8 @@
     if (!P.mini) P.box.querySelector('button').focus({ preventScroll: true });
     drawBar(); tell(-1);
   }
-  function begin() {
-    P.ended = false; P.paused = false; P.s = 0; P.c = 0; P.from = 0; P.shot = null; P.said = 0; turn++;
+  function begin(at) {
+    P.ended = false; P.paused = false; P.s = at = Math.min(at || 0, P.film.to); P.c = 0; P.from = 0; P.shot = null; P.said = 0; turn++;
     drawBar(); drawTime();
     P.box.hidden = true;
     shush();
@@ -656,13 +689,19 @@
     P.stage.querySelectorAll('.flm-scene').forEach(function (x) { x.classList.remove('on'); });
     focusRoot();
     startSound(); soundOn(true);
-    if (P.sound) P.sound.mix(P.film.shots[0].sound, P.sound.ctx.currentTime);
-    wait(3800, function () { P.card.classList.remove('on'); show(shotAt(0, 0)); wait(1500, function () { P.root.classList.remove('intro'); step(); }); });
+    if (P.sound) P.sound.mix(shotAt(at, 0).sound, P.sound.ctx.currentTime);
+    // Whoever goes on in the middle has seen the title before.
+    wait(at ? 1600 : 3800, function () { P.card.classList.remove('on'); show(shotAt(at, 0)); wait(1500, function () { P.root.classList.remove('intro'); step(); }); });
   }
 
-  function exit(to) {
+  function exit(to, read) {
     if (!P) return;
-    var p = P, s = to == null ? p.s : to;
+    if (GT.record) GT.record.hush();
+    var p = P, s = to == null ? p.s : to, k = p.o.book.id + '/' + p.o.chapter;
+    // Where to go on next time; nothing after the end or when it has hardly begun.
+    p.prefs.seen = Object.assign({}, p.prefs.seen);
+    if (p.ended || p.s < 2) delete p.prefs.seen[k]; else p.prefs.seen[k] = p.s;
+    savePrefs(p.prefs);
     P = null;
     turn++;
     clearTimeout(p.timer); clearTimeout(p.soundTimer); clearInterval(p.beat); clearTimeout(p.idle);
@@ -681,7 +720,7 @@
     document.documentElement.classList.remove('flm-open');
     p.root.remove();
     if (p.o.onSentence) p.o.onSentence(-1);
-    if (p.o.onExit) p.o.onExit(s, p.mini);
+    if (p.o.onExit) p.o.onExit(s, p.mini, read);
   }
 
   function onVoices() { if (P) drawBar(); }
@@ -696,13 +735,14 @@
     else if (a === 'prev') jump(-1);
     else if (a === 'next') jump(1);
     else if (a === 'again') begin();
-    else if (a === 'read') exit(Math.min(P.film.to + 1, P.o.sentences.length - 1));
+    else if (a === 'read') exit(Math.min(P.film.to + 1, P.o.sentences.length - 1), true);
     else if (a === 'tr' || a === 'sound') { P.prefs[a] = !P.prefs[a]; savePrefs(P.prefs); subtitle(); drawBar(); if (a === 'sound' && !P.paused) { startSound(); soundOn(true); } }
   }
   function onKey(e) {
     if (e.ctrlKey || e.metaKey || e.altKey || P.mini) return;
     e.stopPropagation();   // the page under the film has its own shortcuts
     if (e.target.type === 'range' && /^Arrow/.test(e.key)) return;
+    if (e.key === ' ' && e.target.closest('[data-rec]')) return;   // the space bar presses the record button
     if (e.target.tagName === 'SELECT' && e.key !== 'Escape' && e.key !== 'Tab') return;
     if (e.key === 'Escape') { e.preventDefault(); exit(); }
     else if (e.key === ' ' && !P.ended) { e.preventDefault(); if (!e.repeat) toggle(); }
@@ -790,10 +830,16 @@
       if (last - drawn > 200) { drawn = last; if (!me.paused && !me.ended) drawTime(); }
       if (me.weather && !me.paused && !calm()) me.weather(dt, last / 1000);
     })(0);
-    begin();
+    begin(o.from);
   }
 
-  GT.film = { play: play, get: function (id, n) { return films[id + '/' + n]; }, voices: function (id, n) { return recorded[id + '/' + n]; }, pieces: pieces, makeSound: makeSound, exit: exit,
+  /** The recorded voice for one whole sentence of a film: { src, from, to } in seconds, or null. */
+  function sample(id, n, s) {
+    var v = (recorded[id + '/' + n] || [])[0], rows = v && v.t[s];
+    return rows ? { src: 'data/books/' + id + '/' + n + '.' + v.id + '.mp3', from: Math.max(0, rows[0][0] / 100 - 0.05), to: rows[rows.length - 1].slice(-1)[0] / 100 + 0.08 } : null;
+  }
+  GT.film = { play: play, sample: sample, get: function (id, n) { return films[id + '/' + n]; }, voices: function (id, n) { return recorded[id + '/' + n]; }, pieces: pieces, makeSound: makeSound, exit: exit,
+    still: still, minutes: minutes, seen: function (id, n) { return (prefs().seen || {})[id + '/' + n] || 0; },
     /** Is a film speaking right now? The page then leaves the browser voice alone. */
     /** The page was drawn again: mark the sentence once more. */
     mark: function () { if (P && !P.paused && !P.ended) tell(P.s); },

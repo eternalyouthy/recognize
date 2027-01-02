@@ -2816,6 +2816,41 @@ a.ff-side:hover .ff-word { color: var(--ice); }
 @media (prefers-reduced-motion: reduce) { .bk-w { background-size: 100% 1px; } }
 .bk-film { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 18px 0 0; }
 
+/* Record yourself (js/record.js) */
+.rec { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.rec-dot { display: inline-block; width: 9px; height: 9px; margin-right: 8px; border-radius: 50%; background: #e5484d; }
+.rec-on { border-color: #e5484d; }
+.rec-on .rec-dot { animation: rec-beat 1.1s ease-in-out infinite; }
+@keyframes rec-beat { 50% { opacity: 0.25; } }
+.rec-note { color: var(--muted); font-size: 14px; }
+.rec-note:empty { display: none; }
+@media (prefers-reduced-motion: reduce) { .rec-on .rec-dot { animation: none; } }
+
+/* ---------- Films page (#/films, js/books.js): a large picture, the facts beside it, the scenes below ---------- */
+.fl { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 26px 34px; align-items: center; margin: 34px 0 64px; }
+.fl-poster, .fl-sc { padding: 0; border: 1px solid var(--line-2); border-radius: var(--radius); background: #0a0f14; overflow: hidden; cursor: pointer; }
+.fl-poster { position: relative; aspect-ratio: 16 / 9; transition: border-color 0.2s ease; }
+.fl-poster img { display: block; width: 100%; height: 100%; object-fit: cover; animation: fade 0.7s ease-out; transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.fl-pic { position: absolute; inset: 0; }
+.fl-poster:hover img { transform: scale(1.03); }
+.fl-play { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; display: grid; place-items: center; padding-left: 5px; border-radius: 50%; background: rgba(6, 10, 14, 0.66); color: #fff; font-size: 26px; border: 1px solid rgba(255, 255, 255, 0.5); transition: background 0.2s ease, color 0.2s ease; }
+.fl-poster:hover .fl-play { background: var(--ice); color: var(--ink); }
+.fl-poster:hover, .fl-sc:hover { border-color: var(--ice); }
+.fl-k { margin: 0; color: var(--muted); font-size: 14.5px; }
+.fl-info h2 { margin: 6px 0 12px; font-size: clamp(26px, 3vw, 38px); line-height: 1.12; }
+.fl-info h2 small { color: var(--muted); font-size: 0.6em; font-weight: 400; }
+.fl-info p { margin: 0 0 12px; }
+.fl-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.fl-acts [hidden] { display: none; }
+.fl-scenes { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 12px; }
+.fl-sc { display: flex; flex-direction: column; color: var(--text); background: var(--navy); font: inherit; font-size: 14px; text-align: left; transition: border-color 0.15s ease; }
+.fl-sc img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.fl-sc span { padding: 9px 11px 10px; line-height: 1.3; }
+.fl-sc i { margin-right: 8px; color: var(--muted); font-style: normal; font-variant-numeric: tabular-nums; }
+@media (max-width: 860px) { .fl { grid-template-columns: minmax(0, 1fr); gap: 18px; margin: 20px 0 48px; } .fl-scenes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .fl-sc { font-size: 13px; } }
+@media (max-width: 420px) { .bnav { font-size: 9px; letter-spacing: 0.04em; } }
+@media (prefers-reduced-motion: reduce) { .fl-poster img { animation: none; transition: none; } .fl-poster:hover img { transform: none; } }
+
 /* ---------- Films (js/film.js): always dark, with the accent of the chosen theme ---------- */
 :root { --theme-accent: var(--ice); }
 .flm-open, .flm-open body { overflow: hidden; }

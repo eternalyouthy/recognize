@@ -10,9 +10,12 @@
 
   /* chapters: names of the chapters that exist here; total: chapters of the whole book; films: chapters with a film (js/film.js). */
   GT.BOOKS = [
-    { id: 'verwandlung', lang: 'de', title: 'Die Verwandlung', author: 'Franz Kafka', year: 1915, level: 'C1', chapters: ['I', 'II', 'III'], total: 3, minutes: [35, 35, 35], films: { 1: 'the opening scene' },
+    { id: 'verwandlung', lang: 'de', title: 'Die Verwandlung', author: 'Franz Kafka', year: 1915, level: 'C1', chapters: ['I', 'II', 'III'], total: 3, minutes: [35, 35, 35], films: { 1: 'from waking up to the three doors' },
       about: 'Gregor Samsa wakes up one morning as an enormous insect, and his first worry is that he has missed his train.',
       note: 'Original spelling of 1915: daß, muß, Schloß = today dass, muss, Schloss.' },
+    { id: 'hans-im-glueck', lang: 'de', title: 'Hans im Glück', author: 'Brüder Grimm', year: 1857, level: 'B2', chapters: ['I'], total: 1, minutes: [14],
+      about: 'Hans gets a lump of gold for seven years of work and keeps swapping it on his way home, happier each time. A complete short tale.',
+      note: 'Spelling as used today. Ihr / Euch is the old polite form of Sie; ward = wurde.' },
     { id: 'happy-prince', lang: 'en', title: 'The Happy Prince', author: 'Oscar Wilde', year: 1888, level: 'B2', chapters: ['I'], total: 1, minutes: [18],
       about: 'A golden statue sees the misery of its city and asks a swallow on its way to Egypt for help. A complete short tale.',
       note: 'Spelling of the original edition: to-night, to-morrow, some one.' }
@@ -118,20 +121,24 @@
   }
 
   /** Translation and hard words of a sentence; the pause of a film shows the same. */
+  /** Also used by a film started on #/films, where no book is open (st.book is null). */
   function explainHTML(s) {
     var t = tr(s);
     return '<p class="bk-tr" lang="' + t.lang + '">' + piecesHTML(t.t, s.parts && s.parts[t.lang]) + '</p>' +
       (s.words ? '<ul class="bk-words">' + s.words.map(function (w, wi) {
         var g = tr(w), id = cardFor(w.b);
-        return '<li data-w="' + wi + '" style="--i:' + wi + '"><b lang="' + st.book.lang + '">' + esc(w.b) + '</b> <span lang="' + g.lang + '">' + esc(g.t) + '</span>' +
+        return '<li data-w="' + wi + '" style="--i:' + wi + '"><b lang="' + GT.learn + '">' + esc(w.b) + '</b> <span lang="' + g.lang + '">' + esc(g.t) + '</span>' +
           (id ? ' <button type="button" class="bk-more" data-bk="card" data-id="' + esc(id) + '" aria-expanded="false" aria-label="Card: ' + esc(w.b) + '">Card</button>' : '') + '</li>';
       }).join('') + '</ul>' : '');
   }
+  /** A human reading of the sentence, where the chapter has one. */
+  function sampleOf(i) { return GT.film && GT.film.sample ? GT.film.sample(st.book.id, st.n, i) : null; }
   function panelHTML(s, i) {
     return '<div class="bk-clip"><div class="bk-in">' + explainHTML(s) +
       '<div class="bk-acts"><button type="button" class="btn small" data-bk="say">Listen</button>' +
       (i + 1 < data().sentences.length ? '<button type="button" class="btn small" data-bk="next">Next sentence →</button>' : '') +
-      '<button type="button" class="btn ghost small" data-bk="close">Close</button></div></div></div>';
+      '<button type="button" class="btn ghost small" data-bk="close">Close</button></div>' +
+      (GT.record ? GT.record.html(s.t, st.book.lang, sampleOf(i)) : '') + '</div></div>';
   }
 
   function plain(s) { return String(s || '').replace(/\[\[|\]\]/g, '').replace(/\[([^\[\]]+?)\]/g, '…'); }
@@ -141,7 +148,7 @@
     return '<div class="bk-clip"><div class="bk-ci"><p class="bk-cm" lang="' + esc(GT.know) + '">' + esc(plain(GT.gl(it))) + '</p>' +
       (it.gov ? '<p class="bk-gov">' + esc(GT.lx(it, 'gov')) + '</p>' : '') +
       (it.examples || []).slice(0, 2).map(function (ex) {
-        return '<p class="bk-ex"><span lang="' + st.book.lang + '">' + esc(plain(ex.t)) + '</span><small lang="' + esc(GT.know) + '">' + esc(plain(GT.gl(ex))) + '</small></p>';
+        return '<p class="bk-ex"><span lang="' + GT.learn + '">' + esc(plain(ex.t)) + '</span><small lang="' + esc(GT.know) + '">' + esc(plain(GT.gl(ex))) + '</small></p>';
       }).join('') +
       '<div class="bk-acts">' + (inDeck ? '<span class="tag outline">In deck</span>' : '<button type="button" class="btn small" data-bk="add" data-id="' + esc(id) + '">+ Review</button>') +
       '<a class="btn ghost small" href="#/item/' + encodeURIComponent(id) + '">Full card →</a></div></div></div>';
@@ -260,6 +267,68 @@
       s.focus({ preventScroll: true });
     } });
   }
+  /* ---------------- films (#/films) ---------------- */
+  /** Every film for the learned language: [{ b: book, n: chapter }]. */
+  function films() {
+    var out = [];
+    if (GT.film) list().forEach(function (b) { Object.keys(b.films || {}).forEach(function (n) { out.push({ b: b, n: Number(n) }); }); });
+    return out;
+  }
+  var pics = {};   // '<id>/<n>/<shot>' -> address of the picture, kept while the page is open
+  function picture(b, n, f, shot) {
+    var k = b.id + '/' + n + '/' + f.shots.indexOf(shot);
+    return pics[k] || (pics[k] = URL.createObjectURL(new Blob([GT.film.still(f, shot)], { type: 'image/svg+xml' })));
+  }
+  function filmHTML(x, i) {
+    var b = x.b, n = x.n;
+    return '<section class="fl" data-film="' + b.id + '/' + n + '" aria-labelledby="fl' + i + '"><button type="button" class="fl-poster" data-fl="play" aria-label="Watch: ' + esc(b.title) + '"><span class="fl-pic"></span><span class="fl-play" aria-hidden="true">▶</span></button>' +
+      '<div class="fl-info"><p class="fl-k">' + esc(b.author + ' · ' + b.year) + '</p><h2 id="fl' + i + '" lang="' + b.lang + '">' + esc(b.title) + (b.total > 1 ? ' <small>' + esc(b.chapters[n - 1]) + '</small>' : '') + '</h2>' +
+      '<p>' + esc(b.about) + '</p><p class="rd-meta fl-meta">' + esc(b.level) + '</p>' +
+      '<div class="fl-acts"><button type="button" class="btn primary" data-fl="play">Watch</button><button type="button" class="btn" data-fl="on" hidden></button><a class="btn ghost" href="' + href(b, n) + '">Read the text</a></div></div>' +
+      '<div class="fl-scenes" role="group" aria-label="Scenes"></div></section>';
+  }
+  function renderFilms(api) {
+    var all = films();
+    api.page('<header class="page-head"><h1>Films</h1><p class="lead">' + (all.length ? 'Passages from classic books, read aloud, with subtitles. Space or a tap stops the film and explains the sentence.' : 'There is no film for this language yet.') + '</p></header>' + all.map(filmHTML).join(''));
+    all.forEach(function (x) {
+      var b = x.b, n = x.n;
+      Promise.all([load(b, n), loadFilm(b, n)]).then(function () {
+        var root = document.querySelector('[data-film="' + b.id + '/' + n + '"]'), f = GT.film.get(b.id, n), vs = GT.film.voices(b.id, n) || [];
+        if (!root || !f) return;
+        function at(s) { return f.shots.filter(function (q) { return q.s <= s; }).pop() || f.shots[0]; }
+        root.querySelector('.fl-pic').innerHTML = '<img alt="" src="' + picture(b, n, f, f.shots[f.poster || 0]) + '">';
+        root.querySelector('.fl-meta').textContent = [b.level, GT.film.minutes(b.id, n, chapters[b.id + '/' + n].sentences) + ' min', vs.length ? 'read by ' + vs[0].name : 'read by a browser voice'].join(' · ');
+        goOn(b, n);
+        root.querySelector('.fl-scenes').innerHTML = f.chapters.map(function (c, i) {
+          return '<button type="button" class="fl-sc" data-fl="scene" data-s="' + c[0] + '"><img alt="" loading="lazy" src="' + picture(b, n, f, at(c[2] == null ? c[0] : c[2])) + '"><span><i>' + (i + 1) + '</i>' + esc(c[1]) + '</span></button>';
+        }).join('');
+      }).catch(function () {
+        var root = document.querySelector('[data-film="' + b.id + '/' + n + '"] .fl-meta');
+        if (root) root.textContent = b.level + ' · The film did not load. Check the connection.';
+      });
+    });
+  }
+  /** The button that goes on where the film was left. */
+  function goOn(b, n) {
+    var go = document.querySelector('[data-film="' + b.id + '/' + n + '"] [data-fl="on"]'), s = GT.film.seen(b.id, n);
+    if (!go) return;
+    go.hidden = !s;
+    go.dataset.s = s;
+    go.textContent = s ? 'Continue: ' + GT.film.get(b.id, n).chapters.filter(function (c) { return c[0] <= s; }).pop()[1] : '';
+  }
+  /** Start a film from its card. Read on at the end opens the book at that place. */
+  function watch(b, n, from) {
+    var film = GT.film.get(b.id, n), d = chapters[b.id + '/' + n];
+    if (!film || !d) { if (GT.toast) GT.toast('The film is still loading. Try again in a moment.'); return; }
+    GT.film.play({ book: b, chapter: n, sentences: d.sentences, film: film, from: from, onExit: function (i, mini, read) {
+      if (!read) { goOn(b, n); return; }
+      var m = marks();
+      m[b.id] = { ch: n, s: i, of: d.sentences.length };
+      try { localStorage.setItem(KEY, JSON.stringify(m)); } catch (e) {}
+      location.hash = href(b, n);
+    } });
+  }
+
   /** Bring a sentence into view and light it up for a moment. */
   function goTo(i) {
     var s = el(i);
@@ -329,6 +398,12 @@
   if (typeof document !== 'undefined') {
     document.addEventListener('click', function (e) {
       if (!e.target.closest) return;
+      var fl = e.target.closest('[data-fl]');
+      if (fl) {
+        var id = fl.closest('[data-film]').dataset.film.split('/'), book = GT.BOOKS.filter(function (x) { return x.id === id[0]; })[0];
+        watch(book, Number(id[1]), Number(fl.dataset.s) || 0);
+        return;
+      }
       var btn = e.target.closest('[data-bk]');
       if (btn) {
         var a = btn.dataset.bk;
@@ -339,7 +414,7 @@
         else if (a === 'film' && data()) playFilm();
         else if (a === 'retry' && st.retry) st.retry();
         else if (a === 'say' && GT.film) GT.film.pause();
-        if (a === 'say' && data() && GT.reading) GT.reading.speak(data().sentences[st.open].t, st.book.lang);
+        if (a === 'say' && data() && GT.record) GT.record.model(data().sentences[st.open].t, st.book.lang, sampleOf(st.open));
         return;
       }
       // Touch: a tap on a part of the translation (or of the open sentence) shows its counterpart; the mouse only has to point.
@@ -372,5 +447,5 @@
     if (self.addEventListener) self.addEventListener('scroll', onScroll, { passive: true });
   }
 
-  GT.books = { list: list, render: render, indexHTML: indexHTML, load: load, tr: tr, explainHTML: explainHTML, sentHTML: function (s) { return sentHTML(s, true); } };
+  GT.books = { films: films, renderFilms: renderFilms, list: list, render: render, indexHTML: indexHTML, load: load, tr: tr, explainHTML: explainHTML, sentHTML: function (s) { return sentHTML(s, true); } };
 })();

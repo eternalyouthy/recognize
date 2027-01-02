@@ -229,6 +229,7 @@
           { label: 'Everyday Phrases', href: '#/expressions/everyday', tab: 'expressions', topic: 'everyday' },
           { label: 'Literary Phrases', href: '#/literature', match: ['literature'] }
         ] },
+      { id: 'films', label: 'Films', short: 'Films', icon: 'film', href: '#/films' },
       { id: 'practice', label: 'Practice', short: 'Practice', icon: 'spark', href: '#/practice' },
       { id: 'review', label: 'Review', short: 'Review', icon: 'repeat', href: '#/review' }
     ],

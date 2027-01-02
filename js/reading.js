@@ -54,6 +54,7 @@
     showTrLong: false,   // long texts start without the translation: read first, then check
     stage: 'text',       // 'listen' (audio, text hidden) → 'ask' (questions, text still hidden) → 'text'
     askOpen: false,      // short dialogue on the topic page: its questions stay folded until asked for
+    showRec: false,      // buttons to record oneself under every sentence
     showModel: false,    // model texts: the answer stays folded until asked for
     answers: {},         // question index -> chosen option (this visit only, nothing is saved)
     rate: 0.9,
@@ -213,6 +214,7 @@
             renderTokensHTML(s.t, i) +
           '</p>' +
           (showTr && tr ? '<p class="rd-str" lang="' + esc(GT.know) + '">' + esc(tr) + '</p>' : '') +
+          (rd.showRec && GT.record ? GT.record.html(plain(stripTokens(s.t)), GT.learn) : '') +
         '</div>' +
       '</div>' + (rd.selectedItemId && rd.selectedSent === i ? popoverHTML() : '');
     }).join('');
@@ -222,6 +224,7 @@
       '<button type="button" class="btn primary small" data-rd="toggle-play">' + esc(playLabel) + '</button>' +
       (rd.playing ? '<button type="button" class="btn ghost small" data-rd="stop-play">Stop</button>' : '') +
       '<button type="button" class="btn small" data-rd="toggle-tr">' + (showTr ? 'Hide translation' : 'Show translation') + '</button>' +
+      (GT.record && GT.record.can() ? '<button type="button" class="btn small" data-rd="toggle-rec" aria-pressed="' + rd.showRec + '">Record yourself</button>' : '') +
       (!model && canListen() ? '<button type="button" class="btn small" data-rd="listen-first">Listen first</button>' : '') + rateHTML() +
       (long ? '' : '<a class="btn ghost small" href="#/audio/topic:' + encodeURIComponent(ps.tab + '.' + ps.topic) + '">Shadowing audio →</a>') +
     '</div>' +
@@ -340,7 +343,7 @@
     }
     drawReader();
     // Playing redraws the controls: keep the keyboard focus on the same button.
-    var again = /^(toggle-play|stop-play|toggle-tr)$/.test(act || '') && document.querySelector('.rd-controls [data-rd="' + act + '"]');
+    var again = /^(toggle-play|stop-play|toggle-tr|toggle-rec)$/.test(act || '') && document.querySelector('.rd-controls [data-rd="' + act + '"]');
     if (again && again.focus) again.focus({ preventScroll: true });
   }
   function drawReader() {
@@ -663,6 +666,7 @@
       if (rBtn) {
         var act = rBtn.dataset.rd;
         if (act === 'toggle-box') { rd.open = !rd.open; if (!rd.open) stopPassagePlay(); refreshReader(); }
+        else if (act === 'toggle-rec') { rd.showRec = !rd.showRec; if (!rd.showRec && GT.record) GT.record.hush(); refreshReader(); }
         else if (act === 'toggle-tr') { if (ownPage(rd.activePassage)) rd.showTrLong = !rd.showTrLong; else rd.showTr = !rd.showTr; refreshReader(); }
         else if (act === 'listen-first' || act === 'to-ask' || act === 'to-text') {
           if (act !== 'to-ask') stopPassagePlay();
@@ -786,6 +790,8 @@
     passagesFor: passagesFor,
     longTexts: longTexts,
     modelTexts: modelTexts,
+    /** Silence, with the page staying as it is. */
+    quiet: function () { var was = rd.playing; stopPassagePlay(); stopAudioPlayer(); if (was) refreshReader(); },
     stop: function () { stopPassagePlay(); stopAudioPlayer(); rd.selectedItemId = null; }
   };
 })();

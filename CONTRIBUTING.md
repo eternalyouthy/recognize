@@ -57,7 +57,8 @@ node tests/audit-regression.test.cjs
 | `data/books/verwandlung/1.<голос>.mp3` | записанные голоса |
 | `data/books/verwandlung/1.voices.js` | время каждого слова; создаётся программой, руками не править |
 | `data/books/verwandlung/1.js` | текст главы, переводы и слова |
-| `css/app.css`, раздел «Films» | внешний вид плеера |
+| `tools/film-reading.cjs` | берёт живую запись (LibriVox), находит время каждого слова и вырезает нужный кусок |
+| `css/app.css`, разделы «Films» и «Films page» | внешний вид плеера и вкладки Films |
 
 **Поменять картинку или движение камеры:** правь `scenes` и `shots` в `1.film.js`. Полный формат описан в README (for AI).md, абзац «Films».
 
@@ -70,15 +71,19 @@ node tests/audit-regression.test.cjs
 
 ## 5. Как записать голоса
 
-Нужно, только если меняется текст фильма, его деление на куски (`cuts`) или длина (`to`). Программа Piper бесплатная и работает прямо на компьютере. Модели весят около 250 МБ; храни их **вне** папки проекта.
+В первом фильме читает живой человек (Markus Wachenheim, LibriVox, общественное достояние). Такую запись подгоняет к тексту `node tools/film-reading.cjs` (только Windows, ставить ничего не нужно); описание в начале файла. Для синтетических голосов есть Piper, о нём ниже.
+
+Голоса записывают заново, только если меняется текст фильма, его деление на куски (`cuts`) или длина (`to`). Тогда нужно заново запустить ту программу, которой голос сделан: для «Die Verwandlung» это `film-reading.cjs`. Обе программы сохраняют голоса, сделанные другой.
+
+**Синтетический голос (для фильма без живой записи).** Программа Piper бесплатная и работает прямо на компьютере. Модели весят до 114 МБ каждая; храни их **вне** папки проекта.
 
 Windows (PowerShell), из папки проекта:
 
 ```
 py -m venv ..\recgz-voices\venv
 ..\recgz-voices\venv\Scripts\pip install -r tools\film-voices.requirements.txt
-..\recgz-voices\venv\Scripts\python -m piper_tts.download_voices --data-dir ..\recgz-voices de_DE-thorsten-high de_DE-kerstin-low de_DE-thorsten_emotional-medium
-..\recgz-voices\venv\Scripts\python tools\film-voices.py ..\recgz-voices verwandlung 1
+..\recgz-voices\venv\Scripts\python -m piper_tts.download_voices --data-dir ..\recgz-voices de_DE-thorsten-high de_DE-kerstin-low
+..\recgz-voices\venv\Scripts\python tools\film-voices.py ..\recgz-voices <книга> <глава>
 ```
 
 На macOS и Linux вместо `py` пиши `python3`, вместо `Scripts` – `bin`, вместо `\` – `/`.

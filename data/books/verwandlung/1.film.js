@@ -1,4 +1,4 @@
-/* Die Verwandlung, chapter I, as a film: sentences 1–16 (about three minutes). Player and format: js/film.js.
+/* Die Verwandlung, chapter I, as a film: sentences 1–62 (about eight minutes). Player and format: js/film.js.
  * All pictures are drawn here in SVG (1600 × 900; keep what matters between x 460 and 1140, a phone shows only the middle).
  * Kafka asked his publisher not to draw the insect. It is never shown: only a blanket and a shadow on the wall. */
 (function () {
@@ -146,13 +146,83 @@
     path('M0 660C60 610 130 620 170 660C300 600 420 640 480 664C620 620 700 640 760 660C860 600 960 640 1020 664C1200 610 1300 640 1380 660C1460 620 1540 630 1600 660V700H0Z', '#0c1318');
   function person(x, m, hat, tall) {
     return '<g transform="translate(' + x + ' ' + (tall || 0) + ') scale(' + m + ' 1)">' + path('M-150 900V640C-146 560 -96 526 -34 514L-30 470H36L42 514C104 528 146 566 150 640V900Z', '#070b0f') + path('M-54 410C-56 352 -28 326 6 326C44 326 62 356 58 396L74 428L58 436C58 470 44 488 10 488C-32 486 -52 458 -54 410Z', '#070b0f') +
-      (hat === 'bowler' ? path('M-84 366H92C92 380 74 382 60 380H-60C-78 382 -84 376 -84 366ZM-58 368C-62 296 66 296 62 368Z', '#070b0f') : hat === 'lady' ? path('M-120 356C-60 316 90 316 132 352C90 380 -70 384 -120 356ZM-50 340C-40 280 60 280 60 340Z', '#070b0f') + line('M40 300C70 240 110 244 126 268', '#070b0f', 9) : path('M-60 372C-70 312 60 300 66 356L98 372C70 384 -40 384 -60 372Z', '#070b0f')) +
+      (hat === 'bare' ? path('M-56 400C-66 316 52 304 60 378C30 352 -20 356 -40 430Z', '#1a232a') : hat === 'bun' ? path('M-60 420C-76 306 56 300 62 372C30 352 -22 356 -40 440Z', '#1a232a') + '<circle cx="-52" cy="336" r="30" fill="#1a232a"/>' : hat === 'bowler' ? path('M-84 366H92C92 380 74 382 60 380H-60C-78 382 -84 376 -84 366ZM-58 368C-62 296 66 296 62 368Z', '#070b0f') : hat === 'lady' ? path('M-120 356C-60 316 90 316 132 352C90 380 -70 384 -120 356ZM-50 340C-40 280 60 280 60 340Z', '#070b0f') + line('M40 300C70 240 110 244 126 268', '#070b0f', 9) : path('M-60 372C-70 312 60 300 66 356L98 372C70 384 -40 384 -60 372Z', '#070b0f')) +
       line('M58 396L74 428L58 436C58 470 44 488 10 488', '#9fb3b8', 2.5, 'opacity=".5"') + '</g>';
   }
   var coach = path('M-200 -200H1800V1100H-200ZM470 130Q440 130 440 160V560Q440 590 470 590H1130Q1160 590 1160 560V160Q1160 130 1130 130Z', '#10181e', 'fill-rule="evenodd"') + line('M470 130Q440 130 440 160V560Q440 590 470 590H1130Q1160 590 1160 560V160Q1160 130 1130 130Z', '#5b4630', 12) + rect(792, 130, 16, 460, '#2b2118') +
     line('M380 84H1220M400 60H1200' + times(26, function (i) { return 'M' + (400 + i * 32) + ' 60L' + (416 + i * 32) + ' 84'; }), '#3c4d56', 3) + rect(560, 20, 130, 44, '#1d120d', 'rx="6"') + rect(880, 12, 170, 52, '#251a14', 'rx="8"') + rect(420, 612, 760, 14, '#2b2118');
   var folk = '<g class="vw-folk a">' + person(560, 1, 'bowler') + person(1050, -1, 'lady', 14) + '</g><g class="vw-folk b">' + person(600, 1, 'lady', 6) + person(1020, -1, 'cap', -16) + '</g><g class="vw-folk c">' + person(540, 1, 'cap', -10) + person(1060, -1, 'bowler', 8) + '</g>';
   var sample = path('M676 700H924V900H676Z', '#1d120d') + path('M684 708H916V900H684Z', '#4e3526') + line('M752 700V676H848V700', '#1d120d', 12) + rect(700, 730, 30, 14, '#b88a3e') + rect(870, 730, 30, 14, '#b88a3e') + rect(758, 760, 84, 44, '#d9ccab') + line('M770 774H830M770 788H812', '#4e3526', 3);
+
+  /* ---------- 7. the other travellers at breakfast ---------- */
+  var DARK = '#070b0f';
+  var inn = '<defs>' + grad('vwInn', [[0, '#3a2a20'], [0.6, '#7a5a3e'], [1, '#2c1f18']], 1, 0.35) + grad('vwDay', [[0, '#f3e3bd'], [1, '#c9a66b']], 0.2, 1) + grad('vwCl', [[0, '#e9e0cb'], [0.25, '#b9ad94'], [1, '#4a4034']], 0, 1) + '</defs>' + rect(0, 0, 1600, 900, 'url(#vwInn)') +
+    times(20, function (i) { return rect(i * 84, 430, 76, 300, '#1f150f', 'opacity=".32"') + line('M' + (i * 84 + 8) + ' 440V720', '#a97f58', 2, 'opacity=".25"'); }) + rect(0, 414, 1600, 14, '#1f150f') +
+    rect(624, 70, 352, 300, '#1f150f') + rect(640, 86, 152, 268, 'url(#vwDay)') + rect(808, 86, 152, 268, 'url(#vwDay)') + line('M640 190H960', '#1f150f', 9) + path('M606 54H700C690 190 668 300 612 384Z', '#7c3a2e') + path('M994 54H900C910 190 932 300 988 384Z', '#7c3a2e') + rect(590, 44, 420, 16, '#1f150f') +
+    line('M1120 120H1420M1160 120V150M1250 120V150M1340 120V150', '#1f150f', 9) + path('M1104 176H1216C1214 190 1106 190 1104 176ZM1126 176C1124 130 1196 130 1194 176Z', DARK) + path('M1298 182H1392C1390 194 1300 194 1298 182ZM1316 182C1314 132 1374 132 1374 182Z', DARK) +
+    line('M330 0V120', '#1f150f', 5) + path('M262 176C270 120 390 120 398 176Z', '#1f150f') + '<ellipse class="vw-lamp" cx="330" cy="180" rx="64" ry="12" fill="#f6cf86"/>';
+  function cup(x, y) { return '<ellipse cx="' + x + '" cy="' + (y + 40) + '" rx="48" ry="11" fill="#8f8570"/>' + path('M' + (x - 30) + ' ' + y + 'H' + (x + 30) + 'C' + (x + 30) + ' ' + (y + 30) + ' ' + (x + 16) + ' ' + (y + 40) + ' ' + x + ' ' + (y + 40) + 'C' + (x - 16) + ' ' + (y + 40) + ' ' + (x - 30) + ' ' + (y + 30) + ' ' + (x - 30) + ' ' + y + 'Z', '#f2ead8') + '<ellipse cx="' + x + '" cy="' + y + '" rx="30" ry="7" fill="#3b2416"/>' + line('M' + (x + 29) + ' ' + (y + 8) + 'C' + (x + 52) + ' ' + (y + 6) + ' ' + (x + 48) + ' ' + (y + 28) + ' ' + (x + 22) + ' ' + (y + 28), '#f2ead8', 6) + steam(x, y - 12); }
+  function steam(x, y) { return '<g class="vw-steam" style="animation-delay:-' + n1(R(0, 4)) + 's">' + line('M' + (x - 9) + ' ' + y + 'C' + (x - 26) + ' ' + (y - 30) + ' ' + (x + 8) + ' ' + (y - 50) + ' ' + (x - 8) + ' ' + (y - 86) + 'M' + (x + 10) + ' ' + y + 'C' + (x - 6) + ' ' + (y - 26) + ' ' + (x + 26) + ' ' + (y - 46) + ' ' + (x + 10) + ' ' + (y - 74), '#fff3d8', 5, 'opacity=".45"') + '</g>'; }
+  var guests = '<g class="vw-chew">' + person(560, 1, 'bare', 60) + '</g><g class="vw-chew b">' + person(1056, -1, 'bare', 44) + '</g>' + person(800, 1, 'bare', 30) +
+    // the one in the middle reads his newspaper
+    '<g class="vw-page">' + path('M664 470L800 490L936 470V690L800 712L664 690Z', '#d8cdb2') + line('M800 490V712', '#8f8469', 3) + line('M682 500L784 514M816 514L918 500', '#3a3226', 9) + times(8, function (i) { var y = 530 + i * 19; return line('M682 ' + y + 'L784 ' + (y + 14) + 'M816 ' + (y + 14) + 'L918 ' + y, '#6b6150', 4, 'opacity=".7"'); }) + '<ellipse cx="672" cy="600" rx="17" ry="24" fill="#070b0f"/><ellipse cx="928" cy="600" rx="17" ry="24" fill="#070b0f"/></g>';
+  var laid = path('M150 700H1450L1600 900H0Z', 'url(#vwCl)') + cup(560, 716) + cup(1040, 716) + '<ellipse cx="800" cy="776" rx="118" ry="24" fill="#f2ead8"/><ellipse cx="800" cy="773" rx="84" ry="15" fill="#cfc4ab"/>' + path('M730 768C730 722 800 716 812 764ZM790 770C790 720 868 722 872 768Z', '#b9783c') + line('M748 744L762 756M770 736L784 750M812 744L826 756M832 738L846 752', '#7c4a22', 4) +
+    path('M930 764C930 716 974 716 974 764Z', '#f7efe0') + path('M926 762H978L966 796H938Z', '#8fa4ab') + path('M656 776H700V744C700 730 656 730 656 744Z', '#7a2f22') + rect(652, 738, 52, 9, '#e9e0cb');
+
+  /* ---------- 8. the boss on top of his desk ---------- */
+  var office = '<defs>' + grad('vwOf', [[0, '#0c1319'], [0.5, '#2b3a43'], [1, '#0f171d']], 1, 0) + grad('vwDk', [[0, '#5a3d28'], [0.5, '#3a2618'], [1, '#140c08']], 0.2, 1) + glow('vwGl', [[0, '#ffdf9a', 0.75], [0.5, '#f0b95c', 0.22], [1, '#f0b95c', 0]], 0.5, 0.5, 0.5) + '</defs>' + rect(0, 0, 1600, 900, 'url(#vwOf)') +
+    times(7, function (r) { var y = r * 130 - 20; return times(50, function (i) { var h = R(70, 106), x = i * 32; return x > 590 && x < 980 ? '' : rect(x + 2, y + 118 - h, 27, h, ['#1b262d', '#26343c', '#3a2a20', '#20302f'][Math.floor(R(0, 3.99))]) + rect(x + 7, y + 118 - h + 16, 17, 5, '#8c7a4f', 'opacity=".5"'); }) + rect(0, y + 118, 1600, 9, '#06090c'); }) +
+    rect(592, -40, 416, 560, '#06090c') + rect(612, -40, 376, 540, '#b9c6c2', 'opacity=".55"') + line('M612 120H988M612 290H988M738 -40V500M862 -40V500', '#06090c', 9);
+  var desk = path('M506 360H1094L1180 900H420Z', 'url(#vwDk)') + path('M476 322H1124L1136 366H464Z', '#7a5638') + line('M478 324H1122', '#d3a46f', 4) + path('M560 410H780L766 620H538ZM820 410H1040L1062 620H834ZM534 660H764L750 900H506ZM836 660H1066L1092 900H850Z', '#2a1a10') + line('M560 410H780M820 410H1040M534 660H764M836 660H1066', '#8a6242', 3) +
+    rect(980, 250, 12, 74, '#8c7a4f') + path('M934 254C940 206 1032 206 1038 254Z', '#2f5a48') + '<circle class="vw-lamp" cx="986" cy="270" r="150" fill="url(#vwGl)"/>' + path('M560 322L576 286H676L690 322Z', '#1b262d') + path('M570 288L584 262H668L678 288Z', '#7a2f22');
+  var boss = '<g class="vw-boss">' + path('M700 330C686 230 716 160 776 146L824 146C888 160 914 226 902 330Z', DARK) + path('M752 96C750 44 790 26 818 30C856 34 868 66 860 98L870 118L857 124C854 150 838 158 814 156C776 156 756 136 752 96Z', DARK) +
+    path('M750 86C748 30 790 14 818 18C846 20 862 38 864 62C840 44 800 44 772 62Z', '#1a232a') + line('M866 196C932 190 920 120 866 92', DARK, 30) + line('M716 212C690 262 700 300 740 326', DARK, 30) +
+    path('M690 318C690 292 910 292 912 318C926 340 922 362 906 368C896 400 894 424 898 452H850C846 414 838 388 826 372H776C764 388 756 414 752 452H704C708 424 706 400 696 368C680 362 676 340 690 318Z', DARK) + path('M686 450H754V474H664C664 460 674 452 686 450ZM848 450H914C928 452 938 460 938 474H848Z', DARK) + line('M694 326C730 340 756 346 776 372M908 326C872 340 846 346 826 372M704 452C708 424 706 400 696 368M898 452C894 424 896 400 906 368', '#9fb3b8', 2.5, 'opacity=".38"') + line('M860 98L870 118L857 124C854 150 838 158 814 156', '#9fb3b8', 2.5, 'opacity=".6"') + '</g>';
+  var clerk = '<g transform="translate(700 560) scale(.52)">' + person(560, 1, 'bare') + path('M396 800C400 770 470 768 478 796L500 806C470 822 400 820 378 806Z', '#1a232a') + '</g>';
+
+  /* ---------- 9. the debt ---------- */
+  function coins(x, y, n) { return times(n, function (i) { var q = y - i * 13, d = n1(R(-3, 3)); return '<ellipse cx="' + (x + d) + '" cy="' + (q + 9) + '" rx="46" ry="15" fill="#6f4e1c"/><ellipse cx="' + (x + d) + '" cy="' + q + '" rx="46" ry="15" fill="#c9983f"/><ellipse cx="' + (x + d) + '" cy="' + q + '" rx="34" ry="10" fill="none" stroke="#f0cf85" stroke-width="2.5"/>'; }); }
+  var wood = '<defs>' + grad('vwWd', [[0, '#1a120d'], [0.5, '#3d2b1f'], [1, '#120c08']], 1, 0.5) + grad('vwPg', [[0, '#e6dcc2'], [1, '#b3a583']], 0.3, 1) + '</defs>' + rect(0, 0, 1600, 900, 'url(#vwWd)') + times(13, function (i) { return line('M0 ' + (i * 74 + 20) + 'C400 ' + (i * 74 - 6 + R(0, 30)) + ' 1100 ' + (i * 74 + R(0, 40)) + ' 1600 ' + (i * 74 + 14), '#0c0805', 4, 'opacity=".55"'); });
+  var sheet = rect(520, 120, 560, 660, 'url(#vwPg)') + '<text x="800" y="200" text-anchor="middle" font-family="Georgia, serif" font-size="46" fill="#2c2318">Schuld</text>' + line('M560 226H1040', '#7a2f22', 4) + line('M930 240V750', '#7a2f22', 2, 'opacity=".6"') +
+    times(12, function (i) { var y = 272 + i * 40, w = R(160, 320), v = 90 - i * 7; return line('M560 ' + y + 'C' + (580 + w * 0.3) + ' ' + (y - 12) + ' ' + (560 + w * 0.6) + ' ' + (y + 8) + ' ' + (560 + w) + ' ' + (y - 3), '#3b3226', 4, 'opacity=".8"') + line('M560 ' + (y + 14) + 'H1040', '#8f8469', 1.5, 'opacity=".6"') + '<text x="1030" y="' + (y + 4) + '" text-anchor="end" font-family="Georgia, serif" font-size="25" fill="#3b3226">' + v + '00</text>'; });
+  var debt = '<defs><clipPath id="vwCutL"><path d="M400 0H830L770 900H400Z"/></clipPath><clipPath id="vwCutR"><path d="M830 0H1200V900H770Z"/></clipPath></defs><g class="vw-cutL"><g clip-path="url(#vwCutL)">' + sheet + '</g></g><g class="vw-cutR"><g clip-path="url(#vwCutR)">' + sheet + '</g></g>';
+  var money = coins(480, 800, 9) + coins(590, 842, 5) + coins(1090, 830, 3) + coins(1168, 780, 1);
+
+  /* ---------- 10. the alarm clock ---------- */
+  var chest = '<defs>' + grad('vwNi', [[0, '#0d141a'], [0.6, '#31434e'], [1, '#101920']], 1, 0.4) + glow('vwFc', [[0, '#eee9d6'], [0.8, '#c8c9ba'], [1, '#85908d']], 0.45, 0.4, 0.62) + grad('vwBr', [[0, '#f0d08a'], [0.4, '#b1843a'], [1, '#4f3713']], 1, 1) + '</defs>' + rect(0, 0, 1600, 900, 'url(#vwNi)') + times(27, function (i) { return rect(i * 62, 0, 20, 740, '#fff', 'opacity=".022"'); }) + rect(0, 726, 1600, 180, '#0b1117') + rect(0, 720, 1600, 12, '#53666f');
+  var alarm = '<ellipse cx="800" cy="738" rx="250" ry="20" fill="#05080b" opacity=".7"/><g class="vw-bell">' + line('M650 620L606 730M950 620L994 730', '#8a6528', 24) + path('M560 250C566 166 690 130 738 196Z', 'url(#vwBr)') + path('M1040 250C1034 166 910 130 862 196Z', 'url(#vwBr)') + line('M800 190V136M772 136H828', '#8a6528', 14) + '<circle cx="800" cy="450" r="262" fill="url(#vwBr)"/><circle cx="800" cy="450" r="232" fill="#2a1d0c"/><circle cx="800" cy="450" r="224" fill="url(#vwFc)"/>' +
+    times(60, function (i) { return '<path d="M800 236V' + (i % 5 ? 246 : 258) + '" stroke="#1b2328" stroke-width="' + (i % 5 ? 2.5 : 7) + '" transform="rotate(' + i * 6 + ' 800 450)"/>'; }) +
+    times(12, function (i) { var a = (i + 1) * Math.PI / 6; return '<text x="' + n1(800 + Math.sin(a) * 166) + '" y="' + n1(450 - Math.cos(a) * 166 + 15) + '" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#1b2328">' + (i + 1) + '</text>'; }) +
+    // the small dial: the alarm is set to four
+    '<circle cx="800" cy="366" r="40" fill="none" stroke="#1b2328" stroke-width="2.5"/>' + times(12, function (i) { return '<path d="M800 328V334" stroke="#1b2328" stroke-width="2" transform="rotate(' + i * 30 + ' 800 366)"/>'; }) + '<path d="M800 370V334" stroke="#8c2f2a" stroke-width="4" transform="rotate(120 800 366)"/>' +
+    '<g class="vw-hh"><path d="M791 470L794 342L800 326L806 342L809 470Z" fill="#12181c"/></g><g class="vw-mh"><path d="M794 486L796 272L800 254L804 272L806 486Z" fill="#12181c"/></g><circle cx="800" cy="450" r="13" fill="#8a6528"/>' + path('M640 330C690 260 760 236 820 236C740 270 690 320 660 400Z', '#fff', 'opacity=".28"') + '</g>';
+
+  /* ---------- 11. the platform without him ---------- */
+  function puffs(x, y, n, sp) { return times(n, function (i) { return '<circle class="vw-puff" style="animation-delay:-' + n1(R(0, 6)) + 's" cx="' + n1(x + R(-sp, sp)) + '" cy="' + n1(y + R(-sp * 0.35, sp * 0.35)) + '" r="' + n1(R(50, 120)) + '" fill="url(#vwSt)"/>'; }); }
+  var hall = '<defs>' + grad('vwHl', [[0, '#3d4f58'], [0.55, '#a9b6b3'], [1, '#6a7b80']], 0, 1) + glow('vwSt', [[0, '#f2f4ee', 0.55], [0.6, '#dfe6e2', 0.22], [1, '#dfe6e2', 0]], 0.5, 0.5, 0.5) + grad('vwFl', [[0, '#55666c'], [1, '#121a20']], 0, 1) + '</defs>' + rect(0, 0, 1600, 900, 'url(#vwHl)') +
+    times(5, function (i) { var k = 1 - i * 0.17, w = 900 * k, y = 560 - 520 * k; return line('M' + (800 - w) + ' 640V' + n1(y + 260 * k) + 'C' + (800 - w * 0.9) + ' ' + n1(y - 60 * k) + ' ' + (800 + w * 0.9) + ' ' + n1(y - 60 * k) + ' ' + (800 + w) + ' ' + n1(y + 260 * k) + 'V640', '#1a252c', n1(20 * k)); }) + line(times(9, function (i) { return 'M800 420L' + (i * 400 - 800) + ' -60'; }), '#1a252c', 4, 'opacity=".6"') + path('M0 640H1600V900H0Z', 'url(#vwFl)') + path('M0 640H700L420 900H0Z', '#0c1318');
+  var leaving = '<g class="vw-go">' + path('M-300 300H560Q600 300 604 340L640 640H-300Z', '#0c1318') + line('M-300 318H556', '#4a5d66', 5) + times(6, function (i) { return rect(-250 + i * 136, 372, 92, 110, i % 3 === 1 ? '#8a6a35' : '#e0b25c', 'rx="6"'); }) + line('M-300 520H624', '#4a3a22', 8) + '<circle cx="616" cy="560" r="12" fill="#c2382c"/>' + times(6, function (i) { return '<circle cx="' + (-210 + i * 150) + '" cy="644" r="30" fill="#05080b"/>'; }) + '</g>' + puffs(420, 600, 9, 330);
+  var waiting = line('M700 0V96M900 0V96', '#1a252c', 7) + rect(690, 90, 220, 12, '#1a252c') + '<circle cx="800" cy="186" r="92" fill="#1a252c"/><circle class="vw-lamp" cx="800" cy="186" r="78" fill="#f4e6bf"/>' + times(12, function (i) { return '<path d="M800 114V126" stroke="#1a252c" stroke-width="6" transform="rotate(' + i * 30 + ' 800 186)"/>'; }) + '<path d="M800 186L827 232" stroke="#1a252c" stroke-width="9" stroke-linecap="round"/><path d="M800 192V126" stroke="#1a252c" stroke-width="6" stroke-linecap="round"/>' +
+    '<g class="vw-bow">' + person(960, -1, 'cap', -20) + line('M914 560C850 600 840 640 866 660', DARK, 34) + line('M1010 640C960 690 900 690 866 664M878 660C900 690 940 700 964 672', '#9fb3b8', 2.5, 'opacity=".5"') + '<circle cx="862" cy="650" r="19" fill="#c79a4b"/><circle cx="862" cy="650" r="13" fill="#f4e6bf"/>' + '</g>';
+
+  /* ---------- 12. the boss brings the doctor ---------- */
+  var hallway = '<defs>' + grad('vwLt', [[0, '#f6dfa8'], [1, '#c98f3f']], 0, 1) + grad('vwBm', [[0, '#f0b95c', 0.6], [1, '#f0b95c', 0]], 0, 1) + '</defs>' + rect(0, 0, 1600, 900, '#0b1116') + times(27, function (i) { return rect(i * 62, 0, 20, 720, '#fff', 'opacity=".016"'); }) + rect(430, 30, 740, 720, '#05080b') + rect(462, 62, 676, 690, 'url(#vwLt)') + path('M462 752H1138L1420 900H180Z', 'url(#vwBm)') + path('M1138 62L1300 20V830L1138 752Z', '#1c2830') + path('M1160 100L1276 72V370L1160 380ZM1160 420L1276 416V740L1160 690Z', '#141e25');
+  var callers = '<g transform="translate(-60 60)">' + person(700, 1, 'bowler', -40) + '</g><g class="vw-chew">' + '<g transform="translate(130 50)">' + person(810, -1, 'bare', -10) + path('M730 322H884C880 338 736 338 730 322ZM756 324L762 190H848L856 324Z', DARK) + '</g></g>' + '<g transform="translate(0 -70)">' + path('M770 716H914V850H770Z', '#1d120d') + path('M778 724H906V846H778Z', '#3a2618') + line('M812 716C812 678 872 678 872 716', '#1d120d', 11) + rect(828, 738, 28, 14, '#b88a3e') + line('M842 776V816M822 796H862', '#d9ccab', 8) + '</g>';
+  var parents = '<g transform="translate(150 330) scale(.68)">' + person(480, 1, 'bare') + '</g><g transform="translate(330 372) scale(.64)">' + person(1160, -1, 'bun') + '</g>';
+
+  /* ---------- 13. three doors ---------- */
+  function foot(x, y) { return '<ellipse cx="' + x + '" cy="' + y + '" rx="17" ry="7" fill="#05080b"/>'; }
+  var walls = '<defs>' + grad('vwDa', [[0, '#1d2a33'], [1, '#2b3b46']], 0, 1) + grad('vwDb', [[0, '#080d12'], [1, '#1b2831']], 1, 0) + grad('vwDc', [[0, '#1b2831'], [1, '#080d12']], 1, 0) + grad('vwDd', [[0, '#f0b95c', 0.62], [1, '#f0b95c', 0]], 0, 1) + '</defs>' + rect(0, 0, 1600, 900, '#070b0f') +
+    path('M0 0H1600L1050 110H550Z', '#0a0f14') + path('M0 0L550 110V640L0 900Z', 'url(#vwDb)') + path('M1600 0L1050 110V640L1600 900Z', 'url(#vwDc)') + rect(550, 110, 500, 530, 'url(#vwDa)') + times(12, function (i) { return rect(558 + i * 42, 110, 13, 530, '#fff', 'opacity=".022"'); }) + path('M550 640H1050L1600 900H0Z', '#0d1419') + line(times(9, function (i) { var x = 590 + i * 52; return 'M' + x + ' 640L' + (800 + (x - 800) * 3) + ' 900'; }), '#05080b', 2.5, 'opacity=".8"');
+  // the middle door: the mother; left: the father; right: the sister
+  var doors = rect(682, 196, 236, 444, '#05080b') + rect(698, 212, 204, 420, '#25343d') + rect(722, 238, 156, 160, '#1a262e') + rect(722, 424, 156, 180, '#1a262e') +
+    path('M296 142L470 176V684L296 772Z', '#05080b') + path('M314 164L456 192V676L314 748Z', '#22303a') + path('M336 204L436 222V404L336 416ZM336 444L436 430V636L336 684Z', '#17222a') +
+    path('M1304 142L1130 176V684L1304 772Z', '#05080b') + path('M1286 164L1144 192V676L1286 748Z', '#22303a') + path('M1264 204L1164 222V404L1264 416ZM1264 444L1164 430V636L1264 684Z', '#17222a') +
+    '<g class="vw-dr m">' + path('M698 630H902L1010 830H590Z', 'url(#vwDd)') + rect(698, 628, 204, 9, '#ffd98e') + '<g class="vw-feet">' + foot(776, 632) + foot(826, 632) + '</g></g>' +
+    '<g class="vw-dr f">' + path('M314 748L456 676L700 740L520 880Z', 'url(#vwDd)') + path('M314 742L456 671V679L314 752Z', '#ffd98e') + '<g class="vw-feet">' + foot(366, 722) + foot(410, 700) + '</g></g>' +
+    '<g class="vw-dr g">' + path('M1286 748L1144 676L900 740L1080 880Z', 'url(#vwDd)') + path('M1286 742L1144 671V679L1286 752Z', '#ffd98e') + '<g class="vw-feet">' + foot(1234, 722) + foot(1190, 700) + '</g></g>' +
+    [[716, 420], [446, 424], [1154, 424]].map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="8" fill="#c79a4b"/>' + line('M' + p[0] + ' ' + (p[1] + 22) + 'v16m-6 0h12', '#e2bd6d', 4); }).join('');
+  var headboard = path('M590 900V760C590 700 640 690 650 740H950C960 690 1010 700 1010 760V900Z', '#04070a') + path('M640 900C640 800 720 780 800 780C880 780 960 800 960 900Z', '#131c23');
 
   var css = [
     '.vw-leg{animation:vw-leg 3.2s ease-in-out infinite alternate}',
@@ -171,15 +241,29 @@
     '.vw-muff{transform-origin:812px 700px;animation:vw-muff 9s ease-in-out both}@keyframes vw-muff{from{transform:translateY(34px) scale(.95)}to{transform:none}}',
     '.vw-drip{animation:vw-drip 1.4s linear infinite}@keyframes vw-drip{from{transform:scale(.1);opacity:.9}50%,to{transform:scale(1.2);opacity:0}}',
     '.vw-folk{opacity:0;transition:opacity 1.4s ease}[data-cue~="a"] .vw-folk.a,[data-cue~="b"] .vw-folk.b,[data-cue~="c"] .vw-folk.c{opacity:1}',
-    '@media (prefers-reduced-motion:reduce){.vw-leg,.vw-rock,.vw-light,.vw-lamp,.vw-muff,.vw-drip{animation:none!important}}'
+    '.vw-steam{animation:vw-steam 4s ease-in-out infinite}@keyframes vw-steam{0%{opacity:0;transform:translateY(14px)}40%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}',
+    '.vw-chew{animation:vw-chew 2.6s ease-in-out infinite alternate}.vw-chew.b{animation-duration:3.3s}@keyframes vw-chew{from{transform:none}to{transform:translateY(9px)}}',
+    '.vw-page{transform-origin:800px 700px;animation:vw-chew 5s ease-in-out infinite alternate}',
+    '.vw-boss{transform-origin:800px 330px;transition:transform .5s ease}[data-cue~="fall"] .vw-boss{transition:transform 1.9s cubic-bezier(.6,0,.9,.5) .5s;transform:translate(330px,760px) rotate(128deg)}',
+    '.vw-cutL,.vw-cutR{transition:transform 1.5s cubic-bezier(.3,0,.1,1) .7s}[data-cue~="cut"] .vw-cutL{transform:translate(-92px,26px) rotate(-5deg)}[data-cue~="cut"] .vw-cutR{transform:translate(96px,34px) rotate(6deg)}',
+    '.vw-cutL,.vw-cutR{transform-origin:800px 800px}',
+    '.vw-hh,.vw-mh{transform-origin:800px 450px;transition:transform 9s cubic-bezier(.3,0,.6,1)}.vw-hh{transform:rotate(195deg)}.vw-mh{transform:rotate(180deg)}[data-cue~="late"] .vw-hh{transform:rotate(202deg)}[data-cue~="late"] .vw-mh{transform:rotate(264deg)}[data-cue~="seven"] .vw-hh{transform:rotate(202.5deg)}[data-cue~="seven"] .vw-mh{transform:rotate(270deg)}',
+    '.vw-bell{transform-origin:800px 730px}[data-cue~="ring"] .vw-bell{animation:vw-ring .09s linear infinite alternate}@keyframes vw-ring{from{transform:translate(-4px,1px) rotate(-1.1deg)}to{transform:translate(4px,-3px) rotate(1.1deg)}}',
+    '.vw-puff{transform-box:fill-box;transform-origin:center;animation:vw-puff 6s ease-out infinite}@keyframes vw-puff{from{opacity:0;transform:translateY(40px) scale(.5)}30%{opacity:1}to{opacity:0;transform:translate(70px,-170px) scale(1.7)}}',
+    '.vw-go{transition:transform 9s cubic-bezier(.5,0,.8,.6)}[data-cue~="gone"] .vw-go{transform:translateX(-1150px)}',
+    '.vw-bow{transform-origin:960px 900px;transition:transform 2.4s ease}[data-cue~="bow"] .vw-bow{transform:rotate(-13deg) translateY(50px)}',
+    '.vw-dr{opacity:.1;transition:opacity 1.4s ease}[data-cue~="m"] .vw-dr.m,[data-cue~="f"] .vw-dr.f,[data-cue~="g"] .vw-dr.g{opacity:1}',
+    '.vw-feet{transition:transform 5s ease-in-out,opacity 5s ease}[data-cue~="away"] .vw-feet{transform:translateX(74px);opacity:0}',
+    '@media (prefers-reduced-motion:reduce){.vw-leg,.vw-rock,.vw-light,.vw-lamp,.vw-muff,.vw-drip,.vw-steam,.vw-chew,.vw-page,.vw-bell,.vw-puff{animation:none!important}}'
   ].join('\n');
 
   var ROOM = { rain: 0.5, music: 0.75, tick: 0.12 };
   GT.registerFilm('verwandlung', 1, {
-    to: 15,   // last sentence (counted from 0)
+    to: 61,   // last sentence (counted from 0)
     css: css,
-    /* Places to jump to on the time line: first sentence and name. */
-    chapters: [[0, 'Waking up'], [4, 'The room'], [6, 'The lady in furs'], [8, 'Rain'], [10, 'On his right side'], [12, 'The job']],
+    poster: 2,   // number of the shot that stands on the Films page
+    /* Places to jump to on the time line: first sentence and name; a third number: the sentence whose picture stands on the Films page. */
+    chapters: [[0, 'Waking up'], [4, 'The room'], [6, 'The lady in furs', 7], [8, 'Rain'], [10, 'On his right side', 11], [12, 'The job', 14], [16, 'The itch', 18], [20, 'The others'], [22, 'The boss'], [27, 'The debt'], [30, 'The alarm clock'], [36, 'The five o’clock train'], [42, 'The doctor'], [45, 'A knock'], [52, 'Three doors']],
     /* The first words of the 2nd, 3rd … piece of a long sentence: pieces are spoken and shown one by one. */
     cuts: {
       0: ['fand er sich'],
@@ -190,7 +274,31 @@
       9: ['aber das war', 'denn er war gewöhnt', 'konnte sich aber'],
       10: ['immer wieder'],
       11: ['um die zappelnden', 'und ließ erst ab'],
-      14: ['und außerdem', 'die Sorgen um', 'das unregelmäßige', 'ein immer wechselnder']
+      14: ['und außerdem', 'die Sorgen um', 'das unregelmäßige', 'ein immer wechselnder'],
+      16: ['schob sich auf', 'fand die juckende', 'und wollte mit', 'denn bei der'],
+      21: ['sitzen diese Herren'],
+      22: ['ich würde auf'],
+      24: ['ich hätte längst', 'ich wäre vor', 'und hätte ihm'],
+      26: ['und von der', 'der überdies'],
+      27: ['habe ich einmal', '– es dürfte', 'mache ich die'],
+      31: ['Es war halb', 'es war sogar'],
+      33: ['gewiß hatte'],
+      35: ['aber wahrscheinlich'],
+      37: ['um den einzuholen', 'und die Kollektion', 'und er selbst'],
+      38: ['ein Donnerwetter', 'denn der Geschäftsdiener', 'und die Meldung'],
+      41: ['denn Gregor'],
+      42: ['würde den Eltern', 'und alle Einwände', 'für den es'],
+      44: ['abgesehen von', 'ganz wohl'],
+      45: ['ohne sich', '– gerade', 'klopfte es'],
+      46: ['»es ist'],
+      49: ['die wohl', 'in die sich', 'das die Worte', 'um sie im', 'daß man'],
+      50: ['beschränkte sich', '»Ja, ja'],
+      51: ['denn die Mutter'],
+      52: ['daß Gregor', 'und schon klopfte', 'schwach, aber'],
+      53: ['»was ist'],
+      59: ['und bemühte', 'und durch Einschaltung', 'seiner Stimme alles'],
+      60: ['die Schwester aber'],
+      61: ['sondern lobte', 'auch zu Hause']
     },
     /* d: depth. 1 moves with the camera, less is further away, more is closer. */
     scenes: {
@@ -199,7 +307,14 @@
       table: [{ d: 0.95, svg: gold + tableWall }, { d: 1.15, svg: table }],
       lady: [{ d: 0.95, svg: ladyWall }, { d: 1.15, svg: ladyFront }],
       window: [{ d: 0.4, svg: street }, { d: 0.6, weather: 'rain' }, { d: 1, svg: sash }, { d: 1.3, svg: drapes, soft: true }],
-      train: [{ d: 0.2, svg: rect(0, 0, 1600, 900, 'url(#vwS)') }, { d: 0.3, svg: hills, scroll: 34 }, { d: 0.5, svg: poles, scroll: 5 }, { d: 0.6, weather: 'train' }, { d: 1, svg: coach }, { d: 1.15, svg: folk }, { d: 1.4, svg: sample }]
+      train: [{ d: 0.2, svg: rect(0, 0, 1600, 900, 'url(#vwS)') }, { d: 0.3, svg: hills, scroll: 34 }, { d: 0.5, svg: poles, scroll: 5 }, { d: 0.6, weather: 'train' }, { d: 1, svg: coach }, { d: 1.15, svg: folk }, { d: 1.4, svg: sample }],
+      inn: [{ d: 0.8, svg: inn }, { d: 1, svg: guests }, { d: 1.15, svg: laid }, { d: 1, weather: 'dust' }],
+      office: [{ d: 0.6, svg: office }, { d: 0.95, svg: '<g transform="translate(0 96)">' + desk + boss + '</g>' }, { d: 1.3, svg: clerk }, { d: 1, weather: 'dust' }],
+      debt: [{ d: 0.9, svg: wood }, { d: 1, svg: debt }, { d: 1.25, svg: money }],
+      clock: [{ d: 0.7, svg: chest }, { d: 1, svg: alarm }, { d: 1, weather: 'dust' }],
+      platform: [{ d: 0.5, svg: hall }, { d: 0.8, svg: leaving }, { d: 1.1, svg: waiting }],
+      visit: [{ d: 0.85, svg: hallway }, { d: 1, svg: callers }, { d: 1.25, svg: parents, soft: true }],
+      doors: [{ d: 0.85, svg: walls }, { d: 0.95, svg: doors }, { d: 1, weather: 'dust' }, { d: 1.4, svg: headboard, soft: true }]
     },
     /* s: sentence, c: piece of it; cam: from → to, each [x %, y %, zoom, roll°]. A shot lasts until the next one. */
     shots: [
@@ -225,7 +340,54 @@
       { s: 14, c: 2, scene: 'train', cue: 'b', cam: [[2, 1, 1.16], [-2, 2, 1.2]], sound: { train: 0.8, rain: 0.15, music: 0.4 }, lead: 0 },
       { s: 14, c: 3, scene: 'train', cue: 'c', cam: [[-2, 2, 1.2], [1, 2, 1.24]], sound: { train: 0.8, rain: 0.15, music: 0.4 }, lead: 0 },
       { s: 14, c: 4, scene: 'train', cue: '', cam: [[1, 2, 1.24], [0, -3, 1.5]], sound: { train: 0.7, rain: 0.15, music: 0.5 }, lead: 0 },
-      { s: 15, scene: 'room', fx: 'bolt', cam: [[0, 0, 1.25], [0, 0, 1.12]], sound: { rain: 1.2, music: 0.6 }, hit: 'thunder', lead: 700 }
+      { s: 15, scene: 'room', fx: 'bolt', cam: [[0, 0, 1.25], [0, 0, 1.12]], sound: { rain: 1.2, music: 0.6 }, hit: 'thunder', lead: 700 },
+      { s: 16, scene: 'bed', cue: '', cam: [[2, 2, 1.25], [0, -4, 1.5]], sound: ROOM, lead: 700 },
+      { s: 16, c: 3, scene: 'bed', cue: 'legs', cam: [[0, -6, 1.6], [0, -10, 1.8]], sound: { rain: 0.35, music: 0.7 }, hit: 'legs', lead: 0 },
+      { s: 16, c: 4, scene: 'bed', cue: 'legs', fx: 'pain', cam: [[0, -8, 1.8], [2, -4, 1.6, 1]], sound: { rain: 0.3, music: 0.7 }, hit: 'heart', lead: 0 },
+      { s: 17, scene: 'bed', cue: '', cam: [[2, -2, 1.5], [0, 2, 1.2]], sound: ROOM },
+      { s: 18, scene: 'window', cam: [[-4, -4, 1.3], [4, -4, 1.5]], sound: { rain: 0.9, music: 0.6 }, lead: 600 },
+      { s: 20, scene: 'inn', cam: [[0, -6, 1.5], [0, 0, 1.12]], sound: { music: 0.5, rain: 0.12 }, hit: 'cups', lead: 800 },
+      { s: 21, c: 1, scene: 'inn', cam: [[0, 0, 1.12], [0, 14, 1.5]], sound: { music: 0.5, rain: 0.12 }, hit: 'cups', lead: 0 },
+      { s: 22, scene: 'office', cue: '', cam: [[3, 20, 1.55], [0, -12, 1.4]], sound: { tick: 0.4, music: 0.6 }, lead: 900 },
+      { s: 24, scene: 'office', cue: '', cam: [[0, -12, 1.4], [0, 2, 1.04]], sound: { tick: 0.4, music: 0.8 } },
+      { s: 25, scene: 'office', cue: 'fall', cam: [[0, 0, 1.06], [3, 6, 1.14]], sound: { music: 0.4 }, hit: 'fall' },
+      { s: 26, scene: 'office', cue: '', cam: [[0, -20, 1.9], [2, 4, 1.15]], sound: { tick: 0.4, music: 0.6 }, lead: 700 },
+      { s: 27, scene: 'debt', cue: '', cam: [[-4, 14, 1.5], [0, 0, 1.12]], sound: { music: 0.9, tick: 0.3 }, hit: 'coins', lead: 800 },
+      { s: 28, scene: 'debt', cue: 'cut', cam: [[0, 0, 1.12], [0, -3, 1.25]], sound: { music: 0.6 }, hit: 'cut' },
+      { s: 29, scene: 'room', cam: [[6, 2, 1.2], [18, 2, 1.7]], sound: { rain: 0.5, tick: 0.7 }, lead: 600 },
+      { s: 30, scene: 'clock', cue: '', cam: [[0, 2, 1.02], [0, 0, 1.25]], sound: { rain: 0.3, tick: 1.6 }, lead: 900 },
+      { s: 31, c: 1, scene: 'clock', cue: 'late', cam: [[0, 0, 1.25], [0, 2, 1.7]], sound: { rain: 0.2, tick: 1.9, music: 0.4 }, hit: 'heart', lead: 0 },
+      { s: 32, scene: 'clock', cue: 'late', cam: [[0, -14, 1.5], [0, -10, 1.7]], sound: { rain: 0.2, tick: 1.6, music: 0.5 } },
+      { s: 34, scene: 'clock', cue: 'late ring', cam: [[0, -4, 1.3, -1], [0, -2, 1.45, 1]], sound: { rain: 0.1, tick: 0.5 }, hit: 'bell' },
+      { s: 35, scene: 'bed', cue: 'rock', cam: [[0, 2, 1.25], [0, 0, 1.4]], sound: { rain: 0.5, music: 0.5 }, hit: 'creak', lead: 700 },
+      { s: 36, scene: 'platform', cue: '', cam: [[-8, 2, 1.3], [-2, 0, 1.1]], sound: { train: 0.5, music: 0.5 }, hit: 'steam', lead: 900 },
+      { s: 37, c: 2, scene: 'table', cam: [[-6, 18, 1.6], [6, 18, 1.5]], sound: { rain: 0.5, music: 0.6, tick: 0.5 }, lead: 0 },
+      { s: 37, c: 3, scene: 'bed', cue: '', cam: [[0, 2, 1.2], [0, -2, 1.4]], sound: ROOM, lead: 0 },
+      { s: 38, scene: 'platform', cue: 'gone', cam: [[-4, 0, 1.15], [4, 0, 1.1]], sound: { train: 0.8, music: 0.5 }, hit: 'steam', lead: 700 },
+      { s: 38, c: 2, scene: 'platform', cue: 'gone', cam: [[4, 0, 1.1], [9, 4, 1.5]], sound: { train: 0.2, music: 0.6 }, lead: 0 },
+      { s: 39, scene: 'platform', cue: 'gone bow', cam: [[9, 4, 1.5], [9, 8, 1.7]], sound: { music: 0.7 }, hit: 'creak' },
+      { s: 40, scene: 'bed', cue: '', cam: [[-8, 2, 1.5], [0, 0, 1.3]], sound: ROOM, lead: 600 },
+      { s: 42, scene: 'visit', cam: [[0, -4, 1.5], [0, 0, 1.15]], sound: { music: 0.9, rain: 0.2 }, hit: 'creak', lead: 900 },
+      { s: 42, c: 1, scene: 'visit', cam: [[0, 0, 1.15], [-4, 6, 1.35]], sound: { music: 0.9, rain: 0.2 }, lead: 0 },
+      { s: 42, c: 3, scene: 'visit', cam: [[-4, 6, 1.35], [5, 10, 1.55]], sound: { music: 0.9, rain: 0.2 }, lead: 0 },
+      { s: 44, scene: 'bed', cue: '', cam: [[0, 0, 1.1], [0, -4, 1.45]], sound: ROOM, lead: 700 },
+      { s: 45, scene: 'bed', cue: 'rock', cam: [[0, -4, 1.45], [0, -2, 1.3]], sound: { rain: 0.4, tick: 0.8, music: 0.4 } },
+      { s: 45, c: 2, scene: 'clock', cue: 'seven', cam: [[0, 0, 1.2], [0, 0, 1.4]], sound: { tick: 1.6 }, hit: 'chime', lead: 0 },
+      { s: 45, c: 3, scene: 'doors', cue: 'm', cam: [[0, 4, 1.05], [0, 12, 1.3]], sound: { rain: 0.25 }, hit: 'knock', lead: 0 },
+      { s: 46, scene: 'doors', cue: 'm', cam: [[0, 12, 1.3], [0, 14, 1.5]], sound: { rain: 0.25, music: 0.5 } },
+      { s: 49, scene: 'bed', cue: '', cam: [[-10, 2, 1.6], [-8, 0, 1.85]], sound: { rain: 0.2, music: 0.6 }, hit: 'heart', lead: 600 },
+      { s: 49, c: 2, scene: 'bed', cue: 'legs', cam: [[-8, 0, 1.85, -1], [-4, -6, 1.6, 1]], sound: { rain: 0.2, music: 0.8 }, hit: 'squeak', lead: 0 },
+      { s: 50, scene: 'doors', cue: 'm', cam: [[0, 12, 1.25], [0, 14, 1.45]], sound: { rain: 0.25, music: 0.5 }, lead: 600 },
+      { s: 51, scene: 'doors', cue: 'm away', cam: [[0, 14, 1.45], [0, 9, 1.15]], sound: { rain: 0.3, music: 0.5 }, hit: 'steps' },
+      { s: 52, scene: 'doors', cue: '', cam: [[0, 9, 1.15], [0, 5, 1.04]], sound: { rain: 0.3, music: 0.4 } },
+      { s: 52, c: 2, scene: 'doors', cue: 'f', cam: [[0, 5, 1.04], [-15, 14, 1.4]], sound: { rain: 0.25 }, hit: 'fist', lead: 0 },
+      { s: 53, scene: 'doors', cue: 'f', cam: [[-15, 14, 1.4], [-17, 15, 1.55]], sound: { rain: 0.25, music: 0.4 } },
+      { s: 55, scene: 'doors', cue: 'f', cam: [[-17, 15, 1.55], [-18, 16, 1.7]], sound: { rain: 0.25, music: 0.4 }, hit: 'fist' },
+      { s: 56, scene: 'doors', cue: 'g', cam: [[6, 9, 1.25], [16, 14, 1.45]], sound: { rain: 0.25, music: 0.8 }, lead: 500 },
+      { s: 59, scene: 'bed', cue: '', cam: [[-4, 2, 1.3], [-8, 0, 1.6]], sound: ROOM, lead: 600 },
+      { s: 60, scene: 'doors', cue: 'f away', cam: [[-12, 12, 1.35], [-6, 9, 1.2]], sound: { rain: 0.3, music: 0.5 }, hit: 'steps', lead: 600 },
+      { s: 60, c: 1, scene: 'doors', cue: 'g', cam: [[10, 11, 1.35], [17, 14, 1.55]], sound: { rain: 0.25, music: 0.8 }, lead: 0 },
+      { s: 61, scene: 'doors', cue: '', cam: [[0, 12, 1.3], [0, 4, 1]], sound: { rain: 0.5, music: 1 }, hit: 'lock', lead: 600 }
     ]
   });
 })();
