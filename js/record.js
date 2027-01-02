@@ -62,7 +62,9 @@
     a.onended = a.onerror = null;
     a.src = GT.film.SILENCE;
     a.play().catch(function () {});
-    src.then(begin, function () { end(false); });
+    // The whole recording is fetched once (some megabytes): say so if it takes a while.
+    var slow = setTimeout(function () { if (me === run && GT.toast) GT.toast('Loading the recording…'); }, 700);
+    src.then(function (url) { clearTimeout(slow); begin(url); }, function () { clearTimeout(slow); end(false); });
   }
   /** rate: 1 as recorded (the browser voice: the speed of the settings). */
   function model(text, lang, sample, done, rate) {
